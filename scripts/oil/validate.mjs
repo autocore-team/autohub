@@ -141,6 +141,12 @@ export function validateCanonical(data) {
     if (record.serviceFillCapacity == null && record.capacityUnit != null) fail(`${record.id} capacity unit requires a capacity`);
     for (const field of ['engineAliases', 'market', 'allowedSaeViscosities', 'requiredManufacturerApprovals', 'preferredManufacturerApprovals', 'climateLimitations']) requireArray(record[field], `${record.id} ${field}`);
     if (!record.industrySpecifications || !['acea', 'api', 'ilsac'].every((key) => Array.isArray(record.industrySpecifications[key]))) fail(`${record.id} industry specifications are invalid`);
+    if (Object.hasOwn(record.industrySpecifications, 'jaso')) {
+      const { jaso } = record.industrySpecifications;
+      if (!Array.isArray(jaso) || jaso.some((grade) => typeof grade !== 'string' || !grade.trim()) || new Set(jaso).size !== jaso.length) {
+        fail(`${record.id} JASO specifications must be unique non-empty strings`);
+      }
+    }
     if (!record.emissionsEquipment || !['dpf', 'gpf', 'catalyst'].every((key) => ['present', 'absent', 'unknown'].includes(record.emissionsEquipment[key]))) fail(`${record.id} emissions equipment is invalid`);
     validateLocalized(record.notes, `${record.id} notes`);
     if (record.capacityNote != null) validateLocalized(record.capacityNote, `${record.id} capacityNote`);

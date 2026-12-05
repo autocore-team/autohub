@@ -210,6 +210,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
   const blocked = assessed && appState !== 'confirmed';
   const completeness = record.completeness?.state || 'notAssessed';
   const labels = { application: text.application, engineIdentity: text[record.engineIdentity?.type || 'engineeringCode'], allowedSaeViscosities: text.viscosity, industrySpecifications: text.standards, oilRequirements: text.requirements, serviceFillCapacity: text.capacity, capacityUnit: text.capacity, capacityNote: text.capacity, serviceInterval: text.interval, requiredManufacturerApprovals: text.approvals, preferredManufacturerApprovals: ui[lang].preferredApproval, displacementLiters: text.displacement, fuelType: text.fuel, aspiration: text.aspiration, climateLimitations: text.climate, emissionsEquipment: text.emissions };
+  if (record.industrySpecifications.jaso?.length) labels.industrySpecifications += ' / JASO';
   if (Object.hasOwn(record, 'oemOilSpecifications')) labels.oemOilSpecifications = text.oemOilSpecifications;
   function row(field, value, suppress = false, overrideState = null) {
     const state = overrideState || fieldState(record, field), hasValue = value != null && value !== '';
@@ -234,7 +235,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
   const requirementsConflict = record.oilRequirements?.state === 'conflict' || !record.oilRequirements && ['allowedSaeViscosities', 'industrySpecifications', 'requiredManufacturerApprovals'].some(field => fieldState(record, field) === 'conflict');
   const requirements = blocked ? '<p class="result-note">' + escapeHtml(text.blocked) + '</p>' : requirementsConflict ? '<p class="evidence-status" data-evidence-state="conflict">' + escapeHtml(text.conflict) + '</p>' : record.oilRequirements ? renderRequirements(record, lang)
     : '<div class="legacy-oil-fields">' + row('allowedSaeViscosities', record.allowedSaeViscosities.join(', '))
-      + row('industrySpecifications', [...record.industrySpecifications.acea, ...record.industrySpecifications.api, ...record.industrySpecifications.ilsac].join(', '))
+      + row('industrySpecifications', [...record.industrySpecifications.acea, ...record.industrySpecifications.api, ...record.industrySpecifications.ilsac, ...(record.industrySpecifications.jaso || [])].join(', '))
       + (record.requiredManufacturerApprovals.length ? row('requiredManufacturerApprovals', record.requiredManufacturerApprovals.join(', ')) : '') + '</div>';
   const evidence = Object.entries(labels).map(([field, label]) => { const links = sourceLinks(record, field, lang); return links ? '<div class="field-evidence"><h4>' + escapeHtml(label) + '</h4>' + links + '</div>' : ''; }).join('');
   const secondaryRow = (field, value) => fieldState(record, field) === 'confirmed' && value != null && value !== '' ? row(field, value) : '';

@@ -498,6 +498,14 @@
                 "minLength": 1
               },
               "uniqueItems": true
+            },
+            "jaso": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
             }
           },
           "additionalProperties": false

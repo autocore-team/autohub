@@ -172,14 +172,14 @@
     "data/pcd/source/vehicles.json": "525a6c50ceddba216d8af2a9e7ee52adb34553ac2ba2f5f58006498b411e7532",
     "engine-data.js": "6cc8f5a6d8e3953f7b81cd4fc3509d80c8d0ae4033593eedd66aa5eb69f019e0",
     "pcd-data.js": "dc5f1e6cd374a1eec562e697ba62dc203199c84ac32df5e36aec763d250e4952",
-    "scripts/oil/validate.mjs": "8bac1e6df664eea7ed26ceeddea347ef4b51942a8d33d3bcbc7834aff28ad379",
+    "scripts/oil/validate.mjs": "77c10746a24defc88ebd1b307589e9090ea86fa154a649182f29183a0a399548",
     "scripts/oil/generate.mjs": "1c048d3ab10b83f3e801d9b39b0dbb0b54703cca0ae91c375a4ef775183d62a8",
     ".github/workflows/ci.yml": "dda4aafc273822d867cbeb59e4241983f885cd2b3f3f0b03b27c9928876cf348",
     ".github/workflows/engine-data-ci.yml": "6799fe2e42673d9915b35dd284eaefb423a08657c2b1ea6e59f6cf19c695a722",
     "oil-guide.html": "31d853e5519d3a03ab3372b5330e2e3d325ed0853ccd10069d9ae2645c5302b1",
-    "data/oil/schema.json": "1d2b50d933336e2ca31261d571540004b52ee51980d03e93032c4b3ffaa3e9ab",
-    "scripts/oil/evidence.mjs": "531aafdc0d6c357e2db15bac4cccaf3eb809d1cdda4f74e3b68d12deb5f8622f",
-    "assets/js/oil-guide.js": "e651d625e7e259433629da594bcb38a1b92820eb1bf4049cc3a263863b3a83a6",
+    "data/oil/schema.json": "69b3fcd59299df4826374143ec4a94e4fa0fb8da0661a966904dea2f4d403ac3",
+    "scripts/oil/evidence.mjs": "a91a2211163f2fd728020917f53602fa57f0716044c038f8451bee7c72a18290",
+    "assets/js/oil-guide.js": "dd4896b39af3e978747efc6a0d06e779a1e0a506db383ef132f2e13ae5cccc5f",
     "docs/oil-field-evidence.md": "30752c5953d0d72d04d06b8f6d615f1bc947b24594996355251a31e81da247c7"
   }
 }

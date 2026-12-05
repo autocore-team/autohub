@@ -244,7 +244,7 @@ function validateRequirements(record, ctx) {
       for (const lang of ['en', 'es', 'fr', 'de']) if (!locator.condition[lang]?.trim()) die('Requirement condition must be localized');
     }
     if (kinds[0] === 'field') {
-      const supported = ['allowedSaeViscosities', 'industrySpecifications.acea', 'industrySpecifications.api', 'industrySpecifications.ilsac', 'requiredManufacturerApprovals', 'oemOilSpecifications'];
+      const supported = ['allowedSaeViscosities', 'industrySpecifications.acea', 'industrySpecifications.api', 'industrySpecifications.ilsac', 'industrySpecifications.jaso', 'requiredManufacturerApprovals', 'oemOilSpecifications'];
       if (!supported.includes(node.field) || !Number.isInteger(node.index)) die('Invalid requirement field/index');
       const value = getValue(record, node.field)?.[node.index];
       if (typeof value !== 'string' || !value.trim()) die('Requirement points to a missing value');
