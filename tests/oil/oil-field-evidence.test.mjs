@@ -222,3 +222,73 @@ for (const lang of ['en', 'es', 'fr', 'de']) {
   assert.equal(selectedDetails(), undefined);
 }
 console.log('PASS vehicle details show only confirmed values and disappear when switching to Volvo V90 in EN/ES/FR/DE');
+
+// Exercise the documented primary pair in memory. This is not a production application or a complete manual.
+const oilSchema = JSON.parse(fs.readFileSync(new URL('../../data/oil/schema.json', import.meta.url), 'utf8'));
+const standardSchema = oilSchema.$defs.record.properties.industrySpecifications;
+assert.equal(standardSchema.properties.jaso.type, 'array');
+assert.equal(standardSchema.required.includes('jaso'), false);
+
+const jasoRecord = structuredClone(data.records.find(r => r.id === 'toyota-corolla-sedan-2020-ca-m20a-fks'));
+const jasoManual = jasoRecord.sources[0];
+const jasoSelection = ref(jasoManual.id, 'selection');
+jasoManual.locators.find(locator => locator.id === 'selection').excerpt =
+  'M20A-FKS. Oil grade and viscosity. Oil grade: JASO GLV-1. Recommended viscosity: SAE 0W-8.';
+jasoRecord.allowedSaeViscosities = ['0W-8'];
+jasoRecord.industrySpecifications = { acea: [], api: [], ilsac: [], jaso: ['JASO GLV-1'] };
+jasoRecord.fieldEvidence.allowedSaeViscosities.evidenceRefs = [jasoSelection];
+jasoRecord.oilRequirements.expression = {
+  allOf: [{ field: 'allowedSaeViscosities', index: 0 }, { field: 'industrySpecifications.jaso', index: 0 }],
+  evidenceRefs: [jasoSelection]
+};
+const withJaso = structuredClone(data);
+const jasoRecordIndex = withJaso.records.findIndex(record => record.id === jasoRecord.id);
+withJaso.records[jasoRecordIndex] = jasoRecord;
+validateCanonical(withJaso);
+const jasoPublic = toPublicOilData(withJaso).records[jasoRecordIndex];
+const jasoLegacy = { ...publicData.records[4], industrySpecifications: jasoRecord.industrySpecifications };
+assert.deepEqual(jasoPublic.industrySpecifications.jaso, ['JASO GLV-1']);
+assert.deepEqual(jasoPublic.requiredManufacturerApprovals, []);
+assert.equal(Object.hasOwn(jasoPublic, 'oemOilSpecifications'), false);
+for (const lang of ['en', 'es', 'fr', 'de']) {
+  const html = ui.renderOilCard(jasoPublic, lang);
+  const requirements = html.match(/<section class="oil-selection"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(requirements, /data-operator="allOf"/);
+  assert.ok(requirements.includes('<span class="requirement-value">0W-8</span>'));
+  assert.ok(requirements.includes('<strong class="requirement-operator">' + ui.evidenceText[lang].and + '</strong>'));
+  assert.ok(requirements.includes('<span class="requirement-value">JASO GLV-1</span>'));
+  assert.doesNotMatch(requirements, /data-operator="anyOf"|Manufacturer approvals|OEM oil-quality specification/);
+  assert.match(html, /<h4>API \/ ACEA \/ ILSAC \/ JASO<\/h4>/);
+  assert.match(ui.renderOilCard(jasoLegacy, lang), /<div class="spec-value">JASO GLV-1<\/div>/);
+}
+const absentGrade = structuredClone(jasoRecord);
+absentGrade.industrySpecifications.jaso[0] = 'JASO GLV-2';
+assert.throws(() => assessOilEvidence(absentGrade), /industrySpecifications value is absent/);
+
+for (const malformed of ['JASO GLV-1', [' '], ['JASO GLV-1', 'JASO GLV-1']]) {
+  const malformedData = structuredClone(data);
+  malformedData.records.find(record => record.status === 'verified').industrySpecifications.jaso = malformed;
+  assert.throws(() => validateCanonical(malformedData), /JASO specifications must be unique non-empty strings/);
+}
+
+// OM02684U gives a conditional viscosity, but does not state a quality grade for the temporary branch.
+const jasoWithTemporary = structuredClone(jasoRecord);
+const temporaryRef = ref(jasoManual.id, 'temporary');
+const temporary = jasoWithTemporary.sources[0].locators.find(locator => locator.id === temporaryRef.locatorId);
+const temporaryText = 'If SAE 0W-8 is not available, SAE 0W-16 oil may be used. However, it must be replaced with SAE 0W-8 at the next oil change.';
+temporary.excerpt = 'M20A-FKS. ' + temporaryText;
+temporary.condition = {
+  en: temporaryText,
+  es: 'Si no hay SAE 0W-8, puede usarse SAE 0W-16. Debe volver a SAE 0W-8 en el próximo cambio de aceite.',
+  fr: 'Si la SAE 0W-8 est indisponible, la SAE 0W-16 peut être utilisée. Revenez à la SAE 0W-8 à la prochaine vidange.',
+  de: 'Wenn SAE 0W-8 nicht verfügbar ist, kann SAE 0W-16 verwendet werden. Beim nächsten Ölwechsel wieder SAE 0W-8 einfüllen.'
+};
+jasoWithTemporary.allowedSaeViscosities.push('0W-16');
+jasoWithTemporary.fieldEvidence.allowedSaeViscosities.evidenceRefs.push(temporaryRef);
+jasoWithTemporary.oilRequirements.expression = {
+  anyOf: [jasoWithTemporary.oilRequirements.expression, { field: 'allowedSaeViscosities', index: 1, conditionRef: temporaryRef }],
+  evidenceRefs: [temporaryRef]
+};
+assert.equal(assessOilEvidence(jasoWithTemporary).eligible, false);
+assert.equal(isPublicOilRecord(jasoWithTemporary), false);
+console.log('PASS JASO stays paired with SAE in four languages, requires evidence, and does not permit a viscosity-only temporary branch');
