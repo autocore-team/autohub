@@ -264,14 +264,19 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
 
   function initBrowser(win = window, doc = document) {
     const data = win.AUTOHUB_OIL_DATA || { records: [], legacyRecords: [] };
+    const readyRecords = data.records.filter((record) => record.status !== 'legacyPending');
     const translations = win.AUTOHUB_OIL_TRANSLATIONS || { en: {} };
     const elements = Object.fromEntries(['makeSelect', 'modelSelect', 'variantSelect', 'engineSelect', 'oilQuickSearch', 'oilSearchSuggestions', 'findButton', 'resetButton', 'copyLinkButton', 'requestLink', 'finderSummary', 'resultPanel', 'resultContent'].map((id) => [id, doc.getElementById(id)]));
     let lang = resolveUrlState(data, win.location.href).lang;
+    let summaryMode = 'available';
     const t = (key) => translations[lang]?.[key] || translations.en?.[key] || ui[lang]?.[key] || ui.en[key] || key;
+    const summaryText = (mode) => mode === 'available' ? t('recordsAvailable').replace('{count}', String(readyRecords.length)) : mode === 'chooseAll' ? t('chooseAll') : mode === 'noMatch' ? t('quickNoMatch') : '';
     const clear = (select) => { while (select.options.length > 1) select.remove(1); select.value = ''; };
     const addOptions = (select, items, label = (value) => value) => items.forEach((item) => { const option = doc.createElement('option'); option.value = typeof item === 'string' ? item : item.id; option.textContent = label(item); select.appendChild(option); });
     function populate(state = {}) {
-      const next = cascade(data.records, state);
+      const selectedPending = state.engine ? data.records.find((record) => record.id === state.engine && record.status === 'legacyPending') : null;
+      const pool = selectedPending ? [...readyRecords, selectedPending] : readyRecords;
+      const next = cascade(pool, state);
       clear(elements.makeSelect); addOptions(elements.makeSelect, next.makes); elements.makeSelect.value = next.make;
       clear(elements.modelSelect); addOptions(elements.modelSelect, next.models); elements.modelSelect.disabled = !next.make; elements.modelSelect.value = next.model;
       clear(elements.variantSelect); addOptions(elements.variantSelect, next.variants, variantLabel); elements.variantSelect.disabled = !next.model; elements.variantSelect.value = next.variant;
@@ -281,20 +286,22 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
 
     function currentState() { return { make: elements.makeSelect.value, model: elements.modelSelect.value, variant: elements.variantSelect.value, engine: elements.engineSelect.value }; }
     function updateRequest() { const state = currentState(); const params = new URLSearchParams({ lang, topic: 'engine-oil', ...Object.fromEntries(Object.entries(state).filter(([, value]) => value)) }); elements.requestLink.href = `contact.html?${params}`; }
-    function hideResult(message = t('chooseAll')) { elements.resultPanel.hidden = true; elements.resultContent.textContent = ''; elements.finderSummary.textContent = message; }
+    function hideResult(mode = 'chooseAll') { summaryMode = mode; elements.resultPanel.hidden = true; elements.resultContent.textContent = ''; elements.finderSummary.textContent = summaryText(mode); }
     function renderLegacy(record, updateHistory = true) {
+      summaryMode = 'empty';
       elements.resultContent.innerHTML = `<div class="result-header"><div><h3>${escapeHtml(record.make)} ${escapeHtml(record.model)} · ${escapeHtml(record.engine)}</h3><p>${escapeHtml(record.generation)} · ${escapeHtml(record.years)}</p></div><span class="status-badge warning">${escapeHtml(ui[lang].legacyPending)}</span></div><p class="result-note">${escapeHtml(ui[lang].legacyNotice)}</p>`;
       elements.resultPanel.hidden = false; elements.finderSummary.textContent = '';
       if (updateHistory) win.history.pushState({}, '', selectionUrl(win.location.href, { engine: record.id }, lang));
     }
     function renderRecord(record, updateHistory = true) {
+      summaryMode = 'empty';
       elements.resultContent.innerHTML = renderOilCard(record, lang, data.referenceInformation?.find(entry => entry.recordId === record.id));
       elements.resultPanel.hidden = false; elements.finderSummary.textContent = '';
       if (updateHistory) win.history.pushState({}, '', selectionUrl(win.location.href, { make: record.make, model: record.model, variant: variantKey(record), engine: record.id }, lang));
     }
     function restoreFromUrl() {
       const state = resolveUrlState(data, win.location.href); lang = state.lang; populate(state); elements.oilQuickSearch.value = '';
-      if (state.record) renderRecord(state.record, false); else if (state.legacyRecord) renderLegacy(state.legacyRecord, false); else hideResult(`${data.records.length} ${t('recordsAvailable').replace('{count}', '').trim()}`);
+      if (state.record) renderRecord(state.record, false); else if (state.legacyRecord) renderLegacy(state.legacyRecord, false); else hideResult('available');
       translate(); updateRequest();
     }
     function translate() {
@@ -302,18 +309,31 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
       doc.title = `D3 Orient - ${t('title')}`;
       doc.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDescription'));
       doc.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
+      if (translations[lang]?.quickSearchPlaceholder || translations.en?.quickSearchPlaceholder) elements.oilQuickSearch.placeholder = t('quickSearchPlaceholder');
+      if (elements.resultPanel.hidden) elements.finderSummary.textContent = summaryText(summaryMode);
       doc.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('selected', button.dataset.lang === lang));
       elements.resetButton.textContent = ui[lang].reset; elements.copyLinkButton.textContent = ui[lang].copy;
     }
 
-    for (const item of [...data.records.map((record) => ({ value: `${engineLabel(record)} · ${record.make} ${record.model}`, label: `${engineLabel(record)} · ${record.make} ${record.model}` })), ...data.legacyRecords.map((record) => ({ value: `${record.engine} · ${record.make} ${record.model}`, label: `${record.engine} · ${record.make} ${record.model}` }))]) { const option = doc.createElement('option'); option.value = item.value; elements.oilSearchSuggestions.appendChild(option); }
-    elements.makeSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value }); hideResult(); updateRequest(); });
-    elements.modelSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value, model: elements.modelSelect.value }); hideResult(); updateRequest(); });
-    elements.variantSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value, model: elements.modelSelect.value, variant: elements.variantSelect.value }); hideResult(); updateRequest(); });
-    elements.engineSelect.addEventListener('change', () => { hideResult(elements.engineSelect.value ? '' : t('chooseAll')); updateRequest(); });
-    elements.findButton.addEventListener('click', () => { const match = elements.oilQuickSearch.value.trim() ? findRecord(data, elements.oilQuickSearch.value) : null; if (match?.type === 'record') { const record = match.value; populate({ make: record.make, model: record.model, variant: variantKey(record), engine: record.id }); renderRecord(record); } else if (match?.type === 'legacy') renderLegacy(match.value); else { const record = data.records.find((item) => item.id === elements.engineSelect.value); if (record) renderRecord(record); else hideResult(t('quickNoMatch')); } updateRequest(); });
+    for (const item of readyRecords.map((record) => ({ value: `${engineLabel(record)} · ${record.make} ${record.model}` }))) { const option = doc.createElement('option'); option.value = item.value; elements.oilSearchSuggestions.appendChild(option); }
+    elements.makeSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value }); hideResult('chooseAll'); updateRequest(); });
+    elements.modelSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value, model: elements.modelSelect.value }); hideResult('chooseAll'); updateRequest(); });
+    elements.variantSelect.addEventListener('change', () => { populate({ make: elements.makeSelect.value, model: elements.modelSelect.value, variant: elements.variantSelect.value }); hideResult('chooseAll'); updateRequest(); });
+    elements.engineSelect.addEventListener('change', () => { hideResult(elements.engineSelect.value ? 'empty' : 'chooseAll'); updateRequest(); });
+    elements.findButton.addEventListener('click', () => {
+      const query = elements.oilQuickSearch.value.trim();
+      let match = query ? findRecord({ records: readyRecords, legacyRecords: [] }, query) : null;
+      if (!match && query) {
+        const needle = normalize(query);
+        const exactPending = data.records.find((record) => normalize(record.id) === needle);
+        if (exactPending) match = { type: 'record', value: exactPending };
+      }
+      if (match?.type === 'record') { const record = match.value; populate({ make: record.make, model: record.model, variant: variantKey(record), engine: record.id }); renderRecord(record); }
+      else { const record = data.records.find((item) => item.id === elements.engineSelect.value); if (record) renderRecord(record); else hideResult('noMatch'); }
+      updateRequest();
+    });
     elements.oilQuickSearch.addEventListener('keydown', (event) => { if (event.key === 'Enter') elements.findButton.click(); });
-    elements.resetButton.addEventListener('click', () => { populate(); elements.oilQuickSearch.value = ''; hideResult(); win.history.pushState({}, '', resetUrl(win.location.href, lang)); updateRequest(); });
+    elements.resetButton.addEventListener('click', () => { populate(); elements.oilQuickSearch.value = ''; hideResult('available'); win.history.pushState({}, '', resetUrl(win.location.href, lang)); updateRequest(); });
     elements.copyLinkButton.addEventListener('click', async () => { await win.navigator.clipboard.writeText(win.location.href); elements.copyLinkButton.textContent = ui[lang].copied; });
     doc.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => { lang = button.dataset.lang; win.history.replaceState({}, '', selectionUrl(win.location.href, currentState(), lang)); translate(); const record = data.records.find((item) => item.id === elements.engineSelect.value); if (record && !elements.resultPanel.hidden) renderRecord(record, false); updateRequest(); }));
     win.addEventListener('popstate', restoreFromUrl);

@@ -305,6 +305,7 @@ const activePages = new Map([
   ['diagnostics.html', 'diagnostics.html'],
   ['engines.html', 'engines.html'],
   ['engines/volvo-b5202.html', '../engines.html'],
+  ['oil-guide.html', 'oil-guide.html'],
   ['guides.html', 'guides.html'],
   ['pcd/bmw/e46.html', '../../pcd.html'],
   ['pcd/bolt-pattern/5x108.html', '../../pcd.html'],
@@ -314,7 +315,7 @@ const activePages = new Map([
   ['pcd/vw/golf-5.html', '../../pcd.html']
 ]);
 
-const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'guides.html'];
+const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
 
 const brokenLinks = [];
 for (const absoluteFile of htmlFiles) {
