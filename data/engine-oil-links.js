@@ -5,7 +5,21 @@
     { engineId: 'batch11-honda-k20c4-accord-x-usa-2018', oilId: 'honda-accord-sedan-2018-k20c4', model: 'Accord', body: 'sedan', modelYear: 2018, market: 'US' },
     { engineId: 'batch11-honda-l15be-accord-x-usa-2018', oilId: 'honda-accord-sedan-2018-l15be', model: 'Accord', body: 'sedan', modelYear: 2018, market: 'US' },
     { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-sedan-2019-k20c2', model: 'Civic', body: 'sedan', modelYear: 2019, market: 'US' },
-    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2019-k20c2', model: 'Civic', body: 'coupe', modelYear: 2019, market: 'US' }
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2019-k20c2', model: 'Civic', body: 'coupe', modelYear: 2019, market: 'US' },
+    {
+      engineId: 'toyota-2zr-fe', oilId: 'toyota-corolla-2013-2zr-fe', model: 'Corolla', modelYear: 2013, market: 'US',
+      evidence: {
+        url: 'https://static.nhtsa.gov/odi/tsbs/2013/SB-10062066-2280.pdf#page=3',
+        locator: 'Toyota USA Tech Tip T-TT-0262-13, page 3, Corolla / 2ZR-FE / MY2011–2014 row'
+      }
+    },
+    {
+      engineId: 'toyota-1nz-fe', oilId: 'toyota-yaris-2013-1nz-fe', model: 'Yaris', modelYear: 2013, market: 'US',
+      evidence: {
+        url: 'https://static.nhtsa.gov/odi/tsbs/2013/SB-10062066-2280.pdf#page=3',
+        locator: 'Toyota USA Tech Tip T-TT-0262-13, page 3, Yaris / 1NZ-FE / MY2010–2014 row'
+      }
+    }
   ];
 
   if (typeof module === 'object' && module.exports) module.exports = links;
