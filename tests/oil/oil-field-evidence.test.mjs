@@ -372,7 +372,7 @@ assert.doesNotMatch(ui.renderOilCard(publicData.records.find(r => r.id === 'toyo
 console.log('PASS three Corolla temporary viscosities keep primary quality separate and require scoped permission, unavailability and next-change return');
 
 const linksToCivic = engineLinks.filter(link => link.engineId === 'batch11-honda-k20c2-civic-x-usa-2019');
-assert.equal(linksToCivic.length, 2);
+assert.equal(linksToCivic.length, 6);
 const linkLabels = {
   en: 'Engine card', es: 'Ficha del motor', fr: 'Fiche moteur', de: 'Motordaten'
 };

@@ -1,4 +1,6 @@
 import { pathToFileURL } from 'node:url';
+import { loadCanonical } from '../oil/validate.mjs';
+import { additionalFitmentErrors } from './additional-fitments.mjs';
 import {
   LANGUAGES,
   EMPTY_REGIONS,
@@ -79,6 +81,9 @@ export function engineIdentityCollisionErrors(records) {
 export function validateEngineData(sourceData = readSourceData()) {
   const records = sourceData.records || [];
   const errors = [];
+  const oilRecords = records.some(record => record?.verification?.additionalFitments !== undefined)
+    ? new Map(loadCanonical().records.map(record => [record.id, record]))
+    : new Map();
 
   const requiredStringFields = [
     'id',
@@ -171,6 +176,7 @@ export function validateEngineData(sourceData = readSourceData()) {
 
     const verification = record.verification;
     validateRecordVerificationPolicy(record, label, errors);
+    errors.push(...additionalFitmentErrors(record, oilRecords));
 
     if (record.id === VERIFIED_ENGINE_ID) {
       assertCondition(verification?.status === 'verified', `${label}: B5202S must be verified.`, errors);

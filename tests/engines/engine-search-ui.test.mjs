@@ -189,7 +189,7 @@ const batch12BaselineRecords = sourceData.regionFiles.flatMap((file) => file.rec
 const semanticHash = crypto.createHash('sha256').update(canonicalFingerprint(batch12BaselineRecords)).digest('hex');
 check(records.length === 1702, `Engine count changed: expected 1702, found ${records.length}`);
 check(
-  semanticHash === '470d47d40d34f08bbe9b35749541f747f9ec7e9880bc25609ceb1c4c3a8e096c',
+  semanticHash === 'd2d75739601f5e3a717dc33de73d6cccc455368901097f024feff4724a4aa7c3',
   `First 921-record baseline semantic hash changed: ${semanticHash}`
 );
 pass(`engine data count and first 921-record baseline hash match (${records.length}, ${semanticHash})`);

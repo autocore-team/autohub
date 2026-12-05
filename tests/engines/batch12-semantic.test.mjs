@@ -21,7 +21,7 @@ const fixtureIds = new Set(fixture.records.map((entry) => entry.id));
 const added = data.records.filter((record) => fixtureIds.has(record.id));
 
 assert.equal(baseline.length, 921);
-assert.equal(digest(baseline), '470d47d40d34f08bbe9b35749541f747f9ec7e9880bc25609ceb1c4c3a8e096c');
+assert.equal(digest(baseline), 'd2d75739601f5e3a717dc33de73d6cccc455368901097f024feff4724a4aa7c3');
 assert.equal(fixture.candidatePool, 180);
 assert.equal(fixture.maximumBatchSize, 75);
 assert.equal(fixture.originalAcceptedCandidates, 75);
@@ -39,7 +39,7 @@ assert.equal(new Set(fixture.records.map((entry) => entry.id)).size, 73);
 assert.deepEqual(added.map((record) => record.id), fixture.records.map((entry) => entry.id));
 assert.equal(added.length, 73);
 assert.equal(batch12Checkpoint.length, 994);
-assert.equal(digest(batch12Checkpoint), '3da8657b2303cba6e3a21858c140c073b4f80f3503d822a3110cc2c43584b1d1');
+assert.equal(digest(batch12Checkpoint), 'a405a8d17f8a29c60bfd3aca808bd9e0ff816c2e89ec8ff76fdfc7a992efd0b9');
 assert.ok(data.records.length >= 994);
 
 assert.deepEqual(Object.fromEntries(['europe', 'japan', 'korea', 'north-america', 'south-america'].map((region) => [region, batch12Checkpoint.filter((record) => record.regionKey === region).length])), {

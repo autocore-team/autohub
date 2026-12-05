@@ -37145,6 +37145,93 @@
             },
             "identityBindingRef": "batch11-honda-k20c2-civic-x-usa-2019-identity"
           }
+        ],
+        "additionalFitments": [
+          {
+            "model": "Civic",
+            "modelYear": 2017,
+            "body": "sedan",
+            "trim": "CIVIC LX",
+            "driveType": "2WD",
+            "transmission": "6MT",
+            "market": "US",
+            "engineCode": "K20C2",
+            "modelCode": "FC2E5",
+            "evidence": {
+              "oilId": "honda-civic-sedan-2017-k20c2",
+              "sourceId": "honda-vin-org13067",
+              "locatorId": "application-code-table",
+              "page": 6
+            }
+          },
+          {
+            "model": "Civic",
+            "modelYear": 2017,
+            "body": "sedan",
+            "trim": "CIVIC LX",
+            "driveType": "2WD",
+            "transmission": "CVT",
+            "market": "US",
+            "engineCode": "K20C2",
+            "modelCode": "FC2F5",
+            "evidence": {
+              "oilId": "honda-civic-sedan-2017-k20c2",
+              "sourceId": "honda-vin-org13067",
+              "locatorId": "application-code-table",
+              "page": 6
+            }
+          },
+          {
+            "model": "Civic",
+            "modelYear": 2017,
+            "body": "coupe",
+            "trim": "CIVIC LX",
+            "driveType": "2WD",
+            "transmission": "CVT",
+            "market": "US",
+            "engineCode": "K20C2",
+            "modelCode": "FC4B5",
+            "evidence": {
+              "oilId": "honda-civic-coupe-2017-k20c2",
+              "sourceId": "honda-vin-org13067",
+              "locatorId": "application-code-table",
+              "page": 7
+            }
+          },
+          {
+            "model": "Civic",
+            "modelYear": 2018,
+            "body": "sedan",
+            "trim": "CIVIC LX",
+            "driveType": "2WD",
+            "transmission": "CVT",
+            "market": "US",
+            "engineCode": "K20C2",
+            "modelCode": "FC2F5",
+            "evidence": {
+              "oilId": "honda-civic-sedan-2018-k20c2",
+              "sourceId": "honda-vin-org14912",
+              "locatorId": "application-code-table",
+              "page": 6
+            }
+          },
+          {
+            "model": "Civic",
+            "modelYear": 2018,
+            "body": "coupe",
+            "trim": "CIVIC LX",
+            "driveType": "2WD",
+            "transmission": "CVT",
+            "market": "US",
+            "engineCode": "K20C2",
+            "modelCode": "FC4B5",
+            "evidence": {
+              "oilId": "honda-civic-coupe-2018-k20c2",
+              "sourceId": "honda-vin-org14912",
+              "locatorId": "application-code-table",
+              "page": 7
+            }
+          }
         ]
       }
     },

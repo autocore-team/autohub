@@ -493,17 +493,21 @@
       font-size: 14px;
       line-height: 1.55;
     }
+    .engine-fitments,
     .engine-oil-recommendations {
       margin-top: 16px;
     }
+    .engine-fitments h4,
     .engine-oil-recommendations h4 {
       margin: 0 0 7px;
       font-size: 15px;
     }
+    .engine-fitments ul,
     .engine-oil-recommendations ul {
       margin: 0;
       padding-inline-start: 20px;
     }
+    .engine-fitments li + li,
     .engine-oil-recommendations li + li {
       margin-top: 4px;
     }
@@ -692,12 +696,12 @@
   </main>
 
   <script src="data/engines/europe.js?v=20260822-1"></script>
-  <script src="data/engines/japan.js?v=20260624-1"></script>
+  <script src="data/engines/japan.js?v=20261205-civic-fitments"></script>
   <script src="data/engines/korea.js?v=20260624-1"></script>
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
   <script src="assets/js/engine-search-core.js?v=20260928-1"></script>
-  <script src="data/engine-oil-links.js"></script>
+  <script src="data/engine-oil-links.js?v=20261205-civic-fitments"></script>
   <script>
     const translations = {
       en: {
@@ -741,6 +745,7 @@
         observedLifeNote: 'Non-official range reported for maintained engines; not a guarantee.',
         fuelConsumptionNote: 'Approximate combined range across common applications; vehicle, gearbox and use change the result.',
         construction: 'Construction features', commonIssues: 'Possible faults', pros: 'Strengths', cons: 'Weaknesses',
+        additionalFitments: 'Additional confirmed applications', fitmentSpecificationScope: 'The specifications above apply to model year {year}.',
         oilRecommendations: 'Oil recommendations', oilSedan: 'Sedan', oilCoupe: 'Coupe', oilHatchback: 'Hatchback', oilMarketUS: 'United States', oilModelYear: 'Model year {year}',
         oilGuideAction: 'Open oil compatibility', b5202FullGuide: 'Volvo B5202S full guide', requestCorrection: 'Report data or request an engine',
         petrol: 'Petrol', diesel: 'Diesel', alternativeFuel: 'Alternative fuel', naturallyAspirated: 'Naturally aspirated', turbocharged: 'Turbocharged', twinTurbocharged: 'Twin-turbocharged', twincharged: 'Twincharged', supercharged: 'Supercharged', variantDependent: 'Depends on engine version', notSpecified: 'Not specified in source',
@@ -802,6 +807,7 @@
         observedLifeNote: 'Rango no oficial observado con mantenimiento; no es una garantía.',
         fuelConsumptionNote: 'Rango combinado aproximado; vehículo, caja y uso cambian el resultado.',
         construction: 'Características de construcción', commonIssues: 'Posibles averías', pros: 'Ventajas', cons: 'Desventajas',
+        additionalFitments: 'Aplicaciones confirmadas adicionales', fitmentSpecificationScope: 'Las especificaciones anteriores corresponden al año modelo {year}.',
         oilRecommendations: 'Recomendaciones de aceite', oilSedan: 'Sedán', oilCoupe: 'Cupé', oilHatchback: 'Hatchback', oilMarketUS: 'Estados Unidos', oilModelYear: 'Año modelo {year}',
         oilGuideAction: 'Abrir compatibilidad de aceite', b5202FullGuide: 'Guía completa del Volvo B5202S', requestCorrection: 'Corregir datos o solicitar un motor',
         petrol: 'Gasolina', diesel: 'Diésel', alternativeFuel: 'Combustible alternativo', naturallyAspirated: 'Atmosférico', turbocharged: 'Turboalimentado', twinTurbocharged: 'Biturbo', twincharged: 'Turbo y compresor', supercharged: 'Sobrealimentado', variantDependent: 'Depende de la versión', notSpecified: 'No especificado en la fuente',
@@ -863,6 +869,7 @@
         observedLifeNote: 'Plage non officielle observée avec entretien ; ce n’est pas une garantie.',
         fuelConsumptionNote: 'Plage mixte approximative ; véhicule, boîte et usage modifient le résultat.',
         construction: 'Caractéristiques de construction', commonIssues: 'Pannes possibles', pros: 'Points forts', cons: 'Faiblesses',
+        additionalFitments: 'Applications confirmées supplémentaires', fitmentSpecificationScope: 'Les caractéristiques ci-dessus concernent l’année-modèle {year}.',
         oilRecommendations: 'Recommandations d’huile', oilSedan: 'Berline', oilCoupe: 'Coupé', oilHatchback: 'Berline à hayon', oilMarketUS: 'États-Unis', oilModelYear: 'Année-modèle {year}',
         oilGuideAction: "Ouvrir la compatibilité d'huile", b5202FullGuide: 'Guide complet du Volvo B5202S', requestCorrection: 'Signaler une donnée ou demander un moteur',
         petrol: 'Essence', diesel: 'Diesel', alternativeFuel: 'Carburant alternatif', naturallyAspirated: 'Atmosphérique', turbocharged: 'Turbocompressé', twinTurbocharged: 'Biturbo', twincharged: 'Turbo et compresseur', supercharged: 'Compresseur', variantDependent: 'Selon la version moteur', notSpecified: 'Non précisé par la source',
@@ -924,6 +931,7 @@
         observedLifeNote: 'Nichtoffizieller Bereich bei gewarteten Motoren; keine Garantie.',
         fuelConsumptionNote: 'Ungefähre kombinierte Spanne; Fahrzeug, Getriebe und Nutzung verändern das Ergebnis.',
         construction: 'Konstruktionsmerkmale', commonIssues: 'Mögliche Schäden', pros: 'Stärken', cons: 'Schwächen',
+        additionalFitments: 'Weitere bestätigte Fahrzeugeinsätze', fitmentSpecificationScope: 'Die technischen Daten oben gelten für das Modelljahr {year}.',
         oilRecommendations: 'Ölempfehlungen', oilSedan: 'Limousine', oilCoupe: 'Coupé', oilHatchback: 'Schrägheck', oilMarketUS: 'USA', oilModelYear: 'Modelljahr {year}',
         oilGuideAction: 'Ölkompatibilität öffnen', b5202FullGuide: 'Vollständiger Volvo-B5202S-Leitfaden', requestCorrection: 'Daten melden oder Motor anfragen',
         petrol: 'Benzin', diesel: 'Diesel', alternativeFuel: 'Alternativer Kraftstoff', naturallyAspirated: 'Saugmotor', turbocharged: 'Turbolader', twinTurbocharged: 'Biturbo', twincharged: 'Turbo und Kompressor', supercharged: 'Kompressor', variantDependent: 'Abhängig von Motorversion', notSpecified: 'In der Quelle nicht angegeben',
@@ -1233,6 +1241,24 @@
       return items.join('');
     }
 
+    function renderAdditionalFitments(record) {
+      const fitments = record.verification?.additionalFitments;
+      if (!fitments?.length) return '';
+      const bodyLabels = { sedan: 'oilSedan', coupe: 'oilCoupe', hatchback: 'oilHatchback' };
+      const rows = fitments.map(({ model, modelYear, body, trim, driveType, transmission, market, modelCode }) => {
+        const vehicle = model + ' ' + t(bodyLabels[body]);
+        const year = t('oilModelYear').replace('{year}', String(modelYear));
+        const marketLabel = t('oilMarket' + market);
+        return '<li>' + escapeHtml([vehicle, year, trim, driveType, transmission, marketLabel, modelCode].join(' · ')) + '</li>';
+      }).join('');
+      const scope = t('fitmentSpecificationScope').replace('{year}', record.years);
+      return `<section class="engine-fitments" aria-labelledby="engineFitmentTitle">
+        <h4 id="engineFitmentTitle">${escapeHtml(t('additionalFitments'))}</h4>
+        <p>${escapeHtml(scope)}</p>
+        <ul>${rows}</ul>
+      </section>`;
+    }
+
     function renderOilRecommendations(engineId) {
       const links = (window.D3_ENGINE_OIL_LINKS || []).filter((link) => link.engineId === engineId);
       if (!links.length) return '';
@@ -1302,6 +1328,7 @@
           <section><h4>${escapeHtml(t('pros'))}</h4><p>${escapeHtml(text.pros)}</p></section>
           <section><h4>${escapeHtml(t('cons'))}</h4><p>${escapeHtml(text.cons)}</p></section>
         </div>
+        ${renderAdditionalFitments(record)}
         ${renderOilRecommendations(record.id)}
         <div class="engine-detail-actions">
           ${oilLink}

@@ -1,26 +1,43 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readSourceData } from '../../scripts/engines/lib.mjs';
+import { createHash } from 'node:crypto';
+import { canonicalFingerprint, readSourceData } from '../../scripts/engines/lib.mjs';
+import { additionalFitmentErrors, coversAdditionalOilApplication } from '../../scripts/engines/additional-fitments.mjs';
+import { verificationPolicyErrors } from '../../scripts/engines/verification-policy.mjs';
 import { isPublicOilRecord, loadCanonical } from '../../scripts/oil/validate.mjs';
 import links from '../../data/engine-oil-links.js';
 import publicOil from '../../oil-data.js';
 
-const engineIds = new Set(readSourceData().records.map(({ id }) => id));
+const engineRecords = readSourceData().records;
+const engineById = new Map(engineRecords.map(record => [record.id, record]));
 const canonical = loadCanonical();
 const published = new Map(publicOil.records.map(record => [record.id, record]));
 const canonicalRecords = new Map(canonical.records.map(record => [record.id, record]));
 const bodyNames = { sedan: 'Sedan', coupe: 'Coupe', hatchback: 'Hatchback' };
 
-function validateLinks(entries) {
+function validateLinks(entries, engines = engineById) {
   const pairs = new Set();
   for (const { engineId, oilId, model, body, modelYear, market } of entries) {
-    assert.ok(engineIds.has(engineId), 'Unknown Engine ID: ' + engineId);
+    const engine = engines.get(engineId);
+    assert.ok(engine, 'Unknown Engine ID: ' + engineId);
     const target = canonicalRecords.get(oilId);
     assert.ok(target && target.status !== 'legacyPending' && isPublicOilRecord(target) && published.has(oilId),
       'Oil Guide target is outside published recommendations: ' + oilId);
     const pair = JSON.stringify([engineId, oilId]);
     assert.ok(!pairs.has(pair), 'Duplicate Engine and Oil Guide pair: ' + oilId);
     pairs.add(pair);
+
+    if (engine.verification.additionalFitments) {
+      assert.equal(target.engineCode, engine.code, 'Oil Guide target must match the exact Engine code');
+      const originalScope = engine.verification.scope;
+      const inOriginalScope = target.productionYears.from === originalScope.years.from
+        && target.productionYears.to === originalScope.years.to
+        && target.market.length === 1 && target.market[0] === 'US'
+        && target.make === engine.maker && ['Civic Sedan', 'Civic Coupe'].includes(target.model);
+      if (!inOriginalScope) {
+        assert.ok(coversAdditionalOilApplication(engine, target), 'Additional fitments must cover every Oil Guide variant: ' + oilId);
+      }
+    }
 
     if (body !== undefined) assert.ok(Object.hasOwn(bodyNames, body), 'Unknown body style: ' + body);
     assert.deepEqual({
@@ -42,5 +59,49 @@ for (const oilId of ['missing-oil', hidden.id, canonical.researchRecords[0].id, 
 assert.throws(() => validateLinks([{ ...links[0], modelYear: 2020 }]), /Link label must describe/);
 
 const html = readFileSync(new URL('../../engines.html', import.meta.url), 'utf8');
-assert.match(html, /<script src="data\/engine-oil-links\.js"><\/script>\s*<script>/);
+assert.match(html, /<script src="data\/engine-oil-links\.js\?v=[^"]+"><\/script>\s*<script>/);
+const oilHtml = readFileSync(new URL('../../oil-guide.html', import.meta.url), 'utf8');
+assert.equal(html.match(/data\/engine-oil-links\.js\?v=[^"]+/)?.[0], oilHtml.match(/data\/engine-oil-links\.js\?v=[^"]+/)?.[0]);
 console.log('PASS explicit Engine and Oil Guide pairs, published targets, duplicate rejection and scoped link labels');
+
+const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
+const pilot = engineById.get(pilotId);
+const pilotLinks = links.filter(link => link.engineId === pilotId);
+assert.equal(links.length, 12);
+assert.deepEqual(pilotLinks.map(link => link.oilId).sort(), [
+  'honda-civic-coupe-2017-k20c2', 'honda-civic-coupe-2018-k20c2', 'honda-civic-coupe-2019-k20c2',
+  'honda-civic-sedan-2017-k20c2', 'honda-civic-sedan-2018-k20c2', 'honda-civic-sedan-2019-k20c2'
+]);
+const fits = pilot.verification.additionalFitments;
+assert.deepEqual(fits.map(({modelYear, body, modelCode, transmission}) => [modelYear, body, modelCode, transmission]), [
+  [2017, 'sedan', 'FC2E5', '6MT'], [2017, 'sedan', 'FC2F5', 'CVT'], [2017, 'coupe', 'FC4B5', 'CVT'],
+  [2018, 'sedan', 'FC2F5', 'CVT'], [2018, 'coupe', 'FC4B5', 'CVT']
+]);
+assert.deepEqual(additionalFitmentErrors(pilot, canonicalRecords), []);
+assert.deepEqual(engineRecords.filter(record => Object.hasOwn(record.verification, 'additionalFitments')).map(record => record.id), [pilotId]);
+const originalRecords = structuredClone(engineRecords);
+delete originalRecords.find(record => record.id === pilotId).verification.additionalFitments;
+assert.equal(createHash('sha256').update(canonicalFingerprint(originalRecords)).digest('hex'),
+  '909d563c0284f73f74baa4f91b17f4e20fb50f59e1f6504a5647988731f9e811',
+  'The pilot may only append the five fitments to the former canonical dataset');
+
+for (const [field, value] of [['modelYear', 2018], ['body', 'coupe'], ['market', 'CA'], ['transmission', 'CVT'],
+  ['trim', 'CIVIC EX'], ['driveType', '4WD'], ['engineCode', 'K20C4'], ['modelCode', 'FC2F5']]) {
+  const wrong = structuredClone(pilot);
+  wrong.verification.additionalFitments[0][field] = value;
+  assert.match(additionalFitmentErrors(wrong, canonicalRecords).join(' '), /does not match a confirmed Oil Guide vehicle and model-code tuple/);
+  const updated = new Map(engineById).set(pilotId, wrong);
+  assert.throws(() => validateLinks(pilotLinks, updated), /must cover every Oil Guide variant/);
+}
+const wrongPage = structuredClone(pilot);
+wrongPage.verification.additionalFitments[0].evidence.page = 7;
+assert.match(additionalFitmentErrors(wrongPage, canonicalRecords).join(' '), /exact reviewed Part 565 page/);
+const missingManual = structuredClone(pilot);
+missingManual.verification.additionalFitments.shift();
+assert.throws(() => validateLinks(pilotLinks, new Map(engineById).set(pilotId, missingManual)), /every Oil Guide variant.*2017/);
+const inventedPower = structuredClone(pilot);
+inventedPower.verification.additionalFitments[0].performance = { powerKw: 117.8 };
+assert.match(additionalFitmentErrors(inventedPower, canonicalRecords).join(' '), /only an exact vehicle tuple and its evidence reference/);
+inventedPower.verification.sourceRefs.pop();
+assert.match(verificationPolicyErrors(inventedPower).join(' '), /performance\.powerKw.*not covered/);
+console.log('PASS five Civic applications preserve all prior engine data, scope and links; every new Oil Guide variant requires exact identity evidence');
