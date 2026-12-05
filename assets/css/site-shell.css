@@ -183,11 +183,11 @@
   color: var(--site-shell-accent);
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1120px) {
   .site-nav,
   .site-menu,
   .site-primary-nav {
-    gap: 12px;
+    gap: 11px;
   }
 
   .site-primary-nav a {
