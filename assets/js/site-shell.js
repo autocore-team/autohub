@@ -19,7 +19,11 @@
       footerContact: 'Contact',
       footerPrivacy: 'Privacy Policy',
       footerAffiliate: 'Affiliate Disclosure',
-      footerTagline: 'Practical automotive tools, technical databases and clear safety notes.'
+      footerTagline: 'Practical automotive tools, technical databases and clear safety notes.',
+      consentText: 'D3 Orient uses Google Analytics cookies to see which tools and links are helpful.',
+      consentAccept: 'Accept',
+      consentDecline: 'Decline',
+      consentPrivacy: 'Privacy Policy'
     },
     es: {
       menu: 'Menú',
@@ -37,7 +41,11 @@
       footerContact: 'Contacto',
       footerPrivacy: 'Privacidad',
       footerAffiliate: 'Divulgación de afiliados',
-      footerTagline: 'Herramientas prácticas, bases técnicas y avisos claros de seguridad para automóviles.'
+      footerTagline: 'Herramientas prácticas, bases técnicas y avisos claros de seguridad para automóviles.',
+      consentText: 'D3 Orient usa cookies de Google Analytics para ver qué herramientas y enlaces resultan útiles.',
+      consentAccept: 'Aceptar',
+      consentDecline: 'Rechazar',
+      consentPrivacy: 'Privacidad'
     },
     fr: {
       menu: 'Menu',
@@ -55,7 +63,11 @@
       footerContact: 'Contact',
       footerPrivacy: 'Confidentialité',
       footerAffiliate: 'Liens affiliés',
-      footerTagline: 'Outils automobiles pratiques, bases techniques et consignes de sécurité claires.'
+      footerTagline: 'Outils automobiles pratiques, bases techniques et consignes de sécurité claires.',
+      consentText: 'D3 Orient utilise les cookies Google Analytics pour voir quels outils et liens sont utiles.',
+      consentAccept: 'Accepter',
+      consentDecline: 'Refuser',
+      consentPrivacy: 'Confidentialité'
     },
     de: {
       menu: 'Menü',
@@ -73,7 +85,11 @@
       footerContact: 'Kontakt',
       footerPrivacy: 'Datenschutz',
       footerAffiliate: 'Affiliate-Hinweis',
-      footerTagline: 'Praktische Fahrzeugwerkzeuge, technische Datenbanken und klare Sicherheitshinweise.'
+      footerTagline: 'Praktische Fahrzeugwerkzeuge, technische Datenbanken und klare Sicherheitshinweise.',
+      consentText: 'D3 Orient nutzt Google-Analytics-Cookies, um zu sehen, welche Werkzeuge und Links hilfreich sind.',
+      consentAccept: 'Akzeptieren',
+      consentDecline: 'Ablehnen',
+      consentPrivacy: 'Datenschutz'
     }
   };
 
@@ -165,5 +181,89 @@
     button.addEventListener('click', () => translateShell(button.dataset.lang));
   });
 
+  function initAnalyticsAndConsent() {
+    if (typeof document.createElement !== 'function' || !document.head || !document.body) return;
+    const host = window.location.hostname;
+    if (host !== 'd3orient.com' && host !== 'www.d3orient.com') return;
+
+    const consentKey = 'd3orient_analytics_consent';
+    const measurementId = 'G-JQS9DW4M7V';
+    let storedConsent = null;
+    try {
+      storedConsent = window.localStorage.getItem(consentKey);
+    } catch (error) {
+      storedConsent = null;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('consent', 'default', {
+      analytics_storage: storedConsent === 'granted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(script);
+
+    if (storedConsent === 'granted' || storedConsent === 'denied') return;
+
+    const privacyHref = document.querySelector('[data-shell-i18n="footerPrivacy"]')?.getAttribute('href') || 'privacy.html';
+    const banner = document.createElement('div');
+    banner.className = 'site-consent-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Cookie consent');
+
+    const text = document.createElement('p');
+    text.setAttribute('data-shell-i18n', 'consentText');
+
+    const privacyLink = document.createElement('a');
+    privacyLink.href = privacyHref;
+    privacyLink.setAttribute('data-shell-i18n', 'consentPrivacy');
+
+    const actions = document.createElement('div');
+    actions.className = 'site-consent-actions';
+
+    const acceptBtn = document.createElement('button');
+    acceptBtn.type = 'button';
+    acceptBtn.className = 'site-consent-accept';
+    acceptBtn.setAttribute('data-shell-i18n', 'consentAccept');
+
+    const declineBtn = document.createElement('button');
+    declineBtn.type = 'button';
+    declineBtn.className = 'site-consent-decline';
+    declineBtn.setAttribute('data-shell-i18n', 'consentDecline');
+
+    function saveChoice(value) {
+      try {
+        window.localStorage.setItem(consentKey, value);
+      } catch (error) {
+        // Ignore storage errors in restricted browsing modes.
+      }
+      window.gtag('consent', 'update', {
+        analytics_storage: value
+      });
+      banner.remove();
+    }
+
+    acceptBtn.addEventListener('click', () => saveChoice('granted'));
+    declineBtn.addEventListener('click', () => saveChoice('denied'));
+
+    actions.appendChild(acceptBtn);
+    actions.appendChild(declineBtn);
+    banner.appendChild(text);
+    banner.appendChild(privacyLink);
+    banner.appendChild(actions);
+    document.body.appendChild(banner);
+  }
+
+  initAnalyticsAndConsent();
   translateShell(languageFromUrl());
 })();
