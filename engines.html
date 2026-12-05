@@ -493,6 +493,20 @@
       font-size: 14px;
       line-height: 1.55;
     }
+    .engine-oil-recommendations {
+      margin-top: 16px;
+    }
+    .engine-oil-recommendations h4 {
+      margin: 0 0 7px;
+      font-size: 15px;
+    }
+    .engine-oil-recommendations ul {
+      margin: 0;
+      padding-inline-start: 20px;
+    }
+    .engine-oil-recommendations li + li {
+      margin-top: 4px;
+    }
     .engine-detail-actions {
       display: flex;
       gap: 10px;
@@ -683,6 +697,7 @@
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
   <script src="assets/js/engine-search-core.js?v=20260928-1"></script>
+  <script src="data/engine-oil-links.js"></script>
   <script>
     const translations = {
       en: {
@@ -726,6 +741,7 @@
         observedLifeNote: 'Non-official range reported for maintained engines; not a guarantee.',
         fuelConsumptionNote: 'Approximate combined range across common applications; vehicle, gearbox and use change the result.',
         construction: 'Construction features', commonIssues: 'Possible faults', pros: 'Strengths', cons: 'Weaknesses',
+        oilRecommendations: 'Oil recommendations', oilSedan: 'Sedan', oilCoupe: 'Coupe', oilHatchback: 'Hatchback', oilMarketUS: 'United States', oilModelYear: 'Model year {year}',
         oilGuideAction: 'Open oil compatibility', b5202FullGuide: 'Volvo B5202S full guide', requestCorrection: 'Report data or request an engine',
         petrol: 'Petrol', diesel: 'Diesel', alternativeFuel: 'Alternative fuel', naturallyAspirated: 'Naturally aspirated', turbocharged: 'Turbocharged', twinTurbocharged: 'Twin-turbocharged', twincharged: 'Twincharged', supercharged: 'Supercharged', variantDependent: 'Depends on engine version', notSpecified: 'Not specified in source',
         multiPointInjection: 'Multipoint injection', directInjection: 'Direct injection', indirectInjection: 'Indirect injection', electronicFuelInjection: 'Electronic fuel injection', carburetor: 'Carburetor', variantInjection: 'MPI / GDI depending on version', commonRail: 'Common-rail direct injection',
@@ -786,6 +802,7 @@
         observedLifeNote: 'Rango no oficial observado con mantenimiento; no es una garantía.',
         fuelConsumptionNote: 'Rango combinado aproximado; vehículo, caja y uso cambian el resultado.',
         construction: 'Características de construcción', commonIssues: 'Posibles averías', pros: 'Ventajas', cons: 'Desventajas',
+        oilRecommendations: 'Recomendaciones de aceite', oilSedan: 'Sedán', oilCoupe: 'Cupé', oilHatchback: 'Hatchback', oilMarketUS: 'Estados Unidos', oilModelYear: 'Año modelo {year}',
         oilGuideAction: 'Abrir compatibilidad de aceite', b5202FullGuide: 'Guía completa del Volvo B5202S', requestCorrection: 'Corregir datos o solicitar un motor',
         petrol: 'Gasolina', diesel: 'Diésel', alternativeFuel: 'Combustible alternativo', naturallyAspirated: 'Atmosférico', turbocharged: 'Turboalimentado', twinTurbocharged: 'Biturbo', twincharged: 'Turbo y compresor', supercharged: 'Sobrealimentado', variantDependent: 'Depende de la versión', notSpecified: 'No especificado en la fuente',
         multiPointInjection: 'Inyección multipunto', directInjection: 'Inyección directa', indirectInjection: 'Inyección indirecta', electronicFuelInjection: 'Inyección electrónica', carburetor: 'Carburador', variantInjection: 'MPI / GDI según versión', commonRail: 'Inyección directa common rail',
@@ -846,6 +863,7 @@
         observedLifeNote: 'Plage non officielle observée avec entretien ; ce n’est pas une garantie.',
         fuelConsumptionNote: 'Plage mixte approximative ; véhicule, boîte et usage modifient le résultat.',
         construction: 'Caractéristiques de construction', commonIssues: 'Pannes possibles', pros: 'Points forts', cons: 'Faiblesses',
+        oilRecommendations: 'Recommandations d’huile', oilSedan: 'Berline', oilCoupe: 'Coupé', oilHatchback: 'Berline à hayon', oilMarketUS: 'États-Unis', oilModelYear: 'Année-modèle {year}',
         oilGuideAction: "Ouvrir la compatibilité d'huile", b5202FullGuide: 'Guide complet du Volvo B5202S', requestCorrection: 'Signaler une donnée ou demander un moteur',
         petrol: 'Essence', diesel: 'Diesel', alternativeFuel: 'Carburant alternatif', naturallyAspirated: 'Atmosphérique', turbocharged: 'Turbocompressé', twinTurbocharged: 'Biturbo', twincharged: 'Turbo et compresseur', supercharged: 'Compresseur', variantDependent: 'Selon la version moteur', notSpecified: 'Non précisé par la source',
         multiPointInjection: 'Injection multipoint', directInjection: 'Injection directe', indirectInjection: 'Injection indirecte', electronicFuelInjection: 'Injection électronique', carburetor: 'Carburateur', variantInjection: 'MPI / GDI selon version', commonRail: 'Injection directe common rail',
@@ -906,6 +924,7 @@
         observedLifeNote: 'Nichtoffizieller Bereich bei gewarteten Motoren; keine Garantie.',
         fuelConsumptionNote: 'Ungefähre kombinierte Spanne; Fahrzeug, Getriebe und Nutzung verändern das Ergebnis.',
         construction: 'Konstruktionsmerkmale', commonIssues: 'Mögliche Schäden', pros: 'Stärken', cons: 'Schwächen',
+        oilRecommendations: 'Ölempfehlungen', oilSedan: 'Limousine', oilCoupe: 'Coupé', oilHatchback: 'Schrägheck', oilMarketUS: 'USA', oilModelYear: 'Modelljahr {year}',
         oilGuideAction: 'Ölkompatibilität öffnen', b5202FullGuide: 'Vollständiger Volvo-B5202S-Leitfaden', requestCorrection: 'Daten melden oder Motor anfragen',
         petrol: 'Benzin', diesel: 'Diesel', alternativeFuel: 'Alternativer Kraftstoff', naturallyAspirated: 'Saugmotor', turbocharged: 'Turbolader', twinTurbocharged: 'Biturbo', twincharged: 'Turbo und Kompressor', supercharged: 'Kompressor', variantDependent: 'Abhängig von Motorversion', notSpecified: 'In der Quelle nicht angegeben',
         multiPointInjection: 'Saugrohreinspritzung', directInjection: 'Direkteinspritzung', indirectInjection: 'Indirekte Einspritzung', electronicFuelInjection: 'Elektronische Kraftstoffeinspritzung', carburetor: 'Vergaser', variantInjection: 'MPI / GDI je nach Version', commonRail: 'Common-Rail-Direkteinspritzung',
@@ -1214,6 +1233,22 @@
       return items.join('');
     }
 
+    function renderOilRecommendations(engineId) {
+      const links = (window.D3_ENGINE_OIL_LINKS || []).filter((link) => link.engineId === engineId);
+      if (!links.length) return '';
+      const bodyLabels = { sedan: 'oilSedan', coupe: 'oilCoupe', hatchback: 'oilHatchback' };
+      const items = links.map(({ oilId, model, body, modelYear, market }) => {
+        const vehicle = body ? model + ' ' + t(bodyLabels[body]) : model;
+        const year = t('oilModelYear').replace('{year}', String(modelYear));
+        const marketName = t('oilMarket' + market);
+        return `<li><a href="oil-guide.html?engine=${encodeURIComponent(oilId)}&lang=${encodeURIComponent(lang)}">${escapeHtml([vehicle, year, marketName].join(' · '))}</a></li>`;
+      }).join('');
+      return `<section class="engine-oil-recommendations" aria-labelledby="engineOilRecommendationsTitle">
+        <h4 id="engineOilRecommendationsTitle">${escapeHtml(t('oilRecommendations'))}</h4>
+        <ul>${items}</ul>
+      </section>`;
+    }
+
     function openEngine(engineId, updateHistory = true, scrollToResult = false) {
       const record = engineRecords.find((item) => item.id === engineId);
       if (!record) {
@@ -1267,6 +1302,7 @@
           <section><h4>${escapeHtml(t('pros'))}</h4><p>${escapeHtml(text.pros)}</p></section>
           <section><h4>${escapeHtml(t('cons'))}</h4><p>${escapeHtml(text.cons)}</p></section>
         </div>
+        ${renderOilRecommendations(record.id)}
         <div class="engine-detail-actions">
           ${oilLink}
           ${fullGuideLink}
