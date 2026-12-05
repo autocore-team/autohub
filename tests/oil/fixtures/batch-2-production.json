@@ -28,15 +28,15 @@
     "pcd-data.js": "dc5f1e6cd374a1eec562e697ba62dc203199c84ac32df5e36aec763d250e4952"
   },
   "addedCount": 37,
-  "finalCount": 132,
+  "finalCount": 135,
   "finalStatuses": {
     "legacyPending": 4,
     "verified": 25,
-    "preliminary": 103
+    "preliminary": 106
   },
-  "finalSemanticHash": "ec824a543eb7aac15f9e33e8732735d58cf8e867baf14bc0375f7a7f4007a15d",
-  "finalOrderHash": "2de5898982cdeb55df4126c78a196a34636f13f0c2f02b86c15fca32cb517c84",
-  "finalCanonicalHash": "9cf11c8c799af715b71935502618757fccd267bb0699fc766ee73737d729fe82",
+  "finalSemanticHash": "7bdc007d715cf2fc3a080b99edf782217f2e44761396c087eb285344fd321c4b",
+  "finalOrderHash": "f2a5998d39491fe2f9c90e1488aea068aeaf738a733224563aa6f0fd9c7c2b0c",
+  "finalCanonicalHash": "3d99216e8a0962281d703ad18230f1e91819c7ceedcc9b99b3769c6ac9975889",
   "candidateAudit": {
     "considered": 54,
     "acceptedProduction": 37,
@@ -235,12 +235,12 @@
       "format": "pdf"
     }
   ],
-  "finalCanonicalFileHash": "77dff45e2940cfbdf4ca763a959892ebf0bdd6ecce30a8ea7d11b7039c88a1e1",
+  "finalCanonicalFileHash": "72e2adcea873925307f1b276ededee55034d4607281f84e292a569b6a6928d01",
   "originalResearchSourceUrlsHash": "407aa6953c324cd6fd433a89b0cfcce2e19ba15c60f51d91e05f90eeeb31d05b",
   "originalResearchClaimsHash": "5b42ed5fcd3cb35c363504914106652ae943555242edde749528d1474e39ee85",
   "researchAddedCount": 50,
   "researchCount": 13,
-  "productionRecommendationCount": 128,
+  "productionRecommendationCount": 131,
   "researchStatuses": {
     "preliminary": 13
   },

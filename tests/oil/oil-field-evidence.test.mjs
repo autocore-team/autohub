@@ -22,7 +22,7 @@ assert.equal(sha(data.records.slice(0,29).filter((r) => r.make === 'Toyota')), f
 assert.equal(sha(data.records.slice(0,4)), fixture.foundationHash);
 assert.equal(sha(data.legacyRecords), fixture.legacyQuarantineHash);
 assert.equal(sha(data.researchRecords), fixture.remainingResearchHash);
-assert.equal(new Set([...data.records, ...data.researchRecords].map((r) => r.id)).size, 145);
+assert.equal(new Set([...data.records, ...data.researchRecords].map((r) => r.id)).size, 148);
 for (const id of fixture.partialIds) {
   const source = data.records.find((r) => r.id === id), pub = publicData.records.find((r) => r.id === id);
   assert.equal(source.status, 'preliminary');
@@ -292,3 +292,80 @@ jasoWithTemporary.oilRequirements.expression = {
 assert.equal(assessOilEvidence(jasoWithTemporary).eligible, false);
 assert.equal(isPublicOilRecord(jasoWithTemporary), false);
 console.log('PASS JASO stays paired with SAE in four languages, requires evidence, and does not permit a viscosity-only temporary branch');
+
+assert.equal(sha(data.records.slice(0, 132)), 'ec824a543eb7aac15f9e33e8732735d58cf8e867baf14bc0375f7a7f4007a15d');
+assert.equal(sha(publicData.records.slice(0, 132)), '0fc6f2a49b1f1b8d8453c64133690966070645d3df9cf3e3c4df1ebb83d983f0');
+
+const temporaryCases = [
+  ['toyota-corolla-sedan-2024-ca-m20a-fks', '0W-8', '0W-16', 'JASO GLV-1', 4.2, 'OM02684U', 390],
+  ['toyota-corolla-hatchback-2022-ca-m20a-fks', '0W-16', '0W-20', 'ILSAC GF-6B', 4.6, 'OM12Q05U', 518],
+  ['toyota-corolla-hybrid-2024-ca-2zr-fxe', '0W-16', '0W-20', 'ILSAC GF-6B', 4.2, 'OM12S09U', 421]
+];
+assert.equal(elements.oilSearchSuggestions.options.length - 1, 131);
+assert.ok(!elements.oilSearchSuggestions.options.some(option => option.value === 'M54B22 · BMW 3 Series'));
+elements.oilQuickSearch.value = 'M20A-FKS · Toyota Corolla Hatchback';
+elements.oilQuickSearch.listeners.keydown({ key: 'Enter' });
+assert.equal(elements.engineSelect.value, temporaryCases[1][0]);
+assert.match(elements.resultContent.innerHTML, /data-temporary-viscosity/);
+elements.resetButton.click();
+elements.makeSelect.value = 'Toyota';
+elements.makeSelect.listeners.change();
+assert.ok(elements.modelSelect.options.some(option => option.value === 'Corolla Hatchback'));
+assert.ok(elements.modelSelect.options.some(option => option.value === 'Corolla Hybrid'));
+
+const temporaryWording = {
+  en: /only if .* is unavailable.*at the next oil change.*no separate quality grade/,
+  es: /solo si .* no está disponible.*en el próximo cambio de aceite.*no indica una clase de calidad específica/,
+  fr: /uniquement si .* est indisponible.*à la prochaine vidange.*ne précise pas de classe de qualité/,
+  de: /nur verwenden, wenn .* nicht verfügbar ist.*Beim nächsten Ölwechsel.*keine eigene Qualitätsklasse/
+};
+for (const [id, preferredSae, temporarySae, quality, litres, publication, page] of temporaryCases) {
+  const record = data.records.find(record => record.id === id);
+  const published = publicData.records.find(record => record.id === id);
+  assert.deepEqual(published.market, ['CA']);
+  assert.deepEqual(published.allowedSaeViscosities, [preferredSae]);
+  assert.equal(published.evidenceAssessment.fields.serviceFillCapacity, 'confirmed');
+  assert.equal(published.serviceFillCapacity, litres);
+  assert.equal(published.capacityUnit, 'L');
+  assert.equal(published.status, 'preliminary');
+  assert.equal(published.completeness.state, 'partial');
+  assert.deepEqual(published.oilRequirements.temporaryViscosity, record.oilRequirements.temporaryViscosity);
+  assert.deepEqual(published.requiredManufacturerApprovals, []);
+  for (const [lang, wording] of Object.entries(temporaryWording)) {
+    const html = ui.renderOilCard(published, lang);
+    const quantity = html.match(/<section class="oil-quantity">([\s\S]*?)<\/section>/)[1];
+    assert.ok(quantity.includes(litres + ' L'));
+    assert.match(quantity, /with filter|con filtro|avec filtre|mit Filter/);
+    const requirements = html.match(/<section class="oil-selection"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const [main, supplemental] = requirements.split('data-temporary-viscosity');
+    assert.ok(main.includes('<span class="requirement-value">' + preferredSae + '</span>'));
+    assert.ok(main.includes('<span class="requirement-value">' + quality + '</span>'));
+    assert.ok(!main.includes(temporarySae));
+    assert.ok(supplemental.includes('SAE ' + temporarySae));
+    assert.equal(supplemental.split('SAE ' + preferredSae).length - 1, 2);
+    assert.match(supplemental, wording);
+    assert.doesNotMatch(supplemental, /GLV-1|GF-6B|requirement-value|data-operator/);
+    assert.ok(supplemental.includes('https://www.toyota.ca/content/dam/toyota/documents/manuals/en/' + publication + '/' + publication + '.pdf#page=' + page));
+  }
+  for (const [key, error] of [
+    ['evidenceRef', /trusted source locator/],
+    ['condition', /unavailability condition/],
+    ['returnAt', /return at the next oil change/],
+    ['qualityGrade', /unspecified quality grade/]
+  ]) {
+    const incomplete = structuredClone(record);
+    delete incomplete.oilRequirements.temporaryViscosity[key];
+    assert.throws(() => assessOilEvidence(incomplete), error);
+  }
+  const wrongExcerpt = structuredClone(record);
+  const note = wrongExcerpt.oilRequirements.temporaryViscosity;
+  const temporaryLocator = wrongExcerpt.sources[0].locators.find(l => l.id === note.evidenceRef.locatorId);
+  temporaryLocator.excerpt = temporaryLocator.excerpt.replace('at the next oil change', 'at some later date');
+  assert.throws(() => assessOilEvidence(wrongExcerpt), /manual’s explicit unavailability permission and mandatory return/);
+  const branch = structuredClone(record);
+  branch.allowedSaeViscosities.push(temporarySae);
+  branch.sources[0].locators.find(l => l.id === 'selection').excerpt += ' SAE ' + temporarySae + '.';
+  assert.throws(() => assessOilEvidence(branch), /separate from a single confirmed primary SAE/);
+}
+assert.doesNotMatch(ui.renderOilCard(publicData.records.find(r => r.id === 'toyota-corolla-sedan-2020-ca-m20a-fks')), /data-temporary-viscosity/);
+console.log('PASS three Corolla temporary viscosities keep primary quality separate and require scoped permission, unavailability and next-change return');

@@ -10,9 +10,9 @@ const data = loadCanonical(), pub = toPublicOilData(data), summary = validateCan
 const ui = createRequire(import.meta.url)('../../assets/js/oil-guide.js');
 const sha = x => crypto.createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex');
 const [pilotCount, researchCount, quarantineCount] = fixture.counts;
-assert.deepEqual([summary.records, summary.researchRecords, summary.legacyRecords], [132, researchCount, quarantineCount]);
-assert.equal(summary.productionRecommendations, 128);
-assert.deepEqual(summary.statuses, { legacyPending: 4, verified: 25, preliminary: 103 });
+assert.deepEqual([summary.records, summary.researchRecords, summary.legacyRecords], [135, researchCount, quarantineCount]);
+assert.equal(summary.productionRecommendations, 131);
+assert.deepEqual(summary.statuses, { legacyPending: 4, verified: 25, preliminary: 106 });
 const baseline = structuredClone(data);
 baseline.records = baseline.records.slice(0, 75); baseline.audit.selectableExactCodeRecordCount = 75;
 assert.equal(sha(baseline), fixture.baselineCanonicalHash);
@@ -29,7 +29,7 @@ const withoutVolumeReference = ({ filterInclusiveVolumeReference, ...record }) =
 assert.equal(sha(pub.records.slice(0, pilotCount).map(withoutVolumeReference)), fixture.finalPublicHash);
 for (const [file, hash] of Object.entries({ ...fixture.protectedFiles, ...fixture.implementationHashes })) assert.equal(sha(fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n')), hash, file);
 assert.deepEqual(pilot.records.slice(75).map(r => r.id), fixture.accepted);
-assert.equal(new Set([...data.records, ...data.researchRecords].map(r => r.id)).size, 145);
+assert.equal(new Set([...data.records, ...data.researchRecords].map(r => r.id)).size, 148);
 const first = data.records[75], ref = id => ({ sourceId: first.sources[0].id, locatorId: id });
 const locator = (r, id) => r.sources[0].locators.find(l => l.id === id);
 for (const expected of fixture.records) {
@@ -242,7 +242,7 @@ console.log('PASS source-first XC60: 12 exact engine rows and three reviewed cel
 
 const volumeRecords = pub.records.filter(r => r.filterInclusiveVolumeReference);
 const volvo2021 = data.records.slice(100, 124);
-const volvo2022 = data.records.slice(124);
+const volvo2022 = data.records.slice(124, 132);
 assert.deepEqual(volumeRecords.map(r => r.id), [...fixture.accepted, ...v60.map(r => r.id), ...xc60.map(r => r.id), ...volvo2021.map(r => r.id), ...volvo2022.map(r => r.id)]);
 assert.deepEqual(volumeRecords.map(r => r.filterInclusiveVolumeReference.litres), [
   5.6, 5.6, 5.6, 5.2, 6.1, 6.1,

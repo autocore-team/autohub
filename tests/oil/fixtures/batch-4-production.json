@@ -150,8 +150,8 @@
     "data/pcd/source/vehicles.json": "525a6c50ceddba216d8af2a9e7ee52adb34553ac2ba2f5f58006498b411e7532",
     "engine-data.js": "6cc8f5a6d8e3953f7b81cd4fc3509d80c8d0ae4033593eedd66aa5eb69f019e0",
     "pcd-data.js": "dc5f1e6cd374a1eec562e697ba62dc203199c84ac32df5e36aec763d250e4952",
-    "data/oil/schema.json": "69b3fcd59299df4826374143ec4a94e4fa0fb8da0661a966904dea2f4d403ac3",
-    "scripts/oil/evidence.mjs": "a91a2211163f2fd728020917f53602fa57f0716044c038f8451bee7c72a18290",
+    "data/oil/schema.json": "46e812b69fdfbc16111b1e59eeb83865bf05ba93caad8676e4c4a3772ec5b131",
+    "scripts/oil/evidence.mjs": "27622b5a807e766eed506158fd6dc0289257d8c9722513889aea4902e0fb41a0",
     "scripts/oil/validate.mjs": "77c10746a24defc88ebd1b307589e9090ea86fa154a649182f29183a0a399548",
     "scripts/oil/generate.mjs": "1c048d3ab10b83f3e801d9b39b0dbb0b54703cca0ae91c375a4ef775183d62a8"
   },
@@ -823,11 +823,11 @@
   "current": {
     "assessment": "After Batch 5; historical Batch 4 final counts and hashes remain frozen.",
     "counts": {
-      "selectable": 132,
+      "selectable": 135,
       "research": 13,
       "quarantine": 59
     },
-    "canonicalHash": "9cf11c8c799af715b71935502618757fccd267bb0699fc766ee73737d729fe82",
+    "canonicalHash": "3d99216e8a0962281d703ad18230f1e91819c7ceedcc9b99b3769c6ac9975889",
     "remainingResearchHash": "50116bad21bb6e4320832fadf899da7a10b98abde928a5cad9b42f6501a50342",
     "laterAnnotations": [
       {
