@@ -9,7 +9,7 @@
   "audit": {
     "auditedAt": "2026-11-06",
     "originalRecordCount": 59,
-    "selectableExactCodeRecordCount": 132,
+    "selectableExactCodeRecordCount": 135,
     "findings": [
       "All 59 starter records lacked a precise source URL and structured field coverage.",
       "Many starter records combined multiple engine codes, makes, models, generations, years, markets or emissions configurations.",
@@ -43220,6 +43220,1550 @@
       "filterInclusiveVolumeReference": {
         "litres": 6.1,
         "sourceId": "volvo-s60-2022-oil-specifications"
+      }
+    },
+    {
+      "id": "toyota-corolla-sedan-2024-ca-m20a-fks",
+      "make": "Toyota",
+      "model": "Corolla",
+      "generation": "unknown",
+      "productionYears": {
+        "from": 2024,
+        "to": 2024
+      },
+      "engineCode": "M20A-FKS",
+      "engineAliases": [],
+      "displacementLiters": null,
+      "fuelType": "unknown",
+      "aspiration": "unknown",
+      "market": [
+        "CA"
+      ],
+      "emissionsEquipment": {
+        "dpf": "unknown",
+        "gpf": "unknown",
+        "catalyst": "unknown"
+      },
+      "allowedSaeViscosities": [
+        "0W-8"
+      ],
+      "industrySpecifications": {
+        "acea": [],
+        "api": [],
+        "ilsac": [],
+        "jaso": [
+          "JASO GLV-1"
+        ]
+      },
+      "requiredManufacturerApprovals": [],
+      "preferredManufacturerApprovals": [],
+      "serviceFillCapacity": 4.2,
+      "capacityUnit": "L",
+      "capacityNote": {
+        "en": "Reference drain-and-refill quantity with filter. Warm up the engine, turn off the engine, wait about 5 minutes, then check the dipstick and keep the level between the low and refill upper marks.",
+        "es": "Cantidad de referencia para vaciado y llenado con filtro. Caliente el motor, apague el motor, espere unos 5 minutos y compruebe el nivel con la varilla entre la marca de nivel bajo y el límite superior de llenado.",
+        "fr": "Quantité indicative de vidange et remplissage avec filtre. Faites chauffer le moteur, arrêtez le moteur, attendez environ 5 minutes et contrôlez le niveau à la jauge entre le repère bas et le repère supérieur de remplissage.",
+        "de": "Richtwert für Ablassen und Befüllen mit Filter. Motor aufwärmen, Motor ausschalten, etwa 5 Minuten warten und den Ölstand am Messstab prüfen. Er muss zwischen der unteren und der oberen Nachfüllmarkierung liegen."
+      },
+      "serviceInterval": null,
+      "climateLimitations": [],
+      "status": "preliminary",
+      "sources": [
+        {
+          "id": "toyota-ca-om02684u",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2024,
+            "to": 2024
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Corolla 2024 Owner’s Manual OM02684U",
+          "publicationId": "OM02684U",
+          "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM02684U/OM02684U.pdf",
+          "type": "ownersManual",
+          "fields": [
+            "application",
+            "engineIdentity.engineeringCode",
+            "allowedSaeViscosities",
+            "industrySpecifications",
+            "oilRequirements",
+            "temporaryViscosity",
+            "serviceFillCapacity",
+            "capacityUnit",
+            "capacityNote"
+          ],
+          "pageNumbers": [
+            7,
+            389,
+            390,
+            391,
+            468
+          ],
+          "documentSha256": "bca36472eb1664878b5022cba24e9e414085c31095233570f2ec4f7fd637b555",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla"
+            ],
+            "engineCodes": [
+              "M20A-FKS"
+            ]
+          },
+          "evidenceNotes": "Toyota Canada catalogue binds the model year and publication. Engine identity: PDF 389 (printed 387). Lubrication: PDF 390, 391 (printed 388, 389). Technical excerpts pair the engine heading with the relevant lubrication wording from the cited pages.",
+          "locators": [
+            {
+              "id": "publication",
+              "pageNumbers": [
+                468
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Corolla 2024 Owner’s Manual OM02684U (Toyota Canada catalogue). Publication No.OM02684U. Part No.01999-02684."
+            },
+            {
+              "id": "all-models",
+              "pageNumbers": [
+                7
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Please note that this manual applies to all models and explains all equipment, including options."
+            },
+            {
+              "id": "engine",
+              "pageNumbers": [
+                389
+              ],
+              "fields": [
+                "application",
+                "engineIdentity.engineeringCode"
+              ],
+              "excerpt": "Engine. Model: 2.0 L 4-cylinder (M20A-FKS). Type: 4-cylinder in line, 4-cycle, gasoline.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "selection",
+              "pageNumbers": [
+                390,
+                389
+              ],
+              "fields": [
+                "allowedSaeViscosities",
+                "industrySpecifications",
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. Use Toyota approved “Toyota Genuine Motor Oil” or equivalent to satisfy the following grade and viscosity. Oil grade: JASO GLV-1. Recommended viscosity: SAE 0W-8.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              },
+              "relation": "allOf"
+            },
+            {
+              "id": "preferred",
+              "pageNumbers": [
+                390,
+                391,
+                389
+              ],
+              "fields": [
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. SAE 0W-8 is the best choice for good fuel economy and good starting in cold weather. An oil with a higher viscosity (one with a higher value) may be better suited if the vehicle is operated at high speeds, or under extreme load conditions.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              },
+              "condition": {
+                "en": "Use Toyota-approved Genuine Motor Oil or equivalent meeting the grade and viscosity shown. Higher viscosity may be better suited at high speeds or under extreme load. The manual specifies no additional grade for regular use.",
+                "es": "Use aceite original aprobado por Toyota o un equivalente que cumpla la calidad y viscosidad indicadas. A alta velocidad o con carga extrema puede convenir una viscosidad mayor. El manual no indica otro grado de uso habitual.",
+                "fr": "Utilisez l’huile d’origine approuvée par Toyota ou une huile équivalente conforme à la qualité et à la viscosité indiquées. Une viscosité supérieure peut convenir à grande vitesse ou sous charge extrême. Le manuel ne précise pas d’autre grade pour un usage courant.",
+                "de": "Verwenden Sie von Toyota freigegebenes Originalöl oder gleichwertiges Öl der angegebenen Qualität und Viskosität. Bei hoher Geschwindigkeit oder extremer Last kann eine höhere Viskosität besser geeignet sein. Das Handbuch nennt keine weitere Viskositätsklasse für den regulären Einsatz."
+              }
+            },
+            {
+              "id": "temporary",
+              "pageNumbers": [
+                390,
+                389
+              ],
+              "fields": [
+                "temporaryViscosity"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. If SAE 0W-8 is not available, SAE 0W-16 oil may be used However, it must be replaced with SAE 0W-8 at the next oil change.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "service-fill",
+              "pageNumbers": [
+                390,
+                389
+              ],
+              "fields": [
+                "serviceFillCapacity",
+                "capacityUnit",
+                "capacityNote"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. Oil capacity (Drain and refill [Reference]). With filter 4.4 qt. (4.2 L, 3.7 Imp. qt.) The engine oil capacity is a reference quantity to be used when changing the engine oil. When actually adding the engine oil, make sure that the oil level is between the low level mark and refill upper limit mark. Warm up and turn off the engine, wait about 5 minutes, and check the oil level on the dipstick.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-ca-catalogue-2024-corolla",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2024,
+            "to": 2024
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Canada Owner’s Manuals catalogue — Corolla 2024",
+          "url": "https://www.toyota.ca/bin/api/get-manuals.toyota.en.json?year=2024&series=corolla",
+          "type": "oemServicePortal",
+          "fields": [
+            "application"
+          ],
+          "documentSha256": "fb675cb0ab1735ab589cd81c347308529ba67cd3873e1c9ff010e35b4c325ac4",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla"
+            ]
+          },
+          "evidenceNotes": "Saved Toyota Canada catalogue response binds the exact model/year to this Owner’s Manual. The excerpt combines catalogue fields and publisher context. The Owner’s Manual entry has no production-month qualifier.",
+          "locators": [
+            {
+              "id": "catalogue",
+              "section": "data → seriesTitle, year, documents.allResults → publicationNo, documentUrl",
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Canada Inc. Canada. Toyota Corolla 2024. Owner’s Manual OM02684U. https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM02684U/OM02684U.pdf",
+              "documentBinding": {
+                "publicationId": "OM02684U",
+                "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM02684U/OM02684U.pdf",
+                "markets": [
+                  "CA"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-05",
+      "notes": {
+        "en": "Corolla Sedan, Canadian model year 2024, M20A-FKS. Toyota Canada lists owner’s manual OM02684U for this model year.",
+        "es": "Corolla Sedan, año modelo 2024 para Canadá, M20A-FKS. Toyota Canada indica el manual OM02684U para este año modelo.",
+        "fr": "Corolla Sedan, année-modèle 2024 au Canada, M20A-FKS. Toyota Canada répertorie le manuel OM02684U pour cette année-modèle.",
+        "de": "Corolla Sedan, kanadisches Modelljahr 2024, M20A-FKS. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM02684U auf."
+      },
+      "legacyRecordId": null,
+      "engineIdentity": {
+        "type": "engineeringCode"
+      },
+      "applicationEvidence": {
+        "state": "confirmed",
+        "scopeType": "engineScoped",
+        "evidenceRefs": [
+          {
+            "sourceId": "toyota-ca-catalogue-2024-corolla",
+            "locatorId": "catalogue"
+          },
+          {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "publication"
+          },
+          {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "all-models"
+          },
+          {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "engine"
+          }
+        ],
+        "engineScope": {
+          "description": {
+            "en": "Corolla Sedan, Canadian model year 2024, M20A-FKS. Toyota Canada lists owner’s manual OM02684U for this model year.",
+            "es": "Corolla Sedan, año modelo 2024 para Canadá, M20A-FKS. Toyota Canada indica el manual OM02684U para este año modelo.",
+            "fr": "Corolla Sedan, année-modèle 2024 au Canada, M20A-FKS. Toyota Canada répertorie le manuel OM02684U pour cette année-modèle.",
+            "de": "Corolla Sedan, kanadisches Modelljahr 2024, M20A-FKS. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM02684U auf."
+          },
+          "manualRef": {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "publication"
+          },
+          "marketRef": {
+            "sourceId": "toyota-ca-catalogue-2024-corolla",
+            "locatorId": "catalogue"
+          },
+          "coverageRef": {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "all-models"
+          },
+          "identityRef": {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "engine"
+          },
+          "links": [
+            {
+              "from": {
+                "sourceId": "toyota-ca-catalogue-2024-corolla",
+                "locatorId": "catalogue"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "publication"
+              },
+              "relation": "publication"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "publication"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              },
+              "relation": "sameDocument"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "all-models"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om02684u",
+                "locatorId": "engine"
+              },
+              "relation": "sameDocument"
+            }
+          ]
+        },
+        "review": {
+          "unambiguous": true,
+          "notes": "The exact Canadian model-year catalogue entry for Corolla Sedan binds OM02684U. All-model coverage and direct engine identity bind the lubrication section to M20A-FKS. The temporary paragraph specifies unavailability and mandatory return, with no separate quality grade. The single service-fill row is explicitly drain and refill with filter."
+        }
+      },
+      "fieldEvidence": {
+        "engineIdentity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "engine"
+            }
+          ]
+        },
+        "displacementLiters": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "fuelType": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "aspiration": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "allowedSaeViscosities": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "industrySpecifications": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "requiredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "preferredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "serviceFillCapacity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityUnit": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityNote": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "serviceInterval": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "climateLimitations": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "emissionsEquipment": {
+          "state": "unknown",
+          "evidenceRefs": []
+        }
+      },
+      "oilRequirements": {
+        "state": "confirmed",
+        "coverage": "documentedPath",
+        "expression": {
+          "allOf": [
+            {
+              "field": "allowedSaeViscosities",
+              "index": 0
+            },
+            {
+              "field": "industrySpecifications.jaso",
+              "index": 0
+            }
+          ],
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om02684u",
+              "locatorId": "selection"
+            }
+          ],
+          "conditionRef": {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "preferred"
+          }
+        },
+        "temporaryViscosity": {
+          "preferredSae": "0W-8",
+          "temporarySae": "0W-16",
+          "condition": "preferredUnavailable",
+          "returnAt": "nextOilChange",
+          "qualityGrade": "notSpecified",
+          "evidenceRef": {
+            "sourceId": "toyota-ca-om02684u",
+            "locatorId": "temporary"
+          }
+        }
+      },
+      "evidenceAssessment": {
+        "mode": "fieldAssessed",
+        "application": "confirmed",
+        "fields": {
+          "engineIdentity": "confirmed",
+          "displacementLiters": "unknown",
+          "fuelType": "unknown",
+          "aspiration": "unknown",
+          "allowedSaeViscosities": "confirmed",
+          "industrySpecifications": "confirmed",
+          "requiredManufacturerApprovals": "unknown",
+          "preferredManufacturerApprovals": "unknown",
+          "serviceFillCapacity": "confirmed",
+          "capacityUnit": "confirmed",
+          "capacityNote": "confirmed",
+          "serviceInterval": "unknown",
+          "climateLimitations": "unknown",
+          "emissionsEquipment": "unknown"
+        },
+        "requirements": "confirmed",
+        "eligible": true,
+        "completeness": {
+          "state": "partial",
+          "confirmedFields": 6,
+          "totalFields": 14
+        }
+      },
+      "completeness": {
+        "state": "partial",
+        "confirmedFields": 6,
+        "totalFields": 14
+      }
+    },
+    {
+      "id": "toyota-corolla-hatchback-2022-ca-m20a-fks",
+      "make": "Toyota",
+      "model": "Corolla Hatchback",
+      "generation": "unknown",
+      "productionYears": {
+        "from": 2022,
+        "to": 2022
+      },
+      "engineCode": "M20A-FKS",
+      "engineAliases": [],
+      "displacementLiters": null,
+      "fuelType": "unknown",
+      "aspiration": "unknown",
+      "market": [
+        "CA"
+      ],
+      "emissionsEquipment": {
+        "dpf": "unknown",
+        "gpf": "unknown",
+        "catalyst": "unknown"
+      },
+      "allowedSaeViscosities": [
+        "0W-16"
+      ],
+      "industrySpecifications": {
+        "acea": [],
+        "api": [],
+        "ilsac": [
+          "ILSAC GF-6B"
+        ]
+      },
+      "requiredManufacturerApprovals": [],
+      "preferredManufacturerApprovals": [],
+      "serviceFillCapacity": 4.6,
+      "capacityUnit": "L",
+      "capacityNote": {
+        "en": "Reference drain-and-refill quantity with filter. Warm up the engine, turn off the engine, wait more than 5 minutes, then check the dipstick.",
+        "es": "Cantidad de referencia para vaciado y llenado con filtro. Caliente el motor, apague el motor, espere más de 5 minutos y compruebe el nivel con la varilla.",
+        "fr": "Quantité indicative de vidange et remplissage avec filtre. Faites chauffer le moteur, arrêtez le moteur, attendez plus de 5 minutes et contrôlez le niveau à la jauge.",
+        "de": "Richtwert für Ablassen und Befüllen mit Filter. Motor aufwärmen, Motor ausschalten, mehr als 5 Minuten warten und den Ölstand am Messstab prüfen."
+      },
+      "serviceInterval": null,
+      "climateLimitations": [],
+      "status": "preliminary",
+      "sources": [
+        {
+          "id": "toyota-ca-om12q05u",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2022,
+            "to": 2022
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Corolla Hatchback 2022 Owner’s Manual OM12Q05U",
+          "publicationId": "OM12Q05U",
+          "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12Q05U/OM12Q05U.pdf",
+          "type": "ownersManual",
+          "fields": [
+            "application",
+            "engineIdentity.engineeringCode",
+            "allowedSaeViscosities",
+            "industrySpecifications",
+            "oilRequirements",
+            "temporaryViscosity",
+            "serviceFillCapacity",
+            "capacityUnit",
+            "capacityNote"
+          ],
+          "pageNumbers": [
+            1,
+            8,
+            517,
+            518
+          ],
+          "documentSha256": "bfc6352090957ff2e9f13540840931cbe1bc600373b1a9405a62a5878d93d285",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla Hatchback"
+            ],
+            "engineCodes": [
+              "M20A-FKS"
+            ]
+          },
+          "evidenceNotes": "Toyota Canada catalogue binds the model year and publication. Engine identity: PDF 517 (printed 515). Lubrication: PDF 518 (printed 516). Technical excerpts pair the engine heading with the relevant lubrication wording from the cited pages.",
+          "locators": [
+            {
+              "id": "publication",
+              "pageNumbers": [
+                1
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Corolla Hatchback 2022 Owner’s Manual OM12Q05U (Toyota Canada catalogue title, year and publication number; manual cover)."
+            },
+            {
+              "id": "all-models",
+              "pageNumbers": [
+                8
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Please note that this manual applies to all models and explains all equipment, including options."
+            },
+            {
+              "id": "engine",
+              "pageNumbers": [
+                517
+              ],
+              "fields": [
+                "application",
+                "engineIdentity.engineeringCode"
+              ],
+              "excerpt": "Engine. Model: 2.0 L 4-cylinder (M20A-FKS). Type: 4-cylinder in line, 4-cycle, gasoline.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "selection",
+              "pageNumbers": [
+                518,
+                517
+              ],
+              "fields": [
+                "allowedSaeViscosities",
+                "industrySpecifications",
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. Use Toyota approved “Toyota Genuine Motor Oil” or equivalent to satisfy the following grade and viscosity. Oil grade: ILSAC GF-6B multigrade engine oil. Recommended viscosity: SAE 0W-16.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              },
+              "relation": "allOf"
+            },
+            {
+              "id": "preferred",
+              "pageNumbers": [
+                518,
+                517
+              ],
+              "fields": [
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. SAE 0W-16 is the best choice for good fuel economy and good starting in cold weather. An oil with a higher viscosity (one with a higher value) may be better suited if the vehicle is operated at high speeds, or under extreme load conditions.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              },
+              "condition": {
+                "en": "Use Toyota-approved Genuine Motor Oil or equivalent meeting the grade and viscosity shown. Higher viscosity may be better suited at high speeds or under extreme load. The manual specifies no additional grade for regular use.",
+                "es": "Use aceite original aprobado por Toyota o un equivalente que cumpla la calidad y viscosidad indicadas. A alta velocidad o con carga extrema puede convenir una viscosidad mayor. El manual no indica otro grado de uso habitual.",
+                "fr": "Utilisez l’huile d’origine approuvée par Toyota ou une huile équivalente conforme à la qualité et à la viscosité indiquées. Une viscosité supérieure peut convenir à grande vitesse ou sous charge extrême. Le manuel ne précise pas d’autre grade pour un usage courant.",
+                "de": "Verwenden Sie von Toyota freigegebenes Originalöl oder gleichwertiges Öl der angegebenen Qualität und Viskosität. Bei hoher Geschwindigkeit oder extremer Last kann eine höhere Viskosität besser geeignet sein. Das Handbuch nennt keine weitere Viskositätsklasse für den regulären Einsatz."
+              }
+            },
+            {
+              "id": "temporary",
+              "pageNumbers": [
+                518,
+                517
+              ],
+              "fields": [
+                "temporaryViscosity"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. If SAE 0W-16 is not available, SAE 0W-20 oil may be used. However, it must be replaced with SAE 0W-16 at the next oil change.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "service-fill",
+              "pageNumbers": [
+                518,
+                517
+              ],
+              "fields": [
+                "serviceFillCapacity",
+                "capacityUnit",
+                "capacityNote"
+              ],
+              "excerpt": "Engine model: M20A-FKS. Lubrication system. Oil capacity (Drain and refill [Reference]). With filter 4.9 qt. (4.6 L, 4.0 Imp. qt.) The engine oil capacity is a reference quantity to be used when changing the engine oil. Warm up and turn off the engine, wait more than 5 minutes, and check the oil level on the dipstick.",
+              "engineCodes": [
+                "M20A-FKS"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-ca-catalogue-2022-corolla-hatchback",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2022,
+            "to": 2022
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Canada Owner’s Manuals catalogue — Corolla Hatchback 2022",
+          "url": "https://www.toyota.ca/bin/api/get-manuals.toyota.en.json?year=2022&series=corolla_hatchback",
+          "type": "oemServicePortal",
+          "fields": [
+            "application"
+          ],
+          "documentSha256": "cb9b1947870d9fea50e6120191c39df7a4c8316ce55813b808bdb45dafaad70d",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla Hatchback"
+            ]
+          },
+          "evidenceNotes": "Saved Toyota Canada catalogue response binds the exact model/year to this Owner’s Manual. The excerpt combines catalogue fields and publisher context. The Owner’s Manual entry has no production-month qualifier.",
+          "locators": [
+            {
+              "id": "catalogue",
+              "section": "data → seriesTitle, year, documents.allResults → publicationNo, documentUrl",
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Canada Inc. Canada. Toyota Corolla Hatchback 2022. Owner’s Manual OM12Q05U. https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12Q05U/OM12Q05U.pdf",
+              "documentBinding": {
+                "publicationId": "OM12Q05U",
+                "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12Q05U/OM12Q05U.pdf",
+                "markets": [
+                  "CA"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-05",
+      "notes": {
+        "en": "Corolla Hatchback, Canadian model year 2022, M20A-FKS. Toyota Canada lists owner’s manual OM12Q05U for this model year.",
+        "es": "Corolla Hatchback, año modelo 2022 para Canadá, M20A-FKS. Toyota Canada indica el manual OM12Q05U para este año modelo.",
+        "fr": "Corolla Hatchback, année-modèle 2022 au Canada, M20A-FKS. Toyota Canada répertorie le manuel OM12Q05U pour cette année-modèle.",
+        "de": "Corolla Hatchback, kanadisches Modelljahr 2022, M20A-FKS. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM12Q05U auf."
+      },
+      "legacyRecordId": null,
+      "engineIdentity": {
+        "type": "engineeringCode"
+      },
+      "applicationEvidence": {
+        "state": "confirmed",
+        "scopeType": "engineScoped",
+        "evidenceRefs": [
+          {
+            "sourceId": "toyota-ca-catalogue-2022-corolla-hatchback",
+            "locatorId": "catalogue"
+          },
+          {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "publication"
+          },
+          {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "all-models"
+          },
+          {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "engine"
+          }
+        ],
+        "engineScope": {
+          "description": {
+            "en": "Corolla Hatchback, Canadian model year 2022, M20A-FKS. Toyota Canada lists owner’s manual OM12Q05U for this model year.",
+            "es": "Corolla Hatchback, año modelo 2022 para Canadá, M20A-FKS. Toyota Canada indica el manual OM12Q05U para este año modelo.",
+            "fr": "Corolla Hatchback, année-modèle 2022 au Canada, M20A-FKS. Toyota Canada répertorie le manuel OM12Q05U pour cette année-modèle.",
+            "de": "Corolla Hatchback, kanadisches Modelljahr 2022, M20A-FKS. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM12Q05U auf."
+          },
+          "manualRef": {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "publication"
+          },
+          "marketRef": {
+            "sourceId": "toyota-ca-catalogue-2022-corolla-hatchback",
+            "locatorId": "catalogue"
+          },
+          "coverageRef": {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "all-models"
+          },
+          "identityRef": {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "engine"
+          },
+          "links": [
+            {
+              "from": {
+                "sourceId": "toyota-ca-catalogue-2022-corolla-hatchback",
+                "locatorId": "catalogue"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "publication"
+              },
+              "relation": "publication"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "publication"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              },
+              "relation": "sameDocument"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "all-models"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12q05u",
+                "locatorId": "engine"
+              },
+              "relation": "sameDocument"
+            }
+          ]
+        },
+        "review": {
+          "unambiguous": true,
+          "notes": "The exact Canadian model-year catalogue entry for Corolla Hatchback binds OM12Q05U. All-model coverage and direct engine identity bind the lubrication section to M20A-FKS. The temporary paragraph specifies unavailability and mandatory return, with no separate quality grade. The single service-fill row is explicitly drain and refill with filter."
+        }
+      },
+      "fieldEvidence": {
+        "engineIdentity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "engine"
+            }
+          ]
+        },
+        "displacementLiters": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "fuelType": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "aspiration": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "allowedSaeViscosities": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "industrySpecifications": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "requiredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "preferredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "serviceFillCapacity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityUnit": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityNote": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "serviceInterval": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "climateLimitations": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "emissionsEquipment": {
+          "state": "unknown",
+          "evidenceRefs": []
+        }
+      },
+      "oilRequirements": {
+        "state": "confirmed",
+        "coverage": "documentedPath",
+        "expression": {
+          "allOf": [
+            {
+              "field": "allowedSaeViscosities",
+              "index": 0
+            },
+            {
+              "field": "industrySpecifications.ilsac",
+              "index": 0
+            }
+          ],
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12q05u",
+              "locatorId": "selection"
+            }
+          ],
+          "conditionRef": {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "preferred"
+          }
+        },
+        "temporaryViscosity": {
+          "preferredSae": "0W-16",
+          "temporarySae": "0W-20",
+          "condition": "preferredUnavailable",
+          "returnAt": "nextOilChange",
+          "qualityGrade": "notSpecified",
+          "evidenceRef": {
+            "sourceId": "toyota-ca-om12q05u",
+            "locatorId": "temporary"
+          }
+        }
+      },
+      "evidenceAssessment": {
+        "mode": "fieldAssessed",
+        "application": "confirmed",
+        "fields": {
+          "engineIdentity": "confirmed",
+          "displacementLiters": "unknown",
+          "fuelType": "unknown",
+          "aspiration": "unknown",
+          "allowedSaeViscosities": "confirmed",
+          "industrySpecifications": "confirmed",
+          "requiredManufacturerApprovals": "unknown",
+          "preferredManufacturerApprovals": "unknown",
+          "serviceFillCapacity": "confirmed",
+          "capacityUnit": "confirmed",
+          "capacityNote": "confirmed",
+          "serviceInterval": "unknown",
+          "climateLimitations": "unknown",
+          "emissionsEquipment": "unknown"
+        },
+        "requirements": "confirmed",
+        "eligible": true,
+        "completeness": {
+          "state": "partial",
+          "confirmedFields": 6,
+          "totalFields": 14
+        }
+      },
+      "completeness": {
+        "state": "partial",
+        "confirmedFields": 6,
+        "totalFields": 14
+      }
+    },
+    {
+      "id": "toyota-corolla-hybrid-2024-ca-2zr-fxe",
+      "make": "Toyota",
+      "model": "Corolla Hybrid",
+      "generation": "unknown",
+      "productionYears": {
+        "from": 2024,
+        "to": 2024
+      },
+      "engineCode": "2ZR-FXE",
+      "engineAliases": [],
+      "displacementLiters": null,
+      "fuelType": "unknown",
+      "aspiration": "unknown",
+      "market": [
+        "CA"
+      ],
+      "emissionsEquipment": {
+        "dpf": "unknown",
+        "gpf": "unknown",
+        "catalyst": "unknown"
+      },
+      "allowedSaeViscosities": [
+        "0W-16"
+      ],
+      "industrySpecifications": {
+        "acea": [],
+        "api": [],
+        "ilsac": [
+          "ILSAC GF-6B"
+        ]
+      },
+      "requiredManufacturerApprovals": [],
+      "preferredManufacturerApprovals": [],
+      "serviceFillCapacity": 4.2,
+      "capacityUnit": "L",
+      "capacityNote": {
+        "en": "Reference drain-and-refill quantity with filter. Warm up the engine, turn off the hybrid system, wait about 5 minutes, then check the dipstick and keep the level between the low and refill upper marks.",
+        "es": "Cantidad de referencia para vaciado y llenado con filtro. Caliente el motor, apague el sistema híbrido, espere unos 5 minutos y compruebe el nivel con la varilla entre la marca de nivel bajo y el límite superior de llenado.",
+        "fr": "Quantité indicative de vidange et remplissage avec filtre. Faites chauffer le moteur, arrêtez le système hybride, attendez environ 5 minutes et contrôlez le niveau à la jauge entre le repère bas et le repère supérieur de remplissage.",
+        "de": "Richtwert für Ablassen und Befüllen mit Filter. Motor aufwärmen, Hybridsystem ausschalten, etwa 5 Minuten warten und den Ölstand am Messstab prüfen. Er muss zwischen der unteren und der oberen Nachfüllmarkierung liegen."
+      },
+      "serviceInterval": null,
+      "climateLimitations": [],
+      "status": "preliminary",
+      "sources": [
+        {
+          "id": "toyota-ca-om12s09u",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2024,
+            "to": 2024
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Corolla Hybrid 2024 Owner’s Manual OM12S09U",
+          "publicationId": "OM12S09U",
+          "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12S09U/OM12S09U.pdf",
+          "type": "ownersManual",
+          "fields": [
+            "application",
+            "engineIdentity.engineeringCode",
+            "allowedSaeViscosities",
+            "industrySpecifications",
+            "oilRequirements",
+            "temporaryViscosity",
+            "serviceFillCapacity",
+            "capacityUnit",
+            "capacityNote"
+          ],
+          "pageNumbers": [
+            1,
+            7,
+            419,
+            420,
+            421
+          ],
+          "documentSha256": "dc7b449cb26f1732edbf98a535b948fc507e2f4b3309db30398ffe7e79b311e1",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla Hybrid"
+            ],
+            "engineCodes": [
+              "2ZR-FXE"
+            ]
+          },
+          "evidenceNotes": "Toyota Canada catalogue binds the model year and publication. Engine identity: PDF 419 (printed 417). Lubrication: PDF 420, 421 (printed 418, 419). Technical excerpts pair the engine heading with the relevant lubrication wording from the cited pages. The 2WD and AWD headings qualify the traction motor specifications. A single engine lubrication table follows.",
+          "locators": [
+            {
+              "id": "publication",
+              "pageNumbers": [
+                1
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Corolla Hybrid 2024 Owner’s Manual OM12S09U (Toyota Canada catalogue title, year and publication number; manual cover)."
+            },
+            {
+              "id": "all-models",
+              "pageNumbers": [
+                7
+              ],
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Please note that this manual applies to all models and explains all equipment, including options."
+            },
+            {
+              "id": "engine",
+              "pageNumbers": [
+                419
+              ],
+              "fields": [
+                "application",
+                "engineIdentity.engineeringCode"
+              ],
+              "excerpt": "Engine. Model: 1.8 L 4-cylinder (2ZR-FXE). Type: 4-cylinder in line, 4-cycle, gasoline.",
+              "engineCodes": [
+                "2ZR-FXE"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "selection",
+              "pageNumbers": [
+                420,
+                421,
+                419
+              ],
+              "fields": [
+                "allowedSaeViscosities",
+                "industrySpecifications",
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: 2ZR-FXE. Lubrication system. Use Toyota approved “Toyota Genuine Motor Oil” or equivalent to satisfy the following grade and viscosity. Oil grade: ILSAC GF-6B multigrade engine oil. Recommended viscosity: SAE 0W-16.",
+              "engineCodes": [
+                "2ZR-FXE"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              },
+              "relation": "allOf"
+            },
+            {
+              "id": "preferred",
+              "pageNumbers": [
+                421,
+                419
+              ],
+              "fields": [
+                "oilRequirements"
+              ],
+              "excerpt": "Engine model: 2ZR-FXE. Lubrication system. SAE 0W-16 is the best choice for good fuel economy and good starting in cold weather. An oil with a higher viscosity (one with a higher value) may be better suited if the vehicle is operated at high speeds, or under extreme load conditions.",
+              "engineCodes": [
+                "2ZR-FXE"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              },
+              "condition": {
+                "en": "Use Toyota-approved Genuine Motor Oil or equivalent meeting the grade and viscosity shown. Higher viscosity may be better suited at high speeds or under extreme load. The manual specifies no additional grade for regular use.",
+                "es": "Use aceite original aprobado por Toyota o un equivalente que cumpla la calidad y viscosidad indicadas. A alta velocidad o con carga extrema puede convenir una viscosidad mayor. El manual no indica otro grado de uso habitual.",
+                "fr": "Utilisez l’huile d’origine approuvée par Toyota ou une huile équivalente conforme à la qualité et à la viscosité indiquées. Une viscosité supérieure peut convenir à grande vitesse ou sous charge extrême. Le manuel ne précise pas d’autre grade pour un usage courant.",
+                "de": "Verwenden Sie von Toyota freigegebenes Originalöl oder gleichwertiges Öl der angegebenen Qualität und Viskosität. Bei hoher Geschwindigkeit oder extremer Last kann eine höhere Viskosität besser geeignet sein. Das Handbuch nennt keine weitere Viskositätsklasse für den regulären Einsatz."
+              }
+            },
+            {
+              "id": "temporary",
+              "pageNumbers": [
+                421,
+                419
+              ],
+              "fields": [
+                "temporaryViscosity"
+              ],
+              "excerpt": "Engine model: 2ZR-FXE. Lubrication system. If SAE 0W-16 is not available, SAE 0W-20 oil may be used. However, it must be replaced with SAE 0W-16 at the next oil change.",
+              "engineCodes": [
+                "2ZR-FXE"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              }
+            },
+            {
+              "id": "service-fill",
+              "pageNumbers": [
+                420,
+                419
+              ],
+              "fields": [
+                "serviceFillCapacity",
+                "capacityUnit",
+                "capacityNote"
+              ],
+              "excerpt": "Engine model: 2ZR-FXE. Lubrication system. Oil capacity (Drain and refill [Reference]). With filter 4.4 qt. (4.2 L, 3.7 Imp. qt.) The engine oil capacity is a reference quantity to be used when changing the engine oil. When actually adding the engine oil, make sure that the oil level is between the low level mark and refill upper limit mark. Warm up the engine and turn off the hybrid system, wait about 5 minutes, and check the oil level on the dipstick.",
+              "engineCodes": [
+                "2ZR-FXE"
+              ],
+              "applicabilityRef": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-ca-catalogue-2024-corolla-hybrid",
+          "publisher": "Toyota Canada Inc.",
+          "applicableMarket": [
+            "CA"
+          ],
+          "applicableYears": {
+            "from": 2024,
+            "to": 2024
+          },
+          "checkedAt": "2026-12-05",
+          "provenanceStatus": "confirmed",
+          "title": "Toyota Canada Owner’s Manuals catalogue — Corolla Hybrid 2024",
+          "url": "https://www.toyota.ca/bin/api/get-manuals.toyota.en.json?year=2024&series=corolla_hybrid",
+          "type": "oemServicePortal",
+          "fields": [
+            "application"
+          ],
+          "documentSha256": "4ddc42a2275bd65239f986f963f2f4dbd8aca508461eaba1913316244bd1130e",
+          "scope": {
+            "make": "Toyota",
+            "models": [
+              "Corolla Hybrid"
+            ]
+          },
+          "evidenceNotes": "Saved Toyota Canada catalogue response binds the exact model/year to this Owner’s Manual. The excerpt combines catalogue fields and publisher context. The Owner’s Manual entry has no production-month qualifier.",
+          "locators": [
+            {
+              "id": "catalogue",
+              "section": "data → seriesTitle, year, documents.allResults → publicationNo, documentUrl",
+              "fields": [
+                "application"
+              ],
+              "excerpt": "Toyota Canada Inc. Canada. Toyota Corolla Hybrid 2024. Owner’s Manual OM12S09U. https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12S09U/OM12S09U.pdf",
+              "documentBinding": {
+                "publicationId": "OM12S09U",
+                "url": "https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM12S09U/OM12S09U.pdf",
+                "markets": [
+                  "CA"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "checkedAt": "2026-12-05",
+      "notes": {
+        "en": "Corolla Hybrid, Canadian model year 2024, 2ZR-FXE. Toyota Canada lists owner’s manual OM12S09U for this model year.",
+        "es": "Corolla Hybrid, año modelo 2024 para Canadá, 2ZR-FXE. Toyota Canada indica el manual OM12S09U para este año modelo.",
+        "fr": "Corolla Hybrid, année-modèle 2024 au Canada, 2ZR-FXE. Toyota Canada répertorie le manuel OM12S09U pour cette année-modèle.",
+        "de": "Corolla Hybrid, kanadisches Modelljahr 2024, 2ZR-FXE. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM12S09U auf."
+      },
+      "legacyRecordId": null,
+      "engineIdentity": {
+        "type": "engineeringCode"
+      },
+      "applicationEvidence": {
+        "state": "confirmed",
+        "scopeType": "engineScoped",
+        "evidenceRefs": [
+          {
+            "sourceId": "toyota-ca-catalogue-2024-corolla-hybrid",
+            "locatorId": "catalogue"
+          },
+          {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "publication"
+          },
+          {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "all-models"
+          },
+          {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "engine"
+          }
+        ],
+        "engineScope": {
+          "description": {
+            "en": "Corolla Hybrid, Canadian model year 2024, 2ZR-FXE. Toyota Canada lists owner’s manual OM12S09U for this model year.",
+            "es": "Corolla Hybrid, año modelo 2024 para Canadá, 2ZR-FXE. Toyota Canada indica el manual OM12S09U para este año modelo.",
+            "fr": "Corolla Hybrid, année-modèle 2024 au Canada, 2ZR-FXE. Toyota Canada répertorie le manuel OM12S09U pour cette année-modèle.",
+            "de": "Corolla Hybrid, kanadisches Modelljahr 2024, 2ZR-FXE. Toyota Canada führt für dieses Modelljahr die Betriebsanleitung OM12S09U auf."
+          },
+          "manualRef": {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "publication"
+          },
+          "marketRef": {
+            "sourceId": "toyota-ca-catalogue-2024-corolla-hybrid",
+            "locatorId": "catalogue"
+          },
+          "coverageRef": {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "all-models"
+          },
+          "identityRef": {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "engine"
+          },
+          "links": [
+            {
+              "from": {
+                "sourceId": "toyota-ca-catalogue-2024-corolla-hybrid",
+                "locatorId": "catalogue"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "publication"
+              },
+              "relation": "publication"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "publication"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              },
+              "relation": "sameDocument"
+            },
+            {
+              "from": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "all-models"
+              },
+              "to": {
+                "sourceId": "toyota-ca-om12s09u",
+                "locatorId": "engine"
+              },
+              "relation": "sameDocument"
+            }
+          ]
+        },
+        "review": {
+          "unambiguous": true,
+          "notes": "The exact Canadian model-year catalogue entry for Corolla Hybrid binds OM12S09U. All-model coverage and direct engine identity bind the lubrication section to 2ZR-FXE. The temporary paragraph specifies unavailability and mandatory return, with no separate quality grade. The single service-fill row is explicitly drain and refill with filter."
+        }
+      },
+      "fieldEvidence": {
+        "engineIdentity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "engine"
+            }
+          ]
+        },
+        "displacementLiters": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "fuelType": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "aspiration": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "allowedSaeViscosities": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "industrySpecifications": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "selection"
+            }
+          ]
+        },
+        "requiredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "preferredManufacturerApprovals": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "serviceFillCapacity": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityUnit": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "capacityNote": {
+          "state": "confirmed",
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "service-fill"
+            }
+          ]
+        },
+        "serviceInterval": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "climateLimitations": {
+          "state": "unknown",
+          "evidenceRefs": []
+        },
+        "emissionsEquipment": {
+          "state": "unknown",
+          "evidenceRefs": []
+        }
+      },
+      "oilRequirements": {
+        "state": "confirmed",
+        "coverage": "documentedPath",
+        "expression": {
+          "allOf": [
+            {
+              "field": "allowedSaeViscosities",
+              "index": 0
+            },
+            {
+              "field": "industrySpecifications.ilsac",
+              "index": 0
+            }
+          ],
+          "evidenceRefs": [
+            {
+              "sourceId": "toyota-ca-om12s09u",
+              "locatorId": "selection"
+            }
+          ],
+          "conditionRef": {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "preferred"
+          }
+        },
+        "temporaryViscosity": {
+          "preferredSae": "0W-16",
+          "temporarySae": "0W-20",
+          "condition": "preferredUnavailable",
+          "returnAt": "nextOilChange",
+          "qualityGrade": "notSpecified",
+          "evidenceRef": {
+            "sourceId": "toyota-ca-om12s09u",
+            "locatorId": "temporary"
+          }
+        }
+      },
+      "evidenceAssessment": {
+        "mode": "fieldAssessed",
+        "application": "confirmed",
+        "fields": {
+          "engineIdentity": "confirmed",
+          "displacementLiters": "unknown",
+          "fuelType": "unknown",
+          "aspiration": "unknown",
+          "allowedSaeViscosities": "confirmed",
+          "industrySpecifications": "confirmed",
+          "requiredManufacturerApprovals": "unknown",
+          "preferredManufacturerApprovals": "unknown",
+          "serviceFillCapacity": "confirmed",
+          "capacityUnit": "confirmed",
+          "capacityNote": "confirmed",
+          "serviceInterval": "unknown",
+          "climateLimitations": "unknown",
+          "emissionsEquipment": "unknown"
+        },
+        "requirements": "confirmed",
+        "eligible": true,
+        "completeness": {
+          "state": "partial",
+          "confirmedFields": 6,
+          "totalFields": 14
+        }
+      },
+      "completeness": {
+        "state": "partial",
+        "confirmedFields": 6,
+        "totalFields": 14
       }
     }
   ],

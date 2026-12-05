@@ -1296,6 +1296,9 @@
         "expression": {
           "$ref": "#/$defs/requirementNode"
         },
+        "temporaryViscosity": {
+          "$ref": "#/$defs/temporaryViscosity"
+        },
         "review": {
           "type": "object",
           "properties": {
@@ -1309,6 +1312,19 @@
           },
           "additionalProperties": false
         }
+      },
+      "additionalProperties": false
+    },
+    "temporaryViscosity": {
+      "type": "object",
+      "required": ["preferredSae", "temporarySae", "condition", "returnAt", "qualityGrade", "evidenceRef"],
+      "properties": {
+        "preferredSae": { "type": "string", "pattern": "^[0-9]+W-[0-9]+$" },
+        "temporarySae": { "type": "string", "pattern": "^[0-9]+W-[0-9]+$" },
+        "condition": { "const": "preferredUnavailable" },
+        "returnAt": { "const": "nextOilChange" },
+        "qualityGrade": { "const": "notSpecified" },
+        "evidenceRef": { "$ref": "#/$defs/evidenceRef" }
       },
       "additionalProperties": false
     },

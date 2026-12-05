@@ -195,6 +195,26 @@ function validateSubstitutions(record, ctx) {
   }
 }
 
+function validateTemporaryViscosity(record, application, validPath, ctx) {
+  if (!Object.hasOwn(record.oilRequirements, 'temporaryViscosity')) return;
+  const note = record.oilRequirements.temporaryViscosity;
+  const keys = ['preferredSae', 'temporarySae', 'condition', 'returnAt', 'qualityGrade', 'evidenceRef'];
+  if (!note || typeof note !== 'object' || Object.keys(note).some(key => !keys.includes(key))) die('Invalid temporary viscosity note');
+  const { preferredSae, temporarySae, condition, returnAt, qualityGrade, evidenceRef } = note;
+  if (application !== 'confirmed' || !validPath || record.allowedSaeViscosities.length !== 1 || record.allowedSaeViscosities[0] !== preferredSae
+    || ![preferredSae, temporarySae].every(sae => typeof sae === 'string' && /^\d+W-\d+$/.test(sae))
+    || preferredSae === temporarySae) die('Temporary viscosity must be separate from a single confirmed primary SAE');
+  if (condition !== 'preferredUnavailable' || returnAt !== 'nextOilChange' || qualityGrade !== 'notSpecified') die('Temporary viscosity requires an unavailability condition, return at the next oil change and an explicit unspecified quality grade');
+  if (!evidenceRef?.sourceId || !evidenceRef?.locatorId || Object.keys(evidenceRef).length !== 2 || !ctx.trusted(evidenceRef, 'temporaryViscosity')) die('Temporary viscosity requires a trusted source locator');
+  if (record.applicationEvidence.scopeType === 'engineScoped') validateEngineField(record, evidenceRef, 'temporaryViscosity', ctx);
+  else if (record.applicationEvidence.scopeType === 'documentRow') validateDocumentField(record, evidenceRef, 'temporaryViscosity', ctx);
+  else die('Temporary viscosity requires engine or document-row evidence');
+  const { source, locator } = ctx.resolve(evidenceRef);
+  const excerpt = locator.excerpt.replace(/\s+/g, ' ');
+  const allowance = new RegExp(`If SAE ${preferredSae} is not available, SAE ${temporarySae} oil may be used\\.? However, it must be replaced with SAE ${preferredSae} at the next oil change\\.`);
+  if (!['ownersManual', 'serviceManual'].includes(source.type) || !allowance.test(excerpt)) die('Temporary viscosity needs the manual’s explicit unavailability permission and mandatory return for this SAE pair');
+}
+
 function checkClaimValue(record, field, evidence, ctx) {
   if (evidence.state !== 'confirmed') return;
   let value = getValue(record, field);
@@ -307,6 +327,7 @@ export function assessOilEvidence(record) {
     }
   }
   const validPath = validateRequirements(record, ctx);
+  validateTemporaryViscosity(record, application, validPath, ctx);
   if (record.applicationEvidence.scopeType === 'documentRow') {
     const check = node => { for (const ref of [...node.evidenceRefs || [], ...node.conditionRef ? [node.conditionRef] : []]) validateDocumentField(record, ref, 'oilRequirements', ctx); for (const child of node.allOf || node.anyOf || []) check(child); };
     check(record.oilRequirements.expression);
@@ -342,6 +363,7 @@ export function publicFieldRecord(record) {
   }
   function collect(node) { if (node.evidenceRefs) refs.push(...node.evidenceRefs); if (node.conditionRef) refs.push(node.conditionRef); for (const n of node.allOf || node.anyOf || []) collect(n); }
   collect(record.oilRequirements.expression);
+  if (record.oilRequirements.temporaryViscosity) refs.push(record.oilRequirements.temporaryViscosity.evidenceRef);
   // Preserve explicit locator dependencies, including across composite sources.
   if (record.applicationEvidence.scopeType === 'documentRow') {
     const ctx = context(record), visited = new Set();

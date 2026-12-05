@@ -150,6 +150,47 @@ function sourceLinks(record, field, lang) {
       + (locator?.excerpt ? '<blockquote>' + escapeHtml(locator.excerpt) + '</blockquote>' : source.evidenceNotes ? '<p class="source-note">' + escapeHtml(source.evidenceNotes) + '</p>' : '') + '</div>';
   }).join('') + '</details>';
 }
+const temporaryViscosityText = {
+  en: {
+    title: 'Temporary viscosity',
+    instruction: 'Use SAE {temporary} only if SAE {preferred} is unavailable. Switch back to SAE {preferred} at the next oil change.',
+    quality: 'The manual specifies no separate quality grade for the temporary oil. SAE viscosity alone does not establish suitability.',
+    source: 'Owner’s manual'
+  },
+  es: {
+    title: 'Viscosidad temporal',
+    instruction: 'Use SAE {temporary} solo si SAE {preferred} no está disponible. Vuelva a SAE {preferred} en el próximo cambio de aceite.',
+    quality: 'El manual no indica una clase de calidad específica para el aceite temporal. La viscosidad SAE por sí sola no garantiza su idoneidad.',
+    source: 'Manual del propietario'
+  },
+  fr: {
+    title: 'Viscosité temporaire',
+    instruction: 'Utilisez l’huile SAE {temporary} uniquement si l’huile SAE {preferred} est indisponible. Revenez à SAE {preferred} à la prochaine vidange.',
+    quality: 'Le manuel ne précise pas de classe de qualité propre à l’huile de remplacement temporaire. La viscosité SAE seule ne permet pas de confirmer sa compatibilité.',
+    source: 'Manuel du propriétaire'
+  },
+  de: {
+    title: 'Vorübergehende Viskosität',
+    instruction: 'SAE {temporary} nur verwenden, wenn SAE {preferred} nicht verfügbar ist. Beim nächsten Ölwechsel wieder SAE {preferred} verwenden.',
+    quality: 'Das Handbuch nennt für das vorübergehend verwendete Öl keine eigene Qualitätsklasse. Die SAE-Viskosität allein sagt nichts über die Eignung des Öls aus.',
+    source: 'Betriebsanleitung'
+  }
+};
+
+function renderTemporaryViscosity(record, lang) {
+  const note = record.oilRequirements.temporaryViscosity;
+  if (!note) return '';
+  const text = temporaryViscosityText[lang];
+  const source = record.sources.find(s => s.id === note.evidenceRef.sourceId);
+  const locator = source.locators.find(l => l.id === note.evidenceRef.locatorId);
+  const page = locator.pageNumbers?.[0];
+  const href = source.url + (page ? '#page=' + page : '');
+  const instruction = text.instruction.replace('{temporary}', note.temporarySae).replaceAll('{preferred}', note.preferredSae);
+  return '<div class="requirement-condition" data-temporary-viscosity><p><strong>' + escapeHtml(text.title) + '</strong> '
+    + escapeHtml(instruction) + '</p><p>' + escapeHtml(text.quality)
+    + ' <a href="' + escapeHtml(href) + '" rel="noopener noreferrer">' + escapeHtml(source.publisher + ' — ' + text.source) + '</a></p></div>';
+}
+
 function renderRequirements(record, lang = 'en') {
   const text = evidenceText[lang];
   if (!record.oilRequirements) return '';
@@ -170,7 +211,8 @@ function renderRequirements(record, lang = 'en') {
     const children = node[op].map(n => '<div class="requirement-branch">' + render(n) + '</div>').join('<strong class="requirement-operator">' + escapeHtml(text[op === 'allOf' ? 'and' : 'or']) + '</strong>');
     return '<div class="requirement-group" data-operator="' + op + '">' + condition + '<div class="requirement-children">' + children + '</div></div>';
   }
-  return render(record.oilRequirements.expression) + '<p class="path-coverage">' + escapeHtml(text[record.oilRequirements.coverage]) + '</p>';
+  return render(record.oilRequirements.expression) + '<p class="path-coverage">' + escapeHtml(text[record.oilRequirements.coverage]) + '</p>'
+    + renderTemporaryViscosity(record, lang);
 }
 const referenceText = {
   en: { title: 'Reference information from third-party sources', warning: 'Reference only — applicability to the selected vehicle is not confirmed' },
