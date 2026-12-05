@@ -19,7 +19,11 @@
         url: 'https://static.nhtsa.gov/odi/tsbs/2013/SB-10062066-2280.pdf#page=3',
         locator: 'Toyota USA Tech Tip T-TT-0262-13, page 3, Yaris / 1NZ-FE / MY2010–2014 row'
       }
-    }
+    },
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-sedan-2017-k20c2', model: 'Civic', body: 'sedan', modelYear: 2017, market: 'US' },
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2017-k20c2', model: 'Civic', body: 'coupe', modelYear: 2017, market: 'US' },
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-sedan-2018-k20c2', model: 'Civic', body: 'sedan', modelYear: 2018, market: 'US' },
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2018-k20c2', model: 'Civic', body: 'coupe', modelYear: 2018, market: 'US' }
   ];
 
   if (typeof module === 'object' && module.exports) module.exports = links;

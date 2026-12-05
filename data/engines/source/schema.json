@@ -479,6 +479,40 @@
         },
         "scope": {
           "$ref": "#/$defs/verificationScope"
+        },
+        "additionalFitments": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/additionalFitment" }
+        }
+      }
+    },
+    "additionalFitment": {
+      "description": "Exact application and engine-code evidence only. Does not extend the verified technical specification scope.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "modelYear", "body", "trim", "driveType", "transmission", "market", "engineCode", "modelCode", "evidence"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "modelYear": { "type": "integer" },
+        "body": { "enum": ["sedan", "coupe", "hatchback"] },
+        "trim": { "type": "string", "minLength": 1 },
+        "driveType": { "type": "string", "minLength": 1 },
+        "transmission": { "type": "string", "minLength": 1 },
+        "market": { "type": "string", "minLength": 1 },
+        "engineCode": { "type": "string", "minLength": 1 },
+        "modelCode": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["oilId", "sourceId", "locatorId", "page"],
+          "properties": {
+            "oilId": { "type": "string", "minLength": 1 },
+            "sourceId": { "type": "string", "minLength": 1 },
+            "locatorId": { "type": "string", "minLength": 1 },
+            "page": { "type": "integer", "minimum": 1 }
+          }
         }
       }
     },

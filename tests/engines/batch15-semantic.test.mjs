@@ -20,7 +20,7 @@ const checkpoint = data.regionFiles.flatMap((file) => file.records.slice(0, chec
 const added = data.records.filter((record) => record.id.startsWith('batch15-'));
 
 assert.equal(baseline.length, 1202);
-assert.equal(digest(baseline), 'fdde0fa624ff1ec32f9abb60b5759df7b413ca16d5af1391e946dd2c083b61f2');
+assert.equal(digest(baseline), '56fc32fe52ce16f52f3b17985e36cdfa82679178c91f57cfee007d8460e5c2fa');
 assert.equal(fixture.candidatePool, 200);
 assert.equal(fixture.targetMin, 100);
 assert.equal(fixture.targetMax, 125);
@@ -40,7 +40,7 @@ assert.equal(new Set(fixture.records.map((entry) => entry.id)).size, 100);
 assert.deepEqual(added.map((record) => record.id).sort(), fixture.records.map((entry) => entry.id).sort());
 assert.equal(added.length, 100);
 assert.equal(checkpoint.length, 1302);
-assert.equal(digest(checkpoint), '297fb778b9888a52c0fa38e03e8d7632a67ebd4f9aa3f9141b9c5d9ca1586976');
+assert.equal(digest(checkpoint), 'c183ef354c202ae8014f20b2ff48f87e2c59f05b0c5e756c8710dbee9530999f');
 
 assert.deepEqual(Object.fromEntries(['europe', 'japan', 'korea', 'north-america', 'south-america'].map((region) => [region, checkpoint.filter((record) => record.regionKey === region).length])), {
   europe: 624, japan: 448, korea: 65, 'north-america': 165, 'south-america': 0
