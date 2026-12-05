@@ -1279,9 +1279,12 @@
           <div class="card-head">
             <div>
               <p class="eyebrow">BMW official path</p>
-              <h3>BMW ISTA / BMW techinfo</h3>
+              <h3>BMW ISTA / BMW TechInfo</h3>
             </div>
-            <a class="official-link" href="https://bmwtechinfo.bmwgroup.com/" rel="noopener">Official source</a>
+            <div class="official-links">
+              <a class="official-link" href="https://aos.bmwgroup.com/" rel="noopener" data-i18n="bmwAosRegion">BMW AOS — Outside the US and Canada</a>
+              <p data-source-note data-i18n="bmwTechInfoRegion">BMW TechInfo — US and Canada</p>
+            </div>
           </div>
           <p>Official BMW service information portal. Access rules depend on region, account and subscription.</p>
           <dl class="meta-grid">
@@ -1567,6 +1570,7 @@
         task_codes: 'Fault codes', task_live: 'Live data', task_service: 'Service', task_coding: 'Coding', task_flashing: 'Flashing',
         openCatalog: 'Show in catalog', officialSource: 'Official source', bestFor: 'Best for', adapterLabel: 'Adapter', checkLabel: 'Check',
         projectPage: 'Project page', vidaNorthAmerica: 'VIDA (North America)', vidaMarket: 'Volvo Technical Information Shop (select market)',
+        bmwAosRegion: 'BMW AOS — Outside the US and Canada', bmwTechInfoRegion: 'BMW TechInfo — US and Canada',
         recommendedTitle: 'Recommended diagnostic tools', catalogTitle: 'Diagnostic software catalog', catalogSummary: 'Showing all diagnostic tools.', showingAll: 'Showing all {count} diagnostic tools', showingFiltered: 'Showing {visible} of {total} tools', filterAll: 'All',
         legalTitle: 'Legal and safety note', legalText: 'D3 Orient lists official sources and legitimate project pages. We do not sell free diagnostic software directly, and we do not host pirated builds, cracks or activators. Coding, flashing and service functions can damage vehicle modules if used incorrectly.',
         reportTitle: 'Report broken link or suggest software', footerText: 'D3 Orient - car calculators, wheel fitment and diagnostic reference tools.',
@@ -1592,6 +1596,7 @@
         task_codes: 'Averías', task_live: 'Datos en vivo', task_service: 'Servicio', task_coding: 'Codificación', task_flashing: 'Flasheo',
         openCatalog: 'Ver en catálogo', officialSource: 'Fuente oficial', bestFor: 'Mejor para', adapterLabel: 'Adaptador', checkLabel: 'Comprobar',
         projectPage: 'Página del proyecto', vidaNorthAmerica: 'VIDA (Norteamérica)', vidaMarket: 'Volvo Technical Information Shop (seleccionar mercado)',
+        bmwAosRegion: 'BMW AOS — Fuera de EE. UU. y Canadá', bmwTechInfoRegion: 'BMW TechInfo — EE. UU. y Canadá',
         recommendedTitle: 'Herramientas recomendadas', catalogTitle: 'Catálogo de software de diagnóstico', catalogSummary: 'Mostrando todas las herramientas.', showingAll: 'Mostrando {count} herramientas', showingFiltered: 'Mostrando {visible} de {total} herramientas', filterAll: 'Todo',
         legalTitle: 'Nota legal y de seguridad', legalText: 'D3 Orient muestra fuentes oficiales y páginas legítimas. No alojamos cracks, activadores ni copias piratas.',
         reportTitle: 'Reportar enlace roto o sugerir software', footerText: 'D3 Orient - calculadoras, ajuste de ruedas y herramientas de diagnóstico.',
@@ -1617,6 +1622,7 @@
         task_codes: 'Défauts', task_live: 'Live data', task_service: 'Service', task_coding: 'Codage', task_flashing: 'Flash',
         openCatalog: 'Voir dans le catalogue', officialSource: 'Source officielle', bestFor: 'Idéal pour', adapterLabel: 'Adaptateur', checkLabel: 'Vérifier',
         projectPage: 'Page du projet', vidaNorthAmerica: 'VIDA (Amérique du Nord)', vidaMarket: 'Volvo Technical Information Shop (choisir le marché)',
+        bmwAosRegion: 'BMW AOS — Hors États-Unis et Canada', bmwTechInfoRegion: 'BMW TechInfo — États-Unis et Canada',
         recommendedTitle: 'Outils recommandés', catalogTitle: 'Catalogue des logiciels de diagnostic', catalogSummary: 'Tous les outils sont affichés.', showingAll: '{count} outils affichés', showingFiltered: '{visible} sur {total} outils affichés', filterAll: 'Tout',
         legalTitle: 'Note légale et sécurité', legalText: 'D3 Orient liste des sources officielles et pages légitimes. Nous n’hébergeons pas de cracks, activateurs ni copies piratées.',
         reportTitle: 'Signaler un lien ou suggérer un logiciel', footerText: 'D3 Orient - calculateurs, compatibilité roues et outils diagnostic.',
@@ -1642,6 +1648,7 @@
         task_codes: 'Fehlercodes', task_live: 'Live-Daten', task_service: 'Service', task_coding: 'Codierung', task_flashing: 'Flashen',
         openCatalog: 'Im Katalog zeigen', officialSource: 'Offizielle Quelle', bestFor: 'Geeignet für', adapterLabel: 'Adapter', checkLabel: 'Prüfen',
         projectPage: 'Projektseite', vidaNorthAmerica: 'VIDA (Nordamerika)', vidaMarket: 'Volvo Technical Information Shop (Markt auswählen)',
+        bmwAosRegion: 'BMW AOS — Außerhalb der USA und Kanadas', bmwTechInfoRegion: 'BMW TechInfo — USA und Kanada',
         recommendedTitle: 'Empfohlene Diagnosewerkzeuge', catalogTitle: 'Katalog der Diagnosesoftware', catalogSummary: 'Alle Diagnosewerkzeuge werden angezeigt.', showingAll: '{count} Diagnosewerkzeuge', showingFiltered: '{visible} von {total} Werkzeugen', filterAll: 'Alle',
         legalTitle: 'Rechtlicher und Sicherheits-Hinweis', legalText: 'D3 Orient listet offizielle Quellen und legitime Projektseiten. Wir hosten keine Cracks, Aktivatoren oder Raubkopien.',
         reportTitle: 'Defekten Link melden oder Software vorschlagen', footerText: 'D3 Orient - Rechner, Felgen/Reifen-Daten und Diagnosewerkzeuge.',
@@ -1739,7 +1746,8 @@
       const name = card.querySelector('h3')?.textContent?.trim() || id;
       const description = card.querySelector('.card-head + p')?.textContent?.trim() || '';
       const sources = Array.from(card.querySelectorAll('.official-link[href]'));
-      return { id, name, description, sources };
+      const sourceNote = card.querySelector('[data-source-note]')?.textContent?.trim() || '';
+      return { id, name, description, sources, sourceNote };
     }
 
     function renderVehicleResult() {
@@ -1787,6 +1795,7 @@
             <div class="tag-row">${taskChips}</div>
             <a href="#${escapeHtml(info.id)}" data-catalog-link>${escapeHtml(t('openCatalog'))}</a>
             ${sourceLinks}
+            ${info.sourceNote ? `<p data-source-note>${escapeHtml(info.sourceNote)}</p>` : ''}
           </article>
         `;
       }).join('');
