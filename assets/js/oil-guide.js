@@ -83,6 +83,10 @@ const evidenceText = {
   fr: { application: 'Preuves de l’application', confirmed: 'Confirmé', unknown: 'Non confirmé — consultez le manuel exact', conflict: 'Preuves contradictoires — non recommandé', notAssessed: 'Non évalué — preuves héritées conservées', completeness: 'Complétude', partial: 'Partielle', complete: 'Complète', sources: 'Sources du champ', and: 'et', or: 'ou', when: 'Lorsque', documentedPath: 'Une option d’huile documentée ; d’autres options constructeur peuvent exister.', exhaustive: 'Alternatives constructeur examinées', requirements: 'Exigences relatives à l’huile', legacy: 'Valeurs et sources héritées conservées. Les champs individuels n’ont pas reçu la nouvelle évaluation.', engineeringCode: 'Code d’ingénierie', officialVariantDesignation: 'Désignation officielle de variante', vinEngineSymbol: 'Symbole moteur du VIN', scope: 'Application confirmée', page: 'Page PDF', capacity: 'Quantité de vidange', interval: 'Intervalle d’entretien', viscosity: 'Viscosité SAE', standards: 'API / ACEA / ILSAC', approvals: 'Homologations constructeur', fuel: 'Carburant', aspiration: 'Suralimentation', displacement: 'Cylindrée', emissions: 'Équipement antipollution', climate: 'Climat et utilisation' },
   de: { application: 'Anwendungsnachweis', confirmed: 'Bestätigt', unknown: 'Nicht bestätigt — genaues Handbuch prüfen', conflict: 'Widersprüchliche Nachweise — nicht empfohlen', notAssessed: 'Nicht bewertet — bisherige Nachweise erhalten', completeness: 'Vollständigkeit', partial: 'Teilweise', complete: 'Vollständig', sources: 'Quellen des Feldes', and: 'und', or: 'oder', when: 'Wenn', documentedPath: 'Ein dokumentierter Ölweg; weitere Herstelleroptionen können bestehen.', exhaustive: 'Geprüfte Herstelleralternativen', requirements: 'Ölanforderungen', legacy: 'Bisherige Werte und Quellen bleiben erhalten. Einzelne Felder haben noch keine neue Bewertung.', engineeringCode: 'Technischer Motorcode', officialVariantDesignation: 'Offizielle Variantenbezeichnung', vinEngineSymbol: 'VIN-Motorsymbol', scope: 'Bestätigter Einsatzbereich', page: 'PDF-Seite', capacity: 'Servicefüllmenge', interval: 'Serviceintervall', viscosity: 'SAE-Viskosität', standards: 'API / ACEA / ILSAC', approvals: 'Herstellerfreigaben', fuel: 'Kraftstoff', aspiration: 'Aufladung', displacement: 'Hubraum', emissions: 'Abgasausstattung', climate: 'Klima und Einsatz' }
 };
+Object.assign(evidenceText.en, { engineCard: 'Engine card' });
+Object.assign(evidenceText.es, { engineCard: 'Ficha del motor' });
+Object.assign(evidenceText.fr, { engineCard: 'Fiche moteur' });
+Object.assign(evidenceText.de, { engineCard: 'Motordaten' });
 Object.assign(evidenceText.en, { seePaths: 'See the documented selection paths' });
 Object.assign(evidenceText.es, { seePaths: 'Consulta las opciones documentadas' });
 Object.assign(evidenceText.fr, { seePaths: 'Voir les options documentées' });
@@ -245,12 +249,16 @@ function renderFilterInclusiveVolume(record, lang, text) {
     + '<p class="oil-volume-reference">' + escapeHtml(text.volvoVolume.note) + '</p>'
     + '<a href="' + escapeHtml(url.href) + '" rel="noopener noreferrer">Volvo Support</a>';
 }
-function renderOilCard(record, lang = 'en', referenceInformation = null) {
+function renderOilCard(record, lang = 'en', referenceInformation = null, engineLinks = []) {
   const text = evidenceText[lang] || evidenceText.en;
   const assessed = !!record.fieldEvidence;
   const appState = record.evidenceAssessment?.application || record.applicationEvidence?.state || 'notAssessed';
   const blocked = assessed && appState !== 'confirmed';
   const completeness = record.completeness?.state || 'notAssessed';
+  const engineIds = new Set(engineLinks.filter(link => link.oilId === record.id).map(link => link.engineId));
+  const engineId = engineIds.size === 1 ? engineIds.values().next().value : '';
+  const engineLink = engineId ? '<p><a data-engine-card-link href="engines.html?engine=' + encodeURIComponent(engineId)
+    + '&amp;lang=' + encodeURIComponent(lang) + '">' + escapeHtml(text.engineCard) + '</a></p>' : '';
   const labels = { application: text.application, engineIdentity: text[record.engineIdentity?.type || 'engineeringCode'], allowedSaeViscosities: text.viscosity, industrySpecifications: text.standards, oilRequirements: text.requirements, serviceFillCapacity: text.capacity, capacityUnit: text.capacity, capacityNote: text.capacity, serviceInterval: text.interval, requiredManufacturerApprovals: text.approvals, preferredManufacturerApprovals: ui[lang].preferredApproval, displacementLiters: text.displacement, fuelType: text.fuel, aspiration: text.aspiration, climateLimitations: text.climate, emissionsEquipment: text.emissions };
   if (record.industrySpecifications.jaso?.length) labels.industrySpecifications += ' / JASO';
   if (Object.hasOwn(record, 'oemOilSpecifications')) labels.oemOilSpecifications = text.oemOilSpecifications;
@@ -292,7 +300,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
     ? '<p data-field="geography"><strong>' + escapeHtml(text.geography) + ': </strong><span class="evidence-status" data-evidence-state="unknown">' + escapeHtml(text.geographyUnknown) + '</span></p>'
     : '<p>' + escapeHtml(record.market.join(', ') + (record.applicationEvidence?.scopeType === 'engineScoped' && record.generation === 'unknown' ? '' : ' · ' + record.generation)) + '</p>';
   return '<div class="result-header"><div><h3>' + escapeHtml(record.make + ' ' + record.model + ' · ' + displayYears(record)) + '</h3>' + geography
-    + (apps ? '<p class="result-application">' + escapeHtml(apps) + '</p>' : '') + '</div><span class="status-badge">' + escapeHtml(text.completeness + ': ' + (completeness === 'notAssessed' ? text.completenessUnknown : text[completeness])) + '</span></div>'
+    + (apps ? '<p class="result-application">' + escapeHtml(apps) + '</p>' : '') + engineLink + '</div><span class="status-badge">' + escapeHtml(text.completeness + ': ' + (completeness === 'notAssessed' ? text.completenessUnknown : text[completeness])) + '</span></div>'
     + '<div class="result-identity">' + row('engineIdentity', identity) + '<div class="spec-item" data-field="application"><span class="spec-label">' + escapeHtml(text.application) + '</span><span class="evidence-status" data-evidence-state="' + appState + '">' + escapeHtml(appState === 'notAssessed' ? text.fieldNotAssessed : text[appState]) + '</span></div></div>'
     + (!assessed ? '<p class="legacy-assessment">' + escapeHtml(text.legacy) + '</p>' : '')
     + '<div class="result-primary"><section class="oil-selection" aria-label="' + escapeHtml(text.requirements) + '"><h4>' + escapeHtml(text.requirements) + '</h4>' + requirements
@@ -307,6 +315,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
   function initBrowser(win = window, doc = document) {
     const data = win.AUTOHUB_OIL_DATA || { records: [], legacyRecords: [] };
     const readyRecords = data.records.filter((record) => record.status !== 'legacyPending');
+    const engineLinks = win.D3_ENGINE_OIL_LINKS || [];
     const translations = win.AUTOHUB_OIL_TRANSLATIONS || { en: {} };
     const elements = Object.fromEntries(['makeSelect', 'modelSelect', 'variantSelect', 'engineSelect', 'oilQuickSearch', 'oilSearchSuggestions', 'findButton', 'resetButton', 'copyLinkButton', 'requestLink', 'finderSummary', 'resultPanel', 'resultContent'].map((id) => [id, doc.getElementById(id)]));
     let lang = resolveUrlState(data, win.location.href).lang;
@@ -337,7 +346,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null) {
     }
     function renderRecord(record, updateHistory = true) {
       summaryMode = 'empty';
-      elements.resultContent.innerHTML = renderOilCard(record, lang, data.referenceInformation?.find(entry => entry.recordId === record.id));
+      elements.resultContent.innerHTML = renderOilCard(record, lang, data.referenceInformation?.find(entry => entry.recordId === record.id), engineLinks);
       elements.resultPanel.hidden = false; elements.finderSummary.textContent = '';
       if (updateHistory) win.history.pushState({}, '', selectionUrl(win.location.href, { make: record.make, model: record.model, variant: variantKey(record), engine: record.id }, lang));
     }

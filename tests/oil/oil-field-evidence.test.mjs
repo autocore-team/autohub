@@ -6,6 +6,7 @@ import { assessOilEvidence, technicalFields } from '../../scripts/oil/evidence.m
 import { loadCanonical, validateCanonical, isPublicOilRecord } from '../../scripts/oil/validate.mjs';
 import { toPublicOilData, generatedOilFile, generatedOilFileMatches } from '../../scripts/oil/generate.mjs';
 const ui = createRequire(import.meta.url)('../../assets/js/oil-guide.js');
+const engineLinks = createRequire(import.meta.url)('../../data/engine-oil-links.js');
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/field-evidence.json', import.meta.url)));
 const data = loadCanonical();
 const publicData = toPublicOilData(data);
@@ -169,7 +170,7 @@ const elements=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
 const buttons=['en','es','fr','de'].map(language=>{const e=new Element(language);e.dataset.lang=language;return e;});
 const doc={documentElement:{},getElementById:id=>elements[id],createElement:()=>new Element('option'),querySelector:()=>new Element('meta'),querySelectorAll:selector=>selector==='[data-lang]'?buttons:[]};
 let copied='';const events={};
-const win={AUTOHUB_OIL_DATA:publicData,AUTOHUB_OIL_TRANSLATIONS:{en:{}},location:{href:`https://d3orient.com/oil-guide.html?engine=${fixture.partialIds[0]}&lang=en`},navigator:{clipboard:{async writeText(value){copied=value;}}},addEventListener:(name,handler)=>{events[name]=handler;}};
+const win={AUTOHUB_OIL_DATA:publicData,D3_ENGINE_OIL_LINKS:engineLinks,AUTOHUB_OIL_TRANSLATIONS:{en:{}},location:{href:`https://d3orient.com/oil-guide.html?engine=${fixture.partialIds[0]}&lang=en`},navigator:{clipboard:{async writeText(value){copied=value;}}},addEventListener:(name,handler)=>{events[name]=handler;}};
 win.history={pushState(_state,_title,url){win.location.href=new URL(url,win.location.href).href;},replaceState(_state,_title,url){win.location.href=new URL(url,win.location.href).href;}};
 ui.initBrowser(win,doc);
 assert.equal(elements.engineSelect.value,fixture.partialIds[0]);
@@ -369,3 +370,25 @@ for (const [id, preferredSae, temporarySae, quality, litres, publication, page] 
 }
 assert.doesNotMatch(ui.renderOilCard(publicData.records.find(r => r.id === 'toyota-corolla-sedan-2020-ca-m20a-fks')), /data-temporary-viscosity/);
 console.log('PASS three Corolla temporary viscosities keep primary quality separate and require scoped permission, unavailability and next-change return');
+
+const linksToCivic = engineLinks.filter(link => link.engineId === 'batch11-honda-k20c2-civic-x-usa-2019');
+assert.equal(linksToCivic.length, 2);
+const linkLabels = {
+  en: 'Engine card', es: 'Ficha del motor', fr: 'Fiche moteur', de: 'Motordaten'
+};
+for (const [lang, label] of Object.entries(linkLabels)) {
+  buttons.find(button => button.dataset.lang === lang).click();
+  for (const { oilId, engineId } of linksToCivic) {
+    showById(oilId);
+    assert.ok(elements.resultContent.innerHTML.includes(
+      '<a data-engine-card-link href="engines.html?engine=' + engineId + '&amp;lang=' + lang + '">' + label + '</a>'
+    ));
+  }
+  showById('toyota-corolla-sedan-2024-ca-m20a-fks');
+  assert.doesNotMatch(elements.resultContent.innerHTML, /data-engine-card-link/);
+}
+
+const civicOil = publicData.records.find(record => record.id === linksToCivic[0].oilId);
+const ambiguousLinks = [...engineLinks, { ...linksToCivic[0], engineId: 'another-engine-id' }];
+assert.doesNotMatch(ui.renderOilCard(civicOil, 'en', null, ambiguousLinks), /data-engine-card-link/);
+console.log('PASS reciprocal Oil Guide links preserve exact record, language, and disappear for unlinked or ambiguous results');
