@@ -516,6 +516,11 @@
       margin-bottom: 5px;
     }
 
+    .official-links {
+      display: grid;
+      gap: 6px;
+    }
+
     .software-card p {
       margin: 0;
       color: var(--muted);
@@ -575,11 +580,6 @@
       padding: 20px;
       margin-top: 18px;
       box-shadow: none;
-    }
-
-    .report-box p {
-      margin: 0;
-      color: var(--muted);
     }
 
     .site-footer {
@@ -658,6 +658,10 @@
       }
 
       .official-link {
+        width: 100%;
+      }
+
+      .official-links {
         width: 100%;
       }
 
@@ -814,32 +818,32 @@
         <article class="tool-card">
           <h3>Quality ELM327 adapter</h3>
           <p>For basic OBD2 apps, live data and check-engine codes. Avoid unknown clones when stability matters.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#elm327" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
         <article class="tool-card">
           <h3>OBDLink EX / USB adapter</h3>
           <p>Useful for FORScan and many Windows workflows where a stable wired connection is preferred.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#obdlink" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
         <article class="tool-card">
           <h3>KKL / VAG-COM cable</h3>
           <p>For older VAG cars before modern CAN diagnostics. Match the cable to the software version.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#vcds-lite" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
         <article class="tool-card">
           <h3>Volvo VIDA / DICE setup</h3>
           <p>For Volvo workflows where official VIDA access or Volvo-compatible hardware is required.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#vida" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
         <article class="tool-card">
           <h3>BMW ENET / ICOM</h3>
           <p>For BMW diagnostics, service data and coding paths. Use correct software access and stable power.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#enet-icom" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
         <article class="tool-card">
           <h3>J2534 pass-thru device</h3>
           <p>For supported OEM service portals and professional reprogramming workflows.</p>
-          <a href="#" data-static-label="comingSoon">Coming soon</a>
+          <a href="#j2534" data-catalog-link data-i18n="openCatalog">Show in catalog</a>
         </article>
       </div>
     </section>
@@ -1057,7 +1061,6 @@
               <p class="eyebrow">Opel / Vauxhall</p>
               <h3>OP-COM</h3>
             </div>
-            <a class="official-link" href="https://www.op-com.hu/" rel="noopener">Official source</a>
           </div>
           <p>One of the main diagnostic paths for Opel and Vauxhall vehicles when used with licensed hardware and software.</p>
           <dl class="meta-grid">
@@ -1125,7 +1128,7 @@
               <p class="eyebrow">Renault / Dacia</p>
               <h3>PyRen</h3>
             </div>
-            <a class="official-link" href="https://github.com/andru666/pyren" rel="noopener">Official source</a>
+            <a class="official-link" href="https://gitlab.com/py_ren/pyren/-/tree/pyren3" rel="noopener" data-i18n="projectPage">Project page</a>
           </div>
           <p>Community Renault diagnostic project, best treated as an advanced-user tool.</p>
           <dl class="meta-grid">
@@ -1312,7 +1315,10 @@
               <p class="eyebrow">Volvo official path</p>
               <h3>Volvo VIDA</h3>
             </div>
-            <a class="official-link" href="https://www.volvotechinfo.com/vida" rel="noopener">Official source</a>
+            <div class="official-links">
+              <a class="official-link" href="https://www.volvotechinfo.com/vida" rel="noopener" data-i18n="vidaNorthAmerica">VIDA (North America)</a>
+              <a class="official-link" href="https://tis.volvocars.biz/" rel="noopener" data-i18n="vidaMarket">Volvo Technical Information Shop (select market)</a>
+            </div>
           </div>
           <p>Official Volvo service and diagnostic information route. VIDA/DICE compatibility depends heavily on model year and access type.</p>
           <dl class="meta-grid">
@@ -1514,9 +1520,8 @@
       <p data-i18n="legalText">D3 Orient lists official sources and legitimate project pages. We do not sell free diagnostic software directly, and we do not host pirated builds, cracks or activators. Coding, flashing and service functions can damage vehicle modules if used incorrectly.</p>
     </section>
 
-    <section class="report-box" aria-label="Report broken link or suggest software">
-      <h2 data-i18n="reportTitle">Report broken link or suggest software</h2>
-      <p data-i18n="reportText">Use contact.html to report broken diagnostic links, suggest useful software or send compatibility corrections.</p>
+    <section class="report-box" aria-labelledby="reportLink">
+      <h2><a id="reportLink" href="contact.html?lang=en&amp;topic=diagnostics" data-i18n="reportTitle">Report broken link or suggest software</a></h2>
     </section>
   </main>
 
@@ -1561,9 +1566,10 @@
         resultTitle: 'Recommended options', level_recommended: 'Recommended', level_alternative: 'Alternative', level_basic: 'Basic OBD2', level_community: 'Community tool',
         task_codes: 'Fault codes', task_live: 'Live data', task_service: 'Service', task_coding: 'Coding', task_flashing: 'Flashing',
         openCatalog: 'Show in catalog', officialSource: 'Official source', bestFor: 'Best for', adapterLabel: 'Adapter', checkLabel: 'Check',
-        recommendedTitle: 'Recommended diagnostic tools', catalogTitle: 'Diagnostic software catalog', catalogSummary: 'Showing all diagnostic tools.', showingAll: 'Showing all {count} diagnostic tools', showingFiltered: 'Showing {visible} of {total} tools', filterAll: 'All', comingSoon: 'Coming soon',
+        projectPage: 'Project page', vidaNorthAmerica: 'VIDA (North America)', vidaMarket: 'Volvo Technical Information Shop (select market)',
+        recommendedTitle: 'Recommended diagnostic tools', catalogTitle: 'Diagnostic software catalog', catalogSummary: 'Showing all diagnostic tools.', showingAll: 'Showing all {count} diagnostic tools', showingFiltered: 'Showing {visible} of {total} tools', filterAll: 'All',
         legalTitle: 'Legal and safety note', legalText: 'D3 Orient lists official sources and legitimate project pages. We do not sell free diagnostic software directly, and we do not host pirated builds, cracks or activators. Coding, flashing and service functions can damage vehicle modules if used incorrectly.',
-        reportTitle: 'Report broken link or suggest software', reportText: 'Use contact.html to report broken diagnostic links, suggest useful software or send compatibility corrections.', footerText: 'D3 Orient - car calculators, wheel fitment and diagnostic reference tools.',
+        reportTitle: 'Report broken link or suggest software', footerText: 'D3 Orient - car calculators, wheel fitment and diagnostic reference tools.',
         searchPlaceholder: 'Search: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       es: {
@@ -1585,9 +1591,10 @@
         resultTitle: 'Opciones recomendadas', level_recommended: 'Recomendado', level_alternative: 'Alternativa', level_basic: 'OBD2 básico', level_community: 'Herramienta comunitaria',
         task_codes: 'Averías', task_live: 'Datos en vivo', task_service: 'Servicio', task_coding: 'Codificación', task_flashing: 'Flasheo',
         openCatalog: 'Ver en catálogo', officialSource: 'Fuente oficial', bestFor: 'Mejor para', adapterLabel: 'Adaptador', checkLabel: 'Comprobar',
-        recommendedTitle: 'Herramientas recomendadas', catalogTitle: 'Catálogo de software de diagnóstico', catalogSummary: 'Mostrando todas las herramientas.', showingAll: 'Mostrando {count} herramientas', showingFiltered: 'Mostrando {visible} de {total} herramientas', filterAll: 'Todo', comingSoon: 'Próximamente',
+        projectPage: 'Página del proyecto', vidaNorthAmerica: 'VIDA (Norteamérica)', vidaMarket: 'Volvo Technical Information Shop (seleccionar mercado)',
+        recommendedTitle: 'Herramientas recomendadas', catalogTitle: 'Catálogo de software de diagnóstico', catalogSummary: 'Mostrando todas las herramientas.', showingAll: 'Mostrando {count} herramientas', showingFiltered: 'Mostrando {visible} de {total} herramientas', filterAll: 'Todo',
         legalTitle: 'Nota legal y de seguridad', legalText: 'D3 Orient muestra fuentes oficiales y páginas legítimas. No alojamos cracks, activadores ni copias piratas.',
-        reportTitle: 'Reportar enlace roto o sugerir software', reportText: 'Usa contact.html para reportar enlaces rotos, sugerir software o enviar correcciones.', footerText: 'D3 Orient - calculadoras, ajuste de ruedas y herramientas de diagnóstico.',
+        reportTitle: 'Reportar enlace roto o sugerir software', footerText: 'D3 Orient - calculadoras, ajuste de ruedas y herramientas de diagnóstico.',
         searchPlaceholder: 'Buscar: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       fr: {
@@ -1609,9 +1616,10 @@
         resultTitle: 'Options recommandées', level_recommended: 'Recommandé', level_alternative: 'Alternative', level_basic: 'OBD2 basique', level_community: 'Outil communautaire',
         task_codes: 'Défauts', task_live: 'Live data', task_service: 'Service', task_coding: 'Codage', task_flashing: 'Flash',
         openCatalog: 'Voir dans le catalogue', officialSource: 'Source officielle', bestFor: 'Idéal pour', adapterLabel: 'Adaptateur', checkLabel: 'Vérifier',
-        recommendedTitle: 'Outils recommandés', catalogTitle: 'Catalogue des logiciels de diagnostic', catalogSummary: 'Tous les outils sont affichés.', showingAll: '{count} outils affichés', showingFiltered: '{visible} sur {total} outils affichés', filterAll: 'Tout', comingSoon: 'Bientôt',
+        projectPage: 'Page du projet', vidaNorthAmerica: 'VIDA (Amérique du Nord)', vidaMarket: 'Volvo Technical Information Shop (choisir le marché)',
+        recommendedTitle: 'Outils recommandés', catalogTitle: 'Catalogue des logiciels de diagnostic', catalogSummary: 'Tous les outils sont affichés.', showingAll: '{count} outils affichés', showingFiltered: '{visible} sur {total} outils affichés', filterAll: 'Tout',
         legalTitle: 'Note légale et sécurité', legalText: 'D3 Orient liste des sources officielles et pages légitimes. Nous n’hébergeons pas de cracks, activateurs ni copies piratées.',
-        reportTitle: 'Signaler un lien ou suggérer un logiciel', reportText: 'Utilisez contact.html pour signaler un lien, suggérer un logiciel ou envoyer une correction.', footerText: 'D3 Orient - calculateurs, compatibilité roues et outils diagnostic.',
+        reportTitle: 'Signaler un lien ou suggérer un logiciel', footerText: 'D3 Orient - calculateurs, compatibilité roues et outils diagnostic.',
         searchPlaceholder: 'Recherche : FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       de: {
@@ -1633,9 +1641,10 @@
         resultTitle: 'Empfohlene Optionen', level_recommended: 'Empfohlen', level_alternative: 'Alternative', level_basic: 'Basis-OBD2', level_community: 'Community-Tool',
         task_codes: 'Fehlercodes', task_live: 'Live-Daten', task_service: 'Service', task_coding: 'Codierung', task_flashing: 'Flashen',
         openCatalog: 'Im Katalog zeigen', officialSource: 'Offizielle Quelle', bestFor: 'Geeignet für', adapterLabel: 'Adapter', checkLabel: 'Prüfen',
-        recommendedTitle: 'Empfohlene Diagnosewerkzeuge', catalogTitle: 'Katalog der Diagnosesoftware', catalogSummary: 'Alle Diagnosewerkzeuge werden angezeigt.', showingAll: '{count} Diagnosewerkzeuge', showingFiltered: '{visible} von {total} Werkzeugen', filterAll: 'Alle', comingSoon: 'Demnächst',
+        projectPage: 'Projektseite', vidaNorthAmerica: 'VIDA (Nordamerika)', vidaMarket: 'Volvo Technical Information Shop (Markt auswählen)',
+        recommendedTitle: 'Empfohlene Diagnosewerkzeuge', catalogTitle: 'Katalog der Diagnosesoftware', catalogSummary: 'Alle Diagnosewerkzeuge werden angezeigt.', showingAll: '{count} Diagnosewerkzeuge', showingFiltered: '{visible} von {total} Werkzeugen', filterAll: 'Alle',
         legalTitle: 'Rechtlicher und Sicherheits-Hinweis', legalText: 'D3 Orient listet offizielle Quellen und legitime Projektseiten. Wir hosten keine Cracks, Aktivatoren oder Raubkopien.',
-        reportTitle: 'Defekten Link melden oder Software vorschlagen', reportText: 'Nutze contact.html, um Links zu melden, Software vorzuschlagen oder Korrekturen zu senden.', footerText: 'D3 Orient - Rechner, Felgen/Reifen-Daten und Diagnosewerkzeuge.',
+        reportTitle: 'Defekten Link melden oder Software vorschlagen', footerText: 'D3 Orient - Rechner, Felgen/Reifen-Daten und Diagnosewerkzeuge.',
         searchPlaceholder: 'Suche: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       }
     };
@@ -1655,6 +1664,7 @@
     const vehicleTask = document.getElementById('vehicleTask');
     const vehicleFindButton = document.getElementById('vehicleFindButton');
     const vehicleRequestLink = document.getElementById('vehicleRequestLink');
+    const reportLink = document.getElementById('reportLink');
     const vehicleFinderSummary = document.getElementById('vehicleFinderSummary');
     const vehicleResultPanel = document.getElementById('vehicleResultPanel');
     const vehicleResultTitle = document.getElementById('vehicleResultTitle');
@@ -1728,8 +1738,8 @@
       if (!card) return null;
       const name = card.querySelector('h3')?.textContent?.trim() || id;
       const description = card.querySelector('.card-head + p')?.textContent?.trim() || '';
-      const source = card.querySelector('.official-link')?.getAttribute('href') || '';
-      return { id, name, description, source };
+      const sources = Array.from(card.querySelectorAll('.official-link[href]'));
+      return { id, name, description, sources };
     }
 
     function renderVehicleResult() {
@@ -1767,15 +1777,16 @@
         const info = getCardInfo(item.id);
         if (!info) return '';
         const taskChips = (item.tasks || []).map((value) => `<span class="tag">${escapeHtml(t(`task_${value}`))}</span>`).join('');
-        const sourceLink = info.source ? `<a href="${escapeHtml(info.source)}" rel="noopener">${escapeHtml(t('officialSource'))}</a>` : '';
+        const sourceLinks = info.sources.map((link) =>
+          `<a href="${escapeHtml(link.getAttribute('href'))}" rel="noopener">${escapeHtml(link.textContent)}</a>`).join('');
         return `
           <article class="result-card">
             <span class="level-badge ${escapeHtml(item.level)}">${escapeHtml(t(`level_${item.level}`))}</span>
             <h3>${escapeHtml(info.name)}</h3>
             <p>${escapeHtml(info.description)}</p>
             <div class="tag-row">${taskChips}</div>
-            <a href="#${escapeHtml(info.id)}">${escapeHtml(t('openCatalog'))}</a>
-            ${sourceLink}
+            <a href="#${escapeHtml(info.id)}" data-catalog-link>${escapeHtml(t('openCatalog'))}</a>
+            ${sourceLinks}
           </article>
         `;
       }).join('');
@@ -1813,12 +1824,10 @@
       document.querySelectorAll('[data-lang]').forEach((button) => {
         button.classList.toggle('selected', button.dataset.lang === lang);
       });
-      document.querySelectorAll('[data-static-label="comingSoon"]').forEach((node) => {
-        node.textContent = t('comingSoon');
-      });
-      document.querySelectorAll('.official-link').forEach((node) => {
+      document.querySelectorAll('.official-link:not([data-i18n])').forEach((node) => {
         node.textContent = t('officialSource');
       });
+      reportLink.href = `contact.html?lang=${encodeURIComponent(lang)}&topic=diagnostics`;
       document.querySelectorAll('.meta-grid dt').forEach((node) => {
         if (!node.dataset.metaLabel) {
           const key = { 'Best for': 'bestFor', 'Adapter': 'adapterLabel', 'Check': 'checkLabel' }[node.textContent.trim()];
@@ -1840,6 +1849,15 @@
         filterButtons.forEach((item) => item.classList.toggle('active', item === button));
         applyFilters();
       });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('[data-catalog-link]');
+      const card = link && document.getElementById(link.hash.slice(1));
+      if (!card?.classList.contains('is-hidden')) return;
+      searchInput.value = '';
+      filterButtons.find((button) => button.dataset.filter === 'all').click();
     });
 
     document.querySelectorAll('[data-lang]').forEach((button) => {
