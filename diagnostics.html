@@ -250,7 +250,8 @@
 
     .finder-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr);
+      align-items: start;
       gap: 12px;
       margin-top: 12px;
     }
@@ -265,6 +266,11 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 800;
+    }
+
+    .finder-field small {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .finder-field select,
@@ -389,6 +395,10 @@
     .result-card a {
       font-weight: 800;
       font-size: 14px;
+    }
+
+    .result-card[data-module-result] {
+      grid-column: 1 / -1;
     }
 
     .search-row {
@@ -769,6 +779,16 @@
             <option value="flashing" data-i18n="taskFlashing">ECU flashing</option>
           </select>
         </label>
+        <div class="finder-field">
+          <label for="vehicleModule"><span data-i18n="finderModule">Which control module?</span></label>
+          <select id="vehicleModule" aria-describedby="vehicleModuleHint" disabled>
+            <option value="" data-i18n="moduleNone">Not selected</option>
+            <option value="engine" data-i18n="module_engine">Engine</option>
+            <option value="abs" data-i18n="module_abs">ABS / brakes</option>
+            <option value="srs" data-i18n="module_srs">SRS / airbags</option>
+          </select>
+          <small id="vehicleModuleHint" data-i18n="moduleHint">Available for reading fault codes.</small>
+        </div>
       </div>
       <div class="finder-actions">
         <button type="button" class="primary-button" id="vehicleFindButton" data-i18n="finderButton">Find tools</button>
@@ -1547,7 +1567,7 @@
   </div>
 </footer>
 
-  <script src="diagnostics-data.js?v=20260623-2"></script>
+  <script src="diagnostics-data.js?v=20261205-1"></script>
   <script>
     const translations = {
       en: {
@@ -1564,6 +1584,14 @@
         finderTitle: 'Find diagnostic tools for your car', finderLead: 'Select the make, model, year and needed function. D3 Orient will suggest a practical diagnostic path and compatible adapter category.',
         finderMake: 'Make', finderModel: 'Model', finderYear: 'Year', finderTask: 'Needed function', selectMake: 'Select make', selectModel: 'Select model',
         taskAny: 'All functions', taskCodes: 'Read fault codes', taskLive: 'Live data', taskService: 'Service functions', taskCoding: 'Coding', taskFlashing: 'ECU flashing',
+        finderModule: 'Which control module?', moduleNone: 'Not selected', module_engine: 'Engine', module_abs: 'ABS / brakes', module_srs: 'SRS / airbags',
+        moduleHint: 'Available for reading fault codes.',
+        module_confirmed: 'Confirmed for the selected module', module_basic: 'Basic OBD-II only', module_unknown: 'Support for the selected module is not confirmed',
+        moduleUnknownText: 'There is insufficient evidence for reading codes on this vehicle and module.',
+        moduleEvidence: 'Compatibility source', moduleToolSource: 'OBD-II tool documentation',
+        moduleInnovaMarket: 'According to Innova, this coverage is for vehicles sold and operated in the US or Canada. Check your vehicle in the {checker}.',
+        moduleInnovaScope: 'Use the Innova 5610 with its OBD-II cable. No subscription is required.',
+        moduleCivicScope: 'Scope: 2024 Civic Sedan, US market. Standard emissions-related engine codes. Use an OBDLink adapter with the OBDLink app. Enhanced module coverage is unconfirmed here.',
         finderButton: 'Find tools', finderRequest: "Can't find your car? Send a request", resultVerify: 'Always verify the exact vehicle, market, protocol and adapter compatibility before use.',
         chooseVehicle: 'Select make, model and year to see recommended diagnostic options.', yearNeeded: 'Enter the production year. Some models need different tools by generation.', noVehicle: 'No matching vehicle profile yet. Use the catalog below or send a request.', noTaskMatch: 'No tool in this starter profile matches that function. Try all functions or send a request.',
         resultTitle: 'Recommended options', level_recommended: 'Recommended', level_alternative: 'Alternative', level_basic: 'Basic OBD2', level_community: 'Community tool',
@@ -1590,6 +1618,14 @@
         finderTitle: 'Buscar herramientas para tu coche', finderLead: 'Selecciona marca, modelo, año y función. D3 Orient sugerirá una ruta práctica de diagnóstico.',
         finderMake: 'Marca', finderModel: 'Modelo', finderYear: 'Año', finderTask: 'Función necesaria', selectMake: 'Selecciona marca', selectModel: 'Selecciona modelo',
         taskAny: 'Todas las funciones', taskCodes: 'Leer averías', taskLive: 'Datos en vivo', taskService: 'Funciones de servicio', taskCoding: 'Codificación', taskFlashing: 'Flasheo ECU',
+        finderModule: '¿Qué unidad de control?', moduleNone: 'Sin seleccionar', module_engine: 'Motor', module_abs: 'ABS / frenos', module_srs: 'SRS / airbags',
+        moduleHint: 'Disponible para leer códigos de avería.',
+        module_confirmed: 'Confirmado para la unidad seleccionada', module_basic: 'Solo OBD-II básico', module_unknown: 'Compatibilidad de la unidad seleccionada sin confirmar',
+        moduleUnknownText: 'Faltan datos para confirmar la lectura de códigos en este vehículo y esta unidad.',
+        moduleEvidence: 'Fuente de compatibilidad', moduleToolSource: 'Documentación de la herramienta OBD-II',
+        moduleInnovaMarket: 'Según Innova, esta cobertura se aplica a vehículos vendidos y utilizados en EE. UU. o Canadá. Comprueba tu vehículo en {checker}.',
+        moduleInnovaScope: 'Usa el Innova 5610 con su cable OBD-II. No requiere suscripción.',
+        moduleCivicScope: 'Aplicable al Civic sedán 2024 del mercado estadounidense. Códigos estándar del motor relacionados con emisiones. Usa un adaptador OBDLink con la aplicación OBDLink. La cobertura avanzada de unidades está sin confirmar.',
         finderButton: 'Buscar herramientas', finderRequest: '¿No encuentras tu coche? Envía una solicitud', resultVerify: 'Verifica siempre vehículo exacto, mercado, protocolo y adaptador antes de usar.',
         chooseVehicle: 'Selecciona marca, modelo y año para ver opciones recomendadas.', yearNeeded: 'Introduce el año. Algunos modelos cambian por generación.', noVehicle: 'Todavía no hay perfil para ese vehículo. Usa el catálogo o envía una solicitud.', noTaskMatch: 'Ninguna herramienta del perfil inicial coincide con esa función.',
         resultTitle: 'Opciones recomendadas', level_recommended: 'Recomendado', level_alternative: 'Alternativa', level_basic: 'OBD2 básico', level_community: 'Herramienta comunitaria',
@@ -1616,6 +1652,14 @@
         finderTitle: 'Trouver les outils pour votre voiture', finderLead: 'Sélectionnez marque, modèle, année et fonction. D3 Orient suggère une voie de diagnostic pratique.',
         finderMake: 'Marque', finderModel: 'Modèle', finderYear: 'Année', finderTask: 'Fonction', selectMake: 'Choisir marque', selectModel: 'Choisir modèle',
         taskAny: 'Toutes fonctions', taskCodes: 'Lire défauts', taskLive: 'Données live', taskService: 'Service', taskCoding: 'Codage', taskFlashing: 'Flash ECU',
+        finderModule: 'Quel calculateur ?', moduleNone: 'Non sélectionné', module_engine: 'Moteur', module_abs: 'ABS / freins', module_srs: 'SRS / airbags',
+        moduleHint: 'Disponible pour la lecture des codes défaut.',
+        module_confirmed: 'Confirmé pour le calculateur sélectionné', module_basic: 'OBD-II de base uniquement', module_unknown: 'Compatibilité du calculateur sélectionné non confirmée',
+        moduleUnknownText: 'Les données disponibles ne suffisent pas à confirmer la lecture des codes pour ce véhicule et ce calculateur.',
+        moduleEvidence: 'Source de compatibilité', moduleToolSource: 'Documentation de l’outil OBD-II',
+        moduleInnovaMarket: 'Selon Innova, cette couverture concerne les véhicules vendus et utilisés aux États-Unis ou au Canada. Vérifiez votre véhicule dans {checker}.',
+        moduleInnovaScope: 'Utilisez l’Innova 5610 avec son câble OBD-II. Aucun abonnement requis.',
+        moduleCivicScope: 'Pour la Civic berline 2024 du marché américain. Codes moteur standard liés aux émissions. Utilisez un adaptateur OBDLink avec l’application OBDLink. La couverture avancée des calculateurs reste à confirmer.',
         finderButton: 'Trouver outils', finderRequest: 'Véhicule introuvable ? Envoyer une demande', resultVerify: 'Vérifiez toujours véhicule, marché, protocole et adaptateur exacts.',
         chooseVehicle: 'Sélectionnez marque, modèle et année pour voir les options.', yearNeeded: 'Entrez l’année. Certains modèles changent selon génération.', noVehicle: 'Pas encore de profil pour ce véhicule. Utilisez le catalogue ou envoyez une demande.', noTaskMatch: 'Aucun outil de ce profil ne correspond à cette fonction.',
         resultTitle: 'Options recommandées', level_recommended: 'Recommandé', level_alternative: 'Alternative', level_basic: 'OBD2 basique', level_community: 'Outil communautaire',
@@ -1642,6 +1686,14 @@
         finderTitle: 'Diagnosewerkzeuge für dein Auto finden', finderLead: 'Marke, Modell, Jahr und Funktion auswählen. D3 Orient schlägt einen praktischen Diagnoseweg vor.',
         finderMake: 'Marke', finderModel: 'Modell', finderYear: 'Baujahr', finderTask: 'Funktion', selectMake: 'Marke wählen', selectModel: 'Modell wählen',
         taskAny: 'Alle Funktionen', taskCodes: 'Fehlercodes lesen', taskLive: 'Live-Daten', taskService: 'Servicefunktionen', taskCoding: 'Codierung', taskFlashing: 'ECU-Flash',
+        finderModule: 'Welches Steuergerät?', moduleNone: 'Nicht ausgewählt', module_engine: 'Motor', module_abs: 'ABS / Bremsen', module_srs: 'SRS / Airbags',
+        moduleHint: 'Verfügbar zum Lesen von Fehlercodes.',
+        module_confirmed: 'Für das ausgewählte Steuergerät bestätigt', module_basic: 'Nur Basis-OBD-II', module_unknown: 'Unterstützung für das ausgewählte Steuergerät nicht bestätigt',
+        moduleUnknownText: 'Für das Lesen von Fehlercodes bei diesem Fahrzeug und Steuergerät liegen keine ausreichenden Nachweise vor.',
+        moduleEvidence: 'Kompatibilitätsnachweis', moduleToolSource: 'Dokumentation zum OBD-II-Werkzeug',
+        moduleInnovaMarket: 'Laut Innova gilt diese Abdeckung für Fahrzeuge, die in den USA oder Kanada verkauft und betrieben werden. Prüfe dein Fahrzeug im {checker}.',
+        moduleInnovaScope: 'Verwende den Innova 5610 mit seinem OBD-II-Kabel. Kein Abo erforderlich.',
+        moduleCivicScope: 'Gilt für die Civic Limousine des Modelljahrs 2024 für den US-Markt. Standardisierte emissionsbezogene Motorfehlercodes. Einen OBDLink-Adapter mit der OBDLink-App verwenden. Die erweiterte Steuergeräteabdeckung ist nicht bestätigt.',
         finderButton: 'Werkzeuge finden', finderRequest: 'Auto nicht gefunden? Anfrage senden', resultVerify: 'Exaktes Fahrzeug, Markt, Protokoll und Adapter immer prüfen.',
         chooseVehicle: 'Marke, Modell und Baujahr auswählen, um Empfehlungen zu sehen.', yearNeeded: 'Baujahr eingeben. Manche Modelle wechseln je nach Generation.', noVehicle: 'Noch kein Profil für dieses Fahrzeug. Katalog nutzen oder Anfrage senden.', noTaskMatch: 'Kein Werkzeug im Starterprofil passt zu dieser Funktion.',
         resultTitle: 'Empfohlene Optionen', level_recommended: 'Empfohlen', level_alternative: 'Alternative', level_basic: 'Basis-OBD2', level_community: 'Community-Tool',
@@ -1661,6 +1713,7 @@
     const diagnosticsData = window.AUTOHUB_DIAGNOSTICS_DATA || { profiles: {}, vehicles: [] };
     const vehicles = Array.isArray(diagnosticsData.vehicles) ? diagnosticsData.vehicles : [];
     const profiles = diagnosticsData.profiles || {};
+    const moduleCodeEvidence = diagnosticsData.moduleCodeEvidence || [];
     const searchInput = document.getElementById('softwareSearch');
     const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
     const softwareCards = Array.from(document.querySelectorAll('.software-card'));
@@ -1669,6 +1722,7 @@
     const vehicleModel = document.getElementById('vehicleModel');
     const vehicleYear = document.getElementById('vehicleYear');
     const vehicleTask = document.getElementById('vehicleTask');
+    const vehicleModule = document.getElementById('vehicleModule');
     const vehicleFindButton = document.getElementById('vehicleFindButton');
     const vehicleRequestLink = document.getElementById('vehicleRequestLink');
     const reportLink = document.getElementById('reportLink');
@@ -1750,8 +1804,36 @@
       return { id, name, description, sources, sourceNote };
     }
 
+    function renderModuleResult() {
+      const { value: module } = vehicleModule;
+      const year = Number(vehicleYear.value);
+      const exactEvidence = moduleCodeEvidence.filter((entry) =>
+        entry.make === vehicleMake.value && entry.model === vehicleModel.value && entry.year === year && entry.module === module);
+      const confirmed = exactEvidence.filter((entry) => entry.level === 'confirmed');
+      const basic = module === 'engine' ? exactEvidence.filter((entry) => entry.level === 'basic') : [];
+      const evidence = confirmed.length ? confirmed : basic;
+      const status = evidence[0]?.level || 'unknown';
+
+      vehicleResultTitle.textContent = t(`module_${status}`);
+      vehicleResultSubtitle.textContent = `${vehicleMake.value} ${vehicleModel.value} · ${year} · ${t(`module_${module}`)}`;
+      vehicleResultGrid.innerHTML = evidence.length ? evidence.map((entry) => `
+        <article class="result-card" data-module-result="${status}">
+          ${entry.innovaCoverageChecker ? `<p data-module-market>${format(escapeHtml(t('moduleInnovaMarket')), {
+            checker: `<a href="${escapeHtml(entry.innovaCoverageChecker)}" rel="noopener">Innova Coverage Checker</a>`
+          })}</p>` : ''}
+          <h3>${escapeHtml(entry.tool)}</h3>
+          <p>${escapeHtml(t(entry.scope))}</p>
+          <a href="${escapeHtml(entry.source)}" rel="noopener">${escapeHtml(t('moduleEvidence'))}</a>
+          ${entry.toolSource ? `<a href="${escapeHtml(entry.toolSource)}" rel="noopener">${escapeHtml(t('moduleToolSource'))}</a>` : ''}
+        </article>`).join('') : `
+        <article class="result-card" data-module-result="unknown">
+          <p>${escapeHtml(t('moduleUnknownText'))}</p>
+        </article>`;
+      vehicleFinderSummary.textContent = '';
+      vehicleResultPanel.hidden = false;
+    }
+
     function renderVehicleResult() {
-      const match = getVehicleMatch();
       const task = vehicleTask.value;
       vehicleRequestLink.href = `contact.html?lang=${encodeURIComponent(lang)}&topic=diagnostics&make=${encodeURIComponent(vehicleMake.value)}&model=${encodeURIComponent(vehicleModel.value)}&year=${encodeURIComponent(vehicleYear.value)}`;
 
@@ -1765,6 +1847,12 @@
         vehicleFinderSummary.textContent = t('yearNeeded');
         return;
       }
+      if (task === 'codes' && vehicleModule.value) {
+        renderModuleResult();
+        return;
+      }
+
+      const match = getVehicleMatch();
       if (!match) {
         vehicleResultPanel.hidden = true;
         vehicleFinderSummary.textContent = t('noVehicle');
@@ -1893,9 +1981,18 @@
       vehicleResultPanel.hidden = true;
       vehicleFinderSummary.textContent = t('chooseVehicle');
     });
+    vehicleTask.addEventListener('change', () => {
+      const wasEnabled = !vehicleModule.disabled;
+      vehicleModule.disabled = vehicleTask.value !== 'codes';
+      if (vehicleModule.value && wasEnabled !== !vehicleModule.disabled && !vehicleResultPanel.hidden) renderVehicleResult();
+    });
+    vehicleModule.addEventListener('change', () => {
+      if (!vehicleResultPanel.hidden) renderVehicleResult();
+    });
     vehicleFindButton.addEventListener('click', renderVehicleResult);
 
     populateMakes();
+    vehicleModule.disabled = vehicleTask.value !== 'codes';
     vehicleFinderSummary.textContent = t('chooseVehicle');
     translatePage();
   </script>

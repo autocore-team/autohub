@@ -1,4 +1,30 @@
 window.AUTOHUB_DIAGNOSTICS_DATA = {
+  moduleCodeEvidence: [
+    {
+      make: 'Ford', model: 'F-150', year: 2019, module: 'abs', level: 'confirmed', tool: 'Innova 5610',
+      scope: 'moduleInnovaScope',
+      innovaCoverageChecker: 'https://www.innova.com/pages/coverage',
+      source: 'https://www.innova.com/blogs/compatiblity/do-innova-scanners-work-on-ford-vehicles'
+    },
+    {
+      make: 'Honda', model: 'Civic', year: 2019, module: 'abs', level: 'confirmed', tool: 'Innova 5610',
+      scope: 'moduleInnovaScope',
+      innovaCoverageChecker: 'https://www.innova.com/pages/coverage',
+      source: 'https://www.innova.com/blogs/compatiblity/do-innova-scanners-work-on-honda-vehicles'
+    },
+    {
+      make: 'Toyota', model: 'RAV4', year: 2013, module: 'srs', level: 'confirmed', tool: 'Innova 5610',
+      scope: 'moduleInnovaScope',
+      innovaCoverageChecker: 'https://www.innova.com/pages/coverage',
+      source: 'https://www.innova.com/blogs/compatiblity/do-innova-scanners-work-on-toyota-vehicles'
+    },
+    {
+      make: 'Honda', model: 'Civic', year: 2024, module: 'engine', level: 'basic', tool: 'OBDLink',
+      scope: 'moduleCivicScope',
+      source: 'https://techinfo.honda.com/rjanisis/pubs/om/ah/at202424iom/enu/details/131229047-12391.html',
+      toolSource: 'https://support.obdlink.com/support/solutions/articles/43000705533-are-enhanced-diagnostics-available-for-my-vehicle-'
+    }
+  ],
   profiles: {
     fordMazda: [
       { id: 'forscan', level: 'recommended', tasks: ['codes', 'live', 'service', 'coding'] },
