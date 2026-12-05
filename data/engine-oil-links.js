@@ -23,7 +23,10 @@
     { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-sedan-2017-k20c2', model: 'Civic', body: 'sedan', modelYear: 2017, market: 'US' },
     { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2017-k20c2', model: 'Civic', body: 'coupe', modelYear: 2017, market: 'US' },
     { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-sedan-2018-k20c2', model: 'Civic', body: 'sedan', modelYear: 2018, market: 'US' },
-    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2018-k20c2', model: 'Civic', body: 'coupe', modelYear: 2018, market: 'US' }
+    { engineId: 'batch11-honda-k20c2-civic-x-usa-2019', oilId: 'honda-civic-coupe-2018-k20c2', model: 'Civic', body: 'coupe', modelYear: 2018, market: 'US' },
+    { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2017-j35y6', model: 'Pilot', body: 'suv', modelYear: 2017, market: 'US' },
+    { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2018-j35y6', model: 'Pilot', body: 'suv', modelYear: 2018, market: 'US' },
+    { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2019-j35y6', model: 'Pilot', body: 'suv', modelYear: 2019, market: 'US' }
   ];
 
   if (typeof module === 'object' && module.exports) module.exports = links;

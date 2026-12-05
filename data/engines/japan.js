@@ -36455,6 +36455,93 @@ window.AUTOHUB_ENGINE_DATA_REGIONS.japan = [
           },
           "identityBindingRef": "batch11-honda-j35y6-pilot-iii-usa-2020-construction"
         }
+      ],
+      "additionalFitments": [
+        {
+          "model": "Pilot",
+          "modelYear": 2017,
+          "body": "suv",
+          "trim": "PILOT LX",
+          "driveType": "2WD",
+          "transmission": "6AT",
+          "market": "US",
+          "engineCode": "J35Y6",
+          "modelCode": "YF5H1",
+          "evidence": {
+            "oilId": "honda-pilot-2017-j35y6",
+            "sourceId": "honda-vin-org13061",
+            "locatorId": "application-code-table",
+            "page": 6
+          }
+        },
+        {
+          "model": "Pilot",
+          "modelYear": 2017,
+          "body": "suv",
+          "trim": "PILOT LX",
+          "driveType": "4WD",
+          "transmission": "6AT",
+          "market": "US",
+          "engineCode": "J35Y6",
+          "modelCode": "YF6H1",
+          "evidence": {
+            "oilId": "honda-pilot-2017-j35y6",
+            "sourceId": "honda-vin-org13061",
+            "locatorId": "application-code-table",
+            "page": 6
+          }
+        },
+        {
+          "model": "Pilot",
+          "modelYear": 2018,
+          "body": "suv",
+          "trim": "PILOT LX",
+          "driveType": "2WD",
+          "transmission": "6AT",
+          "market": "US",
+          "engineCode": "J35Y6",
+          "modelCode": "YF5H1",
+          "evidence": {
+            "oilId": "honda-pilot-2018-j35y6",
+            "sourceId": "honda-vin-org14800",
+            "locatorId": "application-code-table",
+            "page": 6
+          }
+        },
+        {
+          "model": "Pilot",
+          "modelYear": 2018,
+          "body": "suv",
+          "trim": "PILOT LX",
+          "driveType": "4WD",
+          "transmission": "6AT",
+          "market": "US",
+          "engineCode": "J35Y6",
+          "modelCode": "YF6H1",
+          "evidence": {
+            "oilId": "honda-pilot-2018-j35y6",
+            "sourceId": "honda-vin-org14800",
+            "locatorId": "application-code-table",
+            "page": 6
+          }
+        },
+        {
+          "model": "Pilot",
+          "modelYear": 2019,
+          "body": "suv",
+          "trim": "PILOT LX",
+          "driveType": "2WD",
+          "transmission": "6AT",
+          "market": "US",
+          "engineCode": "J35Y6",
+          "modelCode": "YF5H1",
+          "evidence": {
+            "oilId": "honda-pilot-2019-j35y6",
+            "sourceId": "honda-vin-org16052",
+            "locatorId": "application-code-table",
+            "page": 3
+          }
+        }
       ]
     }
   },

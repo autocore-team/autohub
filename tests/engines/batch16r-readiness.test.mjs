@@ -64,7 +64,7 @@ assert.deepEqual(added.map((record) => record.id).sort(), fixture.qualifiedCandi
 assert.equal(data.records.length, 1402);
 assert.equal(data.records.filter((record) => record.verification.status === 'verified').length, 1313);
 assert.equal(data.records.filter((record) => record.verification.status === 'legacyPending').length, 89);
-assert.equal(digest(data.records), '5104de2565e1df9b9653ece4afcc646719228a7f776be8c599e42351387a7c9d');
+assert.equal(digest(data.records), '185ea8dd030c1660404d4d0243ab81ed20024b3e183041af2ba10af5aaee8884');
 assert.deepEqual(Object.fromEntries(['europe', 'japan', 'korea', 'north-america', 'south-america'].map((region) => [
   region,
   data.records.filter((record) => record.regionKey === region).length

@@ -496,7 +496,7 @@
       "properties": {
         "model": { "type": "string", "minLength": 1 },
         "modelYear": { "type": "integer" },
-        "body": { "enum": ["sedan", "coupe", "hatchback"] },
+        "body": { "enum": ["sedan", "coupe", "hatchback", "suv"] },
         "trim": { "type": "string", "minLength": 1 },
         "driveType": { "type": "string", "minLength": 1 },
         "transmission": { "type": "string", "minLength": 1 },
