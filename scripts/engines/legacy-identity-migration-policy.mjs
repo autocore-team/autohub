@@ -1,6 +1,8 @@
 import { canonicalFingerprint } from './lib.mjs';
 import { verificationPolicyErrors } from './verification-policy.mjs';
 
+const CIVIC_FITMENT_PILOT_ID = 'batch11-honda-k20c2-civic-x-usa-2019';
+
 const EXACT_IDENTITY_FIELD_MIGRATIONS = {
   'volvo-b5202s': [
     {
@@ -73,6 +75,17 @@ function applyExactIdentityFieldMigrations(currentComparable, legacyComparable) 
   }
 }
 
+function applyFirstCivicFitmentsAddition(currentComparable, legacyComparable) {
+  if (currentComparable.id !== CIVIC_FITMENT_PILOT_ID || legacyComparable.id !== CIVIC_FITMENT_PILOT_ID) return;
+  const current = currentComparable.verification;
+  const legacy = legacyComparable.verification;
+  if (current?.status !== 'verified' || legacy?.status !== 'verified') return;
+  if (Object.hasOwn(legacy, 'additionalFitments')) return;
+  if (Array.isArray(current.additionalFitments) && current.additionalFitments.length > 0) {
+    delete current.additionalFitments;
+  }
+}
+
 export function comparableLegacyRecords(currentRecord, legacyRecord) {
   const currentComparable = clone(currentRecord);
   const legacyComparable = clone(legacyRecord);
@@ -83,6 +96,7 @@ export function comparableLegacyRecords(currentRecord, legacyRecord) {
     delete legacyComparable.verification;
   } else {
     applyExactIdentityFieldMigrations(currentComparable, legacyComparable);
+    applyFirstCivicFitmentsAddition(currentComparable, legacyComparable);
   }
   return { currentComparable, legacyComparable };
 }

@@ -223,4 +223,34 @@ assert.deepEqual(BEFORE_FIELDS, ['performance.powerKw', 'performance.torqueNm'])
 assert.deepEqual(AFTER_FIELDS, ['performance.powerKw', 'performance.torqueNm', 'code']);
 assert.equal(clone(AFTER_FIELDS).filter((field) => field === 'code').length, 1);
 
-console.log('Legacy identity migration policy fixture tests passed: 16 cases.');
+{
+  const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
+  const legacy = record(pilotId, [fillerSource(0)], { years: '2019', code: 'K20C2' });
+  const current = clone(legacy);
+  current.verification.additionalFitments = [{ modelYear: 2017, modelCode: 'FC2E5', transmission: '6MT' }];
+  expectComparable('first additionalFitments addition to Civic pilot only', current, legacy);
+  assert.equal(current.verification.additionalFitments.length, 1, 'comparison must not mutate the source');
+
+  const changedCharacteristic = clone(current);
+  changedCharacteristic.performance.powerKw.min -= 1;
+  expectRejected('Civic fitments addition with changed prior performance', changedCharacteristic, legacy);
+
+  const changedSource = clone(current);
+  changedSource.verification.sources[0].pageNotes.push('Unrelated note.');
+  expectRejected('Civic fitments addition with changed prior source', changedSource, legacy);
+
+  const differentLegacy = { ...legacy, id: 'another-engine' };
+  const differentCurrent = { ...current, id: 'another-engine' };
+  expectRejected('first additionalFitments addition to another card', differentCurrent, differentLegacy);
+
+  const changedExisting = clone(current);
+  changedExisting.verification.additionalFitments[0].transmission = 'CVT';
+  expectRejected('change to existing Civic pilot fitments', changedExisting, current);
+  expectRejected('removal of existing Civic pilot fitments', legacy, current);
+
+  const empty = clone(current);
+  empty.verification.additionalFitments = [];
+  expectRejected('empty first Civic pilot fitments addition', empty, legacy);
+}
+
+console.log('Legacy identity migration policy fixture tests passed: 23 cases.');
