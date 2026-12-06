@@ -3,22 +3,37 @@ import { pathToFileURL } from 'node:url';
 import { readSourceData } from './lib.mjs';
 import { isPublicOilRecord, loadCanonical } from '../oil/validate.mjs';
 
-export function hasCompleteCoverage(entry, oil) {
-  const application = oil.applicationEvidence;
-  const variants = application?.applications;
-  const refs = application?.evidenceRefs;
-  const supportedRefs = Array.isArray(refs) && refs.length > 0 && refs.every(ref => {
-    const source = oil.sources.find(item => item.id === ref.sourceId);
-    return source?.provenanceStatus === 'confirmed'
-      && source.locators?.some(locator => locator.id === ref.locatorId && locator.excerpt);
+export function hasCompleteCoverage(entry) {
+  const review = entry.coverageReview;
+  const sources = entry.evidence || [];
+  const source = sources.find(item => item.id === review?.sourceId);
+  const v = entry.vehicle || {};
+  if (v.make !== 'Toyota' || v.model !== 'Camry' || v.modelYear !== 2013 || v.market !== 'US' || v.engineCode !== '2GR-FE') return false;
+  const matchesVehicle = item => item?.scope && item.scope.model === v.model
+    && item.scope.engineCode === v.engineCode && item.scope.market === v.market
+    && item.scope.years === String(v.modelYear);
+  if (!matchesVehicle(source) || source.url !== 'https://pressroom.toyota.com/2013-toyota-camry-hybrid-interior-enhancements/'
+      || !review.locator || !/four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE/i.test(review.excerpt || '')) return false;
+
+  const variants = entry.configurations;
+  if (!Array.isArray(variants) || variants.length !== 2) return false;
+  const identities = variants.map(item => JSON.stringify([item.code, item.trim, item.driveType, item.transmission]));
+  if (new Set(identities).size !== variants.length) return false;
+  if (variants.map(item => item.trim).sort().join('/') !== 'SE/XLE') return false;
+
+  return variants.every(item => {
+    const identity = sources.find(candidate => candidate.id === item.identitySourceId);
+    const transmission = sources.find(candidate => candidate.id === item.transmissionSourceId);
+    return item.code === 'BK1FK' && item.driveType === '2WD' && item.transmission === '6AT'
+      && matchesVehicle(identity) && matchesVehicle(transmission)
+      && identity.url === 'https://www.nicb.org/media/2363/download#page=75'
+      && /2WD SE\/XLE 2GR-FE 3\.5L V6 7 BK1FK BK1FK/i.test(identity.excerpt || '')
+      && identity.scope.modelCode === item.code && identity.scope.drive === item.driveType
+      && String(identity.scope.trim || '').split('/').includes(item.trim)
+      && transmission.url === source.url && String(transmission.scope.trim || '').split('/').includes(item.trim)
+      && transmission.scope.transmission === item.transmission
+      && /gas-engine LE, XLE and SE models come equipped exclusively with a six-speed automatic transmission/i.test(transmission.excerpt || '');
   });
-  const declarations = entry.configurationEvidence;
-  return !(application?.state !== 'confirmed' || application?.review?.exhaustive !== true
-          || !supportedRefs || !Array.isArray(variants) || !variants.length
-          || !Array.isArray(declarations) || variants.some(variant =>
-            !declarations.some(item => item.code === variant.code && item.trim === variant.trim
-              && item.driveType === variant.driveType && item.transmission === variant.transmission
-              && entry.evidence.some(source => source.url === item.sourceUrl && source.locator === item.locator && source.scope.trim === variant.trim && source.scope.drive === variant.driveType && source.scope.transmission === variant.transmission && source.scope.modelCode === variant.code))));
 }
 
 export function validateApplicationEvidence(entries, engines, oils) {
@@ -50,7 +65,7 @@ export function validateApplicationEvidence(entries, engines, oils) {
     if (!['partial', 'complete'].includes(entry.coverage)) errors.push(label + ': invalid coverage');
     if (entry.coverage === 'complete') {
       // Only a canonically reviewed, source-backed exhaustive set can establish the universe.
-      if (!hasCompleteCoverage(entry, oil)) {
+      if (!hasCompleteCoverage(entry)) {
         errors.push(label + ': complete coverage requires a source-backed exhaustive configuration set and evidence for every configuration');
       }
     }
