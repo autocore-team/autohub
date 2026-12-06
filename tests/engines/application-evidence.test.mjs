@@ -16,9 +16,10 @@ assert.deepEqual(validate(entries), []);
 assert.equal(camry.coverage, 'complete');
 assert.equal(avalon.coverage, 'partial');
 assert.equal(hasCompleteCoverage(camry), true);
-assert.ok(entries.every(entry => !links.some(link => link.oilId === entry.oilId)));
+assert.ok(links.some(link => link.oilId === camry.oilId && link.engineId === camry.engineId && link.registryEvidence));
+assert.ok(!links.some(link => link.oilId === avalon.oilId));
 assert.equal(engines.get('toyota-2gr-fe').verification.status, 'legacyPending');
-assert.equal(links.length, 15);
+assert.equal(links.length, 16);
 assert.equal(publicOil.records.filter(record => record.status !== 'legacyPending').length, 131);
 for (const [field, value] of [['engineCode', 'BAD'], ['model', 'Sienna'], ['modelYear', 2014], ['market', 'CA']]) {
   const edited = structuredClone(entries);

@@ -696,12 +696,12 @@
   </main>
 
   <script src="data/engines/europe.js?v=20260822-1"></script>
-  <script src="data/engines/japan.js?v=20261206-pilot-fitments"></script>
+  <script src="data/engines/japan.js?v=20261206-camry-context"></script>
   <script src="data/engines/korea.js?v=20260624-1"></script>
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
   <script src="assets/js/engine-search-core.js?v=20260928-1"></script>
-  <script src="data/engine-oil-links.js?v=20261206-pilot-fitments"></script>
+  <script src="data/engine-oil-links.js?v=20261206-camry-context"></script>
   <script>
     const translations = {
       en: {
@@ -958,6 +958,10 @@
     const engineRegions = ['europe', 'japan', 'korea', 'north-america', 'south-america'];
     const supportedLanguages = ['en', 'es', 'fr', 'de'];
     const initialUrl = new URL(window.location.href);
+    Object.assign(translations.en, { confirmedApplication: 'Confirmed application', unverifiedForConfiguration: 'Engine specifications are not verified for this configuration.', applicationSources: 'Sources' });
+    Object.assign(translations.es, { confirmedApplication: 'Aplicación confirmada', unverifiedForConfiguration: 'Las especificaciones del motor no están verificadas para esta configuración.', applicationSources: 'Fuentes' });
+    Object.assign(translations.fr, { confirmedApplication: 'Application confirmée', unverifiedForConfiguration: 'Les caractéristiques du moteur ne sont pas vérifiées pour cette configuration.', applicationSources: 'Sources' });
+    Object.assign(translations.de, { confirmedApplication: 'Bestätigte Anwendung', unverifiedForConfiguration: 'Die Motordaten sind für diese Konfiguration nicht bestätigt.', applicationSources: 'Quellen' });
     const enginePagePaths = {
       'volvo-b5202s': 'engines/volvo-b5202.html'
     };
@@ -967,6 +971,16 @@
     let activeRegion = viewState.region;
     let activeMaker = viewState.maker;
     let selectedEngineId = viewState.engine;
+    let contextOilId = initialUrl.searchParams.get('oil') || '';
+    let contextEngineId = selectedEngineId;
+    let applicationEvidence = [];
+    if (typeof window.fetch === 'function') window.fetch('data/engine-oil-application-evidence.json').then(response => {
+      if (!response.ok) throw new Error('Evidence unavailable');
+      return response.json();
+    }).then(entries => {
+      applicationEvidence = entries;
+      if (selectedEngineId) openEngine(selectedEngineId, false, false);
+    }).catch(() => { applicationEvidence = []; });
     const engineCodeSearch = document.getElementById('engineCodeSearch');
     const engineSuggestions = document.getElementById('engineSuggestions');
     const engineFindButton = document.getElementById('engineFindButton');
@@ -1012,6 +1026,7 @@
 
     function updateUrl(mode = 'replace') {
       const url = engineSearchCore.applyStateToUrl(window.location.href, currentState());
+      if (!contextOilId || selectedEngineId !== contextEngineId) { contextOilId = ''; contextEngineId = ''; url.searchParams.delete('oil'); }
       window.history[`${mode}State`]({}, '', url);
     }
 
@@ -1259,8 +1274,32 @@
       </section>`;
     }
 
+    function confirmedContext(engineId) {
+      if (!contextOilId || contextEngineId !== engineId) return null;
+      const pair = (window.D3_ENGINE_OIL_LINKS || []).find(link => link.engineId === engineId && link.oilId === contextOilId && link.registryEvidence);
+      if (!pair) return null;
+      return applicationEvidence.find(entry => entry.engineId === engineId && entry.oilId === contextOilId && entry.coverage === 'complete') || null;
+    }
+
+    function renderConfirmedApplication(entry) {
+      if (!entry) return '';
+      const vehicle = entry.vehicle;
+      const rows = entry.configurations.map(item => [item.trim, item.driveType, item.transmission].join(' · '));
+      const sourceIds = new Set([entry.coverageReview.sourceId, ...entry.configurations.flatMap(item => [item.identitySourceId, item.transmissionSourceId])]);
+      const sources = entry.evidence.filter(item => sourceIds.has(item.id)).map(item =>
+        `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.locator)}</a></li>`).join('');
+      return '<section class="engine-fitments"><h4>' + escapeHtml(t('confirmedApplication')) + '</h4><p>' +
+        escapeHtml([vehicle.model, t('oilModelYear').replace('{year}', vehicle.modelYear), t('oilMarket' + vehicle.market), vehicle.engineCode].join(' · ')) +
+        '</p><ul>' + rows.map(row => '<li>' + escapeHtml(row) + '</li>').join('') + '</ul><p>' + escapeHtml(t('applicationSources')) + '</p><ul>' + sources + '</ul></section>';
+    }
+
     function renderOilRecommendations(engineId) {
-      const links = (window.D3_ENGINE_OIL_LINKS || []).filter((link) => link.engineId === engineId);
+      const links = (window.D3_ENGINE_OIL_LINKS || []).filter((link) => {
+        if (link.engineId !== engineId) return false;
+        if (!link.registryEvidence) return true;
+        if (contextOilId) return Boolean(confirmedContext(engineId));
+        return applicationEvidence.some(entry => entry.engineId === engineId && entry.oilId === link.oilId && entry.coverage === 'complete');
+      });
       if (!links.length) return '';
       const bodyLabels = { sedan: 'oilSedan', coupe: 'oilCoupe', hatchback: 'oilHatchback', suv: 'oilSuv' };
       const items = links.map(({ oilId, model, body, modelYear, market }) => {
@@ -1281,7 +1320,9 @@
         engineDetail.hidden = true;
         return;
       }
+      if (contextEngineId !== record.id) { contextOilId = ''; contextEngineId = ''; }
       selectedEngineId = record.id;
+      const context = confirmedContext(record.id);
       const text = record.text[lang] || record.text.en;
       const aliases = (record.aliases || []).length ? ` · ${(record.aliases || []).join(' / ')}` : '';
       const observedValue = `${escapeHtml(record.typicalLife)}<br><small>${escapeHtml(t('observedLifeNote'))}</small>`;
@@ -1305,6 +1346,7 @@
           </div>
           <span class="status-badge">${escapeHtml(verificationLabel(record))}</span>
         </div>
+        ${context ? '<p class="engine-context-warning">' + escapeHtml(t('unverifiedForConfiguration')) + '</p>' : ''}
         <div class="engine-spec-grid">
           ${specItem(t('maker'), escapeHtml(record.maker))}
           ${specItem(t('region'), escapeHtml(t(record.regionKey)))}
@@ -1328,6 +1370,7 @@
           <section><h4>${escapeHtml(t('pros'))}</h4><p>${escapeHtml(text.pros)}</p></section>
           <section><h4>${escapeHtml(t('cons'))}</h4><p>${escapeHtml(text.cons)}</p></section>
         </div>
+        ${renderConfirmedApplication(context)}
         ${renderAdditionalFitments(record)}
         ${renderOilRecommendations(record.id)}
         <div class="engine-detail-actions">
@@ -1441,6 +1484,8 @@
       activeRegion = viewState.region;
       activeMaker = viewState.maker;
       selectedEngineId = viewState.engine;
+      contextOilId = new URL(window.location.href).searchParams.get('oil') || '';
+      contextEngineId = selectedEngineId;
       engineCodeSearch.value = viewState.query;
       engineCopyStatus.textContent = '';
       engineDetail.hidden = !selectedEngineId;
