@@ -80,7 +80,7 @@ console.log('PASS explicit Engine and Oil Guide pairs, published targets, duplic
 const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
 const pilot = engineById.get(pilotId);
 const pilotLinks = links.filter(link => link.engineId === pilotId);
-assert.equal(links.length, 16);
+assert.equal(links.length, 17);
 assert.deepEqual(pilotLinks.map(link => link.oilId).sort(), [
   'honda-civic-coupe-2017-k20c2', 'honda-civic-coupe-2018-k20c2', 'honda-civic-coupe-2019-k20c2',
   'honda-civic-sedan-2017-k20c2', 'honda-civic-sedan-2018-k20c2', 'honda-civic-sedan-2019-k20c2'

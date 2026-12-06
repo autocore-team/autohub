@@ -3,36 +3,64 @@ import { pathToFileURL } from 'node:url';
 import { readSourceData } from './lib.mjs';
 import { isPublicOilRecord, loadCanonical } from '../oil/validate.mjs';
 
-export function hasCompleteCoverage(entry) {
-  const review = entry.coverageReview;
-  const sources = entry.evidence || [];
-  const source = sources.find(item => item.id === review?.sourceId);
-  const v = entry.vehicle || {};
-  if (v.make !== 'Toyota' || v.model !== 'Camry' || v.modelYear !== 2013 || v.market !== 'US' || v.engineCode !== '2GR-FE') return false;
-  const matchesVehicle = item => item?.scope && item.scope.model === v.model
-    && item.scope.engineCode === v.engineCode && item.scope.market === v.market
-    && item.scope.years === String(v.modelYear);
-  if (!matchesVehicle(source) || source.url !== 'https://pressroom.toyota.com/2013-toyota-camry-hybrid-interior-enhancements/'
-      || !review.locator || !/four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE/i.test(review.excerpt || '')) return false;
+function includesToken(text, token) {
+  return new RegExp('(^|[^A-Za-z0-9])' + token.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\$&') + '($|[^A-Za-z0-9])', 'i').test(text || '');
+}
 
+function supportsTransmission(excerpt, code) {
+  const match = /^(\d+)(AT|MT)$/.exec(code || '');
+  if (!match) return false;
+  const speeds = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  const described = /\b([a-z]+|\d+)-speed\b/i.exec(excerpt || '');
+  if (!described) return false;
+  const count = speeds[described[1].toLowerCase()] ?? Number(described[1]);
+  const kind = match[2] === 'AT' ? /\bautomatic\b/i : /\bmanual\b/i;
+  return count === Number(match[1]) && kind.test(excerpt);
+}
+
+export function hasCompleteCoverage(entry) {
+  const sources = entry.evidence || [];
+  const review = entry.coverageReview;
+  const v = entry.vehicle || {};
+  const source = sources.find(item => item.id === review?.sourceId);
+  const matches = item => item?.scope && item.scope.model === v.model
+    && item.scope.engineCode === v.engineCode && item.scope.market === v.market
+    && item.scope.years === String(v.modelYear) && item.locator && URL.canParse(item.url)
+    && includesToken(item.locator + ' ' + item.url, String(v.modelYear))
+    && new URL(item.url).protocol === 'https:';
+  if (!matches(source) || new URL(source.url).hostname !== 'pressroom.toyota.com' || !review?.locator || !review.excerpt || source.excerpt !== review.excerpt) return false;
+  const gradeClause = review.excerpt.match(/V6 on ([A-Za-z]+) and ([A-Za-z]+)/i)
+    || review.excerpt.match(/available in ([A-Za-z]+), ([A-Za-z]+) and ([A-Za-z]+) grades/i);
+  if (!gradeClause) return false;
+  if (!Array.isArray(review.expected) || !review.expected.length) return false;
+  const documentedTrims = gradeClause.slice(1).sort();
+  const expectedTrims = [...new Set((review.expected || []).map(item => item.trim))].sort();
+  if (JSON.stringify(documentedTrims) !== JSON.stringify(expectedTrims)) return false;
+  if (/front-wheel drive.*all-wheel drive/i.test(review.excerpt)) {
+    for (const trim of documentedTrims) {
+      if (!['2WD', '4WD'].every(drive => review.expected.some(item => item.trim === trim && item.driveType === drive))) return false;
+    }
+  }
   const variants = entry.configurations;
-  if (!Array.isArray(variants) || variants.length !== 2) return false;
+  const expected = review.expected;
+  if (!Array.isArray(expected) || !expected.length || !Array.isArray(variants) || variants.length !== expected.length) return false;
+  const key = item => JSON.stringify([item.trim, item.driveType]);
+  if (new Set(expected.map(key)).size !== expected.length || new Set(variants.map(key)).size !== variants.length) return false;
+  if (expected.some(item => !includesToken(review.excerpt, item.trim)) || expected.some(item => !variants.some(variant => key(variant) === key(item)))) return false;
   const identities = variants.map(item => JSON.stringify([item.code, item.trim, item.driveType, item.transmission]));
   if (new Set(identities).size !== variants.length) return false;
-  if (variants.map(item => item.trim).sort().join('/') !== 'SE/XLE') return false;
-
   return variants.every(item => {
     const identity = sources.find(candidate => candidate.id === item.identitySourceId);
     const transmission = sources.find(candidate => candidate.id === item.transmissionSourceId);
-    return item.code === 'BK1FK' && item.driveType === '2WD' && item.transmission === '6AT'
-      && matchesVehicle(identity) && matchesVehicle(transmission)
-      && identity.url === 'https://www.nicb.org/media/2363/download#page=75'
-      && /2WD SE\/XLE 2GR-FE 3\.5L V6 7 BK1FK BK1FK/i.test(identity.excerpt || '')
+    const trims = String(identity?.scope?.trim || '').split('/');
+    const excerptTrim = item.trim === 'Limited' ? 'Ltd' : item.trim;
+    return matches(identity) && matches(transmission) && new URL(identity.url).hostname === 'www.nicb.org' && new URL(transmission.url).hostname === 'pressroom.toyota.com' && trims.includes(item.trim)
       && identity.scope.modelCode === item.code && identity.scope.drive === item.driveType
-      && String(identity.scope.trim || '').split('/').includes(item.trim)
-      && transmission.url === source.url && String(transmission.scope.trim || '').split('/').includes(item.trim)
+      && includesToken(identity.excerpt, item.code) && includesToken(identity.excerpt, v.engineCode)
+      && includesToken(identity.excerpt, item.driveType) && includesToken(identity.excerpt, excerptTrim)
+      && String(transmission.scope.trim || '').split('/').includes(item.trim)
       && transmission.scope.transmission === item.transmission
-      && /gas-engine LE, XLE and SE models come equipped exclusively with a six-speed automatic transmission/i.test(transmission.excerpt || '');
+      && supportsTransmission(transmission.excerpt, item.transmission);
   });
 }
 
