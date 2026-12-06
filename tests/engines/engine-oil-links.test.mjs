@@ -7,6 +7,8 @@ import { verificationPolicyErrors } from '../../scripts/engines/verification-pol
 import { isPublicOilRecord, loadCanonical } from '../../scripts/oil/validate.mjs';
 import links from '../../data/engine-oil-links.js';
 import publicOil from '../../oil-data.js';
+import { hasCompleteCoverage, validateApplicationEvidence } from '../../scripts/engines/validate-application-evidence.mjs';
+const evidenceRegistry = JSON.parse(readFileSync(new URL('../../data/engine-oil-application-evidence.json', import.meta.url), 'utf8'));
 
 const engineRecords = readSourceData().records;
 const engineById = new Map(engineRecords.map(record => [record.id, record]));
@@ -15,9 +17,9 @@ const published = new Map(publicOil.records.map(record => [record.id, record]));
 const canonicalRecords = new Map(canonical.records.map(record => [record.id, record]));
 const hondaPilotId = 'batch11-honda-j35y6-pilot-iii-usa-2020';
 
-function validateLinks(entries, engines = engineById) {
+function validateLinks(entries, engines = engineById, registry = evidenceRegistry) {
   const pairs = new Set();
-  for (const { engineId, oilId, model, body, modelYear, market } of entries) {
+  for (const { engineId, oilId, model, body, modelYear, market, registryEvidence } of entries) {
     const engine = engines.get(engineId);
     assert.ok(engine, 'Unknown Engine ID: ' + engineId);
     const target = canonicalRecords.get(oilId);
@@ -26,6 +28,12 @@ function validateLinks(entries, engines = engineById) {
     const pair = JSON.stringify([engineId, oilId]);
     assert.ok(!pairs.has(pair), 'Duplicate Engine and Oil Guide pair: ' + oilId);
     pairs.add(pair);
+
+    if (registryEvidence || registry.some(item => item.engineId === engineId && item.oilId === oilId)) {
+      assert.equal(registryEvidence, true, 'Camry link requires registry evidence');
+      const evidence = registry.find(item => item.engineId === engineId && item.oilId === oilId);
+      assert.ok(evidence && evidence.coverage === 'complete' && hasCompleteCoverage(evidence) && !validateApplicationEvidence([evidence], engines, canonicalRecords).length, 'Public pair requires complete validated registry evidence');
+    }
 
     if (engine.verification.additionalFitments) {
       assert.equal(target.engineCode, engine.code, 'Oil Guide target must match the exact Engine code');
@@ -48,6 +56,12 @@ function validateLinks(entries, engines = engineById) {
 }
 
 validateLinks(links);
+const partialRegistry = structuredClone(evidenceRegistry);
+partialRegistry.find(entry => entry.oilId === 'toyota-camry-2013-2gr-fe').coverage = 'partial';
+assert.throws(() => validateLinks(links, engineById, partialRegistry), /complete validated registry evidence/);
+const missingRegistry = evidenceRegistry.filter(entry => entry.oilId !== 'toyota-camry-2013-2gr-fe');
+assert.throws(() => validateLinks(links, engineById, missingRegistry), /complete validated registry evidence/);
+assert.throws(() => validateLinks([...links, { engineId: 'toyota-2gr-fe', oilId: 'toyota-avalon-2013-2gr-fe', model: 'Avalon', modelYear: 2013, market: 'US', registryEvidence: true }]), /complete validated registry evidence/);
 assert.throws(() => validateLinks([...links, links[0]]), /Duplicate Engine and Oil Guide pair/);
 assert.throws(() => validateLinks([{ ...links[0], engineId: 'missing-engine' }]), /Unknown Engine ID/);
 const hidden = canonical.records.find(record => record.status === 'legacyPending');
@@ -66,7 +80,7 @@ console.log('PASS explicit Engine and Oil Guide pairs, published targets, duplic
 const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
 const pilot = engineById.get(pilotId);
 const pilotLinks = links.filter(link => link.engineId === pilotId);
-assert.equal(links.length, 15);
+assert.equal(links.length, 16);
 assert.deepEqual(pilotLinks.map(link => link.oilId).sort(), [
   'honda-civic-coupe-2017-k20c2', 'honda-civic-coupe-2018-k20c2', 'honda-civic-coupe-2019-k20c2',
   'honda-civic-sedan-2017-k20c2', 'honda-civic-sedan-2018-k20c2', 'honda-civic-sedan-2019-k20c2'

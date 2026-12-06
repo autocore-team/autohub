@@ -258,7 +258,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
   const engineIds = new Set(engineLinks.filter(link => link.oilId === record.id).map(link => link.engineId));
   const engineId = engineIds.size === 1 ? engineIds.values().next().value : '';
   const engineLink = engineId ? '<p><a data-engine-card-link href="engines.html?engine=' + encodeURIComponent(engineId)
-    + '&amp;lang=' + encodeURIComponent(lang) + '">' + escapeHtml(text.engineCard) + '</a></p>' : '';
+    + (engineLinks.some(link => link.oilId === record.id && link.engineId === engineId && link.registryEvidence) ? '&amp;oil=' + encodeURIComponent(record.id) : '') + '&amp;lang=' + encodeURIComponent(lang) + '">' + escapeHtml(text.engineCard) + '</a></p>' : '';
   const labels = { application: text.application, engineIdentity: text[record.engineIdentity?.type || 'engineeringCode'], allowedSaeViscosities: text.viscosity, industrySpecifications: text.standards, oilRequirements: text.requirements, serviceFillCapacity: text.capacity, capacityUnit: text.capacity, capacityNote: text.capacity, serviceInterval: text.interval, requiredManufacturerApprovals: text.approvals, preferredManufacturerApprovals: ui[lang].preferredApproval, displacementLiters: text.displacement, fuelType: text.fuel, aspiration: text.aspiration, climateLimitations: text.climate, emissionsEquipment: text.emissions };
   if (record.industrySpecifications.jaso?.length) labels.industrySpecifications += ' / JASO';
   if (Object.hasOwn(record, 'oemOilSpecifications')) labels.oemOilSpecifications = text.oemOilSpecifications;
