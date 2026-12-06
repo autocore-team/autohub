@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { canonicalFingerprint, readSourceData } from '../../scripts/engines/lib.mjs';
-import { additionalFitmentErrors, coversAdditionalOilApplication } from '../../scripts/engines/additional-fitments.mjs';
+import { additionalFitmentErrors, coversAdditionalOilApplication, oilModelForFitment } from '../../scripts/engines/additional-fitments.mjs';
 import { verificationPolicyErrors } from '../../scripts/engines/verification-policy.mjs';
 import { isPublicOilRecord, loadCanonical } from '../../scripts/oil/validate.mjs';
 import links from '../../data/engine-oil-links.js';
@@ -13,7 +13,7 @@ const engineById = new Map(engineRecords.map(record => [record.id, record]));
 const canonical = loadCanonical();
 const published = new Map(publicOil.records.map(record => [record.id, record]));
 const canonicalRecords = new Map(canonical.records.map(record => [record.id, record]));
-const bodyNames = { sedan: 'Sedan', coupe: 'Coupe', hatchback: 'Hatchback' };
+const hondaPilotId = 'batch11-honda-j35y6-pilot-iii-usa-2020';
 
 function validateLinks(entries, engines = engineById) {
   const pairs = new Set();
@@ -39,9 +39,8 @@ function validateLinks(entries, engines = engineById) {
       }
     }
 
-    if (body !== undefined) assert.ok(Object.hasOwn(bodyNames, body), 'Unknown body style: ' + body);
     assert.deepEqual({
-      model: body ? model + ' ' + bodyNames[body] : model,
+      model: body ? oilModelForFitment(target.make, model, body) : model,
       years: { from: modelYear, to: modelYear },
       market: [market]
     }, { model: target.model, years: target.productionYears, market: target.market }, 'Link label must describe its Oil Guide recommendation');
@@ -67,7 +66,7 @@ console.log('PASS explicit Engine and Oil Guide pairs, published targets, duplic
 const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
 const pilot = engineById.get(pilotId);
 const pilotLinks = links.filter(link => link.engineId === pilotId);
-assert.equal(links.length, 12);
+assert.equal(links.length, 15);
 assert.deepEqual(pilotLinks.map(link => link.oilId).sort(), [
   'honda-civic-coupe-2017-k20c2', 'honda-civic-coupe-2018-k20c2', 'honda-civic-coupe-2019-k20c2',
   'honda-civic-sedan-2017-k20c2', 'honda-civic-sedan-2018-k20c2', 'honda-civic-sedan-2019-k20c2'
@@ -78,8 +77,12 @@ assert.deepEqual(fits.map(({modelYear, body, modelCode, transmission}) => [model
   [2018, 'sedan', 'FC2F5', 'CVT'], [2018, 'coupe', 'FC4B5', 'CVT']
 ]);
 assert.deepEqual(additionalFitmentErrors(pilot, canonicalRecords), []);
-assert.deepEqual(engineRecords.filter(record => Object.hasOwn(record.verification, 'additionalFitments')).map(record => record.id), [pilotId]);
+assert.deepEqual(engineRecords.filter(record => Object.hasOwn(record.verification, 'additionalFitments')).map(record => record.id).sort(), [pilotId, hondaPilotId].sort());
 const originalRecords = structuredClone(engineRecords);
+delete originalRecords.find(record => record.id === hondaPilotId).verification.additionalFitments;
+assert.equal(createHash('sha256').update(canonicalFingerprint(originalRecords)).digest('hex'),
+  'd814f3df1e785472272f0c6e16014053b5b050fa8ea0c6df7ac6099759fa89e9',
+  'Only the five Honda Pilot fitments may differ from the prior dataset');
 delete originalRecords.find(record => record.id === pilotId).verification.additionalFitments;
 assert.equal(createHash('sha256').update(canonicalFingerprint(originalRecords)).digest('hex'),
   '909d563c0284f73f74baa4f91b17f4e20fb50f59e1f6504a5647988731f9e811',
@@ -105,3 +108,40 @@ assert.match(additionalFitmentErrors(inventedPower, canonicalRecords).join(' '),
 inventedPower.verification.sourceRefs.pop();
 assert.match(verificationPolicyErrors(inventedPower).join(' '), /performance\.powerKw.*not covered/);
 console.log('PASS five Civic applications preserve all prior engine data, scope and links; every new Oil Guide variant requires exact identity evidence');
+
+const hondaPilot = engineById.get(hondaPilotId);
+const hondaPilotLinks = links.filter(link => link.engineId === hondaPilotId);
+assert.deepEqual(hondaPilotLinks.map(link => link.oilId), [2017, 2018, 2019].map(year => 'honda-pilot-' + year + '-j35y6'));
+assert.deepEqual(hondaPilot.verification.additionalFitments.map(row => [row.modelYear, row.body, row.modelCode, row.driveType, row.transmission]), [
+  [2017, 'suv', 'YF5H1', '2WD', '6AT'], [2017, 'suv', 'YF6H1', '4WD', '6AT'],
+  [2018, 'suv', 'YF5H1', '2WD', '6AT'], [2018, 'suv', 'YF6H1', '4WD', '6AT'],
+  [2019, 'suv', 'YF5H1', '2WD', '6AT']
+]);
+assert.deepEqual(additionalFitmentErrors(hondaPilot, canonicalRecords), []);
+assert.equal(oilModelForFitment('Honda', 'Pilot', 'suv'), 'Pilot');
+assert.equal(oilModelForFitment('Honda', 'Passport', 'suv'), null);
+assert.equal(oilModelForFitment('Honda', 'Pilot', undefined), null);
+
+const wrongBody = structuredClone(hondaPilot);
+wrongBody.verification.additionalFitments[0].body = 'sedan';
+assert.match(additionalFitmentErrors(wrongBody, canonicalRecords).join(' '), /does not match a confirmed Oil Guide vehicle and model-code tuple/);
+assert.throws(() => validateLinks([{ ...hondaPilotLinks[0], body: 'sedan' }]), /Link label must describe/);
+for (const year of [2017, 2018]) {
+  const incomplete = structuredClone(hondaPilot);
+  incomplete.verification.additionalFitments = incomplete.verification.additionalFitments
+    .filter(row => row.modelYear !== year || row.driveType === '2WD');
+  assert.throws(() => validateLinks(hondaPilotLinks, new Map(engineById).set(hondaPilotId, incomplete)),
+    new RegExp('must cover every Oil Guide variant: honda-pilot-' + year));
+}
+
+const oil2019 = canonicalRecords.get('honda-pilot-2019-j35y6');
+const widerOil2019 = structuredClone(oil2019);
+widerOil2019.applicationEvidence.applications.push({ code: 'YF6H1', trim: 'PILOT LX', transmission: '6AT', driveType: '4WD' });
+assert.equal(coversAdditionalOilApplication(hondaPilot, oil2019), true);
+assert.equal(coversAdditionalOilApplication(hondaPilot, widerOil2019), false);
+const widerPilot = structuredClone(hondaPilot);
+widerPilot.verification.additionalFitments.push({
+  ...widerPilot.verification.additionalFitments.at(-1), driveType: '4WD', modelCode: 'YF6H1'
+});
+assert.match(additionalFitmentErrors(widerPilot, canonicalRecords).join(' '), /does not match a confirmed Oil Guide vehicle and model-code tuple/);
+console.log('PASS Honda Pilot exact SUV evidence, both drives for MY2017–2018 and only 2WD for MY2019');

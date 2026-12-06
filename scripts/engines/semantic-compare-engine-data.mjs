@@ -171,5 +171,5 @@ console.log('Engine data semantic comparison passed.');
 console.log(`Source records: ${sourceRecords.length}; monolithic records: ${generatedMonolithic.length}; regional records: ${generatedRegionalFlat.length}.`);
 console.log(`Region counts: ${REGIONS.map((region) => `${region}=${counts[region]}`).join(', ')}.`);
 if (compareLegacyHead) {
-  console.log(`Legacy ${legacyRef} comparison passed with preserved legacy records, allowed first legacyPending-to-verified/corroborated performance/source additions, exact verified identity-field metadata migrations, the first Civic pilot fitments addition, and additive new records.`);
+  console.log(`Legacy ${legacyRef} comparison passed with preserved legacy records, allowed first legacyPending-to-verified/corroborated performance/source additions, exact verified identity-field metadata migrations, the first fitments additions for the Civic and Pilot cards, and additive new records.`);
 }

@@ -223,21 +223,23 @@ assert.deepEqual(BEFORE_FIELDS, ['performance.powerKw', 'performance.torqueNm'])
 assert.deepEqual(AFTER_FIELDS, ['performance.powerKw', 'performance.torqueNm', 'code']);
 assert.equal(clone(AFTER_FIELDS).filter((field) => field === 'code').length, 1);
 
-{
-  const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
-  const legacy = record(pilotId, [fillerSource(0)], { years: '2019', code: 'K20C2' });
+for (const [model, pilotId, years, code, modelCode, transmission] of [
+  ['Civic', 'batch11-honda-k20c2-civic-x-usa-2019', '2019', 'K20C2', 'FC2E5', '6MT'],
+  ['Pilot', 'batch11-honda-j35y6-pilot-iii-usa-2020', '2020', 'J35Y6', 'YF5H1', '6AT']
+]) {
+  const legacy = record(pilotId, [fillerSource(0)], { years, code });
   const current = clone(legacy);
-  current.verification.additionalFitments = [{ modelYear: 2017, modelCode: 'FC2E5', transmission: '6MT' }];
-  expectComparable('first additionalFitments addition to Civic pilot only', current, legacy);
+  current.verification.additionalFitments = [{ modelYear: 2017, modelCode, transmission }];
+  expectComparable('first additionalFitments addition to ' + model, current, legacy);
   assert.equal(current.verification.additionalFitments.length, 1, 'comparison must not mutate the source');
 
   const changedCharacteristic = clone(current);
   changedCharacteristic.performance.powerKw.min -= 1;
-  expectRejected('Civic fitments addition with changed prior performance', changedCharacteristic, legacy);
+  expectRejected(model + ' fitments addition with changed prior performance', changedCharacteristic, legacy);
 
   const changedSource = clone(current);
   changedSource.verification.sources[0].pageNotes.push('Unrelated note.');
-  expectRejected('Civic fitments addition with changed prior source', changedSource, legacy);
+  expectRejected(model + ' fitments addition with changed prior source', changedSource, legacy);
 
   const differentLegacy = { ...legacy, id: 'another-engine' };
   const differentCurrent = { ...current, id: 'another-engine' };
@@ -245,12 +247,12 @@ assert.equal(clone(AFTER_FIELDS).filter((field) => field === 'code').length, 1);
 
   const changedExisting = clone(current);
   changedExisting.verification.additionalFitments[0].transmission = 'CVT';
-  expectRejected('change to existing Civic pilot fitments', changedExisting, current);
-  expectRejected('removal of existing Civic pilot fitments', legacy, current);
+  expectRejected('change to existing ' + model + ' fitments', changedExisting, current);
+  expectRejected('removal of existing ' + model + ' fitments', legacy, current);
 
   const empty = clone(current);
   empty.verification.additionalFitments = [];
-  expectRejected('empty first Civic pilot fitments addition', empty, legacy);
+  expectRejected('empty first ' + model + ' fitments addition', empty, legacy);
 }
 
-console.log('Legacy identity migration policy fixture tests passed: 23 cases.');
+console.log('Legacy identity migration policy fixture tests passed: 30 cases.');

@@ -1,6 +1,6 @@
 import { isPublicOilRecord } from '../oil/validate.mjs';
 
-const bodyNames = { sedan: 'Sedan', coupe: 'Coupe', hatchback: 'Hatchback' };
+const bodyNames = { sedan: 'Sedan', coupe: 'Coupe', hatchback: 'Hatchback', suv: '5DR SUV' };
 const fitmentKeys = ['model', 'modelYear', 'body', 'trim', 'driveType', 'transmission', 'market', 'engineCode', 'modelCode', 'evidence'];
 const evidenceKeys = ['oilId', 'sourceId', 'locatorId', 'page'];
 const hasKeys = (value, keys) => value && typeof value === 'object'
@@ -8,9 +8,16 @@ const hasKeys = (value, keys) => value && typeof value === 'object'
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const refersTo = (ref, evidence) => ref.sourceId === evidence.sourceId && ref.locatorId === evidence.locatorId;
 
+export function oilModelForFitment(make, model, body) {
+  // Honda Part 565 lists Pilot as 5DR SUV; its canonical Oil Guide model is Pilot.
+  if (body === 'suv') return make === 'Honda' && model === 'Pilot' ? 'Pilot' : null;
+  if (!Object.hasOwn(bodyNames, body)) return null;
+  return model + ' ' + bodyNames[body];
+}
+
 function coversVehicle(fitment, oil, engine) {
   return oil.make === engine.maker
-    && oil.model === fitment.model + ' ' + bodyNames[fitment.body]
+    && oil.model === oilModelForFitment(engine.maker, fitment.model, fitment.body)
     && oil.productionYears.from === fitment.modelYear && oil.productionYears.to === fitment.modelYear
     && oil.market.length === 1 && oil.market[0] === fitment.market
     && oil.engineIdentity?.type === 'engineeringCode'
@@ -60,9 +67,8 @@ export function additionalFitmentErrors(engine, oilRecords) {
     const source = oil.sources.find(item => item.id === evidence.sourceId);
     const locator = source?.locators?.find(item => item.id === evidence.locatorId);
     const url = URL.canParse(source?.url) ? new URL(source.url) : null;
-    const body = bodyNames[fitment.body];
     const row = [fitment.modelCode, engine.maker, fitment.trim, fitment.driveType, fitment.transmission,
-      fitment.model, body, fitment.engineCode].join(' ').toUpperCase();
+      oil.model, fitment.engineCode].join(' ').toUpperCase();
     const extracts = locator?.excerpt?.toUpperCase().split('. ').map(part => part.replace(/\.$/, '')) || [];
     if (!url || url.protocol !== 'https:' || url.hostname !== 'vpic.nhtsa.dot.gov' || !url.pathname.startsWith('/mid/home/displayfile/')
         || source.provenanceStatus !== 'confirmed' || !source.scope?.applicationCodes?.includes(fitment.modelCode)
