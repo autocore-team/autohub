@@ -18,6 +18,40 @@ function supportsTransmission(excerpt, code) {
   return count === Number(match[1]) && kind.test(excerpt);
 }
 
+// Some manufacturers publish grades as a pricing table and describe the common
+// powertrain separately. Only the gasoline V6 column belongs to this path.
+function supportsGasTable(entry, matches) {
+  const { vehicle: v, evidence, coverageReview: review, configurations } = entry;
+  if (!Array.isArray(evidence) || new Set(evidence.filter(item => item.id).map(item => item.id)).size !== evidence.filter(item => item.id).length) return false;
+  const source = evidence.find(item => item.id === review.sourceId);
+  const toyota = item => matches(item) && new URL(item.url).hostname === 'pressroom.toyota.com'
+    && item.scope.powertrain === 'gasoline V6';
+  if (!toyota(source) || source.excerpt !== review.excerpt || !review.locator ||
+      !/V6 gasoline/i.test(review.excerpt) || !review.excerpt.includes(`${v.model} Gas | ${v.model} Hybrid`)) return false;
+  const rows = [...review.excerpt.matchAll(/^([A-Za-z][A-Za-z ]*?)\s*\|\s*\$[\d,]+\s*\|[^\n]*$/gm)].map(match => match[1].trim());
+  if (!rows.length || new Set(rows).size !== rows.length || rows.some(trim => /hybrid/i.test(trim))) return false;
+  if (!Array.isArray(review.expected) || !Array.isArray(configurations) || rows.length !== review.expected.length || rows.length !== configurations.length) return false;
+  const expected = review.expected.map(item => JSON.stringify([item.trim, item.driveType]));
+  const actual = configurations.map(item => JSON.stringify([item.trim, item.driveType]));
+  if (new Set(expected).size !== rows.length || new Set(actual).size !== rows.length ||
+      rows.some(trim => !review.expected.some(item => item.trim === trim && item.driveType === '2WD')) ||
+      expected.some(key => !actual.includes(key))) return false;
+  return configurations.every(item => {
+    const power = evidence.find(candidate => candidate.id === item.identitySourceId);
+    const transmission = evidence.find(candidate => candidate.id === item.transmissionSourceId);
+    const drive = evidence.find(candidate => candidate.id === item.driveSourceId);
+    const modelV6 = new RegExp('\\b' + v.model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+V6\\b', 'i');
+    const v6Model = new RegExp('\\bV6-powered\\s+' + v.model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    return toyota(power) && toyota(transmission) && toyota(drive) && item.driveType === '2WD'
+      && item.code === v.engineCode && power.scope.trim === 'all gasoline V6' && transmission.scope.trim === 'all gasoline V6' && drive.scope.trim === 'all gasoline V6'
+      && modelV6.test(power.excerpt || '') && new RegExp('Gasoline Engine\\s*\\|\\s*Type/Displacement\\s*\\|\\s*' + v.engineCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(power.excerpt || '')
+      && modelV6.test(transmission.excerpt || '') && transmission.scope.transmission === item.transmission
+      && /Transaxle\s*\|\s*Type\s*\|\s*6-speed AT\b/i.test(transmission.excerpt || '') && item.transmission === '6AT'
+      && drive.scope.drive === '2WD' && v6Model.test(drive.excerpt || '')
+      && /\bfront-wheel-drive\b/i.test(drive.excerpt || '');
+  });
+}
+
 export function hasCompleteCoverage(entry) {
   const sources = entry.evidence || [];
   const review = entry.coverageReview;
@@ -28,6 +62,7 @@ export function hasCompleteCoverage(entry) {
     && item.scope.years === String(v.modelYear) && item.locator && URL.canParse(item.url)
     && includesToken(item.locator + ' ' + item.url, String(v.modelYear))
     && new URL(item.url).protocol === 'https:';
+  if (review?.format === 'gasolineV6Table') return supportsGasTable(entry, matches);
   if (!matches(source) || new URL(source.url).hostname !== 'pressroom.toyota.com' || !review?.locator || !review.excerpt || source.excerpt !== review.excerpt) return false;
   const gradeClause = review.excerpt.match(/V6 on ([A-Za-z]+) and ([A-Za-z]+)/i)
     || review.excerpt.match(/available in ([A-Za-z]+), ([A-Za-z]+) and ([A-Za-z]+) grades/i);

@@ -14,12 +14,12 @@ const camry = entries.find(entry => entry.oilId === 'toyota-camry-2013-2gr-fe');
 const avalon = entries.find(entry => entry.oilId === 'toyota-avalon-2013-2gr-fe');
 assert.deepEqual(validate(entries), []);
 assert.equal(camry.coverage, 'complete');
-assert.equal(avalon.coverage, 'partial');
+assert.equal(avalon.coverage, 'complete');
 assert.equal(hasCompleteCoverage(camry), true);
 assert.ok(links.some(link => link.oilId === camry.oilId && link.engineId === camry.engineId && link.registryEvidence));
-assert.ok(!links.some(link => link.oilId === avalon.oilId));
+assert.ok(links.some(link => link.oilId === avalon.oilId && link.engineId === avalon.engineId && link.registryEvidence));
 assert.equal(engines.get('toyota-2gr-fe').verification.status, 'legacyPending');
-assert.equal(links.length, 17);
+assert.equal(links.length, 18);
 assert.equal(publicOil.records.filter(record => record.status !== 'legacyPending').length, 131);
 for (const [field, value] of [['engineCode', 'BAD'], ['model', 'Sienna'], ['modelYear', 2014], ['market', 'CA']]) {
   const edited = structuredClone(entries);
@@ -44,9 +44,24 @@ assert.equal(hasCompleteCoverage(missingReview), false);
 const missingSource = structuredClone(camry);
 missingSource.evidence = missingSource.evidence.filter(source => source.id !== 'toyota-models');
 assert.equal(hasCompleteCoverage(missingSource), false);
-const flippedAvalon = structuredClone(entries);
-flippedAvalon[1].coverage = 'complete';
-assert.ok(validate(flippedAvalon).some(error => error.includes('exhaustive')));
+assert.equal(hasCompleteCoverage(avalon), true);
+for (const mutate of [
+  entry => entry.configurations.pop(),
+  entry => { entry.configurations[0].trim = 'XLE Hybrid'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-specs').scope.years = '2014'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-specs').scope.market = 'CA'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-drive').excerpt = 'Drive is unspecified.'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-drive').scope.powertrain = 'hybrid'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-drive').excerpt = 'V6-powered Sienna uses front-wheel-drive. Avalon is mentioned separately.'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-specs').excerpt = 'Avalon V6 | Avalon Hybrid | Gasoline Engine | Type/Displacement | 2AR-FXE | 2GR-FE | Transaxle | Type | 6-speed AT | E-CVT'; },
+  entry => { entry.evidence.find(s => s.id === 'toyota-v6-specs').excerpt = 'Avalon V6 | Avalon Hybrid | Gasoline Engine | Type/Displacement | 2GR-FE | 2AR-FXE | Transaxle | Type | E-CVT | 6-speed AT'; },
+  entry => { entry.configurations[0].driveType = '4WD'; },
+  entry => { entry.configurations = entry.configurations.slice(0, 3); entry.coverageReview.expected = entry.coverageReview.expected.slice(0, 3); },
+]) {
+  const edited = structuredClone(avalon);
+  mutate(edited);
+  assert.equal(hasCompleteCoverage(edited), false);
+}
 const oneTransmission = structuredClone(camry);
 oneTransmission.evidence.find(source => source.id === 'toyota-transmission').scope.trim = 'SE';
 assert.equal(hasCompleteCoverage(oneTransmission), false);

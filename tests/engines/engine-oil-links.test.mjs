@@ -61,7 +61,9 @@ partialRegistry.find(entry => entry.oilId === 'toyota-camry-2013-2gr-fe').covera
 assert.throws(() => validateLinks(links, engineById, partialRegistry), /complete validated registry evidence/);
 const missingRegistry = evidenceRegistry.filter(entry => entry.oilId !== 'toyota-camry-2013-2gr-fe');
 assert.throws(() => validateLinks(links, engineById, missingRegistry), /complete validated registry evidence/);
-assert.throws(() => validateLinks([...links, { engineId: 'toyota-2gr-fe', oilId: 'toyota-avalon-2013-2gr-fe', model: 'Avalon', modelYear: 2013, market: 'US', registryEvidence: true }]), /complete validated registry evidence/);
+const partialAvalon = structuredClone(evidenceRegistry);
+partialAvalon.find(entry => entry.oilId === 'toyota-avalon-2013-2gr-fe').coverage = 'partial';
+assert.throws(() => validateLinks(links, engineById, partialAvalon), /complete validated registry evidence/);
 assert.throws(() => validateLinks([...links, links[0]]), /Duplicate Engine and Oil Guide pair/);
 assert.throws(() => validateLinks([{ ...links[0], engineId: 'missing-engine' }]), /Unknown Engine ID/);
 const hidden = canonical.records.find(record => record.status === 'legacyPending');
@@ -80,7 +82,7 @@ console.log('PASS explicit Engine and Oil Guide pairs, published targets, duplic
 const pilotId = 'batch11-honda-k20c2-civic-x-usa-2019';
 const pilot = engineById.get(pilotId);
 const pilotLinks = links.filter(link => link.engineId === pilotId);
-assert.equal(links.length, 17);
+assert.equal(links.length, 18);
 assert.deepEqual(pilotLinks.map(link => link.oilId).sort(), [
   'honda-civic-coupe-2017-k20c2', 'honda-civic-coupe-2018-k20c2', 'honda-civic-coupe-2019-k20c2',
   'honda-civic-sedan-2017-k20c2', 'honda-civic-sedan-2018-k20c2', 'honda-civic-sedan-2019-k20c2'

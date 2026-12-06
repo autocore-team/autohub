@@ -87,7 +87,7 @@
     "scripts/oil/generate.mjs": "1c048d3ab10b83f3e801d9b39b0dbb0b54703cca0ae91c375a4ef775183d62a8",
     ".github/workflows/ci.yml": "dda4aafc273822d867cbeb59e4241983f885cd2b3f3f0b03b27c9928876cf348",
     ".github/workflows/engine-data-ci.yml": "6799fe2e42673d9915b35dd284eaefb423a08657c2b1ea6e59f6cf19c695a722",
-    "oil-guide.html": "f5fa67ebacc23d4dde05111ae8c001d105d24d9238b6afc6590a144ac93a7eb2",
+    "oil-guide.html": "94629a6712b885bef11df79c7fd7f95e3451ee154f2fe0ecc47c250097ffc84f",
     "data/oil/schema.json": "46e812b69fdfbc16111b1e59eeb83865bf05ba93caad8676e4c4a3772ec5b131",
     "scripts/oil/evidence.mjs": "27622b5a807e766eed506158fd6dc0289257d8c9722513889aea4902e0fb41a0",
     "assets/js/oil-guide.js": "db5fbb0fad7651f4bdca89157c753769145034c3a8abba8b94e02cfb004b9c33",

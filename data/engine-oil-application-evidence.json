@@ -122,7 +122,7 @@
   {
     "engineId": "toyota-2gr-fe",
     "oilId": "toyota-avalon-2013-2gr-fe",
-    "coverage": "partial",
+    "coverage": "complete",
     "vehicle": {
       "make": "Toyota",
       "model": "Avalon",
@@ -157,6 +157,116 @@
           "trim": "unspecified",
           "limitation": "Only vehicles with the listed ECM calibration IDs."
         }
+      },
+      {
+        "id": "toyota-grades",
+        "url": "https://pressroom.toyota.com/toyota-pricing-2013-avalon/",
+        "locator": "2013 Avalon Grades: Avalon Gas and Avalon Hybrid table",
+        "excerpt": "The new Avalon offers two drivetrain variants (V6 gasoline and Hybrid Synergy Drive) and an abundance of standard features consumers’ desire at a competitive price.\nAvalon Gas | Avalon Hybrid | Gas vs. Hybrid\nXLE | $30,990 | |\nXLE Premium | $33,195 | $35,555 | $2,360\nXLE Touring | $35,500 | $37,250 | $1,750\nLimited | $39,650 | $41,400 | $1,750",
+        "scope": {
+          "model": "Avalon",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "powertrain": "gasoline V6",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "id": "toyota-v6-specs",
+        "url": "https://pressroom.toyota.com/all-new-2013-toyota-avalon-features-gas-hybrid-powertrains/",
+        "locator": "2013 Avalon Powertrain Specs: Avalon V6 column",
+        "excerpt": "Powertrain Specs | Avalon V6 | Avalon Hybrid | Gasoline Engine | Type/Displacement | 2GR-FE / 3.5L | 2AR-FXE / 2.5L | Transaxle | Type | 6-speed AT | E-CVT",
+        "scope": {
+          "model": "Avalon",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "powertrain": "gasoline V6",
+          "drive": "unspecified",
+          "transmission": "6AT",
+          "trim": "all gasoline V6"
+        }
+      },
+      {
+        "id": "toyota-v6-drive",
+        "url": "https://pressroom.toyota.com/2013-toyota-avalon-flagship-oct31/",
+        "locator": "2013 Avalon V6 Engine: front-wheel-drive transaxle",
+        "excerpt": "The V6-powered Avalon features a hydraulic automatic transmission that has been optimized for improved fuel economy and performance from a lightweight front-wheel-drive transaxle.",
+        "scope": {
+          "model": "Avalon",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "powertrain": "gasoline V6",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "all gasoline V6"
+        }
+      }
+    ],
+    "coverageReview": {
+      "sourceId": "toyota-grades",
+      "locator": "2013 Avalon Grades, gasoline column",
+      "format": "gasolineV6Table",
+      "excerpt": "The new Avalon offers two drivetrain variants (V6 gasoline and Hybrid Synergy Drive) and an abundance of standard features consumers’ desire at a competitive price.\nAvalon Gas | Avalon Hybrid | Gas vs. Hybrid\nXLE | $30,990 | |\nXLE Premium | $33,195 | $35,555 | $2,360\nXLE Touring | $35,500 | $37,250 | $1,750\nLimited | $39,650 | $41,400 | $1,750",
+      "expected": [
+        {
+          "trim": "XLE",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "XLE Premium",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "XLE Touring",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "Limited",
+          "driveType": "2WD"
+        }
+      ]
+    },
+    "configurations": [
+      {
+        "code": "2GR-FE",
+        "trim": "XLE",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "toyota-v6-specs",
+        "transmissionSourceId": "toyota-v6-specs",
+        "driveSourceId": "toyota-v6-drive"
+      },
+      {
+        "code": "2GR-FE",
+        "trim": "XLE Premium",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "toyota-v6-specs",
+        "transmissionSourceId": "toyota-v6-specs",
+        "driveSourceId": "toyota-v6-drive"
+      },
+      {
+        "code": "2GR-FE",
+        "trim": "XLE Touring",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "toyota-v6-specs",
+        "transmissionSourceId": "toyota-v6-specs",
+        "driveSourceId": "toyota-v6-drive"
+      },
+      {
+        "code": "2GR-FE",
+        "trim": "Limited",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "toyota-v6-specs",
+        "transmissionSourceId": "toyota-v6-specs",
+        "driveSourceId": "toyota-v6-drive"
       }
     ]
   },
