@@ -701,7 +701,7 @@
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
   <script src="assets/js/engine-search-core.js?v=20260928-1"></script>
-  <script src="data/engine-oil-links.js?v=20261206-venza-context"></script>
+  <script src="data/engine-oil-links.js?v=20261206-avalon-context"></script>
   <script>
     const translations = {
       en: {
@@ -1285,7 +1285,7 @@
       if (!entry) return '';
       const vehicle = entry.vehicle;
       const rows = entry.configurations.map(item => [item.trim, item.driveType, item.transmission].join(' · '));
-      const sourceIds = new Set([entry.coverageReview.sourceId, ...entry.configurations.flatMap(item => [item.identitySourceId, item.transmissionSourceId])]);
+      const sourceIds = new Set([entry.coverageReview.sourceId, ...entry.configurations.flatMap(item => [item.identitySourceId, item.transmissionSourceId, item.driveSourceId])]);
       const sources = entry.evidence.filter(item => sourceIds.has(item.id)).map(item =>
         `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.locator)}</a></li>`).join('');
       return '<section class="engine-fitments"><h4>' + escapeHtml(t('confirmedApplication')) + '</h4><p>' +
