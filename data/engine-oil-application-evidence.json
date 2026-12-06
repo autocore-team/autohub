@@ -50,7 +50,8 @@
           "drive": "unspecified",
           "transmission": "unspecified",
           "trim": "unspecified"
-        }
+        },
+        "excerpt": "The gasoline Camry is offered in entry-level L, value-driven LE, premium XLE and sporty SE grades, with a four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE."
       },
       {
         "id": "vin-row",
@@ -87,7 +88,17 @@
     "coverageReview": {
       "sourceId": "toyota-models",
       "locator": "Models and grades",
-      "excerpt": "The gasoline Camry is offered in entry-level L, value-driven LE, premium XLE and sporty SE grades, with a four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE."
+      "excerpt": "The gasoline Camry is offered in entry-level L, value-driven LE, premium XLE and sporty SE grades, with a four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE.",
+      "expected": [
+        {
+          "trim": "SE",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "XLE",
+          "driveType": "2WD"
+        }
+      ]
     },
     "configurations": [
       {
@@ -146,6 +157,163 @@
           "trim": "unspecified",
           "limitation": "Only vehicles with the listed ECM calibration IDs."
         }
+      }
+    ]
+  },
+  {
+    "engineId": "toyota-2gr-fe",
+    "oilId": "toyota-venza-2013-2gr-fe",
+    "coverage": "complete",
+    "vehicle": {
+      "make": "Toyota",
+      "model": "Venza",
+      "modelYear": 2013,
+      "market": "US",
+      "engineCode": "2GR-FE"
+    },
+    "evidence": [
+      {
+        "id": "toyota-models",
+        "url": "https://pressroom.toyota.com/toyota-pricing-2013-venza-crossover/",
+        "locator": "2013 Venza grades and drivetrain combinations",
+        "excerpt": "The 2013 Venza is available in LE, XLE and Limited grades. The LE and XLE models are available with all powertrain combinations: four-cylinder, V6, front-wheel drive (FWD) or all-wheel drive (AWD); the Venza Limited is powered by the V6 engine only, in front-wheel drive or all-wheel drive configurations.",
+        "scope": {
+          "model": "Venza",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "id": "vin-2wd",
+        "url": "https://www.nicb.org/media/2363/download#page=130",
+        "locator": "Venza LE/XLE/Ltd 2WD, 2GR-FE, 2013 column, ZK3BB",
+        "excerpt": "LE/XLE/Ltd 2WD 5 Dr Wagon 2GR-FE 3.5L V6 ZK3BB",
+        "scope": {
+          "model": "Venza",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "LE/XLE/Limited",
+          "modelCode": "ZK3BB"
+        }
+      },
+      {
+        "id": "vin-4wd",
+        "url": "https://www.nicb.org/media/2363/download#page=130",
+        "locator": "Venza LE/XLE/Ltd 4WD, 2GR-FE, 2013 column, BK3BB",
+        "excerpt": "LE/XLE/Ltd 4WD 5 Dr Wagon 2GR-FE 3.5L V6 BK3BB",
+        "scope": {
+          "model": "Venza",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "4WD",
+          "transmission": "unspecified",
+          "trim": "LE/XLE/Limited",
+          "modelCode": "BK3BB"
+        }
+      },
+      {
+        "id": "toyota-transmission",
+        "url": "https://pressroom.toyota.com/toyota-pricing-2013-venza-crossover/",
+        "locator": "2013 Venza powertrains, six-speed transmission",
+        "excerpt": "Both engines are teamed with a six-speed sequential-shift electronically controlled automatic transmission with intelligence (ECT-i).",
+        "scope": {
+          "model": "Venza",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "6AT",
+          "trim": "LE/XLE/Limited"
+        }
+      }
+    ],
+    "coverageReview": {
+      "sourceId": "toyota-models",
+      "locator": "2013 Venza model grades and powertrain combinations",
+      "expected": [
+        {
+          "trim": "LE",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "LE",
+          "driveType": "4WD"
+        },
+        {
+          "trim": "XLE",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "XLE",
+          "driveType": "4WD"
+        },
+        {
+          "trim": "Limited",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "Limited",
+          "driveType": "4WD"
+        }
+      ],
+      "excerpt": "The 2013 Venza is available in LE, XLE and Limited grades. The LE and XLE models are available with all powertrain combinations: four-cylinder, V6, front-wheel drive (FWD) or all-wheel drive (AWD); the Venza Limited is powered by the V6 engine only, in front-wheel drive or all-wheel drive configurations."
+    },
+    "configurations": [
+      {
+        "code": "ZK3BB",
+        "trim": "LE",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-2wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BK3BB",
+        "trim": "LE",
+        "driveType": "4WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "ZK3BB",
+        "trim": "XLE",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-2wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BK3BB",
+        "trim": "XLE",
+        "driveType": "4WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "ZK3BB",
+        "trim": "Limited",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-2wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BK3BB",
+        "trim": "Limited",
+        "driveType": "4WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
       }
     ]
   }

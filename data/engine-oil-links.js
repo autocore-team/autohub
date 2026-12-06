@@ -27,7 +27,8 @@
     { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2017-j35y6', model: 'Pilot', body: 'suv', modelYear: 2017, market: 'US' },
     { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2018-j35y6', model: 'Pilot', body: 'suv', modelYear: 2018, market: 'US' },
     { engineId: 'batch11-honda-j35y6-pilot-iii-usa-2020', oilId: 'honda-pilot-2019-j35y6', model: 'Pilot', body: 'suv', modelYear: 2019, market: 'US' },
-    { engineId: 'toyota-2gr-fe', oilId: 'toyota-camry-2013-2gr-fe', model: 'Camry', modelYear: 2013, market: 'US', registryEvidence: true }
+    { engineId: 'toyota-2gr-fe', oilId: 'toyota-camry-2013-2gr-fe', model: 'Camry', modelYear: 2013, market: 'US', registryEvidence: true },
+    { engineId: 'toyota-2gr-fe', oilId: 'toyota-venza-2013-2gr-fe', model: 'Venza', modelYear: 2013, market: 'US', registryEvidence: true }
   ];
 
   if (typeof module === 'object' && module.exports) module.exports = links;

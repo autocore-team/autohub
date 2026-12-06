@@ -701,7 +701,7 @@
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
   <script src="assets/js/engine-search-core.js?v=20260928-1"></script>
-  <script src="data/engine-oil-links.js?v=20261206-camry-context"></script>
+  <script src="data/engine-oil-links.js?v=20261206-venza-context"></script>
   <script>
     const translations = {
       en: {
@@ -1297,7 +1297,7 @@
       const links = (window.D3_ENGINE_OIL_LINKS || []).filter((link) => {
         if (link.engineId !== engineId) return false;
         if (!link.registryEvidence) return true;
-        if (contextOilId) return Boolean(confirmedContext(engineId));
+        if (contextOilId) return link.oilId === contextOilId && Boolean(confirmedContext(engineId));
         return applicationEvidence.some(entry => entry.engineId === engineId && entry.oilId === link.oilId && entry.coverage === 'complete');
       });
       if (!links.length) return '';
