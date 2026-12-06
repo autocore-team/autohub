@@ -1,0 +1,84 @@
+[
+  {
+    "engineId": "toyota-2gr-fe",
+    "oilId": "toyota-camry-2013-2gr-fe",
+    "coverage": "partial",
+    "vehicle": {
+      "make": "Toyota",
+      "model": "Camry",
+      "modelYear": 2013,
+      "market": "US",
+      "engineCode": "2GR-FE"
+    },
+    "evidence": [
+      {
+        "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10132741-9999.pdf#page=3",
+        "locator": "Camry / 2GR-FE / 2012–2015 row in Toyota USA T-TT-0262-13 Rev2",
+        "scope": {
+          "model": "Camry",
+          "years": "2012–2015",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10131979-9999.pdf#page=3",
+        "locator": "Camry / 2012–2013 / 2GR-FE / 2WD calibration rows in Toyota USA T-SB-0247-12 Rev1",
+        "scope": {
+          "model": "Camry",
+          "years": "2012–2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "unspecified",
+          "limitation": "Only vehicles with the listed ECM calibration IDs."
+        }
+      }
+    ]
+  },
+  {
+    "engineId": "toyota-2gr-fe",
+    "oilId": "toyota-avalon-2013-2gr-fe",
+    "coverage": "partial",
+    "vehicle": {
+      "make": "Toyota",
+      "model": "Avalon",
+      "modelYear": 2013,
+      "market": "US",
+      "engineCode": "2GR-FE"
+    },
+    "evidence": [
+      {
+        "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10132741-9999.pdf#page=3",
+        "locator": "Avalon / 2GR-FE / 2013–2015 row in Toyota USA T-TT-0262-13 Rev2",
+        "scope": {
+          "model": "Avalon",
+          "years": "2013–2015",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10131979-9999.pdf#page=3",
+        "locator": "Avalon / 2013 / 2GR-FE / 2WD calibration rows in Toyota USA T-SB-0247-12 Rev1",
+        "scope": {
+          "model": "Avalon",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "unspecified",
+          "limitation": "Only vehicles with the listed ECM calibration IDs."
+        }
+      }
+    ]
+  }
+]
