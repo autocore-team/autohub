@@ -19,8 +19,23 @@ assert.equal(hasCompleteCoverage(camry), true);
 assert.ok(links.some(link => link.oilId === camry.oilId && link.engineId === camry.engineId && link.registryEvidence));
 assert.ok(links.some(link => link.oilId === avalon.oilId && link.engineId === avalon.engineId && link.registryEvidence));
 assert.equal(engines.get('toyota-2gr-fe').verification.status, 'legacyPending');
-assert.equal(links.length, 18);
+assert.equal(links.length, 19);
 assert.equal(publicOil.records.filter(record => record.status !== 'legacyPending').length, 131);
+const runner = entries.find(entry => entry.oilId === 'toyota-4runner-2013-1gr-fe');
+assert.equal(runner.coverage, 'complete');
+assert.equal(hasCompleteCoverage(runner), true);
+assert.equal(engines.get(runner.engineId).verification.status, 'legacyPending');
+assert.ok(links.some(link => link.oilId === runner.oilId && link.engineId === runner.engineId && link.registryEvidence));
+assert.deepEqual(runner.configurations.map(({trim,driveType,transmission}) => [trim,driveType,transmission]), [
+  ['SR5','2WD','5AT'], ['SR5','4WD','5AT'], ['Limited','2WD','5AT'], ['Limited','4WD','5AT'], ['Trail','4WD','5AT']
+]);
+for (const mutate of [
+  e => { e.configurations.pop(); },
+  e => { e.configurations.pop(); e.coverageReview.expected.pop(); },
+  e => { e.configurations.push({...e.configurations.at(-1),driveType:'2WD'}); e.coverageReview.expected.push({trim:'Trail',driveType:'2WD'}); },
+  e => { e.evidence.find(s => s.id === 'vin-4wd').scope.years = '2014'; },
+  e => { e.evidence.find(s => s.id === 'vin-4wd').scope.market = 'CA'; },
+]) { const edited = structuredClone(runner); mutate(edited); assert.equal(hasCompleteCoverage(edited), false); }
 for (const [field, value] of [['engineCode', 'BAD'], ['model', 'Sienna'], ['modelYear', 2014], ['market', 'CA']]) {
   const edited = structuredClone(entries);
   edited[0].vehicle[field] = value;

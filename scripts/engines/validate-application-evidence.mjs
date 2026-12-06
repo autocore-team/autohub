@@ -64,11 +64,23 @@ export function hasCompleteCoverage(entry) {
     && new URL(item.url).protocol === 'https:';
   if (review?.format === 'gasolineV6Table') return supportsGasTable(entry, matches);
   if (!matches(source) || new URL(source.url).hostname !== 'pressroom.toyota.com' || !review?.locator || !review.excerpt || source.excerpt !== review.excerpt) return false;
-  const gradeClause = review.excerpt.match(/V6 on ([A-Za-z]+) and ([A-Za-z]+)/i)
-    || review.excerpt.match(/available in ([A-Za-z]+), ([A-Za-z]+) and ([A-Za-z]+) grades/i);
-  if (!gradeClause) return false;
   if (!Array.isArray(review.expected) || !review.expected.length) return false;
-  const documentedTrims = gradeClause.slice(1).sort();
+  let documentedTrims;
+  if (review.format === 'modelDriveTable') {
+    const model = v.model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const row = new RegExp('^' + model + '\\s+([A-Za-z0-9]+)\\s+4X([24])\\s+V6$', 'i');
+    const pairs = review.excerpt.split(/\r?\n/).map(line => row.exec(line.trim())).filter(Boolean)
+      .map(match => JSON.stringify([match[1].toUpperCase(), match[2] === '2' ? '2WD' : '4WD']));
+    const expectedPairs = review.expected.map(item => JSON.stringify([String(item.trim).toUpperCase(), item.driveType]));
+    if (!pairs.length || new Set(pairs).size !== pairs.length || pairs.length !== expectedPairs.length ||
+        expectedPairs.some(pair => !pairs.includes(pair))) return false;
+    documentedTrims = [...new Set(review.expected.map(item => item.trim))].sort();
+  } else {
+    const gradeClause = review.excerpt.match(/V6 on ([A-Za-z]+) and ([A-Za-z]+)/i)
+      || review.excerpt.match(/available in ([A-Za-z]+), ([A-Za-z]+) and ([A-Za-z]+) grades/i);
+    if (!gradeClause) return false;
+    documentedTrims = gradeClause.slice(1).sort();
+  }
   const expectedTrims = [...new Set((review.expected || []).map(item => item.trim))].sort();
   if (JSON.stringify(documentedTrims) !== JSON.stringify(expectedTrims)) return false;
   if (/front-wheel drive.*all-wheel drive/i.test(review.excerpt)) {

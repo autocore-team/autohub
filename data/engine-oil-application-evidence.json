@@ -426,5 +426,167 @@
         "transmissionSourceId": "toyota-transmission"
       }
     ]
+  },
+  {
+    "engineId": "toyota-1gr-fe",
+    "oilId": "toyota-4runner-2013-1gr-fe",
+    "coverage": "complete",
+    "vehicle": {
+      "make": "Toyota",
+      "model": "4Runner",
+      "modelYear": 2013,
+      "market": "US",
+      "engineCode": "1GR-FE"
+    },
+    "evidence": [
+      {
+        "id": "toyota-models",
+        "url": "https://pressroom.toyota.com/toyota-scion-2013-prices-camry-prius-xb-dec7/",
+        "locator": "2013 4Runner pricing, five 4RUNNER V6 grade and drive rows",
+        "excerpt": "4RUNNER SR5 4X2 V6\n4RUNNER Limited 4X2 V6\n4RUNNER SR5 4X4 V6\n4RUNNER Limited 4X4 V6\n4RUNNER Trail 4X4 V6",
+        "scope": {
+          "model": "4Runner",
+          "years": "2013",
+          "engineCode": "1GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "id": "vin-sr5-2wd",
+        "url": "https://www.nicb.org/media/2363/download#page=130",
+        "locator": "2013 4Runner SR5 2WD 1GR-FE ZU5JR",
+        "excerpt": "SR5 2WD 4 Dr SUV 1GR-FE 4.0L V6 ZU5JR",
+        "scope": {
+          "model": "4Runner",
+          "years": "2013",
+          "engineCode": "1GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "SR5",
+          "modelCode": "ZU5JR"
+        }
+      },
+      {
+        "id": "vin-limited-2wd",
+        "url": "https://www.nicb.org/media/2363/download#page=130",
+        "locator": "2013 4Runner Ltd 2WD 1GR-FE ZU5JR",
+        "excerpt": "Ltd 2WD 4 Dr SUV 1GR-FE 4.0L V6 ZU5JR",
+        "scope": {
+          "model": "4Runner",
+          "years": "2013",
+          "engineCode": "1GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "Limited",
+          "modelCode": "ZU5JR"
+        }
+      },
+      {
+        "id": "vin-4wd",
+        "url": "https://www.nicb.org/media/2363/download#page=130",
+        "locator": "2013 4Runner Ltd/SR5/Trail 4WD 1GR-FE BU5JR",
+        "excerpt": "Ltd/SR5/Trail 4WD 4 Dr SUV 1GR-FE 4.0L V6 BU5JR",
+        "scope": {
+          "model": "4Runner",
+          "years": "2013",
+          "engineCode": "1GR-FE",
+          "market": "US",
+          "drive": "4WD",
+          "transmission": "unspecified",
+          "trim": "Limited/SR5/Trail",
+          "modelCode": "BU5JR"
+        }
+      },
+      {
+        "id": "toyota-transmission",
+        "url": "https://pressroom.toyota.com/2013-toyota-4runner-true-suv-capaability/",
+        "locator": "2013 4Runner drivetrain, all models five-speed automatic",
+        "excerpt": "All models are equipped with a 4.0-liter, 270-horsepower V6 teamed to a five-speed ECT-i automatic transmission.",
+        "scope": {
+          "model": "4Runner",
+          "years": "2013",
+          "engineCode": "1GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "5AT",
+          "trim": "SR5/Limited/Trail"
+        }
+      }
+    ],
+    "coverageReview": {
+      "sourceId": "toyota-models",
+      "locator": "2013 4Runner V6 pricing rows by grade and drive",
+      "format": "modelDriveTable",
+      "excerpt": "4RUNNER SR5 4X2 V6\n4RUNNER Limited 4X2 V6\n4RUNNER SR5 4X4 V6\n4RUNNER Limited 4X4 V6\n4RUNNER Trail 4X4 V6",
+      "expected": [
+        {
+          "trim": "SR5",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "SR5",
+          "driveType": "4WD"
+        },
+        {
+          "trim": "Limited",
+          "driveType": "2WD"
+        },
+        {
+          "trim": "Limited",
+          "driveType": "4WD"
+        },
+        {
+          "trim": "Trail",
+          "driveType": "4WD"
+        }
+      ]
+    },
+    "configurations": [
+      {
+        "code": "ZU5JR",
+        "trim": "SR5",
+        "driveType": "2WD",
+        "transmission": "5AT",
+        "identitySourceId": "vin-sr5-2wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BU5JR",
+        "trim": "SR5",
+        "driveType": "4WD",
+        "transmission": "5AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "ZU5JR",
+        "trim": "Limited",
+        "driveType": "2WD",
+        "transmission": "5AT",
+        "identitySourceId": "vin-limited-2wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BU5JR",
+        "trim": "Limited",
+        "driveType": "4WD",
+        "transmission": "5AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BU5JR",
+        "trim": "Trail",
+        "driveType": "4WD",
+        "transmission": "5AT",
+        "identitySourceId": "vin-4wd",
+        "transmissionSourceId": "toyota-transmission"
+      }
+    ]
   }
 ]
