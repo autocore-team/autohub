@@ -2,7 +2,7 @@
   {
     "engineId": "toyota-2gr-fe",
     "oilId": "toyota-camry-2013-2gr-fe",
-    "coverage": "partial",
+    "coverage": "complete",
     "vehicle": {
       "make": "Toyota",
       "model": "Camry",
@@ -37,6 +37,74 @@
           "trim": "unspecified",
           "limitation": "Only vehicles with the listed ECM calibration IDs."
         }
+      },
+      {
+        "id": "toyota-models",
+        "url": "https://pressroom.toyota.com/2013-toyota-camry-hybrid-interior-enhancements/",
+        "locator": "2013 Camry gasoline grades and available engines",
+        "scope": {
+          "model": "Camry",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "unspecified",
+          "trim": "unspecified"
+        }
+      },
+      {
+        "id": "vin-row",
+        "url": "https://www.nicb.org/media/2363/download#page=75",
+        "locator": "2013 Camry, VIN positions 4–8, SE/XLE 2WD 2GR-FE BK1FK",
+        "excerpt": "4 Dr Sedan 2WD SE/XLE 2GR-FE 3.5L V6 7 BK1FK BK1FK",
+        "scope": {
+          "model": "Camry",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "2WD",
+          "transmission": "unspecified",
+          "trim": "SE/XLE",
+          "modelCode": "BK1FK"
+        }
+      },
+      {
+        "id": "toyota-transmission",
+        "url": "https://pressroom.toyota.com/2013-toyota-camry-hybrid-interior-enhancements/",
+        "locator": "Performance and Efficiency, gasoline LE, XLE and SE transmission",
+        "excerpt": "The gas-engine LE, XLE and SE models come equipped exclusively with a six-speed automatic transmission",
+        "scope": {
+          "model": "Camry",
+          "years": "2013",
+          "engineCode": "2GR-FE",
+          "market": "US",
+          "drive": "unspecified",
+          "transmission": "6AT",
+          "trim": "LE/XLE/SE"
+        }
+      }
+    ],
+    "coverageReview": {
+      "sourceId": "toyota-models",
+      "locator": "Models and grades",
+      "excerpt": "The gasoline Camry is offered in entry-level L, value-driven LE, premium XLE and sporty SE grades, with a four-cylinder engine on L and LE and a choice of four-cylinder or V6 on SE and XLE."
+    },
+    "configurations": [
+      {
+        "code": "BK1FK",
+        "trim": "SE",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-row",
+        "transmissionSourceId": "toyota-transmission"
+      },
+      {
+        "code": "BK1FK",
+        "trim": "XLE",
+        "driveType": "2WD",
+        "transmission": "6AT",
+        "identitySourceId": "vin-row",
+        "transmissionSourceId": "toyota-transmission"
       }
     ]
   },
