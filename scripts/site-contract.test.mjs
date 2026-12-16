@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { isUtilityPage } from './pcd/generate-pcd-pages.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -274,17 +275,28 @@ check(redirectFor('https://example.test/autohub/index.html?lang=de') === '', 'La
 console.log('PASS compatibility redirect handles full and partial legacy calculator URLs');
 
 const htmlFiles = walk(root).filter((file) => file.endsWith('.html'));
-check(htmlFiles.length === 20, `Expected 20 HTML pages after adding the first engine guide, found ${htmlFiles.length}`);
+const relativeHtmlFiles = htmlFiles.map((file) => path.relative(root, file).replaceAll('\\', '/'));
+const utilityPages = new Set(relativeHtmlFiles.filter((file) => isUtilityPage(read(file))));
+const contentFiles = relativeHtmlFiles.filter((file) => !utilityPages.has(file));
+const pcdManifest = JSON.parse(read('data/pcd/pages-manifest.json'));
+const enOnlyPcdPages = new Set(pcdManifest.map((entry) => entry.path));
+const manualPcdPages = new Set(pcdManifest.filter((entry) => entry.mode === 'manual').map((entry) => entry.path));
+const generatedCount = pcdManifest.filter((entry) => entry.mode === 'generated').length;
+check(contentFiles.length === 20 + generatedCount, `Expected ${20 + generatedCount} content pages, found ${contentFiles.length}`);
+check(enOnlyPcdPages.size === pcdManifest.length, 'PCD manifest contains duplicate paths');
+check(manualPcdPages.size + generatedCount === pcdManifest.length, 'PCD manifest contains an unknown page mode');
+for (const file of enOnlyPcdPages) {
+  check(file.startsWith('pcd/') && relativeHtmlFiles.includes(file), `PCD manifest path does not exist: ${file}`);
+  check(!utilityPages.has(file), `PCD manifest path is a utility page: ${file}`);
+}
+for (const file of relativeHtmlFiles.filter((file) => file.startsWith('pcd/'))) {
+  check(enOnlyPcdPages.has(file), `PCD page is missing from the manifest: ${file}`);
+}
 const publicOrigin = 'https://d3orient.com';
 
 function expectedCanonical(relativeFile) {
   return relativeFile === 'index.html' ? `${publicOrigin}/` : `${publicOrigin}/${relativeFile}`;
 }
-
-const enOnlyPcdPages = new Set([
-  'pcd/bmw/e46.html', 'pcd/bolt-pattern/5x108.html', 'pcd/bolt-pattern/5x110.html',
-  'pcd/opel/astra.html', 'pcd/volvo/s70.html', 'pcd/vw/golf-5.html'
-]);
 
 for (const relativeFile of enOnlyPcdPages) {
   check(read(relativeFile).includes('<body data-language-mode="en-only">'), `${relativeFile} is missing declarative EN-only mode`);
@@ -293,7 +305,9 @@ for (const sourceFile of ['pcd.html', 'tire-calculator.html']) {
   const source = read(sourceFile);
   for (const target of enOnlyPcdPages) {
     const link = source.match(new RegExp(`<a[^>]*href="${target.replaceAll('.', '\\.')}"[^>]*>`));
-    check(link?.[0].includes('data-no-lang'), `${sourceFile} does not declare ${target} as EN-only`);
+    if (manualPcdPages.has(target) || link) {
+      check(link?.[0].includes('data-no-lang'), `${sourceFile} does not declare ${target} as EN-only`);
+    }
   }
 }
 
@@ -307,12 +321,7 @@ const activePages = new Map([
   ['engines/volvo-b5202.html', '../engines.html'],
   ['oil-guide.html', 'oil-guide.html'],
   ['guides.html', 'guides.html'],
-  ['pcd/bmw/e46.html', '../../pcd.html'],
-  ['pcd/bolt-pattern/5x108.html', '../../pcd.html'],
-  ['pcd/bolt-pattern/5x110.html', '../../pcd.html'],
-  ['pcd/opel/astra.html', '../../pcd.html'],
-  ['pcd/volvo/s70.html', '../../pcd.html'],
-  ['pcd/vw/golf-5.html', '../../pcd.html']
+  ...[...enOnlyPcdPages].map((file) => [file, path.posix.relative(path.posix.dirname(file), 'pcd.html')])
 ]);
 
 const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
@@ -321,30 +330,33 @@ const brokenLinks = [];
 for (const absoluteFile of htmlFiles) {
   const relativeFile = path.relative(root, absoluteFile).replaceAll('\\', '/');
   const content = fs.readFileSync(absoluteFile, 'utf8');
-  check(content.includes('class="site-header"'), `${relativeFile} is missing the shared header`);
-  check(content.includes('class="site-footer"'), `${relativeFile} is missing the shared footer`);
-  check(content.includes('site-menu-toggle'), `${relativeFile} is missing the mobile menu toggle`);
   check(!content.includes('href="/autohub/'), `${relativeFile} still contains a hard-coded /autohub/ navigation link`);
   check(!content.toLowerCase().includes('autocore.team@gmail.com'), `${relativeFile} contains the retired public contact address`);
 
-  const canonicalMatches = [...content.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?\s*>/gi)];
-  check(canonicalMatches.length === 1, `${relativeFile} must have exactly one canonical URL`);
-  check(canonicalMatches[0][1] === expectedCanonical(relativeFile), `${relativeFile} canonical URL differs: ${canonicalMatches[0][1]}`);
-  check(!canonicalMatches[0][1].includes('?lang='), `${relativeFile} canonical URL contains a lang query`);
+  if (!utilityPages.has(relativeFile)) {
+    check(content.includes('class="site-header"'), `${relativeFile} is missing the shared header`);
+    check(content.includes('class="site-footer"'), `${relativeFile} is missing the shared footer`);
+    check(content.includes('site-menu-toggle'), `${relativeFile} is missing the mobile menu toggle`);
 
-  const primaryNavMatch = content.match(/<nav class="site-primary-nav"[\s\S]*?<\/nav>/i);
-  check(primaryNavMatch, `${relativeFile} is missing the primary navigation`);
-  const menuFiles = [...primaryNavMatch[0].matchAll(/href="([^"]+)"/g)].map((match) => path.posix.basename(match[1].split(/[?#]/)[0]));
-  check(JSON.stringify(menuFiles) === JSON.stringify(expectedMenuFiles), `${relativeFile} primary navigation order differs`);
+    const canonicalMatches = [...content.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?\s*>/gi)];
+    check(canonicalMatches.length === 1, `${relativeFile} must have exactly one canonical URL`);
+    check(canonicalMatches[0][1] === expectedCanonical(relativeFile), `${relativeFile} canonical URL differs: ${canonicalMatches[0][1]}`);
+    check(!canonicalMatches[0][1].includes('?lang='), `${relativeFile} canonical URL contains a lang query`);
 
-  const languageButtonCount = (content.match(/data-lang="(?:en|es|fr|de)"/g) || []).length;
-  check(languageButtonCount === (enOnlyPcdPages.has(relativeFile) ? 0 : 4), `${relativeFile} has an unexpected language switcher`);
+    const primaryNavMatch = content.match(/<nav class="site-primary-nav"[\s\S]*?<\/nav>/i);
+    check(primaryNavMatch, `${relativeFile} is missing the primary navigation`);
+    const menuFiles = [...primaryNavMatch[0].matchAll(/href="([^"]+)"/g)].map((match) => path.posix.basename(match[1].split(/[?#]/)[0]));
+    check(JSON.stringify(menuFiles) === JSON.stringify(expectedMenuFiles), `${relativeFile} primary navigation order differs`);
 
-  const expectedActiveHref = activePages.get(relativeFile);
-  if (expectedActiveHref) {
-    check(new RegExp(`<a href="${expectedActiveHref.replaceAll('.', '\\.')}"[^>]*(?:class="active"[^>]*aria-current="page"|aria-current="page"[^>]*class="active")`).test(primaryNavMatch[0]), `${relativeFile} has no correct active primary navigation item`);
-  } else {
-    check(!/aria-current="page"/.test(primaryNavMatch[0]), `${relativeFile} marks an unrelated primary navigation item active`);
+    const languageButtonCount = (content.match(/data-lang="(?:en|es|fr|de)"/g) || []).length;
+    check(languageButtonCount === (enOnlyPcdPages.has(relativeFile) ? 0 : 4), `${relativeFile} has an unexpected language switcher`);
+
+    const expectedActiveHref = activePages.get(relativeFile);
+    if (expectedActiveHref) {
+      check(new RegExp(`<a href="${expectedActiveHref.replaceAll('.', '\\.')}"[^>]*(?:class="active"[^>]*aria-current="page"|aria-current="page"[^>]*class="active")`).test(primaryNavMatch[0]), `${relativeFile} has no correct active primary navigation item`);
+    } else {
+      check(!/aria-current="page"/.test(primaryNavMatch[0]), `${relativeFile} marks an unrelated primary navigation item active`);
+    }
   }
 
   check(!/href="[^"]*index\.html\?[^"#]*(?:w1|p1|d1|j1|et1|w2|p2|d2|j2|et2)=/i.test(content), `${relativeFile} links old calculator parameters to index.html`);
@@ -383,12 +395,24 @@ check(/^d3orient\.com\r?\n?$/.test(cname), 'CNAME must contain only d3orient.com
 const robots = read('robots.txt');
 check(/^User-agent: \*\r?\nAllow: \/\r?\nSitemap: https:\/\/d3orient\.com\/sitemap\.xml\r?\n?$/.test(robots), 'robots.txt content differs from the public-domain contract');
 
-const sitemap = read('sitemap.xml');
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-const expectedPublicUrls = htmlFiles
-  .map((file) => expectedCanonical(path.relative(root, file).replaceAll('\\', '/')))
-  .sort();
-check(sitemapUrls.length === htmlFiles.length, `Sitemap must contain ${htmlFiles.length} HTML URLs, found ${sitemapUrls.length}`);
+function xmlLocations(xml, container, item) {
+  check(new RegExp(`<${container}(?:\\s[^>]*)?>[\\s\\S]*<\/${container}>\\s*$`).test(xml), `Expected XML ${container} root`);
+  const entries = [...xml.matchAll(new RegExp(`<${item}>\\s*<loc>([^<]+)<\/loc>\\s*<\/${item}>`, 'g'))].map((match) => match[1]);
+  check(entries.length === [...xml.matchAll(/<loc>/g)].length, `Unexpected <loc> outside a ${item} entry`);
+  return entries;
+}
+
+const childSitemaps = ['sitemap-core.xml', 'sitemap-pcd.xml'];
+const childUrls = xmlLocations(read('sitemap.xml'), 'sitemapindex', 'sitemap');
+check(JSON.stringify([...childUrls].sort()) === JSON.stringify(childSitemaps.map((file) => `${publicOrigin}/${file}`)), 'Unexpected sitemap index entries');
+const sitemapUrls = childSitemaps.flatMap((file) => {
+  const urls = xmlLocations(read(file), 'urlset', 'url');
+  const expected = contentFiles.filter((page) => enOnlyPcdPages.has(page) === (file === 'sitemap-pcd.xml')).map(expectedCanonical).sort();
+  check(JSON.stringify([...urls].sort()) === JSON.stringify(expected), `${file} URLs differ from the expected content canonicals`);
+  return urls;
+});
+const expectedPublicUrls = contentFiles.map(expectedCanonical).sort();
+check(sitemapUrls.length === contentFiles.length, `Sitemap must contain ${contentFiles.length} content URLs, found ${sitemapUrls.length}`);
 check(sitemapUrls.every((url) => url.startsWith(`${publicOrigin}/`)), 'Sitemap contains a URL outside d3orient.com');
 check(sitemapUrls.every((url) => !url.includes('?lang=')), 'Sitemap contains a lang query parameter');
 check(JSON.stringify([...sitemapUrls].sort()) === JSON.stringify(expectedPublicUrls), 'Sitemap URLs differ from indexable HTML canonicals');
@@ -397,6 +421,7 @@ const oldPublicHost = 'autocore-team.github.io/autohub';
 const publicSeoFiles = [
   ...htmlFiles,
   path.join(root, 'sitemap.xml'),
+  ...childSitemaps.map((file) => path.join(root, file)),
   path.join(root, 'robots.txt'),
   path.join(root, 'data/engines/source/schema.json'),
   path.join(root, 'README.md')
