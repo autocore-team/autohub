@@ -40,6 +40,9 @@ for (const [size, expected] of [
 }
 console.log('PASS Six reference rim-width range spot checks');
 
+assert.deepEqual(sourceMap.get('185/65/14'), [5, 6.5], 'Premier chart range for 185/65 R14');
+console.log('PASS Corrected 185/65 R14 range matches Premier');
+
 const read = (file) => fs.readFileSync(new URL(file, import.meta.url), 'utf8');
 const window = {};
 vm.runInNewContext(read('../../data/tires/rim-width-ranges.js'), { window });
