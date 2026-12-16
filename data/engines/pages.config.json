@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "batch": 1,
+  "maxPages": 150,
+  "regionOrder": ["europe", "japan", "korea", "north-america", "south-america"],
+  "makerPriority": ["volvo", "volkswagen", "audi", "bmw", "mercedes", "toyota", "honda", "nissan", "mazda", "ford", "hyundai", "kia"],
+  "manualPages": [
+    { "path": "engines/volvo-b5202.html", "recordId": "volvo-b5202s" }
+  ]
+}

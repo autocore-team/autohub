@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { isUtilityPage } from './pcd/generate-pcd-pages.mjs';
+import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -284,7 +284,16 @@ const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
 const manualPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.origin === 'manual').map((entry) => entry.path));
 const generatedPages = pcdManifest.pages.filter((entry) => entry.origin === 'generated');
 const generatedCount = generatedPages.length;
-check(contentFiles.length === 20 + generatedCount, `Expected ${20 + generatedCount} content pages, found ${contentFiles.length}`);
+const engineManifest = JSON.parse(read('data/engines/pages-manifest.json'));
+check(engineManifest.schemaVersion === 1 && Number.isInteger(engineManifest.batch) && Array.isArray(engineManifest.pages), 'Invalid engine manifest');
+const enginePages = new Set(engineManifest.pages.map((entry) => entry.path));
+const generatedEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'generated' && entry.localized === false);
+const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'manual' && entry.localized === true);
+check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
+check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
+const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path)]);
+const expectedContentCount = 20 + generatedCount + generatedEnginePages.length;
+check(contentFiles.length === expectedContentCount, `Expected ${expectedContentCount} content pages, found ${contentFiles.length}`);
 check(enOnlyPcdPages.size === pcdManifest.pages.length, 'PCD manifest contains duplicate paths');
 check(manualPcdPages.size + generatedCount === pcdManifest.pages.length, 'PCD manifest contains an unknown page origin');
 for (const file of enOnlyPcdPages) {
@@ -294,14 +303,28 @@ for (const file of enOnlyPcdPages) {
 for (const file of relativeHtmlFiles.filter((file) => file.startsWith('pcd/'))) {
   check(enOnlyPcdPages.has(file), `PCD page is missing from the manifest: ${file}`);
 }
+for (const file of enginePages) {
+  check(file.startsWith('engines/') && contentFiles.includes(file), `Engine manifest path is missing or is a utility page: ${file}`);
+}
+for (const file of relativeHtmlFiles.filter((file) => file.startsWith('engines/'))) {
+  check(enginePages.has(file), `Engine page is missing from the manifest: ${file}`);
+}
 const publicOrigin = 'https://d3orient.com';
 
 function expectedCanonical(relativeFile) {
   return relativeFile === 'index.html' ? `${publicOrigin}/` : `${publicOrigin}/${relativeFile}`;
 }
 
-for (const relativeFile of enOnlyPcdPages) {
+for (const relativeFile of enOnlyPages) {
   check(read(relativeFile).includes('<body data-language-mode="en-only">'), `${relativeFile} is missing declarative EN-only mode`);
+}
+for (const { path: relativeFile, recordId, verificationStatus } of generatedEnginePages) {
+  const html = read(relativeFile);
+  check(typeof recordId === 'string' && html.includes(`data-engine-record="${recordId}"`), `${relativeFile} is missing its engine record marker`);
+  check(verificationStatus === 'verified' && html.includes('<span class="badge verified">Verified</span>'), `${relativeFile} is missing its verification status`);
+  check(/<a href="https:\/\/[^"]+" rel="nofollow noopener">/.test(html), `${relativeFile} is missing a source link`);
+  check(/<section[^>]*id="applications"[\s\S]*?<tbody>\s*<tr>\s*<td>[^<]+/.test(html), `${relativeFile} is missing recorded applications`);
+  check(!/<h[12][^>]*>\s*<\/h[12]>|<h2[^>]*>[^<]+<\/h2>\s*<\/section>/.test(html), `${relativeFile} contains an empty heading or section`);
 }
 for (const { path: relativeFile, recordId, verificationStatus } of generatedPages) {
   const html = read(relativeFile);
@@ -329,7 +352,8 @@ const activePages = new Map([
   ['engines/volvo-b5202.html', '../engines.html'],
   ['oil-guide.html', 'oil-guide.html'],
   ['guides.html', 'guides.html'],
-  ...[...enOnlyPcdPages].map((file) => [file, path.posix.relative(path.posix.dirname(file), 'pcd.html')])
+  ...[...enOnlyPcdPages].map((file) => [file, path.posix.relative(path.posix.dirname(file), 'pcd.html')]),
+  ...generatedEnginePages.map(({ path }) => [path, '../engines.html'])
 ]);
 
 const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
@@ -357,7 +381,7 @@ for (const absoluteFile of htmlFiles) {
     check(JSON.stringify(menuFiles) === JSON.stringify(expectedMenuFiles), `${relativeFile} primary navigation order differs`);
 
     const languageButtonCount = (content.match(/data-lang="(?:en|es|fr|de)"/g) || []).length;
-    check(languageButtonCount === (enOnlyPcdPages.has(relativeFile) ? 0 : 4), `${relativeFile} has an unexpected language switcher`);
+    check(languageButtonCount === (enOnlyPages.has(relativeFile) ? 0 : 4), `${relativeFile} has an unexpected language switcher`);
 
     const expectedActiveHref = activePages.get(relativeFile);
     if (expectedActiveHref) {
@@ -410,12 +434,15 @@ function xmlLocations(xml, container, item) {
   return entries;
 }
 
-const childSitemaps = ['sitemap-core.xml', 'sitemap-pcd.xml'];
 const childUrls = xmlLocations(read('sitemap.xml'), 'sitemapindex', 'sitemap');
-check(JSON.stringify([...childUrls].sort()) === JSON.stringify(childSitemaps.map((file) => `${publicOrigin}/${file}`)), 'Unexpected sitemap index entries');
+check(JSON.stringify([...childUrls].sort()) === JSON.stringify(childSitemaps.map((file) => `${publicOrigin}/${file}`).sort()), 'Unexpected sitemap index entries');
 const sitemapUrls = childSitemaps.flatMap((file) => {
   const urls = xmlLocations(read(file), 'urlset', 'url');
-  const expected = contentFiles.filter((page) => enOnlyPcdPages.has(page) === (file === 'sitemap-pcd.xml')).map(expectedCanonical).sort();
+  const expected = contentFiles.filter((page) => {
+    if (file === 'sitemap-pcd.xml') return enOnlyPcdPages.has(page);
+    if (file === 'sitemap-engines.xml') return enginePages.has(page);
+    return !enOnlyPcdPages.has(page) && !enginePages.has(page);
+  }).map(expectedCanonical).sort();
   check(JSON.stringify([...urls].sort()) === JSON.stringify(expected), `${file} URLs differ from the expected content canonicals`);
   return urls;
 });

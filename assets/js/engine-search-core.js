@@ -27,6 +27,20 @@
       .replace(/^-+|-+$/g, '');
   }
 
+  function pageKey(value) {
+    return normalize(value).replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function pagePathForRecord(record, manualRoutes, generatedRoutes) {
+    if (Object.hasOwn(manualRoutes, record.id)) return { path: manualRoutes[record.id], localized: true };
+    for (const identity of identityValues(record)) {
+      const key = pageKey(identity);
+      if (Object.hasOwn(generatedRoutes, key)) return { path: generatedRoutes[key], localized: false };
+    }
+    return null;
+  }
+
   function normalizeRegionKey(value) {
     const key = normalize(value).replace(/\s+/g, '-');
     return REGION_ALIASES[key] || key;
@@ -216,6 +230,8 @@
 
   API.normalize = normalize;
   API.makerSlug = makerSlug;
+  API.pageKey = pageKey;
+  API.pagePathForRecord = pagePathForRecord;
   API.normalizeRegionKey = normalizeRegionKey;
   API.primaryIdentity = primaryIdentity;
   API.identityValues = identityValues;

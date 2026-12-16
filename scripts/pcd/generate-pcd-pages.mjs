@@ -1,35 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from './page-selection.mjs';
 import { loadPcdSource, root, validatePcdData } from './validate-pcd-data.mjs';
 import { generatedMarker, renderPcdPage } from './pcd-page-template.mjs';
 
-const { escapeHtml } = createRequire(import.meta.url)('../../assets/js/pcd-security.js');
-const origin = 'https://d3orient.com';
+import { htmlFiles, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
+export { isUtilityPage } from '../site-sitemaps.mjs';
 const manifestPath = 'data/pcd/pages-manifest.json';
 const templatePath = 'pcd/bmw/e46.html';
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), 'utf8');
-}
-
-export function isUtilityPage(html) {
-  return [...html.matchAll(/<meta\b[^>]*>/gi)].some(([meta]) => {
-    const name = meta.match(/\sname\s*=\s*(["'])(.*?)\1/i)?.[2];
-    const directives = meta.match(/\scontent\s*=\s*(["'])(.*?)\1/i)?.[2];
-    return name?.toLowerCase() === 'robots'
-      && directives?.toLowerCase().split(/[\s,]+/).some((directive) => ['noindex', 'none'].includes(directive));
-  });
-}
-
-function htmlFiles(directory) {
-  return fs.readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name === '.git' || entry.name === 'node_modules') return [];
-    const relativePath = path.posix.join(directory, entry.name);
-    if (entry.isDirectory()) return htmlFiles(relativePath);
-    return entry.isFile() && entry.name.endsWith('.html') ? [relativePath] : [];
-  });
 }
 
 function templateShell() {
@@ -38,15 +19,6 @@ function templateShell() {
   const footer = template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
   if (!header || !footer) throw new Error(`The shared PCD header or footer is missing from ${templatePath}.`);
   return { header, footer };
-}
-
-const xmlStart = '<?xml version="1.0" encoding="UTF-8"?>';
-const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
-const sitemapChildren = ['sitemap-core.xml', 'sitemap-pcd.xml'];
-
-function sitemapXml(type, entry, urls) {
-  return [xmlStart, `<${type} xmlns="${sitemapNamespace}">`,
-    ...urls.map((url) => `  <${entry}><loc>${escapeHtml(url)}</loc></${entry}>`), `</${type}>`, ''].join('\n');
 }
 
 function buildOutputs(source, config) {
@@ -71,7 +43,7 @@ function buildOutputs(source, config) {
   const entries = [...manual, ...generated]
     .sort((left, right) => left.path < right.path ? -1 : Number(left.path > right.path));
   const manifestByPath = new Map(entries.map((entry) => [entry.path, entry]));
-  const siteFiles = htmlFiles('.');
+  const siteFiles = htmlFiles(root);
   const previous = fs.existsSync(path.join(root, manifestPath)) ? JSON.parse(read(manifestPath)) : { pages: [] };
   const previousEntries = Array.isArray(previous) ? previous : previous.pages;
   const previouslyGenerated = new Set(previousEntries.filter((entry) => (entry.origin ?? entry.mode) === 'generated').map((entry) => entry.path));
@@ -94,13 +66,11 @@ function buildOutputs(source, config) {
     const hasBoltPage = fs.existsSync(path.join(root, `pcd/bolt-pattern/${holes}x${diameterMm}.html`));
     outputs.set(pagePath, renderPcdPage(record, { pagePath, shell, hasBoltPage }));
   }
-  const coreUrls = siteFiles.filter((file) => !file.startsWith('pcd/') && !isUtilityPage(read(file)))
-    .map((file) => file === 'index.html' ? `${origin}/` : `${origin}/${file}`).sort();
-  const pcdUrls = entries.map((entry) => `${origin}/${entry.path}`);
-  outputs.set(manifestPath, `${JSON.stringify({ schemaVersion: 1, batch: config.batch, pages: entries }, null, 2)}\n`);
-  outputs.set(sitemapChildren[0], sitemapXml('urlset', 'url', coreUrls));
-  outputs.set(sitemapChildren[1], sitemapXml('urlset', 'url', pcdUrls));
-  outputs.set('sitemap.xml', sitemapXml('sitemapindex', 'sitemap', sitemapChildren.map((file) => `${origin}/${file}`)));
+  const enginePages = JSON.parse(read('data/engines/pages-manifest.json')).pages;
+  outputs.set(manifestPath, JSON.stringify({ schemaVersion: 1, batch: config.batch, pages: entries }, null, 2) + '\n');
+  for (const [file, content] of sitemapOutputs(root, siteFiles, { pcdPages: entries, enginePages })) {
+    if (file !== 'sitemap-engines.xml') outputs.set(file, content);
+  }
   const policySkipped = source.records.length - eligible;
   const manualSkipped = eligible - candidates.length;
   const capped = candidates.length - selected.length;
