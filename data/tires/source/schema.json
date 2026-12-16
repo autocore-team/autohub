@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tire rim-width reference",
+  "description": "Advisory ranges keyed by section width, aspect ratio and rim diameter. Each size must occur only once, and its minimum rim width must be less than its maximum.",
+  "type": "object",
+  "required": ["schemaVersion", "asset", "policy", "units", "sources", "disclaimer", "ranges"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "asset": { "const": "tire-rim-width-reference" },
+    "policy": { "const": "advisory-reference" },
+    "units": {
+      "type": "object",
+      "required": ["width", "profile", "rim", "minJ", "maxJ"],
+      "properties": {
+        "width": { "const": "mm" },
+        "profile": { "const": "%" },
+        "rim": { "const": "inch" },
+        "minJ": { "const": "inch" },
+        "maxJ": { "const": "inch" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "title", "url", "accessedAt"],
+        "properties": {
+          "id": { "$ref": "#/$defs/nonBlank" },
+          "type": { "$ref": "#/$defs/nonBlank" },
+          "title": { "$ref": "#/$defs/nonBlank" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "accessedAt": { "$ref": "#/$defs/nonBlank" }
+        }
+      }
+    },
+    "disclaimer": { "$ref": "#/$defs/nonBlank" },
+    "ranges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 5,
+        "items": false,
+        "prefixItems": [
+          { "type": "integer", "minimum": 100, "maximum": 400 },
+          { "type": "integer", "minimum": 15, "maximum": 90 },
+          { "type": "integer", "minimum": 10, "maximum": 26 },
+          { "$ref": "#/$defs/rimWidth" },
+          { "$ref": "#/$defs/rimWidth" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "nonBlank": { "type": "string", "pattern": "\\S" },
+    "rimWidth": { "type": "number", "minimum": 3.5, "maximum": 14, "multipleOf": 0.5 }
+  }
+}

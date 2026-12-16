@@ -314,6 +314,20 @@
       gap: 10px;
       margin: 0 0 16px;
     }
+    .rim-fit {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .rim-fit.ok { color: var(--good); }
+    .rim-fit.warn { color: var(--warning); }
+    .rim-fit.unknown { color: var(--muted); }
+    .rim-fit-disclaimer {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
     .speed-control {
       display: flex;
       flex-wrap: wrap;
@@ -691,6 +705,7 @@
         <div class="panel-heading">
           <h2 data-i18n="originalSize">Original Size</h2>
           <p class="size-summary" id="summary1">195 / 65 R15<br>6J ET45</p>
+          <p class="rim-fit unknown" id="rimFit1" aria-live="polite"></p>
         </div>
         <div class="panel-body">
           <div class="form-grid">
@@ -722,6 +737,7 @@
         <div class="panel-heading">
           <h2 data-i18n="newSize">New Size</h2>
           <p class="size-summary" id="summary2">205 / 55 R16<br>7J ET45</p>
+          <p class="rim-fit unknown" id="rimFit2" aria-live="polite"></p>
         </div>
         <div class="panel-body">
           <div class="form-grid">
@@ -749,6 +765,8 @@
         </div>
       </div>
     </section>
+
+    <p class="rim-fit-disclaimer" data-i18n="rimFitDisclaimer">Rim-width ranges are advisory reference data for common sizes. The tire manufacturer defines the approved rim widths for each tire.</p>
 
     <section class="panel visual-comparison" aria-labelledby="visualTitle">
       <div class="visual-heading">
@@ -1045,6 +1063,7 @@
     <div class="disclaimer" data-i18n="fitmentDisclaimer">Always verify wheel fitment with your vehicle manual or a professional before buying. Brake clearance, suspension modifications and local regulations may affect compatibility.</div>
   </main>
 
+  <script src="data/tires/rim-width-ranges.js"></script>
   <script>
     const translations = {
       en: {
@@ -1105,6 +1124,10 @@
         indicatedSpeed: 'Indicated speed',
         speedUnit: 'Speed unit',
         actualAt: 'Actual at',
+        rimFitOk: 'Rim width {j}J is within the reference range {min}–{max}J for {size}.',
+        rimFitOut: 'Rim width {j}J is outside the reference range {min}–{max}J for {size}. Confirm the approved rims with the tire manufacturer.',
+        rimFitUnknown: 'No reference rim-width range for {size}. Confirm the approved rims with the tire manufacturer.',
+        rimFitDisclaimer: 'Rim-width ranges are advisory reference data for common sizes. The tire manufacturer defines the approved rim widths for each tire.',
         parameter: 'Parameter',
         original: 'Original',
         new: 'New',
@@ -1226,6 +1249,10 @@
         indicatedSpeed: 'Velocidad indicada',
         speedUnit: 'Unidad de velocidad',
         actualAt: 'Real a',
+        rimFitOk: 'El ancho de llanta {j}J está dentro del rango de referencia {min}–{max}J para {size}.',
+        rimFitOut: 'El ancho de llanta {j}J está fuera del rango de referencia {min}–{max}J para {size}. Confirma los anchos aprobados con el fabricante del neumático.',
+        rimFitUnknown: 'No hay rango de referencia de ancho de llanta para {size}. Confirma los anchos aprobados con el fabricante del neumático.',
+        rimFitDisclaimer: 'Los rangos de ancho de llanta son datos de referencia orientativos para medidas comunes. El fabricante del neumático define los anchos de llanta aprobados para cada neumático.',
         parameter: 'Parámetro',
         original: 'Original',
         new: 'Nuevo',
@@ -1347,6 +1374,10 @@
         indicatedSpeed: 'Vitesse indiquée',
         speedUnit: 'Unité de vitesse',
         actualAt: 'Réel à',
+        rimFitOk: 'La largeur de jante {j}J est dans la plage de référence {min}–{max}J pour {size}.',
+        rimFitOut: 'La largeur de jante {j}J est hors de la plage de référence {min}–{max}J pour {size}. Confirmez les largeurs homologuées avec le fabricant du pneu.',
+        rimFitUnknown: 'Aucune plage de référence de largeur de jante pour {size}. Confirmez les largeurs homologuées avec le fabricant du pneu.',
+        rimFitDisclaimer: 'Les plages de largeur de jante sont des données de référence indicatives pour les tailles courantes. Le fabricant du pneu définit les largeurs de jante homologuées pour chaque pneu.',
         parameter: 'Paramètre',
         original: 'Origine',
         new: 'Nouveau',
@@ -1468,6 +1499,10 @@
         indicatedSpeed: 'Angezeigte Geschwindigkeit',
         speedUnit: 'Geschwindigkeitseinheit',
         actualAt: 'Real bei',
+        rimFitOk: 'Die Felgenbreite {j}J liegt im Referenzbereich {min}–{max}J für {size}.',
+        rimFitOut: 'Die Felgenbreite {j}J liegt außerhalb des Referenzbereichs {min}–{max}J für {size}. Bestätigen Sie die freigegebenen Felgenbreiten beim Reifenhersteller.',
+        rimFitUnknown: 'Kein Referenzbereich für die Felgenbreite von {size}. Bestätigen Sie die freigegebenen Felgenbreiten beim Reifenhersteller.',
+        rimFitDisclaimer: 'Felgenbreitenbereiche sind orientierende Referenzdaten für gängige Größen. Der Reifenhersteller legt die freigegebenen Felgenbreiten für jeden Reifen fest.',
         parameter: 'Parameter',
         original: 'Original',
         new: 'Neu',
@@ -1589,6 +1624,37 @@
 
     function unitFromUrl(params) {
       return params.get('unit') === 'mph' ? 'mph' : 'kmh';
+    }
+
+    function formatJ(value) {
+      return Number.isInteger(value) ? String(value) : value.toFixed(1);
+    }
+
+    function rimWidthRange(width, profile, rim) {
+      const data = window.AUTOHUB_TIRE_RIM_DATA;
+      if (!data || !data.ranges) return null;
+      const entry = data.ranges[`${width}/${profile}/${rim}`];
+      return Array.isArray(entry) ? { minJ: entry[0], maxJ: entry[1] } : null;
+    }
+
+    function renderRimFit(noteId, wId, pId, dId, jId) {
+      const width = Number(document.getElementById(wId).value);
+      const profile = Number(document.getElementById(pId).value);
+      const rim = Number(document.getElementById(dId).value);
+      const j = Number(document.getElementById(jId).value);
+      const size = `${width}/${profile} R${rim}`;
+      const range = rimWidthRange(width, profile, rim);
+      const node = document.getElementById(noteId);
+      let key, cls;
+      if (!range) { key = 'rimFitUnknown'; cls = 'unknown'; }
+      else if (j >= range.minJ && j <= range.maxJ) { key = 'rimFitOk'; cls = 'ok'; }
+      else { key = 'rimFitOut'; cls = 'warn'; }
+      node.className = `rim-fit ${cls}`;
+      node.textContent = t(key)
+        .replace('{size}', size)
+        .replace('{j}', formatJ(j))
+        .replace('{min}', range ? formatJ(range.minJ) : '')
+        .replace('{max}', range ? formatJ(range.maxJ) : '');
     }
 
     function swapSizes() {
@@ -1849,6 +1915,8 @@
         pokeChange
       });
 
+      renderRimFit('rimFit1', 'w1', 'p1', 'd1', 'j1');
+      renderRimFit('rimFit2', 'w2', 'p2', 'd2', 'j2');
       updateUrl();
     }
 
