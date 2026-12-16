@@ -322,6 +322,12 @@
     .rim-fit.ok { color: var(--good); }
     .rim-fit.warn { color: var(--warning); }
     .rim-fit.unknown { color: var(--muted); }
+    .oem-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--accent-dark);
+    }
     .rim-fit-disclaimer {
       margin: 12px 0 0;
       font-size: 12px;
@@ -706,6 +712,7 @@
           <h2 data-i18n="originalSize">Original Size</h2>
           <p class="size-summary" id="summary1">195 / 65 R15<br>6J ET45</p>
           <p class="rim-fit unknown" id="rimFit1" aria-live="polite"></p>
+          <a class="oem-hint" href="pcd.html" data-i18n="findOemSize">Not sure of your original size? Find OEM sizes and PCD in the database.</a>
         </div>
         <div class="panel-body">
           <div class="form-grid">
@@ -1134,6 +1141,7 @@
         difference: 'Difference',
         share: 'Share Calculation',
         openPcd: 'Open PCD Database',
+        findOemSize: 'Not sure of your original size? Find OEM sizes and PCD in the database.',
         safe: 'Diameter change is within the 3% reference limit.',
         warning: 'Warning! Diameter change exceeds the 3% reference limit.',
         closeSuspension: 'closer to suspension',
@@ -1259,6 +1267,7 @@
         difference: 'Diferencia',
         share: 'Compartir cálculo',
         openPcd: 'Abrir base PCD',
+        findOemSize: '¿No conoces tu medida original? Busca las medidas OEM y el PCD en la base de datos.',
         safe: 'El cambio de diámetro está dentro del límite de referencia del 3%.',
         warning: 'Atención: el cambio de diámetro supera el límite de referencia del 3%.',
         closeSuspension: 'más cerca de la suspensión',
@@ -1384,6 +1393,7 @@
         difference: 'Différence',
         share: 'Partager le calcul',
         openPcd: 'Ouvrir la base PCD',
+        findOemSize: "Vous ne connaissez pas votre taille d'origine ? Trouvez les tailles OEM et le PCD dans la base.",
         safe: 'Le changement de diamètre reste dans la limite de référence de 3%.',
         warning: 'Attention : le changement de diamètre dépasse la limite de référence de 3%.',
         closeSuspension: 'plus près de la suspension',
@@ -1509,6 +1519,7 @@
         difference: 'Differenz',
         share: 'Berechnung teilen',
         openPcd: 'PCD-Datenbank öffnen',
+        findOemSize: 'Originalgröße unbekannt? Finden Sie OEM-Größen und Lochkreis in der Datenbank.',
         safe: 'Die Durchmesseränderung liegt innerhalb der 3%-Referenzgrenze.',
         warning: 'Achtung: Die Durchmesseränderung überschreitet die 3%-Referenzgrenze.',
         closeSuspension: 'näher an der Aufhängung',
