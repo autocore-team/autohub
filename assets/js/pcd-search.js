@@ -1,9 +1,9 @@
 (function (root, factory) {
   'use strict';
-  const api = factory();
+  const api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.PCD_SEARCH = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
   const makerAliases = {
@@ -219,6 +219,14 @@
     return queryString ? `${pathname}?${queryString}` : pathname;
   }
 
+  function tireLinkForFitment(fitment, lang) {
+    const links = root.AUTOHUB_TIRE_LINKS;
+    const tire = links?.parseTireSize(fitment.tire);
+    if (!tire) return null;
+    const wheel = links.parseWheelSize(fitment.wheel);
+    return links.buildTireCalcLink({ tire, wheel, basePath: 'tire-calculator.html', lang });
+  }
+
   return {
     normalizeSearchText,
     scoreRecord,
@@ -230,6 +238,7 @@
     makers,
     modelsForMake,
     selectMake,
-    urlForState
+    urlForState,
+    tireLinkForFitment
   };
 });

@@ -607,6 +607,7 @@
   </main>
 
   <script src="pcd-data.js"></script>
+  <script src="assets/js/tire-size-links.js"></script>
   <script src="assets/js/pcd-search.js"></script>
   <script src="assets/js/pcd-security.js"></script>
   <script>
@@ -676,6 +677,7 @@
         sourceFields: 'Fields',
         sourceLimitations: 'Limits',
         noTireClaim: 'not asserted',
+        compareInCalculator: 'Compare in tire calculator',
         verifiedScopeWarning: 'Verified values apply only to the stated market, model year, body, engine/trim and brake scope.',
         legacyWarning: 'This legacy record is still under review; its values are not source-verified.',
         popularSearches: 'Popular wheel fitment searches',
@@ -752,6 +754,7 @@
         sourceFields: 'Campos',
         sourceLimitations: 'Límites',
         noTireClaim: 'no afirmado',
+        compareInCalculator: 'Comparar en la calculadora de neumáticos',
         verifiedScopeWarning: 'Los valores verificados solo se aplican al mercado, año, carrocería, motor/versión y frenos indicados.',
         legacyWarning: 'Este registro heredado sigue en revisión; sus valores no están verificados con fuentes.',
         popularSearches: 'Búsquedas populares de compatibilidad',
@@ -828,6 +831,7 @@
         sourceFields: 'Champs',
         sourceLimitations: 'Limites',
         noTireClaim: 'non indiqué',
+        compareInCalculator: 'Comparer dans le calculateur de pneus',
         verifiedScopeWarning: 'Les valeurs vérifiées ne valent que pour le marché, l’année-modèle, la carrosserie, le moteur/finition et les freins indiqués.',
         legacyWarning: 'Cette entrée héritée reste à vérifier ; ses valeurs ne sont pas validées par des sources.',
         popularSearches: 'Recherches populaires de compatibilité',
@@ -904,6 +908,7 @@
         sourceFields: 'Felder',
         sourceLimitations: 'Grenzen',
         noTireClaim: 'nicht angegeben',
+        compareInCalculator: 'Im Reifenrechner vergleichen',
         verifiedScopeWarning: 'Geprüfte Werte gelten nur für den genannten Markt-, Modelljahr-, Karosserie-, Motor-/Ausstattungs- und Bremsenumfang.',
         legacyWarning: 'Dieser Altdatensatz wird noch geprüft; seine Werte sind nicht quellenverifiziert.',
         popularSearches: 'Beliebte Felgenpassungs-Suchen',
@@ -1221,6 +1226,13 @@
       ].filter(Boolean).join('; ') || '-';
     }
 
+    function renderFitmentTire(fitment) {
+      const link = searchApi?.tireLinkForFitment?.(fitment, lang);
+      if (!link) return escapeHtml(fitment.tire?.size || t('noTireClaim'));
+      const action = t('compareInCalculator');
+      return `<a href="${escapeHtml(link.href)}" title="${escapeHtml(action)}" aria-label="${escapeHtml(`${action} — ${link.label}`)}">${escapeHtml(link.label)}</a>`;
+    }
+
     function renderRecordDetails(record) {
       const verified = record.status === 'verified';
       const fastenerDetails = record.fastenerDetails
@@ -1230,7 +1242,7 @@
       const restrictions = (record.restrictions || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
       const fitments = (record.fitments || []).map(item => `<tr>
         <td>${escapeHtml(item.wheel.widthIn)}Jx${escapeHtml(item.wheel.diameterIn)} ET${escapeHtml(item.wheel.offsetEt)}${item.wheel.position && item.wheel.position !== 'all' ? ` (${escapeHtml(item.wheel.position)})` : ''}</td>
-        <td>${escapeHtml(item.tire?.size || t('noTireClaim'))}</td>
+        <td>${renderFitmentTire(item)}</td>
         <td>${escapeHtml(fitmentScope(item))}</td>
       </tr>`).join('');
       const sources = (record.sources || []).map(item => {
