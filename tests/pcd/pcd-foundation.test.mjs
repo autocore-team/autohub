@@ -319,9 +319,15 @@ const pcdPages = [
   'pcd/bolt-pattern/5x108.html',
   'pcd/bolt-pattern/5x110.html'
 ];
-const sitemap = read('sitemap.xml');
+const sitemapIndex = read('sitemap.xml');
+const coreSitemap = read('sitemap-core.xml');
+const pcdSitemap = read('sitemap-pcd.xml');
+for (const child of ['sitemap-core.xml', 'sitemap-pcd.xml']) {
+  check(sitemapIndex.includes(`<loc>https://d3orient.com/${child}</loc>`), `${child} is missing from the sitemap index`);
+}
 for (const relativePath of pcdPages) {
   const publicUrl = `https://d3orient.com/${relativePath}`;
+  const sitemap = relativePath === 'pcd.html' ? coreSitemap : pcdSitemap;
   check(read(relativePath).includes(`<link rel="canonical" href="${publicUrl}">`), `${relativePath} canonical changed`);
   check(sitemap.includes(`<loc>${publicUrl}</loc>`), `${relativePath} is missing from sitemap`);
 }

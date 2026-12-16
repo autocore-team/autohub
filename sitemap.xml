@@ -1,23 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://d3orient.com/</loc></url>
-  <url><loc>https://d3orient.com/tire-calculator.html</loc></url>
-  <url><loc>https://d3orient.com/pcd.html</loc></url>
-  <url><loc>https://d3orient.com/fuel.html</loc></url>
-  <url><loc>https://d3orient.com/diagnostics.html</loc></url>
-  <url><loc>https://d3orient.com/engines.html</loc></url>
-  <url><loc>https://d3orient.com/engines/volvo-b5202.html</loc></url>
-  <url><loc>https://d3orient.com/oil-guide.html</loc></url>
-  <url><loc>https://d3orient.com/guides.html</loc></url>
-  <url><loc>https://d3orient.com/wheel-fitment-basics.html</loc></url>
-  <url><loc>https://d3orient.com/about.html</loc></url>
-  <url><loc>https://d3orient.com/privacy.html</loc></url>
-  <url><loc>https://d3orient.com/affiliate-disclosure.html</loc></url>
-  <url><loc>https://d3orient.com/contact.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/volvo/s70.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/opel/astra.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/bmw/e46.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/vw/golf-5.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/bolt-pattern/5x108.html</loc></url>
-  <url><loc>https://d3orient.com/pcd/bolt-pattern/5x110.html</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://d3orient.com/sitemap-core.xml</loc></sitemap>
+  <sitemap><loc>https://d3orient.com/sitemap-pcd.xml</loc></sitemap>
+</sitemapindex>
