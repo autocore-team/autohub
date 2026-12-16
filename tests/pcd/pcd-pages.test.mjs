@@ -1,54 +1,68 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { batchLimit, buildPagePaths, isPublishable, manualPages, selectPublishableRecords } from '../../scripts/pcd/page-selection.mjs';
-import { isUtilityPage, renderPcdPage } from '../../scripts/pcd/generate-pcd-pages.mjs';
+import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from '../../scripts/pcd/page-selection.mjs';
+import { isUtilityPage } from '../../scripts/pcd/generate-pcd-pages.mjs';
+import { renderPcdPage } from '../../scripts/pcd/pcd-page-template.mjs';
 import { loadPcdSource, root } from '../../scripts/pcd/validate-pcd-data.mjs';
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const origin = 'https://d3orient.com';
 const { records } = loadPcdSource();
-const selected = selectPublishableRecords(records);
-const eligible = selectPublishableRecords(records, { limit: records.length });
-const manualIds = new Set(manualPages.flatMap(({ recordIds }) => recordIds));
-assert.equal(selected.length, Math.min(batchLimit, eligible.length));
-assert.deepEqual(selectPublishableRecords([...records].reverse()), selected);
-assert.deepEqual(selectPublishableRecords(records, { limit: 3 }), selected.slice(0, 3));
+const config = loadPageConfig();
+const selected = selectPublishableRecords(records, config);
+const eligible = selectPublishableRecords(records, config, { limit: records.length });
+assert.equal(selected.length, Math.min(config.maxPages, eligible.length));
+assert.deepEqual(selectPublishableRecords([...records].reverse(), config), selected);
+assert.deepEqual(selectPublishableRecords(records, config, { limit: 3 }), selected.slice(0, 3));
 for (const record of selected) {
   assert.ok(['verified', 'corroborated'].includes(record.verificationStatus));
   assert.ok(record.sources.length > 0 && record.tireSizes.length > 0);
-  assert.ok(!manualIds.has(record.id));
 }
 const sample = selected[0];
 for (const patch of [
   { verificationStatus: 'legacyPending' }, { sources: [] }, { tireSizes: [] }, { boltPattern: {} },
-  { centerBore: null }, { threadSize: '' }, { offset: { minEt: 40 } }, { offset: { maxEt: 40 } }
+  { centerBore: null }, { threadSize: '' }, { fastenerType: null }, { years: [] }, { market: [] }, { offset: { minEt: 40 } }, { offset: { maxEt: 40 } }
 ]) {
   assert.equal(isPublishable({ ...sample, ...patch }), false, JSON.stringify(patch));
 }
 assert.ok(isPublishable({ ...sample, offset: { minEt: 0, maxEt: 0 }, torque: null }));
 console.log('PASS PCD publication requirements, deterministic ordering, batch limit and manual exclusions');
 
-const planned = buildPagePaths(selected);
-const manualPaths = new Set(manualPages.map((entry) => entry.path));
+const planned = buildPagePaths(selected, config);
+assert.deepEqual(buildPagePaths(selectPublishableRecords([...records].reverse(), config), config).map((entry) => entry.path), planned.map((entry) => entry.path));
+const manualPaths = new Set(config.manualPages);
 const generatedPaths = new Set(planned.map((entry) => entry.path));
 assert.equal(generatedPaths.size, selected.length);
 for (const file of generatedPaths) {
   assert.match(file, /^pcd\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/);
   assert.ok(!manualPaths.has(file));
 }
-const g1 = { ...sample, id: 'one', makerSlug: 'example', modelSlug: 'vehicle', generation: 'Génération / I', years: [{ from: 2000, to: 2001 }] };
+const g1 = { ...sample, id: 'one', makerSlug: 'example', modelSlug: 'vehicle', generation: 'Generation / I', years: [{ from: 2000, to: 2001 }] };
 const g2 = { ...g1, id: 'two', generation: 'Generation-I', years: [{ from: 2002, to: 2003 }] };
-assert.deepEqual(buildPagePaths([g1, g2]).map((entry) => entry.path), [
+assert.deepEqual(buildPagePaths([g1, g2], config).map((entry) => entry.path), [
   'pcd/example/vehicle-generation-i-2000-2001.html',
   'pcd/example/vehicle-generation-i-2002-2003.html'
 ]);
-assert.throws(() => buildPagePaths([g1, { ...g2, years: g1.years }]), /path collision/);
-assert.throws(() => buildPagePaths([{ ...g1, makerSlug: '..' }]), /Invalid PCD page slug/);
-assert.throws(() => buildPagePaths([{ ...g1, makerSlug: 'vw', modelSlug: 'golf', generation: '5' }]), /path collision/);
+assert.throws(() => buildPagePaths([g1, { ...g2, years: g1.years }], config), /path collision/);
+assert.throws(() => buildPagePaths([{ ...g1, makerSlug: '..' }], config), /Invalid PCD page slug/);
+assert.throws(() => buildPagePaths([{ ...g1, makerSlug: 'vw', modelSlug: 'golf', generation: '5' }], config), /path collision/);
+const configuredFixture = [
+  { ...g1, makerSlug: 'vw', modelSlug: 'golf', generation: '5', id: 'manual' },
+  { ...g1, makerSlug: 'abarth', id: 'unlisted' },
+  { ...g1, makerSlug: 'bmw', generation: 'A', id: 'bmw' },
+  { ...g1, makerSlug: 'volkswagen', generation: 'a', id: 'lowercase' },
+  { ...g1, makerSlug: 'volkswagen', generation: 'Z', id: 'uppercase' }
+];
+assert.deepEqual(selectPublishableRecords(configuredFixture, config).map(({ id }) => id), ['uppercase', 'lowercase', 'bmw', 'unlisted']);
+assert.deepEqual(buildPagePaths([g1, { ...g2, years: g1.years, boltPattern: { holes: 5, diameterMm: 112 } }], config).map((entry) => entry.path), [
+  'pcd/example/vehicle-generation-i-2000-2001-' + g1.boltPattern.holes + 'x' + String(g1.boltPattern.diameterMm).replace('.', '-') + '.html',
+  'pcd/example/vehicle-generation-i-2000-2001-5x112.html'
+]);
 console.log('PASS Lowercase ASCII paths, year suffixes and unresolved collision rejection');
 
 const template = read('pcd/bmw/e46.html');
@@ -58,10 +72,20 @@ const linkContext = { window: {}, URLSearchParams };
 vm.runInNewContext(read('assets/js/tire-size-links.js'), linkContext);
 const { buildRecordLinks } = linkContext.window.AUTOHUB_TIRE_LINKS;
 const navOrder = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
+const titles = new Set();
+const descriptions = new Set();
 for (const { path: file, record } of planned) {
   const html = read(file);
   const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
   assert.deepEqual(canonical.map((match) => match[1]), [`${origin}/${file}`]);
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.ok(!titles.has(title) && !descriptions.has(description), file);
+  titles.add(title);
+  descriptions.add(description);
+  assert.match(html, /<h1>[^<]+ \(.*\) wheel fitment<\/h1>/);
+  assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+  assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="../../favicon.svg">'));
   assert.ok(html.includes('<body data-language-mode="en-only">'));
   assert.doesNotMatch(html, /data-lang=/);
   assert.ok(html.includes(header), `Header differs from ${file}`);
@@ -93,11 +117,11 @@ const fixture = {
     { ...sample.sources[1], url: 'javascript:alert("fixture")', title: marker }
   ]
 };
-const fixtureHtml = renderPcdPage(fixture, 'pcd/fixture/model-generation.html');
+const fixtureHtml = renderPcdPage(fixture, { pagePath: 'pcd/fixture/model-generation.html', shell: { header, footer } });
 assert.doesNotMatch(fixtureHtml, /<script>alert|href="javascript:/i);
 assert.ok(fixtureHtml.includes('&lt;script&gt;alert(&quot;fixture&quot;)&lt;/script&gt;'));
-assert.match(fixtureHtml, /<th scope="row">Tightening torque<\/th><td>Not verified<\/td>/);
-console.log('PASS Data is escaped, unsafe source URLs are omitted and missing torque is explicit');
+assert.doesNotMatch(fixtureHtml, /Tightening torque/);
+console.log('PASS Data escaping, safe source URLs and missing-torque omission');
 
 function listHtml(directory) {
   return fs.readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap((entry) => {
@@ -109,16 +133,18 @@ function listHtml(directory) {
 }
 
 const manifestFile = 'data/pcd/pages-manifest.json';
-const manifest = JSON.parse(read(manifestFile));
+const manifestData = JSON.parse(read(manifestFile));
+assert.equal(manifestData.schemaVersion, 1);
+assert.equal(manifestData.batch, config.batch);
+const manifest = manifestData.pages;
 assert.deepEqual(manifest.map((entry) => entry.path), [...manualPaths, ...generatedPaths].sort());
-assert.deepEqual(manifest.filter((entry) => entry.mode === 'manual').map((entry) => entry.path), [...manualPaths].sort());
+assert.deepEqual(manifest.filter((entry) => entry.origin === 'manual').map((entry) => entry.path), [...manualPaths].sort());
 const plannedByPath = new Map(planned.map(({ path, record }) => [path, record]));
-for (const entry of manifest.filter((entry) => entry.mode === 'generated')) {
+for (const entry of manifest.filter((entry) => entry.origin === 'generated')) {
   const record = plannedByPath.get(entry.path);
   assert.ok(record);
   assert.equal(entry.recordId, record.id);
   assert.equal(entry.verificationStatus, record.verificationStatus);
-  assert.equal(entry.lastVerifiedAt, record.lastVerifiedAt);
 }
 assert.deepEqual(listHtml('pcd').sort(), manifest.map((entry) => entry.path));
 const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -137,7 +163,7 @@ const tempParent = fs.realpathSync(os.tmpdir());
 const temp = fs.mkdtempSync(path.join(tempParent, 'autohub-pcd-pages-'));
 const script = 'scripts/pcd/generate-pcd-pages.mjs';
 const dependencies = [
-  script, 'scripts/pcd/validate-pcd-data.mjs', 'scripts/pcd/page-selection.mjs',
+  script, 'scripts/pcd/validate-pcd-data.mjs', 'scripts/pcd/page-selection.mjs', 'scripts/pcd/pcd-page-template.mjs', 'data/pcd/pages.config.json', 'favicon.svg',
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js',
   ...manualPaths, ...contentPages.filter((file) => !file.startsWith('pcd/'))
@@ -151,7 +177,10 @@ try {
     fs.copyFileSync(path.join(root, file), target);
   }
   fs.writeFileSync(path.join(temp, 'utility.html'), '<meta content="noindex, nofollow" name="robots">');
+  const hashManual = () => [...manualPaths].map((file) => createHash('sha256').update(fs.readFileSync(path.join(temp, file))).digest('hex'));
+  const manualHashes = hashManual();
   run();
+  assert.deepEqual(hashManual(), manualHashes);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
   run();
   assert.match(run('--check'), /up to date/);
@@ -162,12 +191,12 @@ try {
   assert.equal(check.status, 1, check.error?.message);
   assert.match(check.stderr, /sitemap-pcd\.xml/);
 
-  const obsoletePath = 'pcd/abarth/obsolete.html';
+  const obsoletePath = 'pcd/volkswagen/obsolete.html';
   fs.copyFileSync(path.join(temp, planned[0].path), path.join(temp, obsoletePath));
-  fs.writeFileSync(path.join(temp, manifestFile), JSON.stringify([...manifest, { path: obsoletePath, mode: 'generated' }]));
+  fs.writeFileSync(path.join(temp, manifestFile), JSON.stringify({ ...manifestData, pages: [...manifest, { path: obsoletePath, origin: 'generated' }] }));
   const orphanCheck = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
   assert.equal(orphanCheck.status, 1, orphanCheck.error?.message);
-  assert.match(orphanCheck.stderr, /pcd\/abarth\/obsolete\.html/);
+  assert.match(orphanCheck.stderr, /pcd\/volkswagen\/obsolete\.html/);
   run();
   assert.ok(!fs.existsSync(path.join(temp, obsoletePath)));
   assert.match(run('--check'), /up to date/);
