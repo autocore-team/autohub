@@ -1,72 +1,94 @@
-export const batchLimit = 120;
+import fs from 'node:fs';
 
-export const manualPages = [
-  { path: 'pcd/bmw/e46.html', recordIds: [
-    'bmw-3-series-e46-1998-2006-5x120',
-    'bmw-3-series-e46-m3-2000-2006-5x120',
-    'bmw-3-series-e46-m3-csl-2003-5x120'
-  ] },
-  { path: 'pcd/bolt-pattern/5x108.html', recordIds: [] },
-  { path: 'pcd/bolt-pattern/5x110.html', recordIds: [] },
-  { path: 'pcd/opel/astra.html', recordIds: [
-    'opel-vauxhall-astra-h-2004-2010-5x110',
-    'opel-vauxhall-astra-h-2004-2010-4x100'
-  ] },
-  { path: 'pcd/volvo/s70.html', recordIds: ['volvo-s70-p80-1997-2000-5x108'] },
-  { path: 'pcd/vw/golf-5.html', recordIds: ['volkswagen-golf-mk5-2003-2008-5x112'] }
-];
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const pagePattern = /^pcd\/[a-z0-9-]+\/[a-z0-9-]+\.html$/;
 
-const manualIds = new Set(manualPages.flatMap(({ recordIds }) => recordIds));
-const manualPaths = new Set(manualPages.map(({ path }) => path));
-const alphabetical = new Intl.Collator('en');
-const safeSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function loadPageConfig() {
+  const config = JSON.parse(fs.readFileSync(new URL('../../data/pcd/pages.config.json', import.meta.url), 'utf8'));
+  if (config.schemaVersion !== 1 || !Number.isSafeInteger(config.batch) || config.batch < 1
+    || !Number.isSafeInteger(config.maxPages) || config.maxPages < 1
+    || !Array.isArray(config.makerPriority) || !config.makerPriority.every((slug) => typeof slug === 'string' && slugPattern.test(slug))
+    || new Set(config.makerPriority).size !== config.makerPriority.length
+    || !Array.isArray(config.manualPages) || !config.manualPages.every((file) => typeof file === 'string' && pagePattern.test(file))
+    || new Set(config.manualPages).size !== config.manualPages.length) {
+    throw new Error('Invalid PCD page configuration.');
+  }
+  return config;
+}
 
 export function isPublishable(record) {
   return ['verified', 'corroborated'].includes(record.verificationStatus)
     && Array.isArray(record.sources) && record.sources.length > 0
-    && Number.isInteger(record.boltPattern?.holes) && record.boltPattern.holes > 0
+    && Number.isInteger(record.boltPattern?.holes) && record.boltPattern.holes >= 3 && record.boltPattern.holes <= 10
     && Number.isFinite(record.boltPattern?.diameterMm) && record.boltPattern.diameterMm > 0
     && Number.isFinite(record.centerBore) && record.centerBore > 0
     && typeof record.threadSize === 'string' && record.threadSize.trim().length > 0
+    && ['bolt', 'nut'].includes(record.fastenerType)
     && Number.isFinite(record.offset?.minEt) && Number.isFinite(record.offset?.maxEt)
     && record.offset.minEt <= record.offset.maxEt
-    && Array.isArray(record.tireSizes) && record.tireSizes.length > 0;
-}
-
-export function selectPublishableRecords(records, { limit = batchLimit } = {}) {
-  if (!Number.isSafeInteger(limit) || limit < 0) throw new Error('PCD page limit must be a non-negative integer.');
-  return records.filter((record) => isPublishable(record) && !manualIds.has(record.id))
-    .sort((left, right) => alphabetical.compare(left.maker, right.maker)
-      || alphabetical.compare(left.model, right.model)
-      || alphabetical.compare(left.generation, right.generation)
-      || alphabetical.compare(left.id, right.id))
-    .slice(0, limit);
+    && Array.isArray(record.tireSizes) && record.tireSizes.length > 0
+    && Array.isArray(record.years) && record.years.length > 0
+    && record.years.every(({ from, to }) => Number.isInteger(from) && Number.isInteger(to) && from <= to)
+    && Array.isArray(record.market) && record.market.length > 0
+    && record.market.every((code) => typeof code === 'string' && code.trim().length > 0);
 }
 
 function basePath(record) {
-  const generationSlug = record.generation.normalize('NFKD').replace(/\p{M}/gu, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  if (![record.makerSlug, record.modelSlug, generationSlug].every((slug) => typeof slug === 'string' && safeSlug.test(slug))) {
+  const generation = record.generation.toLowerCase().replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  if (![record.makerSlug, record.modelSlug, generation].every((slug) => typeof slug === 'string' && slugPattern.test(slug))) {
     throw new Error(`Invalid PCD page slug for ${record.id}.`);
   }
-  return `pcd/${record.makerSlug}/${record.modelSlug}-${generationSlug}`;
+  return `pcd/${record.makerSlug}/${record.modelSlug}-${generation}`;
 }
 
-export function buildPagePaths(records) {
-  const entries = records.map((record) => ({ record, base: basePath(record) }));
+function compareText(left, right) {
+  return left < right ? -1 : Number(left > right);
+}
+
+export function selectPublishableRecords(records, config, { limit = config.maxPages } = {}) {
+  const priority = new Map(config.makerPriority.map((maker, index) => [maker, index]));
+  const manualPaths = new Set(config.manualPages);
+  const rank = (record) => priority.get(record.makerSlug) ?? priority.size;
+  return records.filter((record) => isPublishable(record) && !manualPaths.has(`${basePath(record)}.html`))
+    .sort((left, right) => rank(left) - rank(right)
+      || compareText(left.makerSlug, right.makerSlug)
+      || compareText(left.modelSlug, right.modelSlug)
+      || compareText(left.generation, right.generation)
+      || compareText(left.id, right.id))
+    .slice(0, limit);
+}
+
+function pathCounts(entries) {
   const counts = new Map();
-  for (const { base } of entries) counts.set(base, (counts.get(base) ?? 0) + 1);
-  const usedPaths = new Set(manualPaths);
-  return entries.map(({ record, base }) => {
-    let path = `${base}.html`;
-    if (counts.get(base) > 1) {
-      const from = Math.min(...record.years.map((interval) => interval.from));
-      const to = Math.max(...record.years.map((interval) => interval.to));
-      if (!Number.isInteger(from) || !Number.isInteger(to)) throw new Error(`Missing year bounds for ${record.id}.`);
-      path = `${base}-${from}-${to}.html`;
+  for (const { stem } of entries) counts.set(stem, (counts.get(stem) ?? 0) + 1);
+  return counts;
+}
+
+export function buildPagePaths(records, config) {
+  const entries = records.map((record) => {
+    const base = basePath(record);
+    return { record, base, stem: base };
+  });
+  const baseCounts = pathCounts(entries);
+  for (const entry of entries) {
+    if (baseCounts.get(entry.stem) === 1) continue;
+    const from = Math.min(...entry.record.years.map((interval) => interval.from));
+    const to = Math.max(...entry.record.years.map((interval) => interval.to));
+    entry.stem += `-${from}-${to}`;
+  }
+  const yearCounts = pathCounts(entries);
+  const usedPaths = new Set(config.manualPages);
+  return entries.map(({ record, base, stem }) => {
+    if (yearCounts.get(stem) > 1) {
+      const { holes, diameterMm } = record.boltPattern;
+      stem += `-${holes}x${String(diameterMm).replace('.', '-')}`;
     }
-    if (usedPaths.has(path)) throw new Error(`PCD page path collision: ${path} (${record.id}).`);
+    const path = `${stem}.html`;
+    if (!pagePattern.test(path) || usedPaths.has(path) || config.manualPages.includes(`${base}.html`)) {
+      throw new Error(`PCD page path collision or invalid path: ${path} (${record.id}).`);
+    }
     usedPaths.add(path);
-    return { path, record };
+    return { path, record, collisionResolved: stem !== base };
   });
 }

@@ -279,12 +279,14 @@ const relativeHtmlFiles = htmlFiles.map((file) => path.relative(root, file).repl
 const utilityPages = new Set(relativeHtmlFiles.filter((file) => isUtilityPage(read(file))));
 const contentFiles = relativeHtmlFiles.filter((file) => !utilityPages.has(file));
 const pcdManifest = JSON.parse(read('data/pcd/pages-manifest.json'));
-const enOnlyPcdPages = new Set(pcdManifest.map((entry) => entry.path));
-const manualPcdPages = new Set(pcdManifest.filter((entry) => entry.mode === 'manual').map((entry) => entry.path));
-const generatedCount = pcdManifest.filter((entry) => entry.mode === 'generated').length;
+check(pcdManifest.schemaVersion === 1 && Number.isInteger(pcdManifest.batch) && Array.isArray(pcdManifest.pages), 'Invalid PCD manifest');
+const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
+const manualPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.origin === 'manual').map((entry) => entry.path));
+const generatedPages = pcdManifest.pages.filter((entry) => entry.origin === 'generated');
+const generatedCount = generatedPages.length;
 check(contentFiles.length === 20 + generatedCount, `Expected ${20 + generatedCount} content pages, found ${contentFiles.length}`);
-check(enOnlyPcdPages.size === pcdManifest.length, 'PCD manifest contains duplicate paths');
-check(manualPcdPages.size + generatedCount === pcdManifest.length, 'PCD manifest contains an unknown page mode');
+check(enOnlyPcdPages.size === pcdManifest.pages.length, 'PCD manifest contains duplicate paths');
+check(manualPcdPages.size + generatedCount === pcdManifest.pages.length, 'PCD manifest contains an unknown page origin');
 for (const file of enOnlyPcdPages) {
   check(file.startsWith('pcd/') && relativeHtmlFiles.includes(file), `PCD manifest path does not exist: ${file}`);
   check(!utilityPages.has(file), `PCD manifest path is a utility page: ${file}`);
@@ -300,6 +302,12 @@ function expectedCanonical(relativeFile) {
 
 for (const relativeFile of enOnlyPcdPages) {
   check(read(relativeFile).includes('<body data-language-mode="en-only">'), `${relativeFile} is missing declarative EN-only mode`);
+}
+for (const { path: relativeFile, recordId, verificationStatus } of generatedPages) {
+  const html = read(relativeFile);
+  check(typeof recordId === 'string' && html.includes(`data-pcd-record="${recordId}"`), `${relativeFile} is missing its record marker`);
+  check(['verified', 'corroborated'].includes(verificationStatus) && html.includes(`class="badge ${verificationStatus}"`), `${relativeFile} is missing its verification status`);
+  check(/<a href="https:\/\/[^"]+" rel="nofollow noopener">/.test(html), `${relativeFile} is missing a source link`);
 }
 for (const sourceFile of ['pcd.html', 'tire-calculator.html']) {
   const source = read(sourceFile);
