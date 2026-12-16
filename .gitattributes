@@ -1,5 +1,6 @@
 engine-data.js text eol=lf
 data/engines/*.js text eol=lf
+data/tires/rim-width-ranges.js text eol=lf
 data/engines/source/**/*.json text eol=lf
 scripts/engines/*.mjs text eol=lf
 package.json text eol=lf
