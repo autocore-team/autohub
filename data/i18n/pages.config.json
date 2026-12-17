@@ -4,14 +4,45 @@
   "languages": ["es", "fr", "de"],
   "defaultLanguage": "en",
   "pages": [
-    { "source": "index.html", "titleKey": "pageTitle", "titleSuffix": "", "descriptionKey": "metaDescription" },
-    { "source": "tire-calculator.html", "titleKey": "title", "titleSuffix": " | D3 Orient", "descriptionKey": "lead" },
+    {
+      "source": "index.html",
+      "titleKey": "pageTitle",
+      "titleSuffix": "",
+      "head": {
+        "metaMode": "runtime",
+        "descriptionKey": "metaDescription",
+        "maxDescriptionChars": 160,
+        "minDescriptionChars": 80,
+        "trim": "sentence-then-word",
+        "ogLocale": { "es": "es_ES", "fr": "fr_FR", "de": "de_DE" }
+      }
+    },
+    {
+      "source": "tire-calculator.html",
+      "titleKey": "title",
+      "titleSuffix": " | D3 Orient",
+      "head": {
+        "metaMode": "static-key",
+        "descriptionKey": "lead",
+        "maxDescriptionChars": 160,
+        "minDescriptionChars": 80,
+        "trim": "sentence-then-word",
+        "ogLocale": { "es": "es_ES", "fr": "fr_FR", "de": "de_DE" }
+      }
+    },
     {
       "source": "pcd.html",
       "titleKey": "pcdDatabase",
       "titlePrefix": "D3 Orient ",
       "titleSuffix": "",
-      "descriptionKey": "lead",
+      "head": {
+        "metaMode": "static-key",
+        "descriptionKey": "lead",
+        "maxDescriptionChars": 160,
+        "minDescriptionChars": 80,
+        "trim": "sentence-then-word",
+        "ogLocale": { "es": "es_ES", "fr": "fr_FR", "de": "de_DE" }
+      },
       "placeholders": { "search": "search", "makeSelect": "makePlaceholder" }
     }
   ]

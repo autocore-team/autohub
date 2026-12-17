@@ -13,6 +13,20 @@ const openingTag = /^<[a-z][\w-]*\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/i;
 const alternateBlock = /<!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->/g;
 const attributeBindings = { 'data-i18n-placeholder': 'placeholder', 'data-i18n-title': 'title', 'data-i18n-aria-label': 'aria-label' };
 
+const normalizeDescription = (value) => value.replace(/\s+/g, ' ').trim();
+
+export function trimDescription(value, max) {
+  const normalized = normalizeDescription(value);
+  const chars = Array.from(normalized);
+  if (chars.length <= max) return normalized;
+
+  const limit = chars.slice(0, max);
+  const sentenceEnd = limit.findLastIndex((char, index) => '.!?'.includes(char) && chars[index + 1] === ' ');
+  if (sentenceEnd !== -1) return limit.slice(0, sentenceEnd + 1).join('');
+  const space = limit.lastIndexOf(' ');
+  return space === -1 ? '' : limit.slice(0, space).join('') + '…';
+}
+
 export function decodeHtml(text) {
   const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
   return text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (whole, entity) => {
@@ -37,6 +51,33 @@ function setAttr(tag, name, value) {
     return replacement;
   });
   return found || value === null ? updated : updated.replace(/\s*(\/?>)$/, `${replacement}$1`);
+}
+
+function renderHeadMetadata(html, page, lang, title, description, canonical) {
+  const metadata = new Map([
+    ['description', ['name', description]],
+    ['og:title', ['property', title]],
+    ['og:description', ['property', description]],
+    ['og:locale', ['property', page.head.ogLocale[lang]]],
+    ['og:url', ['property', canonical]],
+    ['twitter:title', ['name', title]],
+    ['twitter:description', ['name', description]]
+  ]);
+  return html.replace(/<head>[\s\S]*?<\/head>/, (head) => {
+    const seen = new Set();
+    const updated = head.replace(tokens, (tag) => {
+      if (!/^<meta\b/i.test(tag)) return tag;
+      const attrs = readAttrs(tag);
+      const key = attrs.get('property') ?? attrs.get('name');
+      if (!metadata.has(key)) return tag;
+      if (seen.has(key)) throw new Error(`${page.source}: duplicate head metadata for ${key}.`);
+      seen.add(key);
+      return setAttr(tag, 'content', metadata.get(key)[1]);
+    });
+    const missing = [...metadata].filter(([key]) => !seen.has(key)).map(([key, [attribute, value]]) =>
+      `  <meta ${attribute}="${key}" content="${escapeHtml(value)}">`);
+    return updated.replace(/^(  <title>)/m, (_, start) => [...missing, start].join('\n'));
+  });
 }
 
 export function localizedNodes(html) {
@@ -145,9 +186,10 @@ const calculatedIds = [
   'status', 'actualSpeedLabel', 'resultRows', 'sideViewSvg', 'positionViewSvg'
 ];
 
-export function renderLanguagePage(html, lang, ctx) {
-  const { page, shell, rimDataScript } = ctx;
+export function prepareLanguagePage(html, ctx) {
+  const { page, shell, externalScripts } = ctx;
   const { source } = page;
+  const { metaMode, descriptionKey, minDescriptionChars, maxDescriptionChars } = page.head;
   const dictionary = readPageDictionary(html);
   const nodes = localizedNodes(html);
   const attributeKeys = [...html.matchAll(tokens)].flatMap(([token]) => {
@@ -156,19 +198,43 @@ export function renderLanguagePage(html, lang, ctx) {
     const attrs = readAttrs(opening);
     return Object.keys(attributeBindings).filter((name) => attrs.has(name)).map((name) => attrs.get(name));
   });
-  validateDictionaries(source, dictionary, [page.titleKey, page.descriptionKey, ...attributeKeys,
+  validateDictionaries(source, dictionary, [page.titleKey, descriptionKey, ...attributeKeys,
     ...Object.values(page.placeholders ?? {}), ...nodes.filter((node) => node.binding === 'data-i18n').map((node) => node.key)]);
   validateDictionaries(`${source} shared shell`, shell, nodes.filter((node) => node.binding === 'data-shell-i18n').map((node) => node.key));
   for (const node of nodes) {
     if (node.hasChildren) throw new Error(`${source}: ${node.binding}="${node.key}" contains child markup.`);
   }
 
+  const localized = new Map(supportedLanguages.map((lang) => {
+    const runtime = runPageLocalization(html, source, lang, { externalScripts });
+    const detected = runtime.writesDescription ? 'runtime' : 'static-key';
+    if (detected !== metaMode) {
+      throw new Error(`${source} (${lang}): metaMode is ${metaMode}, inline description behavior is ${detected}.`);
+    }
+    const value = dictionary[lang][descriptionKey];
+    const description = trimDescription(value, maxDescriptionChars);
+    const length = Array.from(description).length;
+    if (length < minDescriptionChars || length > maxDescriptionChars) {
+      throw new Error(`${source} (${lang}): ${descriptionKey} is ${length} characters after trimming; expected ${minDescriptionChars}–${maxDescriptionChars}.`);
+    }
+    if (metaMode === 'runtime' && runtime.meta.content !== description) {
+      throw new Error(`${source} (${lang}): the runtime description differs from the resolved ${descriptionKey}.`);
+    }
+    return [lang, { description, originalLength: Array.from(normalizeDescription(value)).length, length, elements: runtime.elements }];
+  }));
+  return { dictionary, nodes, localized };
+}
+
+export function renderLanguagePage(html, lang, ctx, prepared = prepareLanguagePage(html, ctx)) {
+  const { page, shell } = ctx;
+  const { source } = page;
+  const { dictionary, nodes, localized } = prepared;
   const translated = dictionary[lang];
   const staticText = new Map(nodes.map(({ start, end, binding, key }) => [
     start, { end, value: escapeHtml(binding === 'data-i18n' ? translated[key] : shell[lang][key]) }
   ]));
-  const defaults = source === 'tire-calculator.html'
-    ? runPageLocalization(html, source, lang, { externalScripts: [rimDataScript] }).elements : new Map();
+  const { description, elements } = localized.get(lang);
+  const defaults = source === 'tire-calculator.html' ? elements : new Map();
   const tags = [...html.matchAll(tokens)];
   const edits = [];
   for (const [index, token] of tags.entries()) {
@@ -224,11 +290,12 @@ export function renderLanguagePage(html, lang, ctx) {
   output = replaceOnce(output, /<html lang="en">/g,
     `<html lang="${lang}" data-lang-variants='${JSON.stringify(routes)}'>`, source, 'HTML language');
   output = replaceOnce(output, /<head>/g, '<head>\n  <script src="../assets/js/lang-variant.js"></script>', source, 'head');
+  const title = `${page.titlePrefix ?? ''}${translated[page.titleKey]}${page.titleSuffix}`;
+  const canonical = `${publicOrigin}/${lang}/${source}`;
   output = replaceOnce(output, /<title>[^<]+<\/title>/g,
-    `<title>${escapeHtml(`${page.titlePrefix ?? ''}${translated[page.titleKey]}${page.titleSuffix}`)}</title>`, source, 'title');
-  output = replaceOnce(output, /<meta name="description" content="[^"]*">/g,
-    `<meta name="description" content="${escapeHtml(translated[page.descriptionKey])}">`, source, 'description');
+    () => `<title>${escapeHtml(title)}</title>`, source, 'title');
+  output = renderHeadMetadata(output, page, lang, title, description, canonical);
   output = replaceOnce(output, /<link rel="canonical" href="[^"]+">/g,
-    `<meta name="robots" content="index, follow">\n  <link rel="canonical" href="${publicOrigin}/${lang}/${source}">`, source, 'canonical');
+    `<meta name="robots" content="index, follow">\n  <link rel="canonical" href="${canonical}">`, source, 'canonical');
   return variantRuntime(output, source, lang).replace(/^(<!doctype html>)/i, `$1\n${variantMarker}`);
 }

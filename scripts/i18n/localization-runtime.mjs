@@ -12,8 +12,16 @@ export function runPageLocalization(html, source, lang, { nodes = [], externalSc
     value: '', innerHTML: '', textContent: '', dataset: {},
     classList: { toggle() {} }, addEventListener() {}, appendChild() {}, querySelectorAll() { return []; }
   });
-  const meta = { content: html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '',
-    setAttribute(name, value) { this[name] = value; } };
+  let description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  let writesDescription = false;
+  const meta = {
+    get content() { return description; },
+    set content(value) {
+      writesDescription = true;
+      description = String(value);
+    },
+    setAttribute(name, value) { this[name] = value; }
+  };
   const document = {
     title: '', documentElement: { lang: 'en' },
     getElementById(id) {
@@ -21,7 +29,7 @@ export function runPageLocalization(html, source, lang, { nodes = [], externalSc
       return elements.get(id);
     },
     querySelector(selector) {
-      return selector === 'meta[name="description"]' ? meta : null;
+      return /^meta\[name\s*=\s*(["']?)description\1\]$/i.test(selector) ? meta : null;
     },
     querySelectorAll(selector) { return selector === '[data-i18n]' ? nodes : []; },
     createElement: element
@@ -35,5 +43,5 @@ export function runPageLocalization(html, source, lang, { nodes = [], externalSc
   vm.createContext(context);
   for (const script of externalScripts) vm.runInContext(script, context, { timeout: 1000 });
   vm.runInContext(localizationScript(html), context, { timeout: 1000 });
-  return { document, meta, elements };
+  return { document, meta, elements, writesDescription };
 }

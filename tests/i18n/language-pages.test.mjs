@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runPageLocalization } from '../../scripts/i18n/localization-runtime.mjs';
-import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
+import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, trimDescription, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
 import { htmlFiles, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -20,7 +20,6 @@ const pcd = JSON.parse(read(pcdManifestPath)).pages;
 const engines = JSON.parse(read(engineManifestPath)).pages;
 const enOnly = new Set([...pcd.map(({ path }) => path), ...engines.filter((entry) => !entry.localized).map(({ path }) => path)]);
 const sources = new Set(config.pages.map(({ source }) => source));
-const rimDataScript = read('data/tires/rim-width-ranges.js');
 const shell = readShellDictionary(read('assets/js/site-shell.js'));
 const pages = new Map(manifest.pages.map((entry) => [entry.path, entry]));
 assert.equal(pages.size, config.pages.length * config.languages.length);
@@ -28,12 +27,45 @@ assert.deepEqual([...pages.keys()], [...pages.keys()].sort());
 
 const home = config.pages.find((entry) => entry.source === 'index.html');
 const homeHtml = read(home.source);
-const homeContext = { page: home, shell, rimDataScript, sources, enOnly };
+const homeContext = { page: home, shell, sources, enOnly };
 assert.throws(() => renderLanguagePage(homeHtml.replace(/(fr: \{\s*)pageTitle: '[^']+',/, '$1'), 'fr', homeContext),
   /index\.html: fr missing keys \[pageTitle\]/);
 assert.throws(() => renderLanguagePage(homeHtml.replace('data-i18n="heroTitle">D3 Orient', 'data-i18n="heroTitle"><b>D3 Orient</b>'), 'de', homeContext),
   /data-i18n="heroTitle" contains child markup/);
 console.log('PASS Translation gate names missing keys and rejects child markup');
+
+assert.equal(trimDescription('  Keep \n this  description. ', 22), 'Keep this description.');
+assert.equal(trimDescription('First. Second! Third sentence continues.', 14), 'First. Second!');
+assert.equal(trimDescription('First? Second sentence continues.', 8), 'First?');
+assert.equal(trimDescription('Word boundary matters here', 14), 'Word boundary…');
+assert.equal(trimDescription('Word boundary matters here', 13), 'Word…');
+assert.equal(trimDescription('3.14 measurement', 3), '');
+assert.equal(trimDescription('OversizedWord', 5), '');
+assert.equal(trimDescription('🚗 🛞 next', 4), '🚗 🛞…');
+console.log('PASS Description trim collapses whitespace, keeps complete sentences, or cuts at a word boundary');
+
+assert.throws(() => renderLanguagePage(homeHtml, 'es', {
+  ...homeContext, page: { ...home, head: { ...home.head, metaMode: 'static-key' } }
+}), /index\.html .*metaMode is static-key, inline description behavior is runtime/);
+assert.throws(() => renderLanguagePage(homeHtml.replace("metaDescription.setAttribute('content', t('metaDescription'))", 'void metaDescription'), 'es', homeContext),
+  /index\.html .*metaMode is runtime, inline description behavior is static-key/);
+assert.throws(() => renderLanguagePage(homeHtml.replace(/metaDescription: '[^']+'/, "metaDescription: 'Too short.'"), 'es', homeContext),
+  /index\.html \(en\): metaDescription is 10 characters after trimming; expected 80–160/);
+assert.throws(() => renderLanguagePage(homeHtml.replace(/metaDescription: '[^']+'/, "metaDescription: ''"), 'es', homeContext),
+  /index\.html: en missing keys \[metaDescription\]/);
+console.log('PASS Head gate detects metadata writes, missing keys and descriptions below the minimum');
+
+const headHtml = (html) => html.match(/<head>[\s\S]*?<\/head>/)[0];
+const withoutAlternates = (html) => html.replace(/\r?\n  <!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->/, '');
+const metaContents = (html, attribute, name) =>
+  [...headHtml(html).matchAll(new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"[^>]*>`, 'g'))]
+    .map(([, content]) => decodeHtml(content));
+const images = '  <meta property="og:image" content="https://d3orient.com/shared.png">\n'
+  + '  <meta name="twitter:image" content="https://d3orient.com/shared.png">';
+const socialFixture = homeHtml.replace('  <title>', `  <meta property="og:title" content="Original title">\n${images}\n  <title>`);
+const socialRendered = renderLanguagePage(socialFixture, 'fr', homeContext);
+assert.ok(headHtml(socialRendered).includes(images));
+assert.deepEqual(metaContents(socialRendered, 'property', 'og:title'), [readPageDictionary(homeHtml).fr.pageTitle]);
 
 const alternates = (html) => {
   const blocks = [...html.matchAll(/<!-- hreflang:start -->([\s\S]*?)<!-- hreflang:end -->/g)];
@@ -55,6 +87,10 @@ for (const page of config.pages) {
     const runtime = runPageLocalization(html, source, lang, { nodes, externalScripts: scripts });
     assert.equal(runtime.document.title, `${page.titlePrefix ?? ''}${translations[lang][page.titleKey]}${page.titleSuffix}`);
     assert.equal(runtime.document.documentElement.lang, lang);
+    const { metaMode, descriptionKey, minDescriptionChars, maxDescriptionChars, ogLocale } = page.head;
+    const description = trimDescription(translations[lang][descriptionKey], maxDescriptionChars);
+    assert.ok(Array.from(description).length >= minDescriptionChars && Array.from(description).length <= maxDescriptionChars, `${source} ${lang}`);
+    assert.equal(runtime.writesDescription, metaMode === 'runtime');
     if (lang === 'en') continue;
     const file = `${lang}/${source}`;
     assert.deepEqual(pages.get(file), { path: file, source, lang, origin: 'generated' });
@@ -69,11 +105,17 @@ for (const page of config.pages) {
       if (translations[lang][key] !== translations.en[key]) assert.notEqual(text, translations.en[key], `${file} ${key}`);
     }
     assert.equal(decodeHtml(variant.match(/<title>([^<]+)<\/title>/)[1]), runtime.document.title);
-    const staticDescription = decodeHtml(variant.match(/<meta name="description" content="([^"]+)">/)[1]);
-    // The homepage localizes metadata at runtime. The other root pages intentionally keep their existing metadata.
-    const description = source === 'index.html' ? runtime.meta.content : translations[lang][page.descriptionKey];
-    assert.equal(staticDescription, description, file);
-    if (source !== 'index.html') assert.equal(runtime.meta.content, html.match(/<meta name="description" content="([^"]*)"/)[1]);
+    if (metaMode === 'runtime') assert.deepEqual(metaContents(variant, 'name', 'description'), [runtime.meta.content], file);
+    const canonical = `${publicOrigin}/${file}`;
+    assert.deepEqual(metaContents(variant, 'name', 'description'), [description], file);
+    assert.deepEqual(metaContents(variant, 'property', 'og:description'), [description], file);
+    assert.deepEqual(metaContents(variant, 'name', 'twitter:description'), [description], file);
+    assert.deepEqual(metaContents(variant, 'property', 'og:title'), [runtime.document.title], file);
+    assert.deepEqual(metaContents(variant, 'name', 'twitter:title'), [runtime.document.title], file);
+    assert.deepEqual(metaContents(variant, 'property', 'og:locale'), [ogLocale[lang]], file);
+    assert.deepEqual(metaContents(variant, 'property', 'og:url'), [canonical], file);
+    assert.deepEqual(metaContents(variant, 'property', 'og:image'), metaContents(html, 'property', 'og:image'), file);
+    assert.deepEqual(metaContents(variant, 'name', 'twitter:image'), metaContents(html, 'name', 'twitter:image'), file);
     for (const id of Object.keys(page.placeholders ?? {})) {
       const input = variant.match(new RegExp(`<input id="${id}"[^>]+>`))[0];
       assert.equal(decodeHtml(input.match(/placeholder="([^"]+)"/)[1]), runtime.elements.get(id).placeholder);
@@ -94,7 +136,7 @@ for (const page of config.pages) {
     }
   }
 }
-console.log('PASS All static localized text, titles, shell labels and placeholders match client localization; descriptions match their agreed keys');
+console.log('PASS Localized content matches client localization; descriptions and social metadata match the head policy');
 console.log('PASS Relative assets and links resolve; same-language siblings, EN-only exclusions and reciprocal hreflang are present');
 
 const routes = { en: '../tire-calculator.html', es: 'tire-calculator.html', fr: '../fr/tire-calculator.html', de: '../de/tire-calculator.html' };
@@ -133,7 +175,8 @@ const generator = 'scripts/i18n/generate-language-pages.mjs';
 const dependencies = [
   generator, 'scripts/i18n/render-language-page.mjs', 'scripts/i18n/localization-runtime.mjs', 'scripts/site-sitemaps.mjs',
   'data/i18n/pages.config.json', pcdManifestPath, engineManifestPath, 'assets/js/pcd-security.js',
-  'assets/js/site-shell.js', 'data/tires/rim-width-ranges.js', ...htmlFiles(root).filter((file) => !file.includes('/'))
+  'assets/js/pcd-search.js', 'assets/js/site-shell.js', 'data/tires/rim-width-ranges.js',
+  ...htmlFiles(root).filter((file) => !file.includes('/'))
 ];
 const outputs = [...sources, ...pages.keys(), manifestPath, 'sitemap.xml', ...sitemapChildren];
 const run = (...args) => execFileSync(process.execPath, [generator, ...args], { cwd: temp, encoding: 'utf8' });
@@ -143,9 +186,19 @@ try {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(path.join(root, file), target);
   }
+  const originalHeads = new Map([...sources].map((file) => {
+    const target = path.join(temp, file);
+    const original = withoutAlternates(fs.readFileSync(target, 'utf8'));
+    fs.writeFileSync(target, original);
+    return [file, Buffer.from(headHtml(original))];
+  }));
   for (let count = 0; count < 2; count += 1) {
-    run();
+    assert.match(run(), /tire-calculator\.html \(fr\): trimmed description from \d+ to \d+ characters/);
     for (const file of outputs) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
+    for (const [file, before] of originalHeads) {
+      const after = headHtml(withoutAlternates(fs.readFileSync(path.join(temp, file), 'utf8')));
+      assert.deepEqual(Buffer.from(after), before, `root head differs for ${file}`);
+    }
   }
   assert.match(run('--check'), /9 variants/);
   fs.appendFileSync(path.join(temp, 'es/index.html'), '\n');
@@ -163,4 +216,4 @@ try {
   assert.match(path.basename(cleanup), /^autohub-i18n-/);
   fs.rmSync(cleanup, { recursive: true, force: true });
 }
-console.log('PASS Two generator runs preserve identical bytes; --check rejects drift and the CLI enforces parity');
+console.log('PASS Root heads are byte-identical outside hreflang; generation is deterministic and --check rejects drift');
