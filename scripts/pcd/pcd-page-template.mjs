@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { isPublishable } from './page-selection.mjs';
+import { formatPcdIdentity } from './page-names.mjs';
 import { breadcrumbList, renderSeoHead } from '../site/seo-head.mjs';
 import { publicOrigin as origin } from '../site-sitemaps.mjs';
 
@@ -77,14 +78,13 @@ function sourceMarkup(source) {
 
 export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
   if (!isPublishable(record)) throw new Error(`PCD record ${record.id} is not publishable.`);
-  const identity = `${record.maker} ${record.model} ${record.generation}`;
-  const years = record.years.map(({ from, to }) => formatRange(from, to)).join(' / ');
-  const heading = `${identity} (${years}) wheel fitment`;
+  const { identity, generation, years } = formatPcdIdentity(record);
+  const heading = `${identity} wheel fitment`;
   const market = record.market.map((code) => markets[code] ?? code).join(' / ');
   const bolt = `${record.boltPattern.holes}x${record.boltPattern.diameterMm}`;
   const status = record.verificationStatus === 'verified' ? 'Verified' : 'Corroborated';
-  const description = `${identity} (${years}), ${bolt} bolt pattern. See centre bore, wheel hardware, offset, and documented tire sizes for ${market}.`;
-  const title = `${identity} (${years}) ${bolt} PCD | D3 Orient`;
+  const description = `${identity}, ${bolt} bolt pattern. See centre bore, wheel hardware, offset, and documented tire sizes for ${market}.`;
+  const title = `${identity} ${bolt} PCD | D3 Orient`;
   const canonical = `${origin}/${pagePath}`;
   const graph = [breadcrumbList(
     ['PCD Database', `${origin}/pcd.html`],
@@ -92,6 +92,8 @@ export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
     [heading, canonical]
   )];
   const rows = [
+    ['Application years', years],
+    ['Generation', generation],
     ['Bolt pattern', `${record.boltPattern.holes} × ${record.boltPattern.diameterMm} mm`],
     ['Centre bore', `${record.centerBore} mm`],
     ['Fastener type', fasteners[record.fastenerType] ?? missing],

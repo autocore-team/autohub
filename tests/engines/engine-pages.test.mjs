@@ -7,7 +7,7 @@ import { ROOT_DIR, REGIONS, readSourceData, loadBrowserGlobal } from '../../scri
 import { loadEnginePageConfig, selectEnginePages, publicationIssue, resolvePagePaths, buildEngineRoutes, referencedSources, searchCore } from '../../scripts/engines/engine-page-selection.mjs';
 import { readEngineShell, readManualRoutes } from '../../scripts/engines/generate-engine-pages.mjs';
 import { renderEnginePage } from '../../scripts/engines/engine-page-template.mjs';
-import { htmlFiles, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
+import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 
 const read = (file) => fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
 const config = loadEnginePageConfig();
@@ -126,7 +126,7 @@ assert.deepEqual(locations(read('sitemap.xml')), sitemapChildren.map((child) => 
 const indexed = sitemapChildren.flatMap((child) => locations(read(child)));
 assert.equal(new Set(indexed).size, indexed.length);
 assert.ok(indexed.every((url) => new URL(url).origin === publicOrigin && !new URL(url).search));
-const canonicals = htmlFiles(ROOT_DIR).map(read).filter((html) => !isUtilityPage(html))
+const canonicals = htmlFiles(ROOT_DIR).map(read).filter((html) => !isUtilityPage(html) && !isRedirectPage(html))
   .map((html) => html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
 assert.deepEqual(indexed.sort(), canonicals.sort());
 
@@ -138,6 +138,7 @@ const dependencies = [
   'scripts/engines/validate-engine-data.mjs', 'scripts/engines/additional-fitments.mjs', 'scripts/engines/verification-policy.mjs',
   'scripts/oil/validate.mjs', 'scripts/oil/evidence.mjs', 'scripts/oil/document-evidence.mjs',
   'scripts/site/link-graph.mjs', 'scripts/site/seo-head.mjs', 'scripts/site-sitemaps.mjs',
+  'scripts/pcd/page-names.mjs',
   'assets/js/engine-search-core.js', 'assets/js/pcd-security.js',
   'data/oil/canonical.json', 'data/engine-oil-links.js', 'oil-data.js', 'data/engines/pages.config.json',
   'data/engines/source/schema.json', ...REGIONS.map((region) => `data/engines/source/regions/${region}.json`),

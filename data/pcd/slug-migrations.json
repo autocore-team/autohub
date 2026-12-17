@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "from": "pcd/audi/100-audi-100.html",
+      "to": "pcd/audi/100.html",
+      "recordId": "pcd-b5-audi-100-audi-100-1982-4x108"
+    },
+    {
+      "from": "pcd/audi/80-19911995.html",
+      "to": "pcd/audi/80-1991-1995.html",
+      "recordId": "pcd-b6-audi-80-1991-1995-1995-4x108"
+    },
+    {
+      "from": "pcd/bmw/1-serie-bmw-1-serie-e81.html",
+      "to": "pcd/bmw/1-serie-e81.html",
+      "recordId": "pcd-b5-bmw-1-serie-bmw-1-serie-e81-2007-5x120"
+    },
+    {
+      "from": "pcd/bmw/1-serie-m-bmw-1-serie-m-e82.html",
+      "to": "pcd/bmw/1-serie-m-e82.html",
+      "recordId": "pcd-b5-bmw-1-serie-m-bmw-1-serie-m-e82-2011-5x120"
+    },
+    {
+      "from": "pcd/bmw/1-serie-sedan-bmw-1-serie-sedan-f52.html",
+      "to": "pcd/bmw/1-serie-sedan-f52.html",
+      "recordId": "pcd-b5-bmw-1-serie-sedan-bmw-1-serie-sedan-f52-2017-5x112"
+    },
+    {
+      "from": "pcd/bmw/2-serie-active-tourer-bmw-2-serie-active-tourer-u06.html",
+      "to": "pcd/bmw/2-serie-active-tourer-u06.html",
+      "recordId": "pcd-b5-bmw-2-serie-active-tourer-bmw-2-serie-active-tourer-u06-2022-5x112"
+    },
+    {
+      "from": "pcd/bmw/2-serie-bmw-2-serie-f44.html",
+      "to": "pcd/bmw/2-serie-f44.html",
+      "recordId": "pcd-b5-bmw-2-serie-bmw-2-serie-f44-2021-5x112"
+    },
+    {
+      "from": "pcd/bmw/3-serie-bmw-3-serie-e90.html",
+      "to": "pcd/bmw/3-serie-e90.html",
+      "recordId": "pcd-b5-bmw-3-serie-bmw-3-serie-e90-2005-5x120"
+    },
+    {
+      "from": "pcd/bmw/3-serie-gran-turismo-bmw-3-serie-gran-turismo-f34.html",
+      "to": "pcd/bmw/3-serie-gran-turismo-f34.html",
+      "recordId": "pcd-b5-bmw-3-serie-gran-turismo-bmw-3-serie-gran-turismo-f34-2013-5x120"
+    },
+    {
+      "from": "pcd/bmw/3-series-19821990.html",
+      "to": "pcd/bmw/3-series-1982-1990.html",
+      "recordId": "pcd-b6-bmw-3-series-1982-1990-1990-4x100"
+    },
+    {
+      "from": "pcd/bmw/4-serie-bmw-4-serie-g22-g23-g26.html",
+      "to": "pcd/bmw/4-serie-g22-g23-g26.html",
+      "recordId": "pcd-b5-bmw-4-serie-bmw-4-serie-g22-g23-g26-2020-5x112"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-e34.html",
+      "to": "pcd/bmw/5-serie-e34.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-e34-1988-5x120"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-e39.html",
+      "to": "pcd/bmw/5-serie-e39.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-e39-1995-5x120"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-e61.html",
+      "to": "pcd/bmw/5-serie-e61.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-e61-2004-5x120"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-f10.html",
+      "to": "pcd/bmw/5-serie-f10.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-f10-2010-5x120"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-g30-g31.html",
+      "to": "pcd/bmw/5-serie-g30-g31.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-g30-g31-2017-5x112"
+    },
+    {
+      "from": "pcd/bmw/5-serie-bmw-5-serie-g60-g61-g68.html",
+      "to": "pcd/bmw/5-serie-g60-g61-g68.html",
+      "recordId": "pcd-b5-bmw-5-serie-bmw-5-serie-g60-g61-g68-2024-5x112"
+    },
+    {
+      "from": "pcd/bmw/5-serie-gt-bmw-5-serie-gt-f07.html",
+      "to": "pcd/bmw/5-serie-gt-f07.html",
+      "recordId": "pcd-b5-bmw-5-serie-gt-bmw-5-serie-gt-f07-2009-5x120"
+    },
+    {
+      "from": "pcd/bmw/6-serie-bmw-6-serie-e63.html",
+      "to": "pcd/bmw/6-serie-e63.html",
+      "recordId": "pcd-b5-bmw-6-serie-bmw-6-serie-e63-2003-5x120"
+    },
+    {
+      "from": "pcd/bmw/6-serie-bmw-6-serie-f12.html",
+      "to": "pcd/bmw/6-serie-f12.html",
+      "recordId": "pcd-b5-bmw-6-serie-bmw-6-serie-f12-2011-5x120"
+    },
+    {
+      "from": "pcd/bmw/7-serie-bmw-7-serie-f01.html",
+      "to": "pcd/bmw/7-serie-f01.html",
+      "recordId": "pcd-b5-bmw-7-serie-bmw-7-serie-f01-2008-5x120"
+    },
+    {
+      "from": "pcd/bmw/7-series-2022present.html",
+      "to": "pcd/bmw/7-series-2022-present.html",
+      "recordId": "pcd-b6-bmw-7-series-2022-present-2026-5x112"
+    },
+    {
+      "from": "pcd/bmw/8-serie-bmw-8-serie-e31.html",
+      "to": "pcd/bmw/8-serie-e31.html",
+      "recordId": "pcd-b5-bmw-8-serie-bmw-8-serie-e31-1989-5x120"
+    },
+    {
+      "from": "pcd/bmw/8-serie-bmw-8-serie-g15.html",
+      "to": "pcd/bmw/8-serie-g15.html",
+      "recordId": "pcd-b5-bmw-8-serie-bmw-8-serie-g15-2018-5x112"
+    },
+    {
+      "from": "pcd/bmw/8-series-20182026.html",
+      "to": "pcd/bmw/8-series-2018-2026.html",
+      "recordId": "pcd-b6-bmw-8-series-2018-2026-2026-5x112"
+    },
+    {
+      "from": "pcd/bmw/i3-bmw-i3.html",
+      "to": "pcd/bmw/i3.html",
+      "recordId": "pcd-b5-bmw-i3-bmw-i3-2013-5x112"
+    },
+    {
+      "from": "pcd/bmw/i7-bmw-i7.html",
+      "to": "pcd/bmw/i7.html",
+      "recordId": "pcd-b5-bmw-i7-bmw-i7-2022-5x112"
+    },
+    {
+      "from": "pcd/bmw/m1-bmw-m1.html",
+      "to": "pcd/bmw/m1.html",
+      "recordId": "pcd-b5-bmw-m1-bmw-m1-1979-5x120"
+    },
+    {
+      "from": "pcd/bmw/m3-20072013.html",
+      "to": "pcd/bmw/m3-2007-2013.html",
+      "recordId": "pcd-b6-bmw-m3-2007-2013-2013-5x120"
+    },
+    {
+      "from": "pcd/bmw/m3-bmw-m3-f80.html",
+      "to": "pcd/bmw/m3-f80.html",
+      "recordId": "pcd-b5-bmw-m3-bmw-m3-f80-2014-5x120"
+    },
+    {
+      "from": "pcd/bmw/m4-bmw-m4-f82.html",
+      "to": "pcd/bmw/m4-f82.html",
+      "recordId": "pcd-b5-bmw-m4-bmw-m4-f82-2014-5x120"
+    },
+    {
+      "from": "pcd/bmw/m5-20052010.html",
+      "to": "pcd/bmw/m5-2005-2010.html",
+      "recordId": "pcd-b6-bmw-m5-2005-2010-2010-5x120"
+    },
+    {
+      "from": "pcd/bmw/m5-bmw-m5-f10.html",
+      "to": "pcd/bmw/m5-f10.html",
+      "recordId": "pcd-b5-bmw-m5-bmw-m5-f10-2011-5x120"
+    },
+    {
+      "from": "pcd/bmw/m6-20052010.html",
+      "to": "pcd/bmw/m6-2005-2010.html",
+      "recordId": "pcd-b6-bmw-m6-2005-2010-2010-5x120"
+    },
+    {
+      "from": "pcd/bmw/m8-bmw-m8.html",
+      "to": "pcd/bmw/m8.html",
+      "recordId": "pcd-b5-bmw-m8-bmw-m8-2019-5x112"
+    },
+    {
+      "from": "pcd/bmw/x4-bmw-x4-f26.html",
+      "to": "pcd/bmw/x4-f26.html",
+      "recordId": "pcd-b5-bmw-x4-bmw-x4-f26-2014-5x120"
+    },
+    {
+      "from": "pcd/bmw/x5-m-bmw-x5-m-f15.html",
+      "to": "pcd/bmw/x5-m-f15.html",
+      "recordId": "pcd-b5-bmw-x5-m-bmw-x5-m-f15-2013-5x120"
+    },
+    {
+      "from": "pcd/bmw/x6-bmw-x6-f16.html",
+      "to": "pcd/bmw/x6-f16.html",
+      "recordId": "pcd-b5-bmw-x6-bmw-x6-f16-2014-5x120"
+    },
+    {
+      "from": "pcd/bmw/z1-bmw-z1.html",
+      "to": "pcd/bmw/z1.html",
+      "recordId": "pcd-b5-bmw-z1-bmw-z1-1989-4x100"
+    },
+    {
+      "from": "pcd/bmw/z4-20092016.html",
+      "to": "pcd/bmw/z4-2009-2016.html",
+      "recordId": "pcd-b6-bmw-z4-2009-2016-2016-5x120"
+    },
+    {
+      "from": "pcd/bmw/z8-20002003.html",
+      "to": "pcd/bmw/z8-2000-2003.html",
+      "recordId": "pcd-b6-bmw-z8-2000-2003-2003-5x120"
+    },
+    {
+      "from": "pcd/volkswagen/cross-golf-20102014.html",
+      "to": "pcd/volkswagen/cross-golf-2010-2014.html",
+      "recordId": "pcd-b6-volkswagen-cross-golf-2010-2014-2014-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/cross-touran-20072015.html",
+      "to": "pcd/volkswagen/cross-touran-2007-2015.html",
+      "recordId": "pcd-b6-volkswagen-cross-touran-2007-2015-2015-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/cross-up-20132023.html",
+      "to": "pcd/volkswagen/cross-up-2013-2023.html",
+      "recordId": "pcd-b6-volkswagen-cross-up-2013-2023-2023-4x100"
+    },
+    {
+      "from": "pcd/volkswagen/e-crafter-20182022.html",
+      "to": "pcd/volkswagen/e-crafter-2018-2022.html",
+      "recordId": "pcd-b6-volkswagen-e-crafter-2018-2022-2022-5x120"
+    },
+    {
+      "from": "pcd/volkswagen/e-up-20132023.html",
+      "to": "pcd/volkswagen/e-up-2013-2023.html",
+      "recordId": "pcd-b6-volkswagen-e-up-2013-2023-2023-4x100"
+    },
+    {
+      "from": "pcd/volkswagen/multivan-19902003.html",
+      "to": "pcd/volkswagen/multivan-1990-2003.html",
+      "recordId": "pcd-b6-volkswagen-multivan-1990-2003-2003-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/new-beetle-20112019.html",
+      "to": "pcd/volkswagen/new-beetle-2011-2019.html",
+      "recordId": "pcd-b6-volkswagen-new-beetle-2011-2019-2019-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/scirocco-ii-19811992.html",
+      "to": "pcd/volkswagen/scirocco-ii-1981-1992.html",
+      "recordId": "pcd-b6-volkswagen-scirocco-ii-1981-1992-1992-4x100"
+    },
+    {
+      "from": "pcd/volkswagen/scirocco-iii-20082017.html",
+      "to": "pcd/volkswagen/scirocco-iii-2008-2017.html",
+      "recordId": "pcd-b6-volkswagen-scirocco-iii-2008-2017-2017-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/sharan-20102022.html",
+      "to": "pcd/volkswagen/sharan-2010-2022.html",
+      "recordId": "pcd-b6-volkswagen-sharan-2010-2022-2022-5x112"
+    },
+    {
+      "from": "pcd/volkswagen/touareg-20102018.html",
+      "to": "pcd/volkswagen/touareg-2010-2018.html",
+      "recordId": "pcd-b6-volkswagen-touareg-2010-2018-2018-5x130"
+    }
+  ]
+}

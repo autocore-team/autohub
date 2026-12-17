@@ -122,8 +122,9 @@ When rebuilding all static pages, run the generators in this order so each step 
 1. `npm run seo:generate`
 2. `npm run pcd:pages:generate`
 3. `npm run engines:pages:generate`
-4. `npm run site:links:generate`
-5. `npm run i18n:generate`
+4. `npm run pcd:stubs:generate`
+5. `npm run site:links:generate`
+6. `npm run i18n:generate`
 
 The SEO generator updates the managed heads on core and manual PCD pages. The PCD and engine generators write their own heads, and the language generator localizes the variant metadata and structured data.
 
@@ -132,6 +133,8 @@ To update the social preview images, run `python -m http.server` from the reposi
 The language-page generator owns `sitemap-i18n.xml`. It regenerates the localized pages, their manifest and the sitemap index after the PCD and engine manifests are current. Run `npm run i18n:generate` on its own after editing localized page text or metadata.
 
 The link-block generator uses the page manifests to update the two hub indexes and the related links on manual pages. Each page generator writes the related links on its own generated pages. Rebuild language variants after the hub index changes.
+
+The PCD page generator records published path changes in `data/pcd/slug-migrations.json`. The stub generator keeps those old paths working with a zero-second meta refresh and a canonical pointing directly to the new page. GitHub Pages serves these static stubs without an HTTP 301 status. Link to the current manifest paths, which are the URLs included in the sitemap.
 
 Keep the four `metaDescription` translations for the calculator and PCD between 80 and 160 characters so the full copy fits in search and social metadata. The separate `lead` translation is the visible introduction.
 

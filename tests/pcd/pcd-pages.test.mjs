@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from '../../scripts/pcd/page-selection.mjs';
-import { isUtilityPage } from '../../scripts/pcd/generate-pcd-pages.mjs';
+import { isRedirectPage, isUtilityPage } from '../../scripts/pcd/generate-pcd-pages.mjs';
+import { migrationsPath } from '../../scripts/pcd/slug-migrations.mjs';
 import { renderPcdPage } from '../../scripts/pcd/pcd-page-template.mjs';
 import { loadPcdSource, root } from '../../scripts/pcd/validate-pcd-data.mjs';
 
@@ -145,13 +146,18 @@ for (const entry of manifest.filter((entry) => entry.origin === 'generated')) {
   assert.equal(entry.recordId, record.id);
   assert.equal(entry.verificationStatus, record.verificationStatus);
 }
-assert.deepEqual(listHtml('pcd').sort(), manifest.map((entry) => entry.path));
+const ledger = JSON.parse(read(migrationsPath));
+const redirects = ledger.migrations.map(({ from }) => from);
+assert.deepEqual(listHtml('pcd').sort(), [...manifest.map((entry) => entry.path), ...redirects].sort());
 const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const children = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml', 'sitemap-i18n.xml'];
 assert.match(read('sitemap.xml'), /<sitemapindex\b/);
 assert.deepEqual(locations(read('sitemap.xml')), children.map((file) => `${origin}/${file}`));
 const sitemapUrls = children.flatMap((file) => locations(read(file)));
-const contentPages = listHtml('.').filter((file) => !isUtilityPage(read(file)));
+const contentPages = listHtml('.').filter((file) => {
+  const html = read(file);
+  return !isUtilityPage(html) && !isRedirectPage(html);
+});
 const canonicals = contentPages.map((file) => read(file).match(/<link rel="canonical" href="([^"]+)"/)[1]);
 assert.deepEqual(sitemapUrls.sort(), canonicals.sort());
 assert.deepEqual(locations(read(children[1])), manifest.map((entry) => `${origin}/${entry.path}`));
@@ -166,12 +172,13 @@ const dependencies = [
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/site-sitemaps.mjs',
   'scripts/site/link-graph.mjs', 'scripts/site/seo-head.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/lib.mjs',
+  'scripts/pcd/page-names.mjs', 'scripts/pcd/slug-migrations.mjs', migrationsPath, manifestFile,
   'assets/js/engine-search-core.js',
   'data/engines/pages-manifest.json', 'sitemap-engines.xml',
   'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',
-  ...manualPaths, ...contentPages.filter((file) => !file.startsWith('pcd/') && !file.startsWith('engines/'))
+  ...manualPaths, ...redirects, ...contentPages.filter((file) => !file.startsWith('pcd/') && !file.startsWith('engines/'))
 ];
-const outputPaths = [...generatedPaths, manifestFile, 'sitemap.xml', ...children];
+const outputPaths = [...generatedPaths, manifestFile, migrationsPath, 'sitemap.xml', ...children];
 const run = (...args) => execFileSync(process.execPath, [script, ...args], { cwd: temp, encoding: 'utf8' });
 try {
   for (const file of dependencies) {
@@ -180,15 +187,26 @@ try {
     fs.copyFileSync(path.join(root, file), target);
   }
   fs.writeFileSync(path.join(temp, 'utility.html'), '<meta content="noindex, nofollow" name="robots">');
-  const manualBytes = () => [...manualPaths].map((file) => fs.readFileSync(path.join(temp, file)));
-  const before = manualBytes();
+  const protectedBytes = () => [...manualPaths, ...redirects].map((file) => fs.readFileSync(path.join(temp, file)));
+  const before = protectedBytes();
   run();
-  assert.deepEqual(manualBytes(), before);
+  assert.deepEqual(protectedBytes(), before);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
   run();
-  assert.deepEqual(manualBytes(), before);
+  assert.deepEqual(protectedBytes(), before);
   assert.match(run('--check'), /up to date/);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
+
+  const [move, ...retained] = ledger.migrations;
+  const previous = manifest.map((entry) => entry.path === move.to ? { ...entry, path: move.from } : entry);
+  const legacy = path.join(temp, move.from);
+  const original = fs.readFileSync(path.join(temp, move.to));
+  fs.writeFileSync(legacy, original);
+  fs.writeFileSync(path.join(temp, manifestFile), JSON.stringify({ ...manifestData, pages: previous }));
+  fs.writeFileSync(path.join(temp, migrationsPath), JSON.stringify({ ...ledger, migrations: retained }));
+  run();
+  assert.deepEqual(fs.readFileSync(legacy), original, 'Page generator must leave the published legacy page for the stub writer.');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp, migrationsPath), 'utf8')), ledger);
   const drift = path.join(temp, children[1]);
   fs.appendFileSync(drift, '\n');
   const check = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
