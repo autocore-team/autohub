@@ -17,6 +17,7 @@ scripts/pcd/page-names.mjs text eol=lf
 scripts/pcd/slug-migrations.mjs text eol=lf
 scripts/pcd/generate-redirect-stubs.mjs text eol=lf
 scripts/site/*.mjs text eol=lf
+tests/pcd/pcd-slug-migration.test.mjs text eol=lf
 /404.html text eol=lf
 /assets/og/*.svg text eol=lf
 /assets/og/*.html text eol=lf
