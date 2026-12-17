@@ -74,12 +74,26 @@ const alternates = (html) => {
     .map(([, lang, href]) => [lang, href]);
 };
 
-const alternatePaths = {
-  'index.html': ['/', '/es/index.html', '/fr/index.html', '/de/index.html', '/'],
-  'tire-calculator.html': ['/tire-calculator.html', '/es/tire-calculator.html', '/fr/tire-calculator.html', '/de/tire-calculator.html', '/tire-calculator.html'],
-  'pcd.html': ['/pcd.html', '/es/pcd.html', '/fr/pcd.html', '/de/pcd.html', '/pcd.html']
-};
-const alternateLanguages = ['en', 'es', 'fr', 'de', 'x-default'];
+function canonicalOf(file) {
+  const links = [...headHtml(read(file)).matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+  assert.equal(links.length, 1, `${file} must have one canonical`);
+  const url = decodeHtml(links[0][1]);
+  const expectedPath = file === 'index.html' ? '/' : `/${file}`;
+  assert.equal(url, `https://d3orient.com${expectedPath}`, `${file} canonical`);
+  return url;
+}
+
+function assertAlternateCluster(html, file, source) {
+  const links = alternates(html);
+  assert.equal(links.length, 5, `${file} hreflang count`);
+  assert.deepEqual(links.map(([language]) => language), ['en', 'es', 'fr', 'de', 'x-default'], `${file} hreflang order`);
+  assert.equal(links.at(-1)[1], links[0][1], `${file} x-default must match en`);
+  assert.equal(links[0][1], canonicalOf(source), `${file} en must match the root canonical`);
+  for (const [language, url] of links.slice(1, 4)) {
+    assert.equal(url, canonicalOf(`${language}/${source}`), `${file} ${language} must match the variant canonical`);
+  }
+  assert.ok(links.every(([, url]) => url.startsWith('https://d3orient.com/')), `${file} hreflang URLs must be absolute`);
+}
 
 for (const page of config.pages) {
   const { source } = page;
@@ -87,8 +101,7 @@ for (const page of config.pages) {
   const sourceNodes = localizedNodes(html).filter((node) => node.binding === 'data-i18n');
   const translations = readPageDictionary(html);
   assert.equal(withHreflang(html, source), html);
-  const expectedAlternates = alternatePaths[source].map((target, index) => [alternateLanguages[index], `https://d3orient.com${target}`]);
-  assert.deepEqual(alternates(html), expectedAlternates, source);
+  assertAlternateCluster(html, source, source);
   const scripts = source === 'pcd.html' ? ['assets/js/pcd-security.js', 'assets/js/pcd-search.js'].map(read) : [];
   for (const lang of supportedLanguages) {
     const nodes = sourceNodes.map(({ key }) => ({ dataset: { i18n: key }, textContent: '' }));
@@ -128,8 +141,7 @@ for (const page of config.pages) {
       const input = variant.match(new RegExp(`<input id="${id}"[^>]+>`))[0];
       assert.equal(decodeHtml(input.match(/placeholder="([^"]+)"/)[1]), runtime.elements.get(id).placeholder);
     }
-    assert.deepEqual(alternates(variant), expectedAlternates, file);
-    assert.ok(variant.includes(`<link rel="canonical" href="${publicOrigin}/${file}">`));
+    assertAlternateCluster(variant, file, source);
     assert.match(variant, /<meta name="robots" content="index, follow">/);
     assert.ok(variant.indexOf('lang-variant.js') < variant.indexOf('site-shell.js'));
     assert.equal(JSON.stringify(readPageDictionary(variant)), JSON.stringify(translations));
