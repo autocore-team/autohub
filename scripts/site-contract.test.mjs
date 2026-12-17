@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
+import { isRedirectPage, isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
+import { migrationsPath, validateSlugMigrations } from './pcd/slug-migrations.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
 import { crawlableLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
 import { assertPublishedHead, isPreviewPng, previewImages, readHead } from './site/seo-head.mjs';
@@ -280,7 +281,8 @@ console.log('PASS compatibility redirect handles full and partial legacy calcula
 const htmlFiles = walk(root).filter((file) => file.endsWith('.html'));
 const relativeHtmlFiles = htmlFiles.map((file) => path.relative(root, file).replaceAll('\\', '/'));
 const utilityPages = new Set(relativeHtmlFiles.filter((file) => isUtilityPage(read(file))));
-const contentFiles = relativeHtmlFiles.filter((file) => !utilityPages.has(file));
+const redirectPages = new Set(relativeHtmlFiles.filter((file) => isRedirectPage(read(file))));
+const contentFiles = relativeHtmlFiles.filter((file) => !utilityPages.has(file) && !redirectPages.has(file));
 for (const file of ['404.html', 'assets/og/render.html']) {
   check(utilityPages.has(file), `${file} must be a noindex utility page`);
   const { ld } = readHead(read(file));
@@ -295,6 +297,9 @@ for (const file of previewImages) {
 if (fs.existsSync(path.join(root, 'favicon.svg'))) seoAssets.add('favicon.svg');
 const pcdManifest = JSON.parse(read('data/pcd/pages-manifest.json'));
 check(pcdManifest.schemaVersion === 1 && Number.isInteger(pcdManifest.batch) && Array.isArray(pcdManifest.pages), 'Invalid PCD manifest');
+const migrations = validateSlugMigrations(JSON.parse(read(migrationsPath)), pcdManifest.pages);
+check(JSON.stringify([...redirectPages].sort()) === JSON.stringify(migrations.map(({ from }) => from)),
+  'Redirect pages differ from the PCD slug migration ledger');
 const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
 const manualPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.origin === 'manual').map((entry) => entry.path));
 const generatedPages = pcdManifest.pages.filter((entry) => entry.origin === 'generated');
@@ -319,7 +324,7 @@ for (const file of enOnlyPcdPages) {
   check(file.startsWith('pcd/') && relativeHtmlFiles.includes(file), `PCD manifest path does not exist: ${file}`);
   check(!utilityPages.has(file), `PCD manifest path is a utility page: ${file}`);
 }
-for (const file of relativeHtmlFiles.filter((file) => file.startsWith('pcd/'))) {
+for (const file of relativeHtmlFiles.filter((file) => file.startsWith('pcd/') && !redirectPages.has(file))) {
   check(enOnlyPcdPages.has(file), `PCD page is missing from the manifest: ${file}`);
 }
 for (const file of enginePages) {
@@ -333,6 +338,22 @@ const publicOrigin = 'https://d3orient.com';
 function expectedCanonical(relativeFile) {
   return relativeFile === 'index.html' ? `${publicOrigin}/` : `${publicOrigin}/${relativeFile}`;
 }
+
+for (const { from, to } of migrations) {
+  const html = read(from);
+  const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+  const refresh = [...html.matchAll(/<meta http-equiv="refresh" content="0;\s*url=([^"]+)">/g)];
+  const fallback = [...html.matchAll(/<a href="([^"]+)">[^<]+<\/a>/g)];
+  const expected = expectedCanonical(to);
+  const resolve = (href) => new URL(decodeHtml(href), expectedCanonical(from)).href;
+  check(contentFiles.includes(to) && !utilityPages.has(from), `${from} must point to content and must not be noindex`);
+  check(html.includes(`<body data-redirect-to="${to}">`), `${from} has an incorrect redirect marker`);
+  check(canonical.length === 1 && canonical[0][1] === expected, `${from} has an incorrect redirect canonical`);
+  check(refresh.length === 1 && resolve(refresh[0][1]) === expected, `${from} has an incorrect instant refresh`);
+  check(fallback.length === 1 && resolve(fallback[0][1]) === expected, `${from} has an incorrect fallback link`);
+  check(!/<script\b|site-header|hreflang=/i.test(html), `${from} must be a static stub`);
+}
+console.log(`PASS ${migrations.length} PCD stubs point directly to their canonical content pages`);
 
 for (const relativeFile of enOnlyPages) {
   check(read(relativeFile).includes('<body data-language-mode="en-only">'), `${relativeFile} is missing declarative EN-only mode`);
@@ -414,7 +435,7 @@ for (const absoluteFile of htmlFiles) {
   check(!content.includes('href="/autohub/'), `${relativeFile} still contains a hard-coded /autohub/ navigation link`);
   check(!content.toLowerCase().includes('autocore.team@gmail.com'), `${relativeFile} contains the retired public contact address`);
 
-  if (!utilityPages.has(relativeFile)) {
+  if (!utilityPages.has(relativeFile) && !redirectPages.has(relativeFile)) {
     check(content.includes('class="site-header"'), `${relativeFile} is missing the shared header`);
     check(content.includes('class="site-footer"'), `${relativeFile} is missing the shared footer`);
     check(content.includes('site-menu-toggle'), `${relativeFile} is missing the mobile menu toggle`);
@@ -452,6 +473,9 @@ for (const absoluteFile of htmlFiles) {
     }
   }
 
+  for (const { target } of crawlableLinks(content, relativeFile)) {
+    check(!redirectPages.has(target), `${relativeFile} links to redirect stub ${target}`);
+  }
   for (const match of content.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
     const raw = match[1].replaceAll('&amp;', '&');
     if (!raw || raw.includes('${') || raw.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
@@ -553,6 +577,7 @@ check(sitemapUrls.every((url) => url.startsWith(`${publicOrigin}/`)), 'Sitemap c
 check(sitemapUrls.every((url) => !url.includes('?lang=')), 'Sitemap contains a lang query parameter');
 check(JSON.stringify([...sitemapUrls].sort()) === JSON.stringify(expectedPublicUrls), 'Sitemap URLs differ from indexable HTML canonicals');
 for (const file of utilityPages) check(!sitemapUrls.includes(expectedCanonical(file)), `${file} appears in a sitemap`);
+for (const file of redirectPages) check(!sitemapUrls.includes(expectedCanonical(file)), `${file} appears in a sitemap`);
 console.log(`PASS SEO heads, structured data and preview assets across ${contentFiles.length} content pages`);
 
 const oldPublicHost = 'autocore-team.github.io/autohub';

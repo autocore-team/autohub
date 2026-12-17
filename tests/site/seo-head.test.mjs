@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { htmlFiles, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
+import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 import { assertPublishedHead, decodeHtml, isPreviewPng, previewImages, readHead, seoBlock } from '../../scripts/site/seo-head.mjs';
 import { corePages } from '../../scripts/site/generate-seo-heads.mjs';
 
@@ -19,7 +19,10 @@ const manualPcd = pcd.filter(({ origin }) => origin === 'manual').map(({ path })
 const generated = [...pcd, ...engines].filter(({ origin }) => origin === 'generated');
 const legacyGuide = 'engines/volvo-b5202.html';
 const paths = htmlFiles(root);
-const content = paths.filter((file) => !isUtilityPage(read(file)));
+const content = paths.filter((file) => {
+  const html = read(file);
+  return !isUtilityPage(html) && !isRedirectPage(html);
+});
 assert.equal(content.length, 299);
 assert.equal(corePages.size, 14);
 assert.equal(manualPcd.length, 6);

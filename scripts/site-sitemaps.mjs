@@ -15,6 +15,10 @@ export function isUtilityPage(html) {
   });
 }
 
+export function isRedirectPage(html) {
+  return /<body\b[^>]*\sdata-redirect-to\s*=\s*(?:"[^"]+"|'[^']+')/i.test(html);
+}
+
 export function htmlFiles(root, directory = '.') {
   return fs.readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap((entry) => {
     if (entry.name === '.git' || entry.name === 'node_modules') return [];
@@ -34,8 +38,11 @@ function sitemapXml(type, entry, urls) {
 
 export function sitemapOutputs(root, siteFiles, { pcdPages, enginePages, i18nPages }) {
   const mappedPaths = new Set([...pcdPages, ...enginePages, ...i18nPages].map(({ path }) => path));
-  const core = siteFiles.filter((file) => !mappedPaths.has(file) && !file.startsWith('pcd/')
-    && !file.startsWith('engines/') && !isUtilityPage(fs.readFileSync(path.join(root, file), 'utf8')));
+  const core = siteFiles.filter((file) => {
+    if (mappedPaths.has(file) || file.startsWith('pcd/') || file.startsWith('engines/')) return false;
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    return !isUtilityPage(html) && !isRedirectPage(html);
+  });
   const contents = [core, ...[pcdPages, enginePages, i18nPages].map((pages) => pages.map((entry) => entry.path))];
   const urls = (files) => files.map((file) => file === 'index.html' ? publicOrigin + '/' : publicOrigin + '/' + file).sort();
   return new Map([...sitemapChildren.map((child, index) => [child, sitemapXml('urlset', 'url', urls(contents[index]))]),

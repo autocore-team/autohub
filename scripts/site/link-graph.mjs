@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { enginePageMaker, searchCore } from '../engines/engine-page-selection.mjs';
+import { generationLabel } from '../pcd/page-names.mjs';
 
 const { escapeHtml } = createRequire(import.meta.url)('../../assets/js/pcd-security.js');
 const compare = (left, right) => left < right ? -1 : Number(left > right);
@@ -47,7 +48,7 @@ function pcdPages(manifest, records) {
     const record = byId.get(entry.recordId);
     if (!record) throw new Error(`${entry.path} references missing PCD record ${entry.recordId}.`);
     return { ...entry, record, makerSlug: record.makerSlug, makerName: record.maker,
-      label: [record.maker, record.model, record.generation].join(' ') };
+      label: [record.maker, record.model, generationLabel(record)].filter(Boolean).join(' ') };
   });
 }
 

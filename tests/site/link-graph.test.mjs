@@ -6,7 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { enginePageMaker } from '../../scripts/engines/engine-page-selection.mjs';
 import { readSourceData, REGIONS } from '../../scripts/engines/lib.mjs';
-import { htmlFiles, isUtilityPage } from '../../scripts/site-sitemaps.mjs';
+import { htmlFiles, isRedirectPage, isUtilityPage } from '../../scripts/site-sitemaps.mjs';
 import {
   crawlableLinks, managedBlock, patternCategory, patternKey, pcdCategoryBlock, pcdIndex, renderIndexBlock
 } from '../../scripts/site/link-graph.mjs';
@@ -21,7 +21,8 @@ const engines = JSON.parse(read(engineManifest)).pages;
 const pcdById = new Map(JSON.parse(read(vehicles)).records.map((record) => [record.id, record]));
 const engineById = new Map(readSourceData().records.map((record) => [record.id, record]));
 const generated = [...pcd, ...engines].filter(({ origin }) => origin === 'generated');
-const published = new Map(htmlFiles(root).map((file) => [file, read(file)]).filter(([, html]) => !isUtilityPage(html)));
+const published = new Map(htmlFiles(root).map((file) => [file, read(file)])
+  .filter(([, html]) => !isUtilityPage(html) && !isRedirectPage(html)));
 const sortedPaths = (pages) => pages.map(({ path }) => path).sort();
 
 const linksFrom = new Map([...published].map(([file, html]) => [
@@ -131,6 +132,7 @@ const outputs = ['pcd.html', 'engines.html', ...[...pcd, ...engines].filter(({ o
 const inputs = [
   ...outputs, ...generated.map(({ path }) => path), script, 'scripts/site/link-graph.mjs',
   'scripts/engines/lib.mjs', 'scripts/engines/engine-page-selection.mjs',
+  'scripts/pcd/page-names.mjs',
   'assets/js/engine-search-core.js', 'assets/js/pcd-security.js', pcdManifest, engineManifest, vehicles,
   ...REGIONS.map((region) => `data/engines/source/regions/${region}.json`)
 ];

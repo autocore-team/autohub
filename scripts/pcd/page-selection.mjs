@@ -1,7 +1,13 @@
 import fs from 'node:fs';
+import { containsMaker, generationLabel, generationPart, modelPart } from './page-names.mjs';
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const pagePattern = /^pcd\/[a-z0-9-]+\/[a-z0-9-]+\.html$/;
+const pagePattern = /^pcd\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/;
+
+function isNormalizedPath(file) {
+  const match = pagePattern.exec(file);
+  return Boolean(match && !/\d{8}/.test(file) && !containsMaker(match[2], match[1]));
+}
 
 export function loadPageConfig() {
   const config = JSON.parse(fs.readFileSync(new URL('../../data/pcd/pages.config.json', import.meta.url), 'utf8'));
@@ -9,7 +15,7 @@ export function loadPageConfig() {
     || !Number.isSafeInteger(config.maxPages) || config.maxPages < 1
     || !Array.isArray(config.makerPriority) || !config.makerPriority.every((slug) => typeof slug === 'string' && slugPattern.test(slug))
     || new Set(config.makerPriority).size !== config.makerPriority.length
-    || !Array.isArray(config.manualPages) || !config.manualPages.every((file) => typeof file === 'string' && pagePattern.test(file))
+    || !Array.isArray(config.manualPages) || !config.manualPages.every((file) => typeof file === 'string' && isNormalizedPath(file))
     || new Set(config.manualPages).size !== config.manualPages.length) {
     throw new Error('Invalid PCD page configuration.');
   }
@@ -34,12 +40,13 @@ export function isPublishable(record) {
 }
 
 function basePath(record) {
-  const generation = record.generation.toLowerCase().replace(/[\s_]+/g, '-')
-    .replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
-  if (![record.makerSlug, record.modelSlug, generation].every((slug) => typeof slug === 'string' && slugPattern.test(slug))) {
+  const generation = generationLabel(record);
+  const generationSlug = generationPart(generation);
+  const model = modelPart(record.makerSlug, record.modelSlug);
+  if (![record.makerSlug, model].every((slug) => slugPattern.test(slug)) || (generation && !slugPattern.test(generationSlug))) {
     throw new Error(`Invalid PCD page slug for ${record.id}.`);
   }
-  return `pcd/${record.makerSlug}/${record.modelSlug}-${generation}`;
+  return `pcd/${record.makerSlug}/${[model, generationSlug].filter(Boolean).join('-')}`;
 }
 
 function compareText(left, right) {
@@ -85,7 +92,7 @@ export function buildPagePaths(records, config) {
       stem += `-${holes}x${String(diameterMm).replace('.', '-')}`;
     }
     const path = `${stem}.html`;
-    if (!pagePattern.test(path) || usedPaths.has(path) || config.manualPages.includes(`${base}.html`)) {
+    if (!isNormalizedPath(path) || usedPaths.has(path) || config.manualPages.includes(`${base}.html`)) {
       throw new Error(`PCD page path collision or invalid path: ${path} (${record.id}).`);
     }
     usedPaths.add(path);

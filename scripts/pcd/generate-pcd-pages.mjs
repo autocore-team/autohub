@@ -5,9 +5,10 @@ import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords
 import { loadPcdSource, root, validatePcdData } from './validate-pcd-data.mjs';
 import { generatedMarker, renderPcdPage } from './pcd-page-template.mjs';
 import { pcdRelatedBlock } from '../site/link-graph.mjs';
+import { migrationsPath, planSlugMigrations, validateSlugMigrations } from './slug-migrations.mjs';
 
-import { htmlFiles, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
-export { isUtilityPage } from '../site-sitemaps.mjs';
+import { htmlFiles, isRedirectPage, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
+export { isRedirectPage, isUtilityPage } from '../site-sitemaps.mjs';
 const manifestPath = 'data/pcd/pages-manifest.json';
 const templatePath = 'pcd/bmw/e46.html';
 function read(relativePath) {
@@ -31,7 +32,7 @@ function buildOutputs(source, config) {
     for (const id of recordIds) {
       if (!records.has(id)) throw new Error(`Manual PCD page ${path} references missing record ${id}.`);
     }
-    if (isUtilityPage(html)) throw new Error(`Manual PCD page ${path} is marked noindex.`);
+    if (isUtilityPage(html) || isRedirectPage(html)) throw new Error(`Manual PCD page ${path} is not indexable content.`);
     return { path, origin: 'manual', recordId: recordIds[0] ?? null };
   });
   const eligible = source.records.filter(isPublishable).length;
@@ -47,12 +48,24 @@ function buildOutputs(source, config) {
   const siteFiles = htmlFiles(root);
   const previous = fs.existsSync(path.join(root, manifestPath)) ? JSON.parse(read(manifestPath)) : { pages: [] };
   const previousEntries = Array.isArray(previous) ? previous : previous.pages;
+  const history = fs.existsSync(path.join(root, migrationsPath))
+    ? validateSlugMigrations(JSON.parse(read(migrationsPath))) : [];
+  const ledger = planSlugMigrations(previousEntries, entries, history);
+  const redirects = new Map(ledger.migrations.map((move) => [move.from, move.recordId]));
   const previouslyGenerated = new Set(previousEntries.filter((entry) => (entry.origin ?? entry.mode) === 'generated').map((entry) => entry.path));
   const obsolete = [];
   for (const file of siteFiles.filter((file) => file.startsWith('pcd/'))) {
     const entry = manifestByPath.get(file);
     if (entry?.origin === 'manual') continue;
-    const marked = read(file).startsWith(`<!doctype html>\n${generatedMarker}\n`);
+    const html = read(file);
+    const marked = html.startsWith(`<!doctype html>\n${generatedMarker}\n`);
+    if (redirects.has(file)) {
+      // The stub generator owns this path. Keep the old page in place until the stub is ready.
+      if (!isRedirectPage(html) && !(marked && html.includes(`data-pcd-record="${redirects.get(file)}"`))) {
+        throw new Error(`Refusing to reserve unrelated content for a PCD redirect: ${file}.`);
+      }
+      continue;
+    }
     if (!entry) {
       if (!previouslyGenerated.has(file) || !marked) throw new Error(`Orphan PCD page: ${file}.`);
       obsolete.push(file);
@@ -61,7 +74,8 @@ function buildOutputs(source, config) {
     }
   }
 
-  const outputs = new Map();
+  // Persist the migration ledger before the page manifest so an interrupted run can still recover old paths.
+  const outputs = new Map([[migrationsPath, JSON.stringify(ledger, null, 2) + '\n']]);
   for (const { path: pagePath, record } of selected) {
     const { holes, diameterMm } = record.boltPattern;
     const hasBoltPage = fs.existsSync(path.join(root, `pcd/bolt-pattern/${holes}x${diameterMm}.html`));
