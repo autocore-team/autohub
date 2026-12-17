@@ -95,6 +95,8 @@
 
   function languageFromUrl() {
     if (document.body?.dataset.languageMode === 'en-only') return 'en';
+    const root = document.documentElement;
+    if (root.dataset?.langVariants && supportedLanguages.includes(root.lang)) return root.lang;
     const requested = new URL(window.location.href).searchParams.get('lang');
     return supportedLanguages.includes(requested) ? requested : 'en';
   }

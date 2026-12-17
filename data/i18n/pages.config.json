@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "batch": 1,
+  "languages": ["es", "fr", "de"],
+  "defaultLanguage": "en",
+  "pages": [
+    { "source": "index.html", "titleKey": "pageTitle", "titleSuffix": "", "descriptionKey": "metaDescription" },
+    { "source": "tire-calculator.html", "titleKey": "title", "titleSuffix": " | D3 Orient", "descriptionKey": "lead" },
+    {
+      "source": "pcd.html",
+      "titleKey": "pcdDatabase",
+      "titlePrefix": "D3 Orient ",
+      "titleSuffix": "",
+      "descriptionKey": "lead",
+      "placeholders": { "search": "search", "makeSelect": "makePlaceholder" }
+    }
+  ]
+}
