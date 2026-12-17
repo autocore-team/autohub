@@ -74,7 +74,7 @@ function sourceMarkup(source) {
   return `        <li>${link}<small>${escapeHtml(source.pages)}. ${escapeHtml(source.limitations)}</small></li>`;
 }
 
-export function renderPcdPage(record, { pagePath, shell, hasBoltPage = false }) {
+export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
   if (!isPublishable(record)) throw new Error(`PCD record ${record.id} is not publishable.`);
   const identity = `${record.maker} ${record.model} ${record.generation}`;
   const years = record.years.map(({ from, to }) => formatRange(from, to)).join(' / ');
@@ -102,8 +102,6 @@ export function renderPcdPage(record, { pagePath, shell, hasBoltPage = false }) 
   const chips = links.map(({ href, label }) => `        <a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join('\n');
   const verifiedAt = record.lastVerifiedAt
     ? ` · Checked <time datetime="${escapeHtml(record.lastVerifiedAt)}">${escapeHtml(record.lastVerifiedAt)}</time>` : '';
-  const boltLink = hasBoltPage
-    ? `\n      <a href="../bolt-pattern/${escapeHtml(bolt)}.html">Browse ${escapeHtml(bolt)} bolt patterns</a>` : '';
   return `<!doctype html>
 ${generatedMarker}
 <html lang="en">
@@ -145,9 +143,9 @@ ${notes}      <ul class="sources">
 ${sources}
       </ul>
     </section>
-    <div class="notice">${safetyNotice}</div>
+${relatedBlock ? relatedBlock + '\n' : ''}    <div class="notice">${safetyNotice}</div>
     <div class="panel links">
-      <a class="primary" href="../../pcd.html">Open PCD Database</a>${boltLink}
+      <a class="primary" href="../../pcd.html">Open PCD Database</a>
     </div>
   </main>
 ${shell.footer}

@@ -3,6 +3,9 @@
   "private": true,
   "scripts": {
     "site:contract": "node scripts/site-contract.test.mjs",
+    "site:links:generate": "node scripts/site/generate-link-blocks.mjs",
+    "site:links:check": "node scripts/site/generate-link-blocks.mjs --check",
+    "site:links:test": "node tests/site/link-graph.test.mjs",
     "i18n:generate": "node scripts/i18n/generate-language-pages.mjs",
     "i18n:generate:check": "node scripts/i18n/generate-language-pages.mjs --check",
     "i18n:test": "node tests/i18n/language-pages.test.mjs",
@@ -55,7 +58,7 @@
     "engines:pages:check": "node scripts/engines/generate-engine-pages.mjs --check",
     "engines:pages:test": "node tests/engines/engine-pages.test.mjs",
     "engines:check": "npm run engines:application-evidence:test && npm run engines:legacy-identity-migration-policy:test && npm run engines:verification-policy:test && npm run engines:validate && npm run engines:generate:check && npm run engines:smoke && npm run engines:compare && npm run engines:pages:check",
-    "test": "npm run site:contract && npm run i18n:check && npm run tire:url:test && npm run tire:ui:test && npm run tires:check && npm run oil:check && npm run pcd:check && npm run pcd:test && npm run pcd:batch1:test && npm run pcd:batch2:test && npm run pcd:batch3:test && npm run pcd:batch4:test && npm run pcd:batch5:test && npm run pcd:batch6:test && npm run pcd:batch7:test && npm run pcd:batch8:test && npm run pcd:batch9:test && npm run pcd:batch10:test && npm run pcd:batch11:test && npm run pcd:batch12:test && npm run pcd:selector:test && npm run pcd:security:test && npm run pcd:links:test && npm run pcd:pages:test && npm run engines:ui && npm run engines:pages:test && npm run engines:check",
+    "test": "npm run site:contract && npm run site:links:test && npm run i18n:check && npm run tire:url:test && npm run tire:ui:test && npm run tires:check && npm run oil:check && npm run pcd:check && npm run pcd:test && npm run pcd:batch1:test && npm run pcd:batch2:test && npm run pcd:batch3:test && npm run pcd:batch4:test && npm run pcd:batch5:test && npm run pcd:batch6:test && npm run pcd:batch7:test && npm run pcd:batch8:test && npm run pcd:batch9:test && npm run pcd:batch10:test && npm run pcd:batch11:test && npm run pcd:batch12:test && npm run pcd:selector:test && npm run pcd:security:test && npm run pcd:links:test && npm run pcd:pages:test && npm run engines:ui && npm run engines:pages:test && npm run engines:check",
     "oil:batch2:test": "node tests/oil/oil-batch-2-production.test.mjs",
     "oil:field:test": "node tests/oil/oil-field-evidence.test.mjs",
     "oil:batch3:test": "node tests/oil/oil-batch-3-production.test.mjs",

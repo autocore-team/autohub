@@ -69,7 +69,7 @@ function sourceMarkup(source) {
   return `        <li><a href="${escapeHtml(url)}" rel="nofollow noopener">${escapeHtml(text)}</a>${annotation ? `<small>${escapeHtml(annotation)}</small>` : ''}</li>`;
 }
 
-export function renderEnginePage(record, { pagePath, shell, labels, oilLinks = [], disambiguated = false }) {
+export function renderEnginePage(record, { pagePath, shell, labels, oilLinks = [], disambiguated = false, relatedBlock = '' }) {
   const issue = publicationIssue(record);
   if (issue) throw new Error(`Engine record ${record.id} is not publishable: ${issue}.`);
   const identity = searchCore.primaryIdentity(record).value;
@@ -159,7 +159,7 @@ ${applications}
 ${sources}
       </ul>
     </section>
-    <a class="back" href="../engines.html">Open Engine Database</a>
+${relatedBlock ? relatedBlock + '\n' : ''}    <a class="back" href="../engines.html">Open Engine Database</a>
   </main>
 ${shell.footer}
 </body>

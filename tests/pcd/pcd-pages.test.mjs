@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -166,6 +165,8 @@ const dependencies = [
   script, 'scripts/pcd/validate-pcd-data.mjs', 'scripts/pcd/page-selection.mjs', 'scripts/pcd/pcd-page-template.mjs', 'data/pcd/pages.config.json', 'favicon.svg',
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/site-sitemaps.mjs',
+  'scripts/site/link-graph.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/lib.mjs',
+  'assets/js/engine-search-core.js',
   'data/engines/pages-manifest.json', 'sitemap-engines.xml',
   'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',
   ...manualPaths, ...contentPages.filter((file) => !file.startsWith('pcd/') && !file.startsWith('engines/'))
@@ -179,12 +180,13 @@ try {
     fs.copyFileSync(path.join(root, file), target);
   }
   fs.writeFileSync(path.join(temp, 'utility.html'), '<meta content="noindex, nofollow" name="robots">');
-  const hashManual = () => [...manualPaths].map((file) => createHash('sha256').update(fs.readFileSync(path.join(temp, file))).digest('hex'));
-  const manualHashes = hashManual();
+  const manualBytes = () => [...manualPaths].map((file) => fs.readFileSync(path.join(temp, file)));
+  const before = manualBytes();
   run();
-  assert.deepEqual(hashManual(), manualHashes);
+  assert.deepEqual(manualBytes(), before);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
   run();
+  assert.deepEqual(manualBytes(), before);
   assert.match(run('--check'), /up to date/);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
   const drift = path.join(temp, children[1]);
