@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "batch": 1,
+  "pages": [
+    {
+      "path": "de/index.html",
+      "source": "index.html",
+      "lang": "de",
+      "origin": "generated"
+    },
+    {
+      "path": "de/pcd.html",
+      "source": "pcd.html",
+      "lang": "de",
+      "origin": "generated"
+    },
+    {
+      "path": "de/tire-calculator.html",
+      "source": "tire-calculator.html",
+      "lang": "de",
+      "origin": "generated"
+    },
+    {
+      "path": "es/index.html",
+      "source": "index.html",
+      "lang": "es",
+      "origin": "generated"
+    },
+    {
+      "path": "es/pcd.html",
+      "source": "pcd.html",
+      "lang": "es",
+      "origin": "generated"
+    },
+    {
+      "path": "es/tire-calculator.html",
+      "source": "tire-calculator.html",
+      "lang": "es",
+      "origin": "generated"
+    },
+    {
+      "path": "fr/index.html",
+      "source": "index.html",
+      "lang": "fr",
+      "origin": "generated"
+    },
+    {
+      "path": "fr/pcd.html",
+      "source": "pcd.html",
+      "lang": "fr",
+      "origin": "generated"
+    },
+    {
+      "path": "fr/tire-calculator.html",
+      "source": "tire-calculator.html",
+      "lang": "fr",
+      "origin": "generated"
+    }
+  ]
+}

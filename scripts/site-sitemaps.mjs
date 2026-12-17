@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const { escapeHtml } = createRequire(import.meta.url)('../assets/js/pcd-security.js');
 export const publicOrigin = 'https://d3orient.com';
-export const sitemapChildren = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml'];
+export const sitemapChildren = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml', 'sitemap-i18n.xml'];
 
 export function isUtilityPage(html) {
   return [...html.matchAll(/<meta\b[^>]*>/gi)].some(([meta]) => {
@@ -32,11 +32,11 @@ function sitemapXml(type, entry, urls) {
     ...urls.map((url) => `  <${entry}><loc>${escapeHtml(url)}</loc></${entry}>`), `</${type}>`, ''].join('\n');
 }
 
-export function sitemapOutputs(root, siteFiles, { pcdPages, enginePages }) {
-  const mappedPaths = new Set([...pcdPages, ...enginePages].map(({ path }) => path));
+export function sitemapOutputs(root, siteFiles, { pcdPages, enginePages, i18nPages }) {
+  const mappedPaths = new Set([...pcdPages, ...enginePages, ...i18nPages].map(({ path }) => path));
   const core = siteFiles.filter((file) => !mappedPaths.has(file) && !file.startsWith('pcd/')
     && !file.startsWith('engines/') && !isUtilityPage(fs.readFileSync(path.join(root, file), 'utf8')));
-  const contents = [core, pcdPages.map((entry) => entry.path), enginePages.map((entry) => entry.path)];
+  const contents = [core, ...[pcdPages, enginePages, i18nPages].map((pages) => pages.map((entry) => entry.path))];
   const urls = (files) => files.map((file) => file === 'index.html' ? publicOrigin + '/' : publicOrigin + '/' + file).sort();
   return new Map([...sitemapChildren.map((child, index) => [child, sitemapXml('urlset', 'url', urls(contents[index]))]),
     ['sitemap.xml', sitemapXml('sitemapindex', 'sitemap', sitemapChildren.map((file) => publicOrigin + '/' + file))]]);

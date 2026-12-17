@@ -148,7 +148,7 @@ for (const entry of manifest.filter((entry) => entry.origin === 'generated')) {
 }
 assert.deepEqual(listHtml('pcd').sort(), manifest.map((entry) => entry.path));
 const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-const children = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml'];
+const children = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml', 'sitemap-i18n.xml'];
 assert.match(read('sitemap.xml'), /<sitemapindex\b/);
 assert.deepEqual(locations(read('sitemap.xml')), children.map((file) => `${origin}/${file}`));
 const sitemapUrls = children.flatMap((file) => locations(read(file)));
@@ -167,6 +167,7 @@ const dependencies = [
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/site-sitemaps.mjs',
   'data/engines/pages-manifest.json', 'sitemap-engines.xml',
+  'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',
   ...manualPaths, ...contentPages.filter((file) => !file.startsWith('pcd/') && !file.startsWith('engines/'))
 ];
 const outputPaths = [...generatedPaths, manifestFile, 'sitemap.xml', ...children];

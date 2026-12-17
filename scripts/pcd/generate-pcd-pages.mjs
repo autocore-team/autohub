@@ -67,9 +67,10 @@ function buildOutputs(source, config) {
     outputs.set(pagePath, renderPcdPage(record, { pagePath, shell, hasBoltPage }));
   }
   const enginePages = JSON.parse(read('data/engines/pages-manifest.json')).pages;
+  const i18nPages = JSON.parse(read('data/i18n/pages-manifest.json')).pages;
   outputs.set(manifestPath, JSON.stringify({ schemaVersion: 1, batch: config.batch, pages: entries }, null, 2) + '\n');
-  for (const [file, content] of sitemapOutputs(root, siteFiles, { pcdPages: entries, enginePages })) {
-    if (file !== 'sitemap-engines.xml') outputs.set(file, content);
+  for (const [file, content] of sitemapOutputs(root, siteFiles, { pcdPages: entries, enginePages, i18nPages })) {
+    if (['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap.xml'].includes(file)) outputs.set(file, content);
   }
   const policySkipped = source.records.length - eligible;
   const manualSkipped = eligible - candidates.length;

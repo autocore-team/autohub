@@ -3,6 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
+import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -292,7 +293,11 @@ const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin ==
 check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
 check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
 const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path)]);
-const expectedContentCount = 20 + generatedCount + generatedEnginePages.length;
+const languageManifest = JSON.parse(read('data/i18n/pages-manifest.json'));
+check(languageManifest.schemaVersion === 1 && Number.isInteger(languageManifest.batch) && Array.isArray(languageManifest.pages), 'Invalid language manifest');
+const languagePages = new Set(languageManifest.pages.map(({ path }) => path));
+check(languagePages.size === languageManifest.pages.length, 'Language manifest contains duplicate paths');
+const expectedContentCount = 20 + generatedCount + generatedEnginePages.length + languagePages.size;
 check(contentFiles.length === expectedContentCount, `Expected ${expectedContentCount} content pages, found ${contentFiles.length}`);
 check(enOnlyPcdPages.size === pcdManifest.pages.length, 'PCD manifest contains duplicate paths');
 check(manualPcdPages.size + generatedCount === pcdManifest.pages.length, 'PCD manifest contains an unknown page origin');
@@ -355,6 +360,36 @@ const activePages = new Map([
   ...[...enOnlyPcdPages].map((file) => [file, path.posix.relative(path.posix.dirname(file), 'pcd.html')]),
   ...generatedEnginePages.map(({ path }) => [path, '../engines.html'])
 ]);
+
+const alternateLinks = (html) => {
+  const blocks = [...html.matchAll(/<!-- hreflang:start -->([\s\S]*?)<!-- hreflang:end -->/g)];
+  check(blocks.length === 1, 'Expected exactly one hreflang block');
+  return [...blocks[0][1].matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)]
+    .map(([, language, url]) => [language, url]);
+};
+for (const { path: file, source, lang, origin } of languageManifest.pages) {
+  check(origin === 'generated' && ['es', 'fr', 'de'].includes(lang) && file === `${lang}/${source}`
+    && contentFiles.includes(file) && contentFiles.includes(source), `Invalid language manifest entry: ${file}`);
+  const sourceHtml = read(source);
+  const html = read(file);
+  check(html.includes(`<html lang="${lang}" data-lang-variants=`), `${file} has the wrong language`);
+  const expectedAlternates = JSON.stringify(hreflangLinks(source));
+  check(JSON.stringify(alternateLinks(sourceHtml)) === expectedAlternates, `${source} hreflang cluster differs`);
+  check(JSON.stringify(alternateLinks(html)) === expectedAlternates, `${file} hreflang cluster differs`);
+  const dictionary = readPageDictionary(sourceHtml)[lang];
+  for (const { binding, key, text, hasChildren } of localizedNodes(html)) {
+    if (binding === 'data-i18n') {
+      check(!hasChildren && decodeHtml(text) === dictionary[key], `${file} has stale translated text for ${key}`);
+    }
+  }
+  for (const target of enOnlyPages) {
+    const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)]
+      .filter(([, href]) => href.replace(/^\.\.\//, '').split(/[?#]/)[0] === target);
+    for (const [link] of links) check(/\bdata-no-lang\b/.test(link), `${file} does not declare ${target} as EN-only`);
+  }
+  const active = activePages.get(source);
+  if (active) activePages.set(file, languagePages.has(`${lang}/${active}`) ? active : `../${active}`);
+}
 
 const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
 
@@ -441,7 +476,8 @@ const sitemapUrls = childSitemaps.flatMap((file) => {
   const expected = contentFiles.filter((page) => {
     if (file === 'sitemap-pcd.xml') return enOnlyPcdPages.has(page);
     if (file === 'sitemap-engines.xml') return enginePages.has(page);
-    return !enOnlyPcdPages.has(page) && !enginePages.has(page);
+    if (file === 'sitemap-i18n.xml') return languagePages.has(page);
+    return !enOnlyPcdPages.has(page) && !enginePages.has(page) && !languagePages.has(page);
   }).map(expectedCanonical).sort();
   check(JSON.stringify([...urls].sort()) === JSON.stringify(expected), `${file} URLs differ from the expected content canonicals`);
   return urls;
