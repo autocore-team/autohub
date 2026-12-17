@@ -125,7 +125,7 @@ export function readShellDictionary(js) {
   return vm.runInNewContext(`(${literal})`, {}, { timeout: 1000 });
 }
 
-export function hreflangLinks(source) {
+function hreflangLinks(source) {
   const english = source === 'index.html' ? '/' : `/${source}`;
   return supportedLanguages.map((lang) => [lang, `${publicOrigin}${lang === 'en' ? english : `/${lang}/${source}`}`])
     .concat([['x-default', `${publicOrigin}${english}`]]);
