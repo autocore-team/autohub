@@ -326,3 +326,44 @@
   background: #1f2937;
   color: #e5e7eb;
 }
+
+.link-index {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--line, #d9e0e8);
+  border-radius: 8px;
+  background: var(--panel, #fff);
+}
+
+.link-index h2 {
+  margin: 0 0 12px;
+}
+
+.link-index-group {
+  scroll-margin-top: 16px;
+  border-top: 1px solid var(--line, #d9e0e8);
+}
+
+.link-index-group summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.link-index-group .count {
+  margin-inline-start: 4px;
+  color: var(--muted, #52606d);
+  font-weight: 400;
+}
+
+.link-index-group li + li,
+.related-links li + li {
+  margin-top: 5px;
+}
+
+.link-index-group a,
+.related-links a {
+  color: var(--accent, #0f766e);
+  overflow-wrap: anywhere;
+}

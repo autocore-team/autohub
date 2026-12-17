@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
+import { crawlableLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -448,6 +449,56 @@ for (const absoluteFile of htmlFiles) {
 }
 check(brokenLinks.length === 0, `Broken internal links:\n${brokenLinks.join('\n')}`);
 console.log(`PASS shared navigation, footer and internal links across ${htmlFiles.length} HTML pages`);
+
+const published = new Map(contentFiles.map((file) => [file, read(file)]));
+const indegree = new Map([...generatedPages, ...generatedEnginePages].map(({ path }) => [path, 0]));
+const hubIndexes = new Map([
+  ['pcd.html', enOnlyPcdPages],
+  ['engines.html', enginePages],
+  ...languageManifest.pages.filter(({ source }) => source === 'pcd.html').map(({ path }) => [path, enOnlyPcdPages])
+]);
+for (const [file, html] of published) {
+  const links = crawlableLinks(html, file);
+  for (const target of new Set(links.map((link) => link.target))) {
+    if (target !== file && indegree.has(target)) indegree.set(target, indegree.get(target) + 1);
+  }
+  if (!enOnlyPages.has(file)) {
+    for (const { target, noLang } of links) {
+      if (enOnlyPages.has(target)) check(noLang, `${file} does not declare ${target} as EN-only`);
+    }
+  }
+  for (const kind of ['index', 'related']) {
+    const block = managedBlock(html, kind, file);
+    const owners = kind === 'index' ? hubIndexes.has(file) : enOnlyPcdPages.has(file) || enginePages.has(file);
+    check((block !== null) === owners, `${file} has unexpected ${kind} link block ownership`);
+    if (block === null) continue;
+
+    const blockLinks = crawlableLinks(block, file);
+    const targets = blockLinks.map(({ target }) => target);
+    check(new Set(targets).size === targets.length, `${file} has duplicate ${kind} links`);
+    for (const { target, fragment } of blockLinks) {
+      check(target !== file && published.has(target), `${file} has an invalid ${kind} link to ${target}`);
+      if (fragment) check(published.get(target).includes(`id="${fragment}"`), `${file} links to missing anchor ${target}#${fragment}`);
+    }
+    if (kind === 'index') {
+      const expected = [...hubIndexes.get(file)].sort();
+      check(JSON.stringify([...targets].sort()) === JSON.stringify(expected), `${file} index differs from its manifest`);
+      check(blockLinks.every(({ noLang }) => noLang), `${file} index has a link without data-no-lang`);
+    } else {
+      const pcd = enOnlyPcdPages.has(file);
+      const allowed = pcd ? enOnlyPcdPages : enginePages;
+      const hub = pcd ? 'pcd.html' : 'engines.html';
+      check(targets.every((target) => target === hub || allowed.has(target)), `${file} has an out-of-domain related link`);
+      check(targets.length <= (patternCategory(file) ? 61 : 16), `${file} has too many related links`);
+      if (patternCategory(file)) {
+        check(targets.filter((target) => target !== hub).length <= 60, `${file} has too many pattern matches`);
+      }
+    }
+  }
+}
+const orphans = [...indegree].filter(([, count]) => !count).map(([file]) => file);
+check(!orphans.length, `Generated pages without crawlable inbound links:\n${orphans.join('\n')}`);
+console.log(`PASS Crawlable hub indexes and related blocks cover all ${indegree.size} generated pages`);
 
 const publicEmailMarkup = '<a href="mailto:contact@d3orient.com">contact@d3orient.com</a>';
 for (const relativeFile of ['contact.html', 'privacy.html']) {

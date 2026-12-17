@@ -60,9 +60,13 @@ export function publicationIssue(record) {
   return null;
 }
 
-function stemFor(record) {
+export function enginePageMaker(record) {
   const maker = record.maker || [...(record.applications || [])].map((item) => item?.maker).filter(nonBlank).sort(compareText)[0];
-  const slug = makerSlug(maker);
+  return { name: maker, slug: makerSlug(maker) };
+}
+
+function stemFor(record) {
+  const { slug } = enginePageMaker(record);
   const identity = pageKey(primaryIdentity(record).value);
   if (!slugPattern.test(slug) || !slugPattern.test(identity)) throw new Error(`Invalid engine page slug for ${record.id}.`);
   return { slug, identity, stem: `engines/${slug}-${identity}` };

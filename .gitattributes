@@ -12,4 +12,5 @@ data/i18n/pages-manifest.json text eol=lf
 /fr/*.html text eol=lf
 data/engines/source/**/*.json text eol=lf
 scripts/engines/*.mjs text eol=lf
+scripts/site/*.mjs text eol=lf
 package.json text eol=lf

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from './page-selection.mjs';
 import { loadPcdSource, root, validatePcdData } from './validate-pcd-data.mjs';
 import { generatedMarker, renderPcdPage } from './pcd-page-template.mjs';
+import { pcdRelatedBlock } from '../site/link-graph.mjs';
 
 import { htmlFiles, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
 export { isUtilityPage } from '../site-sitemaps.mjs';
@@ -64,7 +65,9 @@ function buildOutputs(source, config) {
   for (const { path: pagePath, record } of selected) {
     const { holes, diameterMm } = record.boltPattern;
     const hasBoltPage = fs.existsSync(path.join(root, `pcd/bolt-pattern/${holes}x${diameterMm}.html`));
-    outputs.set(pagePath, renderPcdPage(record, { pagePath, shell, hasBoltPage }));
+    // This generator owns related blocks in generated PCD pages.
+    const relatedBlock = pcdRelatedBlock(record, entries, records, { source: pagePath, hasBoltPage });
+    outputs.set(pagePath, renderPcdPage(record, { pagePath, shell, relatedBlock }));
   }
   const enginePages = JSON.parse(read('data/engines/pages-manifest.json')).pages;
   const i18nPages = JSON.parse(read('data/i18n/pages-manifest.json')).pages;
