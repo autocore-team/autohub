@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Social preview image exporter | D3 Orient</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 760px; margin: auto; padding: 1.5rem; }
+    canvas { display: block; width: 100%; height: auto; margin: 0.75rem 0; background: #0b1220; }
+    section { margin-block: 2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Social preview image exporter</h1>
+    <p>Run <code>python -m http.server</code> from the repository root and open this page over HTTP.</p>
+    <section>
+      <h2>Default</h2>
+      <canvas id="default" width="1200" height="630" aria-label="Default D3 Orient social preview"></canvas>
+      <button type="button" data-export="default" disabled>Download PNG</button>
+    </section>
+    <section>
+      <h2>Tire calculator</h2>
+      <canvas id="tire-calculator" width="1200" height="630" aria-label="Tire calculator social preview"></canvas>
+      <button type="button" data-export="tire-calculator" disabled>Download PNG</button>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    // Serve this page over HTTP. Browsers can taint the canvas when it loads SVG from file://.
+    const status = document.getElementById('status');
+    if (location.protocol === 'file:') {
+      status.textContent = 'Open the exporter over HTTP to enable downloads.';
+    } else {
+      for (const button of document.querySelectorAll('[data-export]')) {
+        const name = button.dataset.export;
+        const canvas = document.getElementById(name);
+        const svg = new Image();
+        svg.onload = () => {
+          canvas.getContext('2d').drawImage(svg, 0, 0, canvas.width, canvas.height);
+          button.disabled = false;
+        };
+        svg.onerror = () => { status.textContent = 'Could not load ' + name + '.svg.'; };
+        svg.src = name + '.svg';
+        button.addEventListener('click', () => {
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              status.textContent = 'Could not export ' + name + '.png.';
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = name + '.png';
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }, 'image/png');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

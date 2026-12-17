@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">D3 Orient Tire and Rim Calculator. 205/55 R16 to 225/45 R17.</title>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="ring" x2="1" y2="1">
+      <stop stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#grid)" d="M752 0h448v630H752z"/>
+  <path d="M0 0h1200v8H0z" fill="#0f766e"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="125" fill="#f8fafc" font-size="41" font-weight="700">D<tspan fill="#5eead4">3</tspan> Orient</text>
+    <text x="68" y="241" fill="#f8fafc" font-size="64" font-weight="700">Tire &amp; Rim</text>
+    <text x="68" y="313" fill="#f8fafc" font-size="64" font-weight="700">Calculator</text>
+    <text x="74" y="420" fill="#cbd5e1" font-size="43" font-weight="700">205/55 R16 <tspan fill="#f59e0b">→</tspan> <tspan fill="#5eead4">225/45 R17</tspan></text>
+    <text x="74" y="550" fill="#5eead4" font-size="28">d3orient.com</text>
+  </g>
+  <g transform="translate(955 305)">
+    <circle r="185" fill="none" stroke="#334155" stroke-dasharray="3 8"/>
+    <circle r="151" fill="#0b1220" stroke="url(#ring)" stroke-width="17"/>
+    <circle r="118" fill="none" stroke="#334155" stroke-width="2"/>
+    <circle r="83" fill="#111827" stroke="#5eead4" stroke-width="5"/>
+    <g fill="#5eead4">
+      <circle cy="-44" r="9"/><circle cx="42" cy="-14" r="9"/>
+      <circle cx="26" cy="36" r="9"/><circle cx="-26" cy="36" r="9"/>
+      <circle cx="-42" cy="-14" r="9"/>
+    </g>
+    <circle r="17" fill="#f59e0b"/>
+    <path d="M-166-142h-27v284h27m332-284h27v284h-27" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  </g>
+  <path d="M72 490h1056" stroke="#334155"/>
+</svg>

@@ -119,10 +119,15 @@ Important rules:
 
 When rebuilding all static pages, run the generators in this order so each step can read the latest manifests.
 
-1. `npm run pcd:pages:generate`
-2. `npm run engines:pages:generate`
-3. `npm run site:links:generate`
-4. `npm run i18n:generate`
+1. `npm run seo:generate`
+2. `npm run pcd:pages:generate`
+3. `npm run engines:pages:generate`
+4. `npm run site:links:generate`
+5. `npm run i18n:generate`
+
+The SEO generator updates the managed heads on core and manual PCD pages. The PCD and engine generators write their own heads, and the language generator localizes the variant metadata and structured data.
+
+To update the social preview images, run `python -m http.server` from the repository root and open `http://localhost:8000/assets/og/render.html`. Use both **Download PNG** buttons and place the exported files in `assets/og/`. Commit both PNGs with any changes to their SVGs or metadata. The metadata points at these PNGs on the public site, and the SEO checks validate both files before the build can pass.
 
 The language-page generator owns `sitemap-i18n.xml`. It regenerates the localized pages, their manifest and the sitemap index after the PCD and engine manifests are current. Run `npm run i18n:generate` on its own after editing localized page text or metadata.
 

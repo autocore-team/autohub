@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runPageLocalization } from '../../scripts/i18n/localization-runtime.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, trimDescription, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
 import { htmlFiles, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
+import { seoBlock } from '../../scripts/site/seo-head.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -62,7 +63,8 @@ const metaContents = (html, attribute, name) =>
     .map(([, content]) => decodeHtml(content));
 const images = '  <meta property="og:image" content="https://d3orient.com/shared.png">\n'
   + '  <meta name="twitter:image" content="https://d3orient.com/shared.png">';
-const socialFixture = homeHtml.replace('  <title>', `  <meta property="og:title" content="Original title">\n${images}\n  <title>`);
+const socialFixture = homeHtml.replace(seoBlock, '').replace('  <title>',
+  `  <meta property="og:title" content="Original title">\n${images}\n  <title>`);
 const socialRendered = renderLanguagePage(socialFixture, 'fr', homeContext);
 assert.ok(headHtml(socialRendered).includes(images));
 assert.deepEqual(metaContents(socialRendered, 'property', 'og:title'), [readPageDictionary(homeHtml).fr.pageTitle]);
@@ -178,6 +180,7 @@ const temp = fs.mkdtempSync(path.join(tempParent, 'autohub-i18n-'));
 const generator = 'scripts/i18n/generate-language-pages.mjs';
 const dependencies = [
   generator, 'scripts/i18n/render-language-page.mjs', 'scripts/i18n/localization-runtime.mjs', 'scripts/site-sitemaps.mjs',
+  'scripts/site/seo-head.mjs',
   'data/i18n/pages.config.json', pcdManifestPath, engineManifestPath, 'assets/js/pcd-security.js',
   'assets/js/pcd-search.js', 'assets/js/site-shell.js', 'data/tires/rim-width-ranges.js',
   ...htmlFiles(root).filter((file) => !file.includes('/'))
