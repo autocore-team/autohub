@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT_DIR, readSourceData, loadBrowserGlobal } from '../../scripts/engines/lib.mjs';
+import { loadEnginePageConfig, selectEnginePages, publicationIssue, resolvePagePaths, buildEngineRoutes, referencedSources, searchCore } from '../../scripts/engines/engine-page-selection.mjs';
+import { readEngineShell, readManualRoutes } from '../../scripts/engines/generate-engine-pages.mjs';
+import { renderEnginePage } from '../../scripts/engines/engine-page-template.mjs';
+import { htmlFiles, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
+
+const read = (file) => fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
+const config = loadEnginePageConfig();
+const { records } = readSourceData();
+const { selected } = selectEnginePages(records, config);
+const expectedPaths = selected.map((entry) => entry.path);
+assert.deepEqual(selectEnginePages([...records].reverse(), config).selected.map((entry) => entry.path), expectedPaths);
+assert.equal(selected.length, Math.min(config.maxPages, selectEnginePages(records, { ...config, maxPages: records.length }).selected.length));
+const manifest = JSON.parse(read('data/engines/pages-manifest.json'));
+assert.equal(manifest.schemaVersion, 1);
+assert.equal(manifest.batch, config.batch);
+const planned = new Map(selected.map((entry) => [entry.path, entry]));
+assert.deepEqual(manifest.pages.map((entry) => entry.path), [...expectedPaths, ...config.manualPages.map((entry) => entry.path)].sort());
+assert.deepEqual(htmlFiles(ROOT_DIR, 'engines').sort(), manifest.pages.map((entry) => entry.path));
+const generated = manifest.pages.filter((entry) => entry.origin === 'generated');
+const manual = manifest.pages.filter((entry) => entry.origin === 'manual');
+assert.deepEqual(manual, [{ path: 'engines/volvo-b5202.html', recordId: 'volvo-b5202s', origin: 'manual', localized: true }]);
+for (const entry of generated) {
+  const record = planned.get(entry.path).record;
+  assert.equal(record.id, entry.recordId);
+  assert.equal(record.regionKey, entry.region);
+  assert.equal(record.verification.status, 'verified');
+  assert.equal(entry.verificationStatus, 'verified');
+  assert.equal(entry.localized, false);
+  assert.equal(publicationIssue(record), null, record.id);
+  assert.notEqual(record.id, 'volvo-b5202s');
+  assert.match(entry.path, /^engines\/[a-z0-9]+(?:-[a-z0-9]+)+\.html$/);
+}
+assert.equal(new Set(expectedPaths).size, generated.length);
+console.log('PASS Engine publication policy, manifest alignment, manual exclusion and deterministic page paths');
+
+const fixture = structuredClone(selected[0].record);
+const official = records.find((record) => record.identity?.type === 'officialPublicDesignation');
+assert.ok(official);
+assert.match(publicationIssue({ ...official, identity: { ...official.identity, review: undefined } }), /identity/);
+for (const record of [
+  { ...fixture, code: '', identity: undefined },
+  { ...fixture, displacement: '' },
+  { ...fixture, performance: { torqueNm: fixture.performance.torqueNm } },
+  { ...fixture, verification: { ...fixture.verification, status: 'corroborated' } },
+  { ...fixture, verification: { ...fixture.verification, sourceRefs: ['missing'] } },
+  { ...fixture, verification: { ...fixture.verification, scope: { ...fixture.verification.scope, markets: [] } } }
+]) assert.ok(publicationIssue(record));
+
+const collision = { record: { ...fixture, id: 'one', displacement: '1,998 cc' }, stem: 'engines/test-test' };
+const collisionTwo = { ...collision, record: { ...collision.record, id: 'two' } };
+const paths = resolvePagePaths([collision, collisionTwo], []);
+const { from, to } = fixture.verification.scope.years;
+assert.deepEqual(paths.map((entry) => entry.path), [
+  `engines/test-test-1998-${from}-${to}-one.html`, `engines/test-test-1998-${from}-${to}-two.html`
+]);
+assert.throws(() => resolvePagePaths([collision, collision], []), /collision/);
+assert.throws(() => resolvePagePaths([collision], ['engines/test-test.html']), /collision/);
+console.log('PASS Eligibility rejects missing fields and collision rules preserve distinct records after displacement and year suffixes');
+
+const labels = { petrol: 'Petrol', diesel: 'Diesel' };
+const shell = readEngineShell();
+const pagePath = 'engines/test-fixture.html';
+const ctx = { pagePath, shell, labels };
+const html = renderEnginePage({ ...fixture, injectionKey: undefined }, ctx);
+assert.ok(html.includes(`<link rel="canonical" href="${publicOrigin}/${pagePath}">`));
+assert.match(html, /<h1>[^<]+<\/h1>/);
+assert.match(html, /<section class="panel" id="applications">[\s\S]*?<tbody>\s*<tr><td>[^<]+/);
+assert.match(html, /<span class="badge verified">Verified<\/span>/);
+assert.match(html, /rel="nofollow noopener"/);
+assert.doesNotMatch(html, /id="oil"|<th scope="row">Injection<\/th>/);
+for (const [field, unit] of [['powerKw', 'kW'], ['torqueNm', 'Nm']]) {
+  const { min, max } = fixture.performance[field];
+  assert.ok(html.includes(`${min === max ? min : `${min}–${max}`} ${unit}`));
+}
+assert.match(renderEnginePage(fixture, { ...ctx, oilLinks: [{ id: 'real-oil-record', label: 'Oil record' }] }),
+  /href="\.\.\/oil-guide\.html\?engine=real-oil-record"/);
+const poison = '<script>alert("fixture")</script>';
+const escapedFixture = { ...fixture, maker: poison, verification: { ...fixture.verification,
+  sources: fixture.verification.sources.map((source) => ({ ...source, title: poison })) } };
+const escaped = renderEnginePage(escapedFixture, ctx);
+assert.doesNotMatch(escaped, /<script>alert/);
+assert.ok(escaped.includes('&lt;script&gt;alert(&quot;fixture&quot;)&lt;/script&gt;'));
+console.log('PASS Recorded power, torque, scope and sources render safely, with honest optional sections');
+
+const manualRoutes = readManualRoutes(read('engines.html'));
+const routeCode = read('data/engines/engine-pages.js');
+const actualRoutes = loadBrowserGlobal(routeCode).window.AUTOHUB_ENGINE_PAGES;
+const { routes, ambiguous } = buildEngineRoutes(selected, records, manualRoutes);
+assert.deepEqual({ ...actualRoutes }, { ...routes });
+assert.ok(Object.keys(routes).length > 0);
+assert.ok(Object.keys(routes).every((key) => /^[a-z0-9-]+$/.test(key) && !Object.hasOwn(manualRoutes, key)));
+assert.ok(ambiguous.every((key) => !Object.hasOwn(actualRoutes, key)));
+for (const record of records) {
+  const route = searchCore.pagePathForRecord(record, manualRoutes, actualRoutes);
+  if (!route) continue;
+  assert.equal(route.path, record.id === 'volvo-b5202s' ? manual[0].path : selected.find((entry) => entry.record.id === record.id)?.path);
+}
+const titles = new Set(), descriptions = new Set(), headings = new Set();
+for (const entry of generated) {
+  const html = read(entry.path);
+  assert.ok(html.includes('<body data-language-mode="en-only">'));
+  assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="../favicon.svg">'));
+  assert.doesNotMatch(html, /data-lang=|id="(?:problems|maintenance|tuning|reliability)"/);
+  for (const [seen, pattern] of [
+    [titles, /<title>([^<]+)<\/title>/], [descriptions, /<meta name="description" content="([^"]+)"/],
+    [headings, /<h1>([^<]+)<\/h1>/]
+  ]) {
+    const text = html.match(pattern)?.[1];
+    assert.ok(text && !seen.has(text), entry.path);
+    seen.add(text);
+  }
+  for (const source of referencedSources(planned.get(entry.path).record)) {
+    assert.ok(html.includes(new URL(source.url).href.replaceAll('&', '&amp;')), entry.path);
+  }
+}
+console.log('PASS Normalized unambiguous routing, manual priority, unique metadata and EN-only generated pages');
+
+const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.deepEqual(locations(read('sitemap.xml')), sitemapChildren.map((child) => `${publicOrigin}/${child}`));
+const indexed = sitemapChildren.flatMap((child) => locations(read(child)));
+assert.equal(new Set(indexed).size, indexed.length);
+assert.ok(indexed.every((url) => new URL(url).origin === publicOrigin && !new URL(url).search));
+const canonicals = htmlFiles(ROOT_DIR).map(read).filter((html) => !isUtilityPage(html))
+  .map((html) => html.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+assert.deepEqual(indexed.sort(), canonicals.sort());
+
+const manualHash = () => createHash('sha256').update(read(manual[0].path)).digest('hex');
+const before = manualHash();
+assert.match(execFileSync(process.execPath, ['scripts/engines/generate-engine-pages.mjs', '--check'], {
+  cwd: ROOT_DIR, encoding: 'utf8'
+}), /Generated engine pages are up to date/);
+assert.equal(manualHash(), before);
+console.log('PASS The three sitemaps match content canonicals, generated bytes are current and the manual guide hash stays unchanged');
