@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readProtectedFile } from './read-protected-file.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -28,7 +29,7 @@ assert.equal(sha(data.records.slice(0, 72)), fixture.finalRecordsHash);
 assert.equal(sha(pub.records.slice(0, 72)), fixture.finalPublicHash);
 assert.deepEqual(data.records.slice(68, 72).map(r => r.id), fixture.records.map(r => r.id));
 assert.equal(new Set([...data.records, ...data.researchRecords].map(r => r.id)).size, 148);
-for (const [file, hash] of Object.entries(fixture.protectedFiles)) assert.equal(sha(fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n')), hash, file);
+for (const [file, hash] of Object.entries(fixture.protectedFiles)) assert.equal(sha(readProtectedFile(file)), hash, file);
 
 for (const expected of fixture.records) {
   const raw = data.records.find(r => r.id === expected.id), record = pub.records.find(r => r.id === expected.id);

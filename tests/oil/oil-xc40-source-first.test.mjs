@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readProtectedFile } from './read-protected-file.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -27,7 +28,7 @@ pilot.audit.selectableExactCodeRecordCount = pilotCount;
 assert.equal(sha(pilot), fixture.finalCanonicalHash);
 const withoutVolumeReference = ({ filterInclusiveVolumeReference, ...record }) => record;
 assert.equal(sha(pub.records.slice(0, pilotCount).map(withoutVolumeReference)), fixture.finalPublicHash);
-for (const [file, hash] of Object.entries({ ...fixture.protectedFiles, ...fixture.implementationHashes })) assert.equal(sha(fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n')), hash, file);
+for (const [file, hash] of Object.entries({ ...fixture.protectedFiles, ...fixture.implementationHashes })) assert.equal(sha(readProtectedFile(file)), hash, file);
 assert.deepEqual(pilot.records.slice(75).map(r => r.id), fixture.accepted);
 assert.equal(new Set([...data.records, ...data.researchRecords].map(r => r.id)).size, 148);
 const first = data.records[75], ref = id => ({ sourceId: first.sources[0].id, locatorId: id });
