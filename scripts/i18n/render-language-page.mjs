@@ -3,6 +3,8 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { localizationScript, runPageLocalization } from './localization-runtime.mjs';
 import { publicOrigin } from '../site-sitemaps.mjs';
+import { decodeHtml, localizeStructuredData } from '../site/seo-head.mjs';
+export { decodeHtml } from '../site/seo-head.mjs';
 
 const { escapeHtml } = createRequire(import.meta.url)('../../assets/js/pcd-security.js');
 export const supportedLanguages = ['en', 'es', 'fr', 'de'];
@@ -25,15 +27,6 @@ export function trimDescription(value, max) {
   if (sentenceEnd !== -1) return limit.slice(0, sentenceEnd + 1).join('');
   const space = limit.lastIndexOf(' ');
   return space === -1 ? '' : limit.slice(0, space).join('') + '…';
-}
-
-export function decodeHtml(text) {
-  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-  return text.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (whole, entity) => {
-    if (entity[0] !== '#') return entities[entity.toLowerCase()];
-    const number = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));
-    return number <= 0x10ffff ? String.fromCodePoint(number) : whole;
-  });
 }
 
 function readAttrs(tag) {
@@ -295,6 +288,7 @@ export function renderLanguagePage(html, lang, ctx, prepared = prepareLanguagePa
   output = replaceOnce(output, /<title>[^<]+<\/title>/g,
     () => `<title>${escapeHtml(title)}</title>`, source, 'title');
   output = renderHeadMetadata(output, page, lang, title, description, canonical);
+  output = localizeStructuredData(output, { source, lang, canonical, title, description });
   output = replaceOnce(output, /<link rel="canonical" href="[^"]+">/g,
     `<meta name="robots" content="index, follow">\n  <link rel="canonical" href="${canonical}">`, source, 'canonical');
   return variantRuntime(output, source, lang).replace(/^(<!doctype html>)/i, `$1\n${variantMarker}`);

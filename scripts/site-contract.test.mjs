@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
 import { crawlableLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
+import { assertPublishedHead, isPreviewPng, previewImages, readHead } from './site/seo-head.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -280,6 +281,18 @@ const htmlFiles = walk(root).filter((file) => file.endsWith('.html'));
 const relativeHtmlFiles = htmlFiles.map((file) => path.relative(root, file).replaceAll('\\', '/'));
 const utilityPages = new Set(relativeHtmlFiles.filter((file) => isUtilityPage(read(file))));
 const contentFiles = relativeHtmlFiles.filter((file) => !utilityPages.has(file));
+for (const file of ['404.html', 'assets/og/render.html']) {
+  check(utilityPages.has(file), `${file} must be a noindex utility page`);
+  const { ld } = readHead(read(file));
+  check(ld.length === 0 && !read(file).includes('hreflang='), `${file} must have no JSON-LD or hreflang`);
+}
+const seoAssets = new Set();
+for (const file of previewImages) {
+  const asset = path.join(root, file);
+  check(fs.existsSync(asset) && isPreviewPng(fs.readFileSync(asset)), `${file} must be a complete 1200×630 PNG`);
+  seoAssets.add(file);
+}
+if (fs.existsSync(path.join(root, 'favicon.svg'))) seoAssets.add('favicon.svg');
 const pcdManifest = JSON.parse(read('data/pcd/pages-manifest.json'));
 check(pcdManifest.schemaVersion === 1 && Number.isInteger(pcdManifest.batch) && Array.isArray(pcdManifest.pages), 'Invalid PCD manifest');
 const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
@@ -410,6 +423,7 @@ for (const absoluteFile of htmlFiles) {
     check(canonicalMatches.length === 1, `${relativeFile} must have exactly one canonical URL`);
     check(canonicalMatches[0][1] === expectedCanonical(relativeFile), `${relativeFile} canonical URL differs: ${canonicalMatches[0][1]}`);
     check(!canonicalMatches[0][1].includes('?lang='), `${relativeFile} canonical URL contains a lang query`);
+    assertPublishedHead(content, relativeFile, (asset) => seoAssets.has(asset));
 
     const primaryNavMatch = content.match(/<nav class="site-primary-nav"[\s\S]*?<\/nav>/i);
     check(primaryNavMatch, `${relativeFile} is missing the primary navigation`);
@@ -443,7 +457,7 @@ for (const absoluteFile of htmlFiles) {
     if (!raw || raw.includes('${') || raw.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
     const pathPart = raw.split(/[?#]/)[0];
     if (!pathPart) continue;
-    const resolved = path.resolve(path.dirname(absoluteFile), pathPart);
+    const resolved = pathPart.startsWith('/') ? path.resolve(root, pathPart.slice(1)) : path.resolve(path.dirname(absoluteFile), pathPart);
     if (!fs.existsSync(resolved)) brokenLinks.push(`${relativeFile}: ${raw}`);
   }
 }
@@ -538,6 +552,8 @@ check(sitemapUrls.length === contentFiles.length, `Sitemap must contain ${conten
 check(sitemapUrls.every((url) => url.startsWith(`${publicOrigin}/`)), 'Sitemap contains a URL outside d3orient.com');
 check(sitemapUrls.every((url) => !url.includes('?lang=')), 'Sitemap contains a lang query parameter');
 check(JSON.stringify([...sitemapUrls].sort()) === JSON.stringify(expectedPublicUrls), 'Sitemap URLs differ from indexable HTML canonicals');
+for (const file of utilityPages) check(!sitemapUrls.includes(expectedCanonical(file)), `${file} appears in a sitemap`);
+console.log(`PASS SEO heads, structured data and preview assets across ${contentFiles.length} content pages`);
 
 const oldPublicHost = 'autocore-team.github.io/autohub';
 const publicSeoFiles = [

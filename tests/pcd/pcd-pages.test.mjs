@@ -165,7 +165,7 @@ const dependencies = [
   script, 'scripts/pcd/validate-pcd-data.mjs', 'scripts/pcd/page-selection.mjs', 'scripts/pcd/pcd-page-template.mjs', 'data/pcd/pages.config.json', 'favicon.svg',
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/site-sitemaps.mjs',
-  'scripts/site/link-graph.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/lib.mjs',
+  'scripts/site/link-graph.mjs', 'scripts/site/seo-head.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/lib.mjs',
   'assets/js/engine-search-core.js',
   'data/engines/pages-manifest.json', 'sitemap-engines.xml',
   'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',

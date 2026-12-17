@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readProtectedFile } from './read-protected-file.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -45,7 +46,7 @@ assert.equal(fixture.baselineRecordsHash, previous.finalRecordsHash);
 assert.equal(fixture.baselineCanonicalHash, previous.finalCanonicalHash);
 assert.equal(fixture.baselineResearchHash, previous.remainingResearchHash);
 for (const [file, hash] of Object.entries(fixture.protectedFiles)) {
-  assert.equal(sha(fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n')), hash, file);
+  assert.equal(sha(readProtectedFile(file)), hash, file);
 }
 console.log('PASS Batch 5: 57 unchanged baseline records and public payload, 59 quarantine; 10 reviewed / 9 accepted / 1 retained; protected schema/UI/policy/PCD/Engines/CI');
 

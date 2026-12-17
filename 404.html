@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="This page could not be found. Find your way back to the D3 Orient tools and guides.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:title" content="Page not found | D3 Orient">
+  <meta property="og:description" content="Find your way back to the D3 Orient tools and guides.">
+  <meta property="og:image" content="https://d3orient.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Page not found | D3 Orient">
+  <meta name="twitter:description" content="Find your way back to the D3 Orient tools and guides.">
+  <meta name="twitter:image" content="https://d3orient.com/assets/og/default.png">
+  <title>Page not found | D3 Orient</title>
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <script src="/assets/js/site-shell.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      scrollbar-color: #4e7777 #0b1220;
+      scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0b1220; }
+    ::-webkit-scrollbar-thumb { background: #4e7777; border: 2px solid #0b1220; border-radius: 8px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #f1f5f9;
+      background: radial-gradient(ellipse at 68% 12%, #123035 0%, transparent 52%), #0b1220;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1152px; margin: auto; padding: 28px clamp(14px, 3vw, 36px) 56px; }
+    .cluster {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: clamp(16px, 4vw, 48px);
+      padding: clamp(20px, 5vw, 60px);
+      border: 1px solid #344655;
+      border-radius: 16px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 39px, #94a3b810 39px 40px),
+        radial-gradient(ellipse at 85% 70%, #164047 0%, transparent 64%), #111827;
+    }
+    .cluster h1 { margin: 0; font-size: clamp(2.35rem, 5.4vw, 4.8rem); line-height: 1.02; letter-spacing: -0.035em; }
+    .cluster p { margin: 16px 0 22px; color: #cbd5e1; max-width: 40ch; }
+    .cluster h1, .actions a, .destination { overflow-wrap: anywhere; }
+    .instrument { margin: 0; width: min(100%, 410px); justify-self: center; }
+    .instrument svg { display: block; width: 100%; height: auto; }
+    .needle { transform-box: view-box; transform-origin: 180px 151px; transform: rotate(116deg); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px;
+      border: 1px solid #45606b; border-radius: 7px; color: #f8fafc; font-weight: 650; text-decoration: none;
+    }
+    .actions .primary { background: #5eead4; border-color: #5eead4; color: #0b1220; }
+    .destination-panel { margin-top: 34px; }
+    .destination-panel h2 { margin: 0 0 12px; }
+    .destination-panel label { display: block; margin-bottom: 6px; color: #cbd5e1; }
+    #destination-filter {
+      display: block; width: min(100%, 460px); min-height: 44px; margin-bottom: 16px;
+      border: 1px solid #45606b; border-radius: 7px; padding: 8px 12px; background: #111827; color: #f8fafc; font: inherit;
+    }
+    .destination-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .destination {
+      display: block; padding: 14px; min-height: 94px; border: 1px solid #344655; border-radius: 8px;
+      background: #111827; color: #5eead4; text-decoration: none;
+    }
+    .destination span { display: block; margin-top: 4px; color: #cbd5e1; }
+    .destination:hover, .actions a:hover { border-color: #5eead4; }
+    main :focus-visible { outline: 2px solid #f59e0b; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .cluster { grid-template-columns: minmax(0, 1fr); }
+      .instrument { max-width: 322px; }
+      .destination-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 430px) {
+      .destination-list { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .cluster-copy { animation: enter 400ms ease-out both; }
+      .instrument { animation: enter 500ms 100ms ease-out both; }
+      .destination-panel { animation: enter 450ms 190ms ease-out both; }
+      .needle { animation: sweep 1050ms 175ms cubic-bezier(.22,.6,.35,1) both; }
+      @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes sweep { from { transform: rotate(-120deg); } to { transform: rotate(116deg); } }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-nav">
+      <a class="site-brand" href="/index.html" aria-label="D3 Orient home"><span>D</span><span class="site-brand-three">3</span><span class="site-brand-word">Orient</span></a>
+      <button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false"><span data-shell-i18n="menu">Menu</span></button>
+      <div class="site-menu" id="site-menu">
+        <nav class="site-primary-nav" aria-label="Primary navigation">
+          <a href="/index.html" data-shell-i18n="navHome">Home</a>
+          <a href="/tire-calculator.html" data-shell-i18n="navTire">Tire Calculator</a>
+          <a href="/pcd.html" data-shell-i18n="navPcd">PCD Database</a>
+          <a href="/fuel.html" data-shell-i18n="navFuel">Fuel Cost</a>
+          <a href="/diagnostics.html" data-shell-i18n="navDiagnostics">Diagnostics</a>
+          <a href="/engines.html" data-shell-i18n="navEngines">Engine Database</a>
+          <a href="/oil-guide.html" data-shell-i18n="navOil">Oil Guide</a>
+          <a href="/guides.html" data-shell-i18n="navGuides">Guides</a>
+        </nav>
+        <div class="site-language-switcher" aria-label="Language">
+          <button type="button" data-lang="en" class="selected">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="de">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="cluster" aria-labelledby="not-found-title">
+      <div class="cluster-copy">
+        <h1 id="not-found-title" data-i18n="heading">Page not found</h1>
+        <p data-i18n="lead">This address may have moved. Choose a tool below or return to the homepage.</p>
+        <div class="actions">
+          <a class="primary" href="/tire-calculator.html" data-i18n="calculatorAction">Open tire calculator</a>
+          <a href="/index.html" data-i18n="homeAction">Back to home</a>
+        </div>
+      </div>
+      <figure class="instrument" aria-hidden="true">
+        <svg viewBox="0 0 360 294" role="presentation">
+          <circle cx="180" cy="151" r="127" fill="#0b1220" stroke="#344655" stroke-width="2"/>
+          <path d="M92 202a102 102 0 1 1 176 0" fill="none" stroke="#3b5560" stroke-width="12" stroke-linecap="round"/>
+          <path d="M268 100a102 102 0 0 1 20 57" fill="none" stroke="#fb7185" stroke-width="12" stroke-linecap="round"/>
+          <path d="M102 164l14-2m-5-42 12 6m14-32 8 13m35-24v14m35-3-7 13m40 13-12 6m23 38-14-2" stroke="#d3e2e8" stroke-width="3"/>
+          <path class="needle" d="M180 64l5 87h-10z" fill="#f59e0b"/>
+          <circle cx="180" cy="151" r="10" fill="#f59e0b"/>
+          <rect x="112" y="185" width="136" height="52" rx="8" fill="#14262e" stroke="#5eead4"/>
+          <text id="error-readout" x="180" y="222" fill="#5eead4" font-family="monospace" font-size="35" font-weight="700" text-anchor="middle">404</text>
+        </svg>
+      </figure>
+    </section>
+    <section class="destination-panel" aria-labelledby="destination-heading">
+      <h2 id="destination-heading" data-i18n="destinations">Find a tool or guide</h2>
+      <label for="destination-filter" data-i18n="filter">Filter destinations</label>
+      <input id="destination-filter" type="search" autocomplete="off">
+      <div class="destination-list">
+        <a class="destination" href="/tire-calculator.html"><strong data-i18n="tire">Tire Calculator</strong><span data-i18n="tireDetail">Compare two tire and rim sizes.</span></a>
+        <a class="destination" href="/pcd.html"><strong data-i18n="pcd">PCD Database</strong><span data-i18n="pcdDetail">Look up bolt patterns and wheel fitment.</span></a>
+        <a class="destination" href="/fuel.html"><strong data-i18n="fuel">Fuel Cost</strong><span data-i18n="fuelDetail">Estimate trip fuel use and cost.</span></a>
+        <a class="destination" href="/engines.html"><strong data-i18n="engine">Engine Database</strong><span data-i18n="engineDetail">Find engine codes and applications.</span></a>
+        <a class="destination" href="/oil-guide.html"><strong data-i18n="oil">Oil Guide</strong><span data-i18n="oilDetail">Check oil specifications and approvals.</span></a>
+        <a class="destination" href="/guides.html"><strong data-i18n="guides">Guides</strong><span data-i18n="guidesDetail">Read practical automotive guides.</span></a>
+      </div>
+      <p id="no-results" data-i18n="noResults" role="status" hidden>No destinations match your search.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner"><div><a class="site-footer-brand" href="/index.html" aria-label="D3 Orient home"><span>D</span><span class="site-brand-three">3</span><span class="site-brand-word">Orient</span></a><p data-shell-i18n="footerTagline">Practical automotive tools, technical databases and clear safety notes.</p></div>
+      <nav class="site-footer-links" aria-label="Footer navigation"><a href="/oil-guide.html" data-shell-i18n="footerOil">Oil Guide</a><a href="/wheel-fitment-basics.html" data-shell-i18n="footerWheel">Wheel Fitment Basics</a><a href="/about.html" data-shell-i18n="footerAbout">About</a><a href="/contact.html" data-shell-i18n="footerContact">Contact</a><a href="/privacy.html" data-shell-i18n="footerPrivacy">Privacy Policy</a><a href="/affiliate-disclosure.html" data-shell-i18n="footerAffiliate">Affiliate Disclosure</a></nav>
+    </div>
+  </footer>
+  <script>
+    const translations = {
+      en: {
+        heading: 'Page not found', lead: 'This address may have moved. Choose a tool below or return to the homepage.',
+        calculatorAction: 'Open tire calculator', homeAction: 'Back to home',
+        destinations: 'Find a tool or guide', filter: 'Filter destinations', noResults: 'No destinations match your search.',
+        tire: 'Tire Calculator', tireDetail: 'Compare two tire and rim sizes.', pcd: 'PCD Database', pcdDetail: 'Look up bolt patterns and wheel fitment.',
+        fuel: 'Fuel Cost', fuelDetail: 'Estimate trip fuel use and cost.', engine: 'Engine Database', engineDetail: 'Find engine codes and applications.',
+        oil: 'Oil Guide', oilDetail: 'Check oil specifications and approvals.', guides: 'Guides', guidesDetail: 'Read practical automotive guides.'
+      },
+      es: {
+        heading: 'Página no encontrada', lead: 'Es posible que esta dirección haya cambiado. Elige una herramienta o vuelve al inicio.',
+        calculatorAction: 'Abrir calculadora de neumáticos', homeAction: 'Volver al inicio',
+        destinations: 'Busca una herramienta o guía', filter: 'Filtrar destinos', noResults: 'Ningún destino coincide con la búsqueda.',
+        tire: 'Calculadora de neumáticos', tireDetail: 'Compara dos medidas de neumáticos y llantas.', pcd: 'Base PCD', pcdDetail: 'Consulta patrones de tornillos y compatibilidad de ruedas.',
+        fuel: 'Coste de combustible', fuelDetail: 'Estima el consumo y el coste del viaje.', engine: 'Base de motores', engineDetail: 'Busca códigos de motor y sus aplicaciones.',
+        oil: 'Guía de aceite', oilDetail: 'Consulta especificaciones y homologaciones de aceite.', guides: 'Guías', guidesDetail: 'Lee guías prácticas de automoción.'
+      },
+      fr: {
+        heading: 'Page introuvable', lead: 'Cette adresse a peut-être changé. Choisissez un outil ou revenez à l’accueil.',
+        calculatorAction: 'Ouvrir le calculateur de pneus', homeAction: 'Retour à l’accueil',
+        destinations: 'Trouvez un outil ou un guide', filter: 'Filtrer les destinations', noResults: 'Aucune destination ne correspond à la recherche.',
+        tire: 'Calculateur de pneus', tireDetail: 'Comparez deux dimensions de pneus et de jantes.', pcd: 'Base PCD', pcdDetail: 'Consultez les entraxes et les compatibilités de roues.',
+        fuel: 'Coût du carburant', fuelDetail: 'Estimez la consommation et le coût du trajet.', engine: 'Base moteurs', engineDetail: 'Trouvez les codes moteur et leurs applications.',
+        oil: 'Guide des huiles', oilDetail: 'Consultez les spécifications et homologations des huiles.', guides: 'Guides', guidesDetail: 'Lisez des guides automobiles pratiques.'
+      },
+      de: {
+        heading: 'Seite nicht gefunden', lead: 'Diese Adresse hat sich möglicherweise geändert. Wähle ein Werkzeug oder gehe zur Startseite.',
+        calculatorAction: 'Reifenrechner öffnen', homeAction: 'Zurück zur Startseite',
+        destinations: 'Werkzeug oder Ratgeber finden', filter: 'Ziele filtern', noResults: 'Keine Ziele passen zur Suche.',
+        tire: 'Reifenrechner', tireDetail: 'Vergleiche zwei Reifen- und Felgengrößen.', pcd: 'Lochkreisdatenbank', pcdDetail: 'Schlage Lochkreise und die Radpassung nach.',
+        fuel: 'Kraftstoffkosten', fuelDetail: 'Schätze Verbrauch und Kosten für die Fahrt.', engine: 'Motordatenbank', engineDetail: 'Finde Motorcodes und ihre Anwendungen.',
+        oil: 'Öl-Ratgeber', oilDetail: 'Prüfe Ölspezifikationen und Freigaben.', guides: 'Ratgeber', guidesDetail: 'Lies praktische Ratgeber rund ums Auto.'
+      }
+    };
+
+    const field = document.getElementById('destination-filter');
+    const cards = [...document.querySelectorAll('.destination')];
+    const message = document.getElementById('no-results');
+    const normalize = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+    function filterDestinations() {
+      const query = normalize(field.value.trim());
+      for (const card of cards) {
+        const label = [...card.children].map((node) => node.textContent).join(' ');
+        card.hidden = !normalize(label).includes(query);
+      }
+      message.hidden = cards.some((card) => !card.hidden);
+    }
+
+    function translatePage(lang) {
+      const copy = translations[lang];
+      document.documentElement.lang = lang;
+      document.title = copy.heading + ' | D3 Orient';
+      for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = copy[node.dataset.i18n];
+      filterDestinations();
+    }
+
+    const initialUrl = new URL(window.location.href);
+    const requested = initialUrl.searchParams.get('lang');
+    translatePage(Object.hasOwn(translations, requested) ? requested : 'en');
+    field.addEventListener('input', filterDestinations);
+    for (const button of document.querySelectorAll('[data-lang]')) {
+      button.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', button.dataset.lang);
+        history.replaceState(null, '', url);
+        translatePage(button.dataset.lang);
+      });
+    }
+
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const readout = document.getElementById('error-readout');
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / 1050);
+        readout.textContent = String(Math.round(404 * (1 - (1 - progress) ** 3))).padStart(3, '0');
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
