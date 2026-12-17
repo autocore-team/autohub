@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runPageLocalization } from '../../scripts/i18n/localization-runtime.mjs';
-import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, trimDescription, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
+import { decodeHtml, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, trimDescription, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
 import { htmlFiles, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -74,13 +74,21 @@ const alternates = (html) => {
     .map(([, lang, href]) => [lang, href]);
 };
 
+const alternatePaths = {
+  'index.html': ['/', '/es/index.html', '/fr/index.html', '/de/index.html', '/'],
+  'tire-calculator.html': ['/tire-calculator.html', '/es/tire-calculator.html', '/fr/tire-calculator.html', '/de/tire-calculator.html', '/tire-calculator.html'],
+  'pcd.html': ['/pcd.html', '/es/pcd.html', '/fr/pcd.html', '/de/pcd.html', '/pcd.html']
+};
+const alternateLanguages = ['en', 'es', 'fr', 'de', 'x-default'];
+
 for (const page of config.pages) {
   const { source } = page;
   const html = read(source);
   const sourceNodes = localizedNodes(html).filter((node) => node.binding === 'data-i18n');
   const translations = readPageDictionary(html);
   assert.equal(withHreflang(html, source), html);
-  assert.deepEqual(alternates(html), hreflangLinks(source));
+  const expectedAlternates = alternatePaths[source].map((target, index) => [alternateLanguages[index], `https://d3orient.com${target}`]);
+  assert.deepEqual(alternates(html), expectedAlternates, source);
   const scripts = source === 'pcd.html' ? ['assets/js/pcd-security.js', 'assets/js/pcd-search.js'].map(read) : [];
   for (const lang of supportedLanguages) {
     const nodes = sourceNodes.map(({ key }) => ({ dataset: { i18n: key }, textContent: '' }));
@@ -120,7 +128,7 @@ for (const page of config.pages) {
       const input = variant.match(new RegExp(`<input id="${id}"[^>]+>`))[0];
       assert.equal(decodeHtml(input.match(/placeholder="([^"]+)"/)[1]), runtime.elements.get(id).placeholder);
     }
-    assert.deepEqual(alternates(variant), alternates(html));
+    assert.deepEqual(alternates(variant), expectedAlternates, file);
     assert.ok(variant.includes(`<link rel="canonical" href="${publicOrigin}/${file}">`));
     assert.match(variant, /<meta name="robots" content="index, follow">/);
     assert.ok(variant.indexOf('lang-variant.js') < variant.indexOf('site-shell.js'));

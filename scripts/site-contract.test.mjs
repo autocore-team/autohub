@@ -3,7 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
-import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
+import { decodeHtml, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
@@ -373,7 +373,13 @@ for (const { path: file, source, lang, origin } of languageManifest.pages) {
   const sourceHtml = read(source);
   const html = read(file);
   check(html.includes(`<html lang="${lang}" data-lang-variants=`), `${file} has the wrong language`);
-  const expectedAlternates = JSON.stringify(hreflangLinks(source));
+  const englishUrl = expectedCanonical(source);
+  const localizedAlternates = ['es', 'fr', 'de'].map((language) => {
+    const target = languageManifest.pages.find((entry) => entry.source === source && entry.lang === language);
+    check(target, `${source} lacks a ${language} variant in the language manifest`);
+    return [language, expectedCanonical(target.path)];
+  });
+  const expectedAlternates = JSON.stringify([['en', englishUrl], ...localizedAlternates, ['x-default', englishUrl]]);
   check(JSON.stringify(alternateLinks(sourceHtml)) === expectedAlternates, `${source} hreflang cluster differs`);
   check(JSON.stringify(alternateLinks(html)) === expectedAlternates, `${file} hreflang cluster differs`);
   const dictionary = readPageDictionary(sourceHtml)[lang];
