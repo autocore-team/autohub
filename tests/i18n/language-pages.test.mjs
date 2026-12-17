@@ -90,6 +90,10 @@ for (const page of config.pages) {
     const { metaMode, descriptionKey, minDescriptionChars, maxDescriptionChars, ogLocale } = page.head;
     const description = trimDescription(translations[lang][descriptionKey], maxDescriptionChars);
     assert.ok(Array.from(description).length >= minDescriptionChars && Array.from(description).length <= maxDescriptionChars, `${source} ${lang}`);
+    if (metaMode === 'static-key') {
+      assert.equal(descriptionKey, 'metaDescription', source);
+      assert.equal(description, translations[lang].metaDescription, `${source} ${lang} should fit without trimming`);
+    }
     assert.equal(runtime.writesDescription, metaMode === 'runtime');
     if (lang === 'en') continue;
     const file = `${lang}/${source}`;
@@ -193,7 +197,7 @@ try {
     return [file, Buffer.from(headHtml(original))];
   }));
   for (let count = 0; count < 2; count += 1) {
-    assert.match(run(), /tire-calculator\.html \(fr\): trimmed description from \d+ to \d+ characters/);
+    assert.match(run(), /9 variants/);
     for (const file of outputs) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
     for (const [file, before] of originalHeads) {
       const after = headHtml(withoutAlternates(fs.readFileSync(path.join(temp, file), 'utf8')));

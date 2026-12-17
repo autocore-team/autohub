@@ -23,7 +23,7 @@
       "titleSuffix": " | D3 Orient",
       "head": {
         "metaMode": "static-key",
-        "descriptionKey": "lead",
+        "descriptionKey": "metaDescription",
         "maxDescriptionChars": 160,
         "minDescriptionChars": 80,
         "trim": "sentence-then-word",
@@ -37,7 +37,7 @@
       "titleSuffix": "",
       "head": {
         "metaMode": "static-key",
-        "descriptionKey": "lead",
+        "descriptionKey": "metaDescription",
         "maxDescriptionChars": 160,
         "minDescriptionChars": 80,
         "trim": "sentence-then-word",

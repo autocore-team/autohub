@@ -94,7 +94,10 @@ function buildOutputs(source, config) {
   for (const [file, content] of sitemapOutputs(ROOT_DIR, files, {
     pcdPages: JSON.parse(read('data/pcd/pages-manifest.json')).pages, enginePages: pages,
     i18nPages: JSON.parse(read('data/i18n/pages-manifest.json')).pages
-  })) outputs.set(file, content);
+  })) {
+    // The language-page generator owns sitemap-i18n.xml and refreshes it from its manifest.
+    if (file !== 'sitemap-i18n.xml') outputs.set(file, content);
+  }
   return { outputs, obsolete, selection, ambiguous };
 }
 

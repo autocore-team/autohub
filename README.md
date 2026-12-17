@@ -115,6 +115,18 @@ Important rules:
 * Use Pull Requests for changes.
 * Keep pages mobile-friendly.
 
+## Static pages and sitemaps
+
+When rebuilding all static pages, run the generators in this order so each step can read the latest manifests.
+
+1. `npm run pcd:pages:generate`
+2. `npm run engines:pages:generate`
+3. `npm run i18n:generate`
+
+The language-page generator owns `sitemap-i18n.xml`. It regenerates the localized pages, their manifest and the sitemap index after the PCD and engine manifests are current. Run `npm run i18n:generate` on its own after editing localized page text or metadata.
+
+Keep the four `metaDescription` translations for the calculator and PCD between 80 and 160 characters so the full copy fits in search and social metadata. The separate `lead` translation is the visible introduction.
+
 ## PCD Data Pipeline
 
 PCD and wheel-fitment records have one editable source file:
