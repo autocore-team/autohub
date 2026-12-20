@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readSourceData } from '../engines/lib.mjs';
+import { readPageDictionary } from '../i18n/render-language-page.mjs';
 import {
-  engineIndex, engineRelatedBlock, patternCategory, pcdCategoryBlock, pcdIndex, pcdRelatedBlock, renderIndexBlock
+  engineIndex, engineRelatedBlock, homepageBrowsePages, patternCategory, pcdCategoryBlock, pcdIndex,
+  pcdRelatedBlock, renderBrowseBlock, renderIndexBlock
 } from './link-graph.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -43,7 +45,17 @@ function build() {
     }
   }
   const outputs = new Map();
-  // This generator owns the hub index blocks and the related blocks on manual pages.
+  const home = 'index.html';
+  const homeHtml = read(home);
+  const browsePages = homepageBrowsePages(pcd, engines, {
+    pcdRecords, engineRecords,
+    pcdMakerPriority: readJson('data/pcd/pages.config.json').makerPriority,
+    engineMakerPriority: readJson('data/engines/pages.config.json').makerPriority
+  });
+  const browseBlock = renderBrowseBlock(browsePages, readPageDictionary(homeHtml).en);
+  outputs.set(home, updateBlock(homeHtml, home, 'browse', browseBlock, /^    <section class="section trust-section"/gm));
+
+  // This generator also owns the hub indexes and the related blocks on manual pages.
   for (const [source, groups, title] of [
     ['pcd.html', pcdIndex(pcd, pcdRecords), 'Browse all fitment pages'],
     ['engines.html', engineIndex(engines, engineRecords), 'Browse all engine pages']

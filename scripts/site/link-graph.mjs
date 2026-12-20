@@ -98,6 +98,49 @@ export function engineIndex(manifest, records) {
   return makerIndex(enginePages(manifest, records), 'engine');
 }
 
+function firstGeneratedPages(pages, makerPriority, limit) {
+  const ranks = new Map(makerPriority.map((maker, index) => [maker, index]));
+  const rank = ({ makerSlug }) => ranks.get(makerSlug) ?? ranks.size;
+  return pages.filter(({ origin }) => origin === 'generated')
+    .sort((a, b) => rank(a) - rank(b) || compare(a.path, b.path)).slice(0, limit);
+}
+
+export function homepageBrowsePages(pcd, engines, { pcdRecords, engineRecords, pcdMakerPriority, engineMakerPriority }) {
+  const fitmentPages = pcdPages(pcd, pcdRecords);
+  const specificationPages = enginePages(engines, engineRecords);
+  const manualPcd = fitmentPages.filter(({ origin }) => origin === 'manual')
+    .sort((a, b) => compare(a.path, b.path))
+    .map(({ path, label, record }) => ({
+      path, label: record ? `${record.maker} ${record.model}` : label, noLang: true
+    }));
+  const engineLink = ({ path, label, makerName, localized }) => ({
+    path, label: `${makerName} ${label}`, noLang: !localized
+  });
+  return [
+    ...manualPcd,
+    ...specificationPages.filter(({ path, origin }) => path === 'engines/volvo-b5202.html' && origin === 'manual').map(engineLink),
+    ...firstGeneratedPages(fitmentPages, pcdMakerPriority, 8).map(({ path, label }) => ({ path, label, noLang: true })),
+    ...firstGeneratedPages(specificationPages, engineMakerPriority, 4).map(engineLink)
+  ];
+}
+
+export function renderBrowseBlock(pages, { browseTitle, browseLead }) {
+  return [
+    '    <!-- links:browse:start -->',
+    '    <section class="section link-browse" aria-labelledby="browseTitle">',
+    '      <div class="section-heading">',
+    `        <h2 id="browseTitle" data-i18n="browseTitle">${escapeHtml(browseTitle)}</h2>`,
+    `        <p data-i18n="browseLead">${escapeHtml(browseLead)}</p>`,
+    '      </div>',
+    '      <ul>',
+    ...pages.map(({ path, label, noLang }) =>
+      `        <li><a href="/${escapeHtml(path)}"${noLang ? ' data-no-lang' : ''}>${escapeHtml(label)}</a></li>`),
+    '      </ul>',
+    '    </section>',
+    '    <!-- links:browse:end -->'
+  ].join('\n');
+}
+
 export function relatedPcd(record, manifest, records, limit = 8) {
   const candidates = pcdPages(manifest, records).filter((page) => page.record && page.recordId !== record.id).sort(byLabel);
   const generations = candidates.filter((page) =>

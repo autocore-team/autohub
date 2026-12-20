@@ -9,6 +9,7 @@ import { runPageLocalization } from '../../scripts/i18n/localization-runtime.mjs
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary, readShellDictionary, renderLanguagePage, supportedLanguages, trimDescription, withHreflang } from '../../scripts/i18n/render-language-page.mjs';
 import { htmlFiles, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 import { seoBlock } from '../../scripts/site/seo-head.mjs';
+import { managedBlock } from '../../scripts/site/link-graph.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -34,6 +35,30 @@ assert.throws(() => renderLanguagePage(homeHtml.replace(/(fr: \{\s*)pageTitle: '
 assert.throws(() => renderLanguagePage(homeHtml.replace(/(data-i18n="heroTitle">)([^<]+)/, '$1<b>$2</b>'), 'de', homeContext),
   /data-i18n="heroTitle" contains child markup/);
 console.log('PASS Translation gate names missing keys and rejects child markup');
+
+const portalKeys = ['insideTitle', 'insideLead', 'verifyLink', 'browseTitle', 'browseLead'];
+const portalDictionary = readPageDictionary(homeHtml);
+const browseHrefs = (html, file) => [...managedBlock(html, 'browse', file).matchAll(/<a href="([^"]+)"/g)]
+  .map(([, href]) => href);
+const homeBrowseHrefs = browseHrefs(homeHtml, 'index.html');
+assert.equal(homeBrowseHrefs.length, 19);
+for (const lang of supportedLanguages) {
+  const file = lang === 'en' ? 'index.html' : `${lang}/index.html`;
+  const html = read(file);
+  const dictionary = portalDictionary[lang];
+  const nodes = localizedNodes(html);
+  for (const key of portalKeys) {
+    const matches = nodes.filter((node) => node.binding === 'data-i18n' && node.key === key);
+    assert.equal(matches.length, 1, `${file} ${key}`);
+    assert.ok(dictionary[key]?.trim() && !matches[0].hasChildren, `${file} ${key}`);
+    assert.equal(decodeHtml(matches[0].text), dictionary[key], `${file} ${key}`);
+  }
+  const length = Array.from(dictionary.metaDescription).length;
+  assert.ok(length >= 80 && length <= 160, file);
+  assert.ok(Array.from(dictionary.pageTitle).length <= 60, file);
+  if (lang !== 'en') assert.deepEqual(browseHrefs(html, file), homeBrowseHrefs.map((href) => `..${href}`), file);
+}
+console.log('PASS Portal copy is plain text in all four languages and localized browse links resolve from each variant');
 
 assert.equal(trimDescription('  Keep \n this  description. ', 22), 'Keep this description.');
 assert.equal(trimDescription('First. Second! Third sentence continues.', 14), 'First. Second!');
