@@ -133,8 +133,10 @@ export function renderBrowseBlock(pages, { browseTitle, browseLead }) {
     `        <p data-i18n="browseLead">${escapeHtml(browseLead)}</p>`,
     '      </div>',
     '      <ul>',
-    ...pages.map(({ path, label, noLang }) =>
-      `        <li><a href="/${escapeHtml(path)}"${noLang ? ' data-no-lang' : ''}>${escapeHtml(label)}</a></li>`),
+    ...pages.map(({ path, label, noLang }) => {
+      const badge = noLang ? ' <span class="link-language" lang="en">EN</span>' : '';
+      return `        <li><a href="/${escapeHtml(path)}"${noLang ? ' data-no-lang' : ''}>${escapeHtml(label)}</a>${badge}</li>`;
+    }),
     '      </ul>',
     '    </section>',
     '    <!-- links:browse:end -->'
