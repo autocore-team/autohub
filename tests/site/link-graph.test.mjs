@@ -8,13 +8,15 @@ import { enginePageMaker } from '../../scripts/engines/engine-page-selection.mjs
 import { readSourceData, REGIONS } from '../../scripts/engines/lib.mjs';
 import { htmlFiles, isRedirectPage, isUtilityPage } from '../../scripts/site-sitemaps.mjs';
 import {
-  crawlableLinks, managedBlock, patternCategory, patternKey, pcdCategoryBlock, pcdIndex, renderIndexBlock
+  crawlableLinks, homepageBrowsePages, managedBlock, patternCategory, patternKey, pcdCategoryBlock, pcdIndex, renderIndexBlock
 } from '../../scripts/site/link-graph.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const pcdManifest = 'data/pcd/pages-manifest.json';
 const engineManifest = 'data/engines/pages-manifest.json';
+const pcdConfig = 'data/pcd/pages.config.json';
+const engineConfig = 'data/engines/pages.config.json';
 const vehicles = 'data/pcd/source/vehicles.json';
 const pcd = JSON.parse(read(pcdManifest)).pages;
 const engines = JSON.parse(read(engineManifest)).pages;
@@ -24,6 +26,35 @@ const generated = [...pcd, ...engines].filter(({ origin }) => origin === 'genera
 const published = new Map(htmlFiles(root).map((file) => [file, read(file)])
   .filter(([, html]) => !isUtilityPage(html) && !isRedirectPage(html)));
 const sortedPaths = (pages) => pages.map(({ path }) => path).sort();
+
+const browseInputs = {
+  pcdRecords: pcdById, engineRecords: engineById,
+  pcdMakerPriority: JSON.parse(read(pcdConfig)).makerPriority,
+  engineMakerPriority: JSON.parse(read(engineConfig)).makerPriority
+};
+const browse = homepageBrowsePages(pcd, engines, browseInputs);
+assert.deepEqual(homepageBrowsePages([...pcd].reverse(), [...engines].reverse(), browseInputs), browse);
+function expectedGenerated(manifest, priority, maker, limit) {
+  const generatedPages = manifest.filter(({ origin }) => origin === 'generated')
+    .sort((a, b) => a.path < b.path ? -1 : Number(a.path > b.path));
+  const ranked = priority.flatMap((slug) => generatedPages.filter((entry) => maker(entry) === slug));
+  const unranked = generatedPages.filter((entry) => !priority.includes(maker(entry)));
+  return [...ranked, ...unranked].slice(0, limit).map(({ path }) => path);
+}
+const expectedPaths = [
+  ...sortedPaths(pcd.filter(({ origin }) => origin === 'manual')),
+  'engines/volvo-b5202.html',
+  ...expectedGenerated(pcd, browseInputs.pcdMakerPriority, ({ recordId }) => pcdById.get(recordId).makerSlug, 8),
+  ...expectedGenerated(engines, browseInputs.engineMakerPriority, ({ recordId }) => enginePageMaker(engineById.get(recordId)).slug, 4)
+];
+const browseBlock = managedBlock(read('index.html'), 'browse', 'index.html');
+assert.equal(expectedPaths.length, 19);
+assert.deepEqual(browse.map(({ path }) => path), expectedPaths);
+assert.deepEqual(crawlableLinks(browseBlock, 'index.html'), expectedPaths.map((target) => ({
+  target, fragment: '', noLang: target !== 'engines/volvo-b5202.html'
+})));
+assert.deepEqual([...browseBlock.matchAll(/<a href="\/([^"]+)"[^>]*>[^<]+<\/a>/g)].map(([, href]) => href), expectedPaths);
+console.log('PASS Homepage browse selection is deterministic and follows manifests, maker priority and language modes');
 
 const linksFrom = new Map([...published].map(([file, html]) => [
   file, new Set(crawlableLinks(html, file).map(({ target }) => target))
@@ -128,11 +159,12 @@ console.log('PASS Escaping and the 60-result category cap hold on fixtures');
 const tempParent = fs.realpathSync(os.tmpdir());
 const temp = fs.mkdtempSync(path.join(tempParent, 'autohub-site-links-'));
 const script = 'scripts/site/generate-link-blocks.mjs';
-const outputs = ['pcd.html', 'engines.html', ...[...pcd, ...engines].filter(({ origin }) => origin === 'manual').map(({ path }) => path)];
+const outputs = ['index.html', 'pcd.html', 'engines.html', ...[...pcd, ...engines].filter(({ origin }) => origin === 'manual').map(({ path }) => path)];
 const inputs = [
   ...outputs, ...generated.map(({ path }) => path), script, 'scripts/site/link-graph.mjs',
   'scripts/engines/lib.mjs', 'scripts/engines/engine-page-selection.mjs',
-  'scripts/pcd/page-names.mjs',
+  'scripts/pcd/page-names.mjs', 'scripts/i18n/render-language-page.mjs', 'scripts/i18n/localization-runtime.mjs',
+  'scripts/site-sitemaps.mjs', 'scripts/site/seo-head.mjs', pcdConfig, engineConfig,
   'assets/js/engine-search-core.js', 'assets/js/pcd-security.js', pcdManifest, engineManifest, vehicles,
   ...REGIONS.map((region) => `data/engines/source/regions/${region}.json`)
 ];
@@ -145,8 +177,10 @@ try {
   }
   const target = path.join(temp, 'pcd.html');
   fs.writeFileSync(target, read('pcd.html').replace('id="linkIndexTitle"', 'id="staleTitle"'));
+  fs.writeFileSync(path.join(temp, 'index.html'), read('index.html').replace('id="browseTitle"', 'id="staleBrowseTitle"'));
   const stale = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
   assert.equal(stale.status, 1, stale.stderr);
+  assert.match(stale.stderr, /Managed link blocks are stale[\s\S]+index\.html/);
   assert.match(stale.stderr, /Managed link blocks are stale[\s\S]+pcd\.html/);
   for (let count = 0; count < 2; count += 1) {
     run();

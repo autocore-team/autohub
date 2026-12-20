@@ -3,9 +3,10 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { isRedirectPage, isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
+import { readSourceData } from './engines/lib.mjs';
 import { migrationsPath, validateSlugMigrations } from './pcd/slug-migrations.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
-import { crawlableLinks, internalLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
+import { crawlableLinks, homepageBrowsePages, internalLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
 import { assertPublishedHead, isPreviewPng, previewImages, readHead } from './site/seo-head.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -118,6 +119,12 @@ console.log(`PASS B5202 guide SEO, verified data and ${requiredB5202Sections.len
 
 const homepageScriptMatch = indexHtml.match(/<script>\s*(const translations = [\s\S]*?)<\/script>\s*<\/body>/);
 check(homepageScriptMatch, 'Homepage localization script is missing');
+const portalHeadingTerms = {
+  en: [/calculators/i, /fitment/i, /databases/i],
+  es: [/calculadoras/i, /compatibilidad/i, /bases técnicas/i],
+  fr: [/calculateurs/i, /compatibilité/i, /bases techniques/i],
+  de: [/rechner/i, /passungsdaten/i, /datenbanken/i]
+};
 for (const language of supportedLanguages) {
   const nodes = ['heroTitle', 'trustLead'].map((key) => ({ dataset: { i18n: key }, textContent: '' }));
   const buttons = supportedLanguages.map((value) => ({
@@ -149,7 +156,9 @@ for (const language of supportedLanguages) {
   check(documentMock.title === pageTitle, `Homepage title did not translate for ${language}`);
   check(meta.content === metaDescription, `Homepage meta description did not translate for ${language}`);
   check(metaDescription.length >= 80 && metaDescription.length <= 160, `Homepage description length is out of range for ${language}`);
+  check(pageTitle.length <= 60, `Homepage title is too long for ${language}`);
   check(heroTitle.trim() && !/^d3\s*orient$/i.test(heroTitle.trim()), `Homepage H1 is empty or brand-only for ${language}`);
+  check(portalHeadingTerms[language].every((term) => term.test(heroTitle)), `Homepage H1 is missing a portal category for ${language}`);
   const file = language === 'en' ? 'index.html' : `${language}/index.html`;
   const html = read(file);
   const { title, description } = readHead(html);
@@ -499,6 +508,38 @@ check(brokenLinks.length === 0, `Broken internal links:\n${brokenLinks.join('\n'
 console.log(`PASS shared navigation, footer and internal links across ${htmlFiles.length} HTML pages`);
 
 const published = new Map(contentFiles.map((file) => [file, read(file)]));
+const pcdRecords = JSON.parse(read('data/pcd/source/vehicles.json')).records;
+const engineRecords = readSourceData().records;
+const verifiedEngineCount = engineRecords.filter(({ verification }) => verification.status === 'verified').length;
+function assertHomepageLowerBound(copy, pattern, minimum, actual) {
+  const claim = copy.match(pattern);
+  check(claim, `Missing homepage count in "${copy}"`);
+  const declared = Number(claim[1].replaceAll(',', ''));
+  check(declared >= minimum && actual >= declared, `Homepage claims ${declared}+ but has ${actual} records (minimum ${minimum})`);
+}
+assertHomepageLowerBound(homeTranslations.en.metaDescription, /([\d,]+)\+ vehicles\b/, 3000, pcdRecords.length);
+assertHomepageLowerBound(homeTranslations.en.insideLead, /([\d,]+)\+ vehicle records\b/, 3000, pcdRecords.length);
+for (const copy of [homeTranslations.en.metaDescription, homeTranslations.en.insideLead]) {
+  assertHomepageLowerBound(copy, /([\d,]+)\+ verified engines\b/, 1600, verifiedEngineCount);
+}
+const expectedBrowse = homepageBrowsePages(pcdManifest.pages, engineManifest.pages, {
+  pcdRecords, engineRecords,
+  pcdMakerPriority: JSON.parse(read('data/pcd/pages.config.json')).makerPriority,
+  engineMakerPriority: JSON.parse(read('data/engines/pages.config.json')).makerPriority
+});
+check(expectedBrowse.length === 19, 'Homepage browse selection must contain 19 pages');
+for (const language of supportedLanguages) {
+  const file = language === 'en' ? 'index.html' : `${language}/index.html`;
+  const block = managedBlock(published.get(file), 'browse', file);
+  check(block !== null, `${file} must have a managed browse block`);
+  const links = crawlableLinks(block, file);
+  check(JSON.stringify(links.map(({ target }) => target)) === JSON.stringify(expectedBrowse.map(({ path }) => path)),
+    `${file} browse links differ from the manifest selection`);
+  for (const { target, noLang, fragment } of links) {
+    check(published.has(target) && !fragment && noLang === enOnlyPages.has(target), `${file} has an invalid browse link to ${target}`);
+  }
+}
+console.log(`PASS Homepage claims fit ${pcdRecords.length} vehicle records and ${verifiedEngineCount} verified engines, with 19 browse links per language`);
 const indegree = new Map([...generatedPages, ...generatedEnginePages].map(({ path }) => [path, 0]));
 const hubIndexes = new Map([
   ['pcd.html', enOnlyPcdPages],

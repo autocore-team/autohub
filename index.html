@@ -15,7 +15,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare tire sizes, search PCD bolt patterns, center bore and offset for 3,000 vehicles, and check engine data. Free tools with cited sources.">
+  <meta name="description" content="Free automotive tools: tire size comparison, PCD data for 3,000+ vehicles, 1,600+ verified engines, oil guide, fuel cost and diagnostics.">
   <meta name="google-site-verification" content="1Yd58JrB4AdqkLrSkPIkdvY769X8cd1jEInc3fJHQf8" />
   <link rel="canonical" href="https://d3orient.com/">
   <!-- hreflang:start -->
@@ -31,8 +31,8 @@
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="D3 Orient">
-  <meta property="og:title" content="Wheel Fitment &amp; Tire Size Tools — PCD Database | D3 Orient">
-  <meta property="og:description" content="Compare tire sizes, search PCD bolt patterns, center bore and offset for 3,000 vehicles, and check engine data. Free tools with cited sources.">
+  <meta property="og:title" content="Car Calculators, Wheel Fitment &amp; Engine Data | D3 Orient">
+  <meta property="og:description" content="Free automotive tools: tire size comparison, PCD data for 3,000+ vehicles, 1,600+ verified engines, oil guide, fuel cost and diagnostics.">
   <meta property="og:url" content="https://d3orient.com/">
   <meta property="og:image" content="https://d3orient.com/assets/og/default.png">
   <meta property="og:image:width" content="1200">
@@ -40,12 +40,12 @@
   <meta property="og:image:alt" content="D3 Orient — Compare before you buy">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wheel Fitment &amp; Tire Size Tools — PCD Database | D3 Orient">
-  <meta name="twitter:description" content="Compare tire sizes, search PCD bolt patterns, center bore and offset for 3,000 vehicles, and check engine data. Free tools with cited sources.">
+  <meta name="twitter:title" content="Car Calculators, Wheel Fitment &amp; Engine Data | D3 Orient">
+  <meta name="twitter:description" content="Free automotive tools: tire size comparison, PCD data for 3,000+ vehicles, 1,600+ verified engines, oil guide, fuel cost and diagnostics.">
   <meta name="twitter:image" content="https://d3orient.com/assets/og/default.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"D3 Orient","url":"https://d3orient.com/","inLanguage":["en","es","fr","de"]},{"@type":"Organization","name":"D3 Orient","url":"https://d3orient.com/"}]}</script>
   <!-- seo:end -->
-  <title>Wheel Fitment &amp; Tire Size Tools — PCD Database | D3 Orient</title>
+  <title>Car Calculators, Wheel Fitment &amp; Engine Data | D3 Orient</title>
   <style>
     :root {
       color-scheme: light;
@@ -97,6 +97,8 @@
     .task-grid, .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .task-card { display: block; padding: 18px; color: var(--text); text-decoration: none; }
     .task-card:hover, .task-card:focus-visible { border-color: #5eead4; box-shadow: 0 0 0 2px rgba(15,118,110,.08); }
+    .link-browse ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 24px; padding-left: 20px; }
+    .link-browse a { color: var(--accent-dark); overflow-wrap: anywhere; }
     .trust-section { padding: 24px; background: #eef2f7; border: 1px solid var(--line); border-radius: 9px; }
     .trust-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .trust-card { padding: 18px; }
@@ -144,7 +146,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="heroEyebrow">Automotive tools and technical reference</p>
-        <h1 id="hero-title" data-i18n="heroTitle">Wheel fitment and tire size tools</h1>
+        <h1 id="hero-title" data-i18n="heroTitle">Automotive calculators, fitment data and technical databases</h1>
         <p class="hero-lead" data-i18n="heroLead">Compare tires and wheels, estimate fuel costs, find diagnostic tools and explore practical vehicle databases in one clear workspace.</p>
         <div class="hero-actions"><a class="button" href="tire-calculator.html" data-i18n="primaryCta">Open Tire Calculator</a><a class="button secondary" href="#tools" data-i18n="secondaryCta">Explore automotive tools</a></div>
       </div>
@@ -161,6 +163,12 @@
         <article class="tool-card"><span class="tool-card-number">06</span><h3 data-i18n="guidesTitle">Guides</h3><p data-i18n="guidesText">Follow clear workflows for wheels, diagnostics, oil, engines and used-car checks.</p><a href="guides.html" data-i18n="guidesCta">Read practical guides →</a></article>
       </div>
     </section>
+    <section class="section" aria-labelledby="inside-title">
+      <div class="section-heading">
+        <h2 id="inside-title" data-i18n="insideTitle">What&#39;s inside</h2>
+        <p data-i18n="insideLead">Six sections: a tire and rim calculator, a PCD database with 3,000+ vehicle records, an engine database with 1,600+ verified engines, an oil guide, a fuel cost calculator and diagnostic software guidance. Records show their verification status and cite sources where available.</p>
+      </div>
+    </section>
     <section class="section oil-card" aria-labelledby="oil-title">
       <div><p class="eyebrow" data-i18n="oilEyebrow">Additional reference</p><h2 id="oil-title" data-i18n="oilTitle">Engine Oil Guide</h2><p data-i18n="oilText">Check viscosity, standards and manufacturer approvals by vehicle and engine record.</p><div class="card-actions"><a class="button" href="oil-guide.html" data-i18n="oilCta">Open Oil Guide</a></div></div>
       <div class="oil-note" data-i18n="oilNote">Some oil records are preliminary. Confirm the exact engine, manufacturer approval and service-fill information by VIN, owner’s manual or official manufacturer data.</div>
@@ -174,6 +182,35 @@
         <a class="task-card" href="engines.html"><h3 data-i18n="taskEngineTitle">Identify an engine code</h3><p data-i18n="taskEngineText">Search codes, aliases and matching applications.</p></a>
       </div>
     </section>
+    <!-- links:browse:start -->
+    <section class="section link-browse" aria-labelledby="browseTitle">
+      <div class="section-heading">
+        <h2 id="browseTitle" data-i18n="browseTitle">Browse the databases</h2>
+        <p data-i18n="browseLead">Example pages from the databases. Vehicle and engine records show their verification status and cite sources where available.</p>
+      </div>
+      <ul>
+        <li><a href="/pcd/bmw/e46.html" data-no-lang>BMW 3 Series</a></li>
+        <li><a href="/pcd/bolt-pattern/5x108.html" data-no-lang>5x108 bolt pattern</a></li>
+        <li><a href="/pcd/bolt-pattern/5x110.html" data-no-lang>5x110 bolt pattern</a></li>
+        <li><a href="/pcd/opel/astra.html" data-no-lang>Opel / Vauxhall Astra</a></li>
+        <li><a href="/pcd/volvo/s70.html" data-no-lang>Volvo S70</a></li>
+        <li><a href="/pcd/vw/golf-5.html" data-no-lang>Volkswagen Golf</a></li>
+        <li><a href="/engines/volvo-b5202.html">Volvo B5202S</a></li>
+        <li><a href="/pcd/volkswagen/amarok-i-2h-facelift.html" data-no-lang>Volkswagen Amarok I (2H) Facelift</a></li>
+        <li><a href="/pcd/volkswagen/arteon-i-3h7-facelift.html" data-no-lang>Volkswagen Arteon I (3H7) Facelift</a></li>
+        <li><a href="/pcd/volkswagen/bora-a4-1j.html" data-no-lang>Volkswagen Bora A4 (1J)</a></li>
+        <li><a href="/pcd/volkswagen/caddy-ii-typ-9k9u.html" data-no-lang>Volkswagen Caddy II (Typ 9K/9U)</a></li>
+        <li><a href="/pcd/volkswagen/caddy-iii-facelift-typ-2k.html" data-no-lang>Volkswagen Caddy III Facelift (Typ 2K)</a></li>
+        <li><a href="/pcd/volkswagen/caddy-v.html" data-no-lang>Volkswagen Caddy V</a></li>
+        <li><a href="/pcd/volkswagen/corrado-53l.html" data-no-lang>Volkswagen Corrado 53L</a></li>
+        <li><a href="/pcd/volkswagen/crafter-ii-typ-sysz.html" data-no-lang>Volkswagen Crafter II (Typ SY/SZ)</a></li>
+        <li><a href="/engines/bmw-b47d20.html" data-no-lang>BMW B47D20</a></li>
+        <li><a href="/engines/bmw-b48a20.html" data-no-lang>BMW B48A20</a></li>
+        <li><a href="/engines/bmw-b48b20-2020-2020-batch12-bmw-bmw-520i-2020.html" data-no-lang>BMW B48B20 — BMW 520i (Europe, 2020 specification)</a></li>
+        <li><a href="/engines/bmw-b48b20-2020-2020-batch12-bmw-bmw-530i-xdrive-2020.html" data-no-lang>BMW B48B20 — BMW 530i xDrive (North America, 2020 specification)</a></li>
+      </ul>
+    </section>
+    <!-- links:browse:end -->
     <section class="section trust-section" aria-labelledby="trust-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="trustEyebrow">Trust and safety</p><h2 id="trust-title" data-i18n="trustTitle">Useful reference, with verification where it matters</h2><p data-i18n="trustLead">D3 Orient separates practical calculations from vehicle-specific confirmation and does not present every record as fully verified.</p></div>
       <div class="trust-grid">
@@ -181,7 +218,7 @@
         <article class="trust-card"><h3 data-i18n="trustSourcesTitle">Sources when available</h3><p data-i18n="trustSourcesText">Technical sources are recorded for supported data sets instead of treating all legacy records equally.</p></article>
         <article class="trust-card"><h3 data-i18n="trustSafetyTitle">Confirm critical specifications</h3><p data-i18n="trustSafetyText">Use the VIN, owner’s manual, official manufacturer information and professional inspection for final decisions.</p></article>
       </div>
-      <a class="trust-link" href="about.html" data-i18n="trustCta">Learn how D3 Orient works →</a>
+      <a class="trust-link" href="about.html" data-i18n="verifyLink">How we check the data</a>
     </section>
   </main>
   <footer class="site-footer">
@@ -192,40 +229,44 @@
   <script>
     const translations = {
       en: {
-        pageTitle: 'Wheel Fitment & Tire Size Tools — PCD Database | D3 Orient', metaDescription: 'Compare tire sizes, search PCD bolt patterns, center bore and offset for 3,000 vehicles, and check engine data. Free tools with cited sources.',
-        heroEyebrow: 'Automotive tools and technical reference', heroTitle: 'Wheel fitment and tire size tools', heroLead: 'Compare tires and wheels, estimate fuel costs, find diagnostic tools and explore practical vehicle databases in one clear workspace.', primaryCta: 'Open Tire Calculator', secondaryCta: 'Explore automotive tools',
+        pageTitle: 'Car Calculators, Wheel Fitment & Engine Data | D3 Orient', metaDescription: 'Free automotive tools: tire size comparison, PCD data for 3,000+ vehicles, 1,600+ verified engines, oil guide, fuel cost and diagnostics.',
+        heroEyebrow: 'Automotive tools and technical reference', heroTitle: 'Automotive calculators, fitment data and technical databases', heroLead: 'Compare tires and wheels, estimate fuel costs, find diagnostic tools and explore practical vehicle databases in one clear workspace.', primaryCta: 'Open Tire Calculator', secondaryCta: 'Explore automotive tools',
         toolsEyebrow: 'Core tools', toolsTitle: 'Start with the question you need to answer', toolsLead: 'Each tool focuses on a practical automotive decision and keeps compatibility warnings close to the result.',
         tireTitle: 'Tire Calculator', tireText: 'Compare tire diameter, wheel width, offset, clearance and speedometer difference.', tireCta: 'Compare tire sizes →', pcdTitle: 'PCD Database', pcdText: 'Search bolt patterns, center bore, thread size and common wheel fitment ranges.', pcdCta: 'Open wheel data →', fuelTitle: 'Fuel Cost', fuelText: 'Estimate trip costs and compare yearly fuel use with consistent units and prices.', fuelCta: 'Calculate fuel cost →', diagnosticsTitle: 'Diagnostics', diagnosticsText: 'Match diagnostic software and adapters to common vehicle platforms and tasks.', diagnosticsCta: 'Explore diagnostics →', enginesTitle: 'Engine Database', enginesText: 'Search engine codes, aliases, applications, specifications and reliability notes.', enginesCta: 'Search engine codes →', guidesTitle: 'Guides', guidesText: 'Follow clear workflows for wheels, diagnostics, oil, engines and used-car checks.', guidesCta: 'Read practical guides →',
         oilEyebrow: 'Additional reference', oilTitle: 'Engine Oil Guide', oilText: 'Check viscosity, standards and manufacturer approvals by vehicle and engine record.', oilNote: 'Some oil records are preliminary. Confirm the exact engine, manufacturer approval and service-fill information by VIN, owner’s manual or official manufacturer data.', oilCta: 'Open Oil Guide',
         tasksEyebrow: 'Popular tasks', tasksTitle: 'Go directly to a common check', tasksLead: 'Use the tool that matches your immediate question, then verify safety-critical details before buying or repairing.', taskTireTitle: 'Compare two tire sizes', taskTireText: 'Check diameter, clearance and speedometer change.', taskWheelTitle: 'Check wheel fitment', taskWheelText: 'Find PCD, center bore, thread and offset data.', taskDiagnosticTitle: 'Choose a diagnostic setup', taskDiagnosticText: 'Compare software, protocol and adapter requirements.', taskEngineTitle: 'Identify an engine code', taskEngineText: 'Search codes, aliases and matching applications.',
-        trustEyebrow: 'Trust and safety', trustTitle: 'Useful reference, with verification where it matters', trustLead: 'D3 Orient separates practical calculations from vehicle-specific confirmation and does not present every record as fully verified.', trustStatusTitle: 'Clear data status', trustStatusText: 'Verification status and cautions are shown where the underlying section provides them.', trustSourcesTitle: 'Sources when available', trustSourcesText: 'Technical sources are recorded for supported data sets instead of treating all legacy records equally.', trustSafetyTitle: 'Confirm critical specifications', trustSafetyText: 'Use the VIN, owner’s manual, official manufacturer information and professional inspection for final decisions.', trustCta: 'Learn how D3 Orient works →'
+        insideTitle: 'What\'s inside', insideLead: 'Six sections: a tire and rim calculator, a PCD database with 3,000+ vehicle records, an engine database with 1,600+ verified engines, an oil guide, a fuel cost calculator and diagnostic software guidance. Records show their verification status and cite sources where available.', verifyLink: 'How we check the data', browseTitle: 'Browse the databases', browseLead: 'Example pages from the databases. Vehicle and engine records show their verification status and cite sources where available.',
+        trustEyebrow: 'Trust and safety', trustTitle: 'Useful reference, with verification where it matters', trustLead: 'D3 Orient separates practical calculations from vehicle-specific confirmation and does not present every record as fully verified.', trustStatusTitle: 'Clear data status', trustStatusText: 'Verification status and cautions are shown where the underlying section provides them.', trustSourcesTitle: 'Sources when available', trustSourcesText: 'Technical sources are recorded for supported data sets instead of treating all legacy records equally.', trustSafetyTitle: 'Confirm critical specifications', trustSafetyText: 'Use the VIN, owner’s manual, official manufacturer information and professional inspection for final decisions.'
       },
       es: {
-        pageTitle: 'Compatibilidad de ruedas y medidas de neumáticos — Base PCD | D3 Orient', metaDescription: 'Compara medidas de neumáticos, consulta PCD, centro y ET para 3.000 vehículos y revisa datos de motor. Herramientas gratuitas con fuentes citadas.',
-        heroEyebrow: 'Herramientas y referencia técnica para automóviles', heroTitle: 'Herramientas de compatibilidad de ruedas y neumáticos', heroLead: 'Compara neumáticos y llantas, calcula costes de combustible, encuentra herramientas de diagnóstico y consulta bases técnicas en un espacio claro.', primaryCta: 'Abrir calculadora de neumáticos', secondaryCta: 'Explorar herramientas',
+        pageTitle: 'Calculadoras de coche, ruedas y datos de motor | D3 Orient', metaDescription: 'Herramientas gratuitas: comparador de neumáticos, datos PCD de 3.000+ vehículos, 1.600+ motores verificados, guía de aceite, combustible y diagnosis.',
+        heroEyebrow: 'Herramientas y referencia técnica para automóviles', heroTitle: 'Calculadoras, datos de compatibilidad y bases técnicas del automóvil', heroLead: 'Compara neumáticos y llantas, calcula costes de combustible, encuentra herramientas de diagnóstico y consulta bases técnicas en un espacio claro.', primaryCta: 'Abrir calculadora de neumáticos', secondaryCta: 'Explorar herramientas',
         toolsEyebrow: 'Herramientas principales', toolsTitle: 'Empieza por la pregunta que necesitas resolver', toolsLead: 'Cada herramienta se centra en una decisión práctica y mantiene cerca las advertencias de compatibilidad.',
         tireTitle: 'Calculadora de neumáticos', tireText: 'Compara diámetro, ancho de llanta, ET, espacio libre y diferencia del velocímetro.', tireCta: 'Comparar neumáticos →', pcdTitle: 'Base de datos PCD', pcdText: 'Busca patrones de pernos, diámetro central, rosca y rangos habituales de ajuste.', pcdCta: 'Abrir datos de ruedas →', fuelTitle: 'Coste de combustible', fuelText: 'Calcula viajes y compara el consumo anual con unidades y precios coherentes.', fuelCta: 'Calcular coste →', diagnosticsTitle: 'Diagnóstico', diagnosticsText: 'Relaciona software y adaptadores con plataformas y tareas habituales.', diagnosticsCta: 'Explorar diagnóstico →', enginesTitle: 'Base de motores', enginesText: 'Busca códigos, alias, aplicaciones, especificaciones y notas de fiabilidad.', enginesCta: 'Buscar códigos →', guidesTitle: 'Guías', guidesText: 'Sigue procesos claros para ruedas, diagnóstico, aceite, motores y coches usados.', guidesCta: 'Leer guías prácticas →',
         oilEyebrow: 'Referencia adicional', oilTitle: 'Guía de aceite de motor', oilText: 'Consulta viscosidad, normas y homologaciones por vehículo y motor.', oilNote: 'Algunos registros de aceite son preliminares. Confirma el motor exacto, la homologación y el llenado por VIN, manual o datos oficiales del fabricante.', oilCta: 'Abrir guía de aceite',
         tasksEyebrow: 'Tareas populares', tasksTitle: 'Ve directamente a una comprobación habitual', tasksLead: 'Usa la herramienta adecuada y verifica los datos críticos antes de comprar o reparar.', taskTireTitle: 'Comparar dos neumáticos', taskTireText: 'Comprueba diámetro, espacio libre y velocímetro.', taskWheelTitle: 'Comprobar ajuste de rueda', taskWheelText: 'Encuentra PCD, diámetro central, rosca y ET.', taskDiagnosticTitle: 'Elegir diagnóstico', taskDiagnosticText: 'Compara software, protocolo y adaptador.', taskEngineTitle: 'Identificar un motor', taskEngineText: 'Busca códigos, alias y aplicaciones.',
-        trustEyebrow: 'Confianza y seguridad', trustTitle: 'Referencia útil con verificación donde importa', trustLead: 'D3 Orient separa los cálculos prácticos de la confirmación específica del vehículo y no presenta todos los registros como totalmente verificados.', trustStatusTitle: 'Estado claro de los datos', trustStatusText: 'El estado y las advertencias se muestran cuando la sección dispone de ellos.', trustSourcesTitle: 'Fuentes cuando existen', trustSourcesText: 'Las fuentes técnicas se registran en los conjuntos compatibles sin tratar igual todos los datos heredados.', trustSafetyTitle: 'Confirma especificaciones críticas', trustSafetyText: 'Usa VIN, manual, información oficial y revisión profesional para la decisión final.', trustCta: 'Cómo funciona D3 Orient →'
+        insideTitle: 'Qué contiene', insideLead: 'Seis secciones: calculadora de neumáticos y llantas, base PCD con al menos 3.000 vehículos, base de motores con más de 1.600 motores verificados, guía de aceite, calculadora de combustible y software de diagnosis. Los registros indican su estado de verificación y citan las fuentes disponibles.', verifyLink: 'Cómo verificamos los datos', browseTitle: 'Explorar las bases de datos', browseLead: 'Páginas de ejemplo de las bases de datos. Las fichas de vehículos y motores indican su estado de verificación y citan las fuentes disponibles.',
+        trustEyebrow: 'Confianza y seguridad', trustTitle: 'Referencia útil con verificación donde importa', trustLead: 'D3 Orient separa los cálculos prácticos de la confirmación específica del vehículo y no presenta todos los registros como totalmente verificados.', trustStatusTitle: 'Estado claro de los datos', trustStatusText: 'El estado y las advertencias se muestran cuando la sección dispone de ellos.', trustSourcesTitle: 'Fuentes cuando existen', trustSourcesText: 'Las fuentes técnicas se registran en los conjuntos compatibles sin tratar igual todos los datos heredados.', trustSafetyTitle: 'Confirma especificaciones críticas', trustSafetyText: 'Usa VIN, manual, información oficial y revisión profesional para la decisión final.'
       },
       fr: {
-        pageTitle: 'Compatibilité roues et dimensions de pneus — Base PCD | D3 Orient', metaDescription: 'Comparez les dimensions de pneus, consultez PCD, alésage et déport pour 3 000 véhicules et vérifiez les données moteur. Outils gratuits, sources citées.',
-        heroEyebrow: 'Outils automobiles et référence technique', heroTitle: 'Outils de compatibilité roues et pneus', heroLead: 'Comparez pneus et jantes, estimez le carburant, trouvez des outils de diagnostic et consultez des bases automobiles pratiques dans un espace clair.', primaryCta: 'Ouvrir le calculateur de pneus', secondaryCta: 'Explorer les outils',
+        pageTitle: 'Calculateurs auto, roues et données moteur | D3 Orient', metaDescription: 'Outils gratuits : comparateur de pneus, données PCD de 3 000+ véhicules, 1 600+ moteurs vérifiés, guide huile, carburant et diagnostic.',
+        heroEyebrow: 'Outils automobiles et référence technique', heroTitle: 'Calculateurs automobiles, données de compatibilité et bases techniques', heroLead: 'Comparez pneus et jantes, estimez le carburant, trouvez des outils de diagnostic et consultez des bases automobiles pratiques dans un espace clair.', primaryCta: 'Ouvrir le calculateur de pneus', secondaryCta: 'Explorer les outils',
         toolsEyebrow: 'Outils principaux', toolsTitle: 'Commencez par la question à résoudre', toolsLead: 'Chaque outil répond à une décision pratique et conserve les avertissements de compatibilité près du résultat.',
         tireTitle: 'Calculateur de pneus', tireText: 'Comparez diamètre, largeur de jante, déport, dégagement et différence de compteur.', tireCta: 'Comparer les pneus →', pcdTitle: 'Base PCD', pcdText: 'Recherchez entraxe, alésage central, filetage et plages courantes de montage.', pcdCta: 'Ouvrir les données roues →', fuelTitle: 'Coût du carburant', fuelText: 'Estimez un trajet et comparez la consommation annuelle avec les mêmes unités et prix.', fuelCta: 'Calculer le coût →', diagnosticsTitle: 'Diagnostic', diagnosticsText: 'Associez logiciels et adaptateurs aux plateformes et opérations courantes.', diagnosticsCta: 'Explorer le diagnostic →', enginesTitle: 'Base moteurs', enginesText: 'Recherchez codes, alias, applications, caractéristiques et notes de fiabilité.', enginesCta: 'Rechercher un moteur →', guidesTitle: 'Guides', guidesText: 'Suivez des méthodes claires pour roues, diagnostic, huile, moteurs et voitures d’occasion.', guidesCta: 'Lire les guides →',
         oilEyebrow: 'Référence complémentaire', oilTitle: 'Guide des huiles moteur', oilText: 'Consultez viscosité, normes et homologations par véhicule et moteur.', oilNote: 'Certaines fiches huile sont préliminaires. Confirmez moteur, homologation et quantité par VIN, manuel ou données officielles du constructeur.', oilCta: 'Ouvrir le guide huile',
         tasksEyebrow: 'Tâches populaires', tasksTitle: 'Accédez directement à un contrôle courant', tasksLead: 'Utilisez l’outil adapté puis vérifiez les données critiques avant achat ou réparation.', taskTireTitle: 'Comparer deux pneus', taskTireText: 'Contrôlez diamètre, dégagement et compteur.', taskWheelTitle: 'Vérifier une roue', taskWheelText: 'Trouvez PCD, alésage, filetage et déport.', taskDiagnosticTitle: 'Choisir un diagnostic', taskDiagnosticText: 'Comparez logiciel, protocole et adaptateur.', taskEngineTitle: 'Identifier un moteur', taskEngineText: 'Recherchez codes, alias et applications.',
-        trustEyebrow: 'Confiance et sécurité', trustTitle: 'Une référence utile avec vérification aux points critiques', trustLead: 'D3 Orient sépare les calculs pratiques de la confirmation propre au véhicule et ne présente pas chaque fiche comme totalement vérifiée.', trustStatusTitle: 'État des données clair', trustStatusText: 'Le statut et les avertissements sont affichés lorsque la section les fournit.', trustSourcesTitle: 'Sources lorsqu’elles existent', trustSourcesText: 'Les sources techniques sont consignées pour les ensembles compatibles sans traiter toutes les anciennes données de la même façon.', trustSafetyTitle: 'Confirmer les données critiques', trustSafetyText: 'Utilisez VIN, manuel, informations constructeur et contrôle professionnel pour la décision finale.', trustCta: 'Découvrir D3 Orient →'
+        insideTitle: 'Ce que contient le site', insideLead: 'Six sections : calculateur pneus et jantes, base PCD avec au moins 3 000 véhicules, base moteurs avec plus de 1 600 moteurs vérifiés, guide huile, calculateur de carburant et logiciels de diagnostic. Les fiches indiquent leur statut de vérification et citent les sources disponibles.', verifyLink: 'Comment nous vérifions les données', browseTitle: 'Parcourir les bases de données', browseLead: 'Exemples de fiches des bases de données. Les fiches de véhicules et de moteurs indiquent leur statut de vérification et citent les sources disponibles.',
+        trustEyebrow: 'Confiance et sécurité', trustTitle: 'Une référence utile avec vérification aux points critiques', trustLead: 'D3 Orient sépare les calculs pratiques de la confirmation propre au véhicule et ne présente pas chaque fiche comme totalement vérifiée.', trustStatusTitle: 'État des données clair', trustStatusText: 'Le statut et les avertissements sont affichés lorsque la section les fournit.', trustSourcesTitle: 'Sources lorsqu’elles existent', trustSourcesText: 'Les sources techniques sont consignées pour les ensembles compatibles sans traiter toutes les anciennes données de la même façon.', trustSafetyTitle: 'Confirmer les données critiques', trustSafetyText: 'Utilisez VIN, manuel, informations constructeur et contrôle professionnel pour la décision finale.'
       },
       de: {
-        pageTitle: 'Radpassung & Reifengrößen — PCD-Datenbank | D3 Orient', metaDescription: 'Reifengrößen vergleichen, Lochkreis, Mittenzentrierung und ET für 3.000 Fahrzeuge nachschlagen, Motordaten prüfen. Kostenlos, mit Quellenangaben.',
-        heroEyebrow: 'Fahrzeugwerkzeuge und technische Referenz', heroTitle: 'Werkzeuge für Radpassung und Reifengrößen', heroLead: 'Reifen und Felgen vergleichen, Kraftstoffkosten berechnen, Diagnosewerkzeuge finden und praktische Fahrzeugdatenbanken übersichtlich nutzen.', primaryCta: 'Reifenrechner öffnen', secondaryCta: 'Fahrzeugwerkzeuge ansehen',
+        pageTitle: 'Auto-Rechner, Radpassung & Motordaten | D3 Orient', metaDescription: 'Kostenlose Tools: Reifenvergleich, PCD-Daten für 3.000+ Fahrzeuge, 1.600+ geprüfte Motoren, Öl-Ratgeber, Kraftstoffkosten und Diagnose.',
+        heroEyebrow: 'Fahrzeugwerkzeuge und technische Referenz', heroTitle: 'Auto-Rechner, Passungsdaten und technische Datenbanken', heroLead: 'Reifen und Felgen vergleichen, Kraftstoffkosten berechnen, Diagnosewerkzeuge finden und praktische Fahrzeugdatenbanken übersichtlich nutzen.', primaryCta: 'Reifenrechner öffnen', secondaryCta: 'Fahrzeugwerkzeuge ansehen',
         toolsEyebrow: 'Kernwerkzeuge', toolsTitle: 'Mit der konkreten Frage beginnen', toolsLead: 'Jedes Werkzeug unterstützt eine praktische Entscheidung und zeigt Kompatibilitätshinweise direkt beim Ergebnis.',
         tireTitle: 'Reifenrechner', tireText: 'Reifendurchmesser, Felgenbreite, ET, Freigängigkeit und Tachoabweichung vergleichen.', tireCta: 'Reifengrößen vergleichen →', pcdTitle: 'Lochkreis-Datenbank', pcdText: 'Lochkreis, Mittenbohrung, Gewinde und typische Passungsbereiche suchen.', pcdCta: 'Raddaten öffnen →', fuelTitle: 'Kraftstoffkosten', fuelText: 'Fahrtkosten berechnen und Jahresverbrauch mit gleichen Einheiten und Preisen vergleichen.', fuelCta: 'Kosten berechnen →', diagnosticsTitle: 'Diagnose', diagnosticsText: 'Diagnosesoftware und Adapter häufigen Fahrzeugplattformen und Aufgaben zuordnen.', diagnosticsCta: 'Diagnose ansehen →', enginesTitle: 'Motordatenbank', enginesText: 'Motorcodes, Aliase, Anwendungen, technische Daten und Zuverlässigkeitshinweise suchen.', enginesCta: 'Motorcodes suchen →', guidesTitle: 'Ratgeber', guidesText: 'Klare Abläufe für Räder, Diagnose, Öl, Motoren und Gebrauchtwagenprüfungen nutzen.', guidesCta: 'Ratgeber lesen →',
         oilEyebrow: 'Zusätzliche Referenz', oilTitle: 'Motoröl-Ratgeber', oilText: 'Viskosität, Normen und Herstellerfreigaben nach Fahrzeug und Motor prüfen.', oilNote: 'Einige Öldatensätze sind vorläufig. Exakten Motor, Freigabe und Füllmenge per VIN, Handbuch oder offiziellen Herstellerdaten bestätigen.', oilCta: 'Öl-Ratgeber öffnen',
         tasksEyebrow: 'Häufige Aufgaben', tasksTitle: 'Direkt zu einer typischen Prüfung', tasksLead: 'Passendes Werkzeug nutzen und sicherheitskritische Angaben vor Kauf oder Reparatur bestätigen.', taskTireTitle: 'Zwei Reifengrößen vergleichen', taskTireText: 'Durchmesser, Freigängigkeit und Tacho prüfen.', taskWheelTitle: 'Radpassung prüfen', taskWheelText: 'Lochkreis, Mittenbohrung, Gewinde und ET finden.', taskDiagnosticTitle: 'Diagnose auswählen', taskDiagnosticText: 'Software, Protokoll und Adapter vergleichen.', taskEngineTitle: 'Motorcode bestimmen', taskEngineText: 'Codes, Aliase und Anwendungen suchen.',
-        trustEyebrow: 'Vertrauen und Sicherheit', trustTitle: 'Nützliche Referenz mit Prüfung an wichtigen Stellen', trustLead: 'D3 Orient trennt praktische Berechnungen von fahrzeugspezifischer Bestätigung und stellt nicht jeden Datensatz als vollständig verifiziert dar.', trustStatusTitle: 'Klarer Datenstatus', trustStatusText: 'Prüfstatus und Hinweise werden angezeigt, wenn der jeweilige Bereich sie bereitstellt.', trustSourcesTitle: 'Quellen, soweit verfügbar', trustSourcesText: 'Technische Quellen werden für unterstützte Datensätze erfasst, statt alle Altdaten gleich zu behandeln.', trustSafetyTitle: 'Kritische Daten bestätigen', trustSafetyText: 'Für die endgültige Entscheidung VIN, Handbuch, offizielle Herstellerdaten und Fachprüfung nutzen.', trustCta: 'Mehr über D3 Orient →'
+        insideTitle: 'Was die Seite enthält', insideLead: 'Sechs Bereiche: Reifen- und Felgenrechner, PCD-Datenbank mit mindestens 3.000 Fahrzeugen, Motordatenbank mit über 1.600 geprüften Motoren, Öl-Ratgeber, Kraftstoffkostenrechner und Diagnose-Software. Die Datensätze nennen den Prüfstatus und führen verfügbare Quellen auf.', verifyLink: 'Wie wir Daten prüfen', browseTitle: 'Datenbanken durchsuchen', browseLead: 'Beispielseiten aus den Datenbanken. Fahrzeug- und Motordatensätze nennen den Prüfstatus und führen verfügbare Quellen auf.',
+        trustEyebrow: 'Vertrauen und Sicherheit', trustTitle: 'Nützliche Referenz mit Prüfung an wichtigen Stellen', trustLead: 'D3 Orient trennt praktische Berechnungen von fahrzeugspezifischer Bestätigung und stellt nicht jeden Datensatz als vollständig verifiziert dar.', trustStatusTitle: 'Klarer Datenstatus', trustStatusText: 'Prüfstatus und Hinweise werden angezeigt, wenn der jeweilige Bereich sie bereitstellt.', trustSourcesTitle: 'Quellen, soweit verfügbar', trustSourcesText: 'Technische Quellen werden für unterstützte Datensätze erfasst, statt alle Altdaten gleich zu behandeln.', trustSafetyTitle: 'Kritische Daten bestätigen', trustSafetyText: 'Für die endgültige Entscheidung VIN, Handbuch, offizielle Herstellerdaten und Fachprüfung nutzen.'
       }
     };
     const initialUrl = new URL(window.location.href);
