@@ -109,7 +109,7 @@ export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
   const sources = record.sources.map(sourceMarkup).join('\n');
   const links = buildRecordLinks(record, '../../tire-calculator.html');
   if (!links.length) throw new Error(`PCD record ${record.id} has no calculator-compatible tire size.`);
-  const chips = links.map(({ href, label }) => `        <a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join('\n');
+  const chips = links.map(({ href, label, rel }) => `        <a href="${escapeHtml(href)}" rel="${escapeHtml(rel)}">${escapeHtml(label)}</a>`).join('\n');
   const verifiedAt = record.lastVerifiedAt
     ? ` · Checked <time datetime="${escapeHtml(record.lastVerifiedAt)}">${escapeHtml(record.lastVerifiedAt)}</time>` : '';
   return `<!doctype html>

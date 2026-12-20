@@ -1433,7 +1433,7 @@
       const link = searchApi?.tireLinkForFitment?.(fitment, lang);
       if (!link) return escapeHtml(fitment.tire?.size || t('noTireClaim'));
       const action = t('compareInCalculator');
-      return `<a href="${escapeHtml(link.href)}" title="${escapeHtml(action)}" aria-label="${escapeHtml(`${action} — ${link.label}`)}">${escapeHtml(link.label)}</a>`;
+      return `<a href="${escapeHtml(link.href)}" rel="${escapeHtml(link.rel)}" title="${escapeHtml(action)}" aria-label="${escapeHtml(`${action} — ${link.label}`)}">${escapeHtml(link.label)}</a>`;
     }
 
     function renderRecordDetails(record) {

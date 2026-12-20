@@ -5,12 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { isRedirectPage, isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
 import { migrationsPath, validateSlugMigrations } from './pcd/slug-migrations.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
-import { crawlableLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
+import { crawlableLinks, internalLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
 import { assertPublishedHead, isPreviewPng, previewImages, readHead } from './site/seo-head.mjs';
 
 const scriptsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptsDirectory, '..');
 const calculatorParams = ['w1', 'p1', 'd1', 'j1', 'et1', 'w2', 'p2', 'd2', 'j2', 'et2'];
+const calculatorPrefillParams = [...calculatorParams, 'sp', 'unit'];
 const supportedLanguages = ['en', 'es', 'fr', 'de'];
 
 function check(condition, message) {
@@ -144,8 +145,17 @@ for (const language of supportedLanguages) {
     URL
   });
   check(documentMock.documentElement.lang === language, `Homepage did not apply ?lang=${language}`);
-  check(documentMock.title === homeTranslations[language].pageTitle, `Homepage title did not translate for ${language}`);
-  check(meta.content === homeTranslations[language].metaDescription, `Homepage meta description did not translate for ${language}`);
+  const { pageTitle, metaDescription, heroTitle } = homeTranslations[language];
+  check(documentMock.title === pageTitle, `Homepage title did not translate for ${language}`);
+  check(meta.content === metaDescription, `Homepage meta description did not translate for ${language}`);
+  check(metaDescription.length >= 80 && metaDescription.length <= 160, `Homepage description length is out of range for ${language}`);
+  check(heroTitle.trim() && !/^d3\s*orient$/i.test(heroTitle.trim()), `Homepage H1 is empty or brand-only for ${language}`);
+  const file = language === 'en' ? 'index.html' : `${language}/index.html`;
+  const html = read(file);
+  const { title, description } = readHead(html);
+  const heading = html.match(/<h1\b[^>]*\bdata-i18n="heroTitle"[^>]*>([^<]*)<\/h1>/i);
+  check(title === pageTitle && description === metaDescription, `${file} has stale homepage metadata`);
+  check(heading && decodeHtml(heading[1]) === heroTitle, `${file} has a missing or stale homepage H1`);
   for (const node of nodes) {
     check(node.textContent === homeTranslations[language][node.dataset.i18n], `Homepage ${node.dataset.i18n} did not translate for ${language}`);
   }
@@ -495,7 +505,17 @@ const hubIndexes = new Map([
   ['engines.html', enginePages],
   ...languageManifest.pages.filter(({ source }) => source === 'pcd.html').map(({ path }) => [path, enOnlyPcdPages])
 ]);
+const linkRelOffenders = [];
 for (const [file, html] of published) {
+  for (const { url, nofollow } of internalLinks(html, file)) {
+    const page = path.posix.basename(url.pathname);
+    const params = url.searchParams;
+    const prefill = (page === 'tire-calculator.html' && calculatorPrefillParams.some((key) => params.has(key)))
+      || (page === 'contact.html' && (params.has('topic') || params.has('engine')));
+    const destination = `${file}: ${url.pathname}${url.search}${url.hash}`;
+    if (prefill && !nofollow) linkRelOffenders.push(`${destination} lacks nofollow`);
+    if (!url.search && nofollow) linkRelOffenders.push(`${destination} must be followable`);
+  }
   const links = crawlableLinks(html, file);
   for (const target of new Set(links.map((link) => link.target))) {
     if (target !== file && indegree.has(target)) indegree.set(target, indegree.get(target) + 1);
@@ -534,6 +554,7 @@ for (const [file, html] of published) {
     }
   }
 }
+check(!linkRelOffenders.length, `Unexpected internal link rel attributes:\n${linkRelOffenders.join('\n')}`);
 const orphans = [...indegree].filter(([, count]) => !count).map(([file]) => file);
 check(!orphans.length, `Generated pages without crawlable inbound links:\n${orphans.join('\n')}`);
 console.log(`PASS Crawlable hub indexes and related blocks cover all ${indegree.size} generated pages`);
