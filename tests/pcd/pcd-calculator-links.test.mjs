@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { internalLinks, managedBlock } from '../../scripts/site/link-graph.mjs';
 
 const read = (file) => fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 const context = { URLSearchParams };
@@ -48,7 +49,8 @@ const wheel = parseWheelSize('6.5Jx16 ET0');
 const basePath = '../../tire-calculator.html';
 assert.deepEqual(plain(buildTireCalcLink({ tire, wheel, basePath, lang: 'fr' })), {
   href: '../../tire-calculator.html?w1=205&p1=55&d1=16&j1=6.5&et1=0&lang=fr',
-  label: '205/55 R16'
+  label: '205/55 R16',
+  rel: 'nofollow'
 });
 assert.equal(buildTireCalcLink({ tire, basePath, lang: 'es&et1=42' }).href, '../../tire-calculator.html?w1=205&p1=55&d1=16');
 assert.equal(buildTireCalcLink({ tire, wheel: parseWheelSize('6.5Jx16'), basePath }).href, '../../tire-calculator.html?w1=205&p1=55&d1=16&j1=6.5');
@@ -58,7 +60,8 @@ assert.equal(buildTireCalcLink({ tire, basePath: 'javascript:alert(1)' }), null)
 assert.equal(buildTireCalcLink({ tire, basePath: '//example.org/tire-calculator.html' }), null);
 assert.deepEqual(plain(buildRecordLinks({ ...astra, tireSizes: [astra.tireSizes[0], '195/60 R15', 'invalid'] }, basePath)), [{
   href: '../../tire-calculator.html?w1=195&p1=60&d1=15&j1=6.5&et1=35',
-  label: '195/60 R15'
+  label: '195/60 R15',
+  rel: 'nofollow'
 }]);
 assert.equal(buildRecordLinks(nonM, basePath).find((link) => link.label === '205/55 R16').href, '../../tire-calculator.html?w1=205&p1=55&d1=16');
 assert.equal(buildRecordLinks(nonM, basePath).find((link) => link.label === '195/65 R15').href, '../../tire-calculator.html?w1=195&p1=65&d1=15&j1=6.5&et1=42');
@@ -68,6 +71,19 @@ const pcd = read('pcd.html');
 assert.match(pcd, /<script src="assets\/js\/tire-size-links\.js"><\/script>\s*<script src="assets\/js\/pcd-search\.js">/);
 const publicData = vm.runInContext(`${read('pcd-data.js')}\nPCD_DATA`, context);
 const publicRecords = publicData.flatMap((maker) => maker.models.flatMap((model) => model.records));
+const renderFitmentTire = pcd.match(/    function renderFitmentTire\(fitment\) \{[\s\S]*?\n    \}/)[0];
+const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+const render = vm.runInNewContext(`${renderFitmentTire}\nrenderFitmentTire`, {
+  searchApi: context.PCD_SEARCH,
+  escapeHtml,
+  lang: 'de',
+  t: (key) => key
+});
+const firstFitmentLink = context.PCD_SEARCH.tireLinkForFitment(firstFitment, 'de');
+assert.deepEqual(internalLinks(render(firstFitment), 'pcd.html').map(({ url, nofollow }) => ({
+  href: url.pathname.slice(1) + url.search,
+  nofollow
+})), [{ href: firstFitmentLink.href, nofollow: true }]);
 let populatedRows = 0;
 for (const record of publicRecords) {
   for (const fitment of record.fitments) {
@@ -101,8 +117,8 @@ for (const [file, ids] of Object.entries(modelPages)) {
   assert.deepEqual(sections.map((section) => section[1]), ids, file);
   for (const [, id, section] of sections) {
     const expected = plain(buildRecordLinks(recordById.get(id), basePath));
-    const actual = [...section.matchAll(/<a href="([^"]*tire-calculator\.html\?[^"]*)">([^<]+)<\/a>/g)]
-      .map(([, href, label]) => ({ href: href.replaceAll('&amp;', '&'), label }));
+    const actual = [...section.matchAll(/<a href="([^"]*tire-calculator\.html\?[^"]*)" rel="([^"]+)">([^<]+)<\/a>/g)]
+      .map(([, href, rel, label]) => ({ href: href.replaceAll('&amp;', '&'), label, rel }));
     assert.deepEqual(actual, expected, id);
     if (!expected.length) assert.ok(section.includes('<a href="../../tire-calculator.html">Open tire calculator</a>'), id);
     const sizesInTable = [...section.matchAll(/<td>([^<]+)<\/td>/g)]
@@ -128,6 +144,21 @@ for (const file of [...Object.keys(modelPages), ...boltPages]) {
   assert.ok(pcdShortcut?.[0].includes('data-no-lang'), file);
 }
 console.log('PASS Static links match their record and existing table, with EN-only shortcuts preserved');
+
+const generatedPage = JSON.parse(read('data/pcd/pages-manifest.json')).pages.find(({ origin }) => origin === 'generated').path;
+const generatedHtml = read(generatedPage);
+const compareChips = internalLinks(generatedHtml, generatedPage).filter(({ target, url }) =>
+  target === 'tire-calculator.html' && url.searchParams.has('w1'));
+assert.ok(compareChips.length && compareChips.every(({ nofollow }) => nofollow), generatedPage);
+for (const [file, html, block] of [
+  ['pcd.html', pcd, 'index'],
+  [generatedPage, generatedHtml, 'related']
+]) {
+  const links = internalLinks(managedBlock(html, block, file), file);
+  assert.ok(links.length && links.every(({ nofollow }) => !nofollow), file);
+  if (block === 'index') assert.ok(links.every(({ noLang }) => noLang), file);
+}
+console.log('PASS Generated compare chips use nofollow and clean PCD links remain followable with data-no-lang');
 
 const calculator = read('tire-calculator.html');
 assert.deepEqual(plain(vm.runInNewContext(calculator.match(/const ids = (\[[^\]]+\]);/)[1])),

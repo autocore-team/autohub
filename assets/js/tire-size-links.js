@@ -59,7 +59,7 @@
       if (fittedWheel.et !== null) params.set('et1', String(fittedWheel.et));
     }
     if (languages.includes(lang)) params.set('lang', lang);
-    return { href: `${basePath}?${params}`, label: sizeLabel(tire) };
+    return { href: `${basePath}?${params}`, label: sizeLabel(tire), rel: 'nofollow' };
   }
 
   function buildRecordLinks(record, basePath, lang) {

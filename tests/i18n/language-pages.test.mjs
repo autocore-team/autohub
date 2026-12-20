@@ -31,7 +31,7 @@ const homeHtml = read(home.source);
 const homeContext = { page: home, shell, sources, enOnly };
 assert.throws(() => renderLanguagePage(homeHtml.replace(/(fr: \{\s*)pageTitle: '[^']+',/, '$1'), 'fr', homeContext),
   /index\.html: fr missing keys \[pageTitle\]/);
-assert.throws(() => renderLanguagePage(homeHtml.replace('data-i18n="heroTitle">D3 Orient', 'data-i18n="heroTitle"><b>D3 Orient</b>'), 'de', homeContext),
+assert.throws(() => renderLanguagePage(homeHtml.replace(/(data-i18n="heroTitle">)([^<]+)/, '$1<b>$2</b>'), 'de', homeContext),
   /data-i18n="heroTitle" contains child markup/);
 console.log('PASS Translation gate names missing keys and rejects child markup');
 

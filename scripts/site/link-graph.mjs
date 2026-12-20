@@ -23,7 +23,7 @@ export function managedBlock(html, kind, file) {
   return html.slice(html.indexOf(start) + start.length, html.indexOf(end));
 }
 
-export function crawlableLinks(html, file) {
+export function internalLinks(html, file) {
   const page = new URL(file === 'index.html' ? '/' : `/${file}`, 'https://d3orient.com/');
   const markup = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
   const links = [];
@@ -33,9 +33,16 @@ export function crawlableLinks(html, file) {
     const url = new URL((href[1] ?? href[2] ?? href[3]).replaceAll('&amp;', '&'), page);
     if (url.origin !== page.origin) continue;
     const target = decodeURIComponent(url.pathname.slice(1).replace(/\/$/, '/index.html')) || 'index.html';
-    links.push({ target, fragment: url.hash.slice(1), noLang: /\bdata-no-lang\b/.test(tag) });
+    const rel = tag.match(/\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const nofollow = !!rel && (rel[1] ?? rel[2] ?? rel[3]).toLowerCase().split(/\s+/).includes('nofollow');
+    links.push({ url, target, fragment: url.hash.slice(1), noLang: /\bdata-no-lang\b/.test(tag), nofollow });
   }
   return links;
+}
+
+export function crawlableLinks(html, file) {
+  return internalLinks(html, file).filter(({ nofollow }) => !nofollow)
+    .map(({ target, fragment, noLang }) => ({ target, fragment, noLang }));
 }
 
 function pcdPages(manifest, records) {
