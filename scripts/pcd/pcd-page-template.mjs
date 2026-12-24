@@ -114,14 +114,22 @@ export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
     : (record.notes || []).filter((note) => note.language === 'en')
       .map((note) => `      <p class="lead">${escapeHtml(note.text)}</p>\n`).join('');
   const sources = record.sources.map(sourceMarkup).join('\n');
-  // The Australian Life brochure gives the tire and rim width, but no offset for the Venezia wheel.
-  const calculatorRecord = isTiguanLife ? { tireSizes: record.tireSizes } : record;
-  const links = buildRecordLinks(calculatorRecord, '../../tire-calculator.html');
-  if (!links.length) throw new Error(`PCD record ${record.id} has no calculator-compatible tire size.`);
-  const chips = links.map(({ href, label, rel }) => `        <a href="${escapeHtml(href)}" rel="${escapeHtml(rel)}">${escapeHtml(label)}</a>`).join('\n');
-  const calculatorNote = isTiguanLife
-    ? `      <p class="lead">The link passes only the tire size. The calculator shows its default rim width and offset. The MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels. The <a href="${escapeHtml(tiguanLifeSource)}">Volkswagen Australia brochure (page 4)</a> does not specify their offset.</p>\n`
-    : '';
+  const calculatorPath = '../../tire-calculator.html';
+  const links = buildRecordLinks(record, calculatorPath, undefined, { documentedOnly: true })
+    .map((link) => ({ ...link, tireOnly: !new URL(link.href, origin).searchParams.has('j1') }));
+  const tireOnlyCount = links.filter(({ tireOnly }) => tireOnly).length;
+  const mixedLinks = tireOnlyCount > 0 && tireOnlyCount < links.length;
+  const chips = links.length
+    ? links.map(({ href, label, rel, tireOnly }) =>
+      `        <a href="${escapeHtml(href)}" rel="${escapeHtml(rel)}" data-preserve-url-lang>${escapeHtml(label)}${mixedLinks && tireOnly ? ' (tire only)' : ''}</a>`).join('\n')
+    : `        <a href="${calculatorPath}" data-preserve-url-lang>Open tire calculator</a>`;
+  const calculatorNotes = [];
+  if (!links.length) calculatorNotes.push('No documented tire size is available for prefill.');
+  else if (mixedLinks) calculatorNotes.push('Links marked “tire only” use the calculator defaults for rim width and offset.');
+  else if (tireOnlyCount === 1) calculatorNotes.push('The link passes only the tire size. The calculator shows its default rim width and offset.');
+  else if (tireOnlyCount > 1) calculatorNotes.push('These links pass only the tire size. The calculator shows its default rim width and offset.');
+  if (isTiguanLife) calculatorNotes.push(`The MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels. The <a href="${escapeHtml(tiguanLifeSource)}">Volkswagen Australia brochure (page 4)</a> does not specify their offset.`);
+  const calculatorNote = calculatorNotes.length ? `      <p class="lead">${calculatorNotes.join(' ')}</p>\n` : '';
   const verifiedAt = record.lastVerifiedAt
     ? ` · Checked <time datetime="${escapeHtml(record.lastVerifiedAt)}">${escapeHtml(record.lastVerifiedAt)}</time>` : '';
   return `<!doctype html>

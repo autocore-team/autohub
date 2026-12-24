@@ -103,6 +103,7 @@
 
   function updateInternalLanguageLinks(language) {
     if (!supportedLanguages.includes(language)) return;
+    const requestedLanguage = new URL(window.location.href).searchParams.get('lang');
 
     document.querySelectorAll('a[href]').forEach((link) => {
       const rawHref = link.getAttribute('href');
@@ -132,7 +133,9 @@
       const path = queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash;
       const query = queryIndex >= 0 ? beforeHash.slice(queryIndex + 1) : '';
       const params = new URLSearchParams(query);
-      params.set('lang', language);
+      const linkLanguage = link.hasAttribute('data-preserve-url-lang') && supportedLanguages.includes(requestedLanguage)
+        ? requestedLanguage : language;
+      params.set('lang', linkLanguage);
       link.setAttribute('href', `${path}?${params.toString()}${hash}`);
     });
   }

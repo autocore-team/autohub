@@ -98,15 +98,17 @@ for (const { path: file, record } of planned) {
   if (record.lastVerifiedAt) assert.ok(html.includes(`<time datetime="${record.lastVerifiedAt}">${record.lastVerifiedAt}</time>`));
   assert.match(html, /<a href="https:\/\/[^"]+" rel="nofollow noopener">/);
   const hrefs = [...html.matchAll(/href="([^"]*tire-calculator\.html\?[^"]+)"/g)].map((match) => match[1].replaceAll('&amp;', '&'));
-  assert.ok(hrefs.length > 0);
+  const expectedLinks = buildRecordLinks(record, '../../tire-calculator.html', undefined, { documentedOnly: true });
+  assert.deepEqual(hrefs, Array.from(expectedLinks, ({ href }) => href), file);
+  if (hrefs.some((href) => !new URL(href, origin).searchParams.has('et1'))) {
+    assert.match(html, /calculator (?:shows its default rim width and offset|defaults for rim width and offset)/);
+    assert.match(html, /tire-calculator\.html\?[^"]+" rel="nofollow" data-preserve-url-lang/);
+  }
   if (file === 'pcd/volkswagen/tiguan-iii.html') {
     assert.deepEqual(hrefs, ['../../tire-calculator.html?w1=215&p1=65&d1=17']);
     assert.match(html, /Compare these sizes<\/h2>\s*<p[^>]*>The link passes only the tire size\./);
     assert.match(html, /MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels/);
     assert.doesNotMatch(html, /6\.5J|ET 38/);
-  } else {
-    const expectedLinks = buildRecordLinks(record, '../../tire-calculator.html').map(({ href }) => href);
-    assert.deepEqual(hrefs, Array.from(expectedLinks), file);
   }
   const declaredBolt = `pcd/bolt-pattern/${record.boltPattern.holes}x${record.boltPattern.diameterMm}.html`;
   assert.equal(html.includes(`href="../${declaredBolt.slice('pcd/'.length)}"`), fs.existsSync(path.join(root, declaredBolt)));
@@ -229,6 +231,41 @@ try {
   run();
   assert.ok(!fs.existsSync(path.join(temp, obsoletePath)));
   assert.match(run('--check'), /up to date/);
+
+  const [unpaired, paired, unsupported] = planned.filter(({ path }) => path !== 'pcd/volkswagen/tiguan-iii.html');
+  const sourcePath = path.join(temp, 'data/pcd/source/vehicles.json');
+  const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+  const tire = { size: '205/55R16', position: 'all' };
+  const wheel = { diameterIn: 16, widthIn: 7, offsetEt: 42, position: 'all' };
+  for (const { record } of [unpaired, paired, unsupported]) {
+    const target = source.records.find(({ id }) => id === record.id);
+    const tireSource = target.sources.find(({ fields }) => fields.includes('tireSizes'));
+    target.tireSizes = [tire];
+    target.wheelSizes = [{ diameterIn: 16, widthIn: 6.5, offset: { minEt: 45, maxEt: 45 } }];
+    target.fitments = record.id === paired.record.id
+      ? [{ id: 'test-documented-pair', tire, wheel, sourceRefs: [tireSource.id] }]
+      : [];
+    if (record.id === unsupported.record.id) {
+      for (const entry of target.sources) entry.fields = entry.fields.filter((field) => field !== 'tireSizes');
+    }
+  }
+  fs.writeFileSync(sourcePath, JSON.stringify(source));
+  run();
+  for (const [page, expectedQuery, note] of [
+    [unpaired, { w1: '205', p1: '55', d1: '16' }, /default rim width and offset/],
+    [paired, { w1: '205', p1: '55', d1: '16', j1: '7', et1: '42' }, null],
+    [unsupported, {}, /No documented tire size is available for prefill/]
+  ]) {
+    const html = fs.readFileSync(path.join(temp, page.path), 'utf8');
+    const comparison = html.match(/<h2>Compare these sizes<\/h2>([\s\S]*?)<\/section>/)[1];
+    const links = [...comparison.matchAll(/href="([^"]*tire-calculator\.html[^"]*)"[^>]* data-preserve-url-lang>/g)];
+    assert.equal(links.length, 1, page.path);
+    const url = new URL(links[0][1].replaceAll('&amp;', '&'), origin);
+    assert.deepEqual(Object.fromEntries(url.searchParams), expectedQuery, page.path);
+    if (note) assert.match(comparison, note, page.path);
+    else assert.doesNotMatch(comparison, /default rim width and offset/, page.path);
+  }
+  console.log('PASS Generated HTML distinguishes matched diameter, sourced tire-wheel pair and unsupported tire size');
 } finally {
   const cleanup = fs.realpathSync(temp);
   assert.equal(path.dirname(cleanup), tempParent);

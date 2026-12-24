@@ -249,6 +249,8 @@ check(tireLink.getAttribute('href') === 'tire-calculator.html?lang=es', 'Languag
 console.log('PASS shared shell language propagation and mobile menu interactions');
 
 const enOnlyLabel = mockElement({ dataset: { shellI18n: 'navHome' } });
+const preservedCalculatorLink = mockElement({ href: '../../tire-calculator.html?w1=215&p1=65&d1=17' });
+preservedCalculatorLink.setAttribute('data-preserve-url-lang', '');
 const enOnlyDocument = {
   documentElement: { classList: new MockClassList() },
   body: { dataset: { languageMode: 'en-only' } },
@@ -256,6 +258,7 @@ const enOnlyDocument = {
   querySelector() { return null; },
   querySelectorAll(selector) {
     if (selector === '[data-shell-i18n]') return [enOnlyLabel];
+    if (selector === 'a[href]') return [preservedCalculatorLink];
     return [];
   },
   addEventListener() {}
@@ -266,6 +269,8 @@ vm.runInNewContext(read('assets/js/site-shell.js'), {
   URL,
   URLSearchParams
 });
+check(preservedCalculatorLink.getAttribute('href') === '../../tire-calculator.html?w1=215&p1=65&d1=17&lang=de',
+  'EN-only card did not preserve the requested calculator language and tire prefill');
 check(enOnlyLabel.textContent === 'Home', 'Declarative EN-only page accepted a non-English lang query');
 check(!read('assets/js/site-shell.js').includes('(?:bmw|opel|volvo|vw|bolt-pattern)'), 'Site shell still hard-codes PCD directories');
 console.log('PASS declarative EN-only page mode overrides lang without path-specific rules');
