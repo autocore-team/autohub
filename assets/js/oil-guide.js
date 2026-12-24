@@ -15,7 +15,18 @@
   const normalize = (value) => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const yearsLabel = (record) => `${record.productionYears.from}-${record.productionYears.to}`;
   const displayYears = (record) => record.productionYears.from === record.productionYears.to ? String(record.productionYears.from) : `${record.productionYears.from}–${record.productionYears.to}`;
-  const variantLabel = (key) => { const [generation, range] = key.split('|||'); const [from, to] = range.split('-'); return `${generation} · ${from === to ? from : `${from}–${to}`}`; };
+  const generationNotSpecified = {
+    en: 'Generation not specified',
+    es: 'Generación no indicada',
+    fr: 'Génération non précisée',
+    de: 'Generation nicht angegeben'
+  };
+  function variantLabel(key, lang = 'en') {
+    const [generation, range] = key.split('|||');
+    const [from, to] = range.split('-');
+    const name = generation === 'unknown' ? generationNotSpecified[lang] ?? generationNotSpecified.en : generation;
+    return `${name} · ${from === to ? from : `${from}–${to}`}`;
+  }
   const variantKey = (record) => `${record.generation}|||${yearsLabel(record)}`;
   const uniqueSorted = (items) => [...new Set(items)].sort((left, right) => left.localeCompare(right));
 
@@ -130,6 +141,19 @@ Object.assign(enumText.es, {"present":"Presente","absent":"Ausente","catalyst":"
 Object.assign(enumText.fr, {"present":"Présent","absent":"Absent","catalyst":"Catalyseur"});
 Object.assign(enumText.de, {"present":"Vorhanden","absent":"Nicht vorhanden","catalyst":"Katalysator"});
 const engineLabel = (record, lang = 'en') => record.engineIdentity ? (record.engineIdentity.type === 'engineeringCode' ? record.engineCode : `${record.engineIdentity.value} (${evidenceText[lang][record.engineIdentity.type]})`) : record.engineCode;
+
+function engineOptionLabel(record, lang) {
+  const label = engineLabel(record, lang);
+  const evidence = record.applicationEvidence;
+  if (evidence?.state !== 'confirmed' || !evidence.review?.unambiguous) return label;
+
+  const names = evidence.scopeType === 'documentRow'
+    ? [evidence.documentScope?.variant]
+    : (evidence.applications ?? []).map(({ trim }) => trim);
+  const uniqueNames = new Set(names.map((name) => name?.trim()));
+  const [name] = uniqueNames;
+  return uniqueNames.size === 1 && name && !name.includes('/') ? `${label} — ${name}` : label;
+}
 const fieldState = (record, field) => record.evidenceAssessment?.fields?.[field] || record.fieldEvidence?.[field]?.state || 'notAssessed';
 function sourceLinks(record, field, lang) {
   const text = evidenceText[lang];
@@ -330,8 +354,8 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
       const next = cascade(pool, state);
       clear(elements.makeSelect); addOptions(elements.makeSelect, next.makes); elements.makeSelect.value = next.make;
       clear(elements.modelSelect); addOptions(elements.modelSelect, next.models); elements.modelSelect.disabled = !next.make; elements.modelSelect.value = next.model;
-      clear(elements.variantSelect); addOptions(elements.variantSelect, next.variants, variantLabel); elements.variantSelect.disabled = !next.model; elements.variantSelect.value = next.variant;
-      clear(elements.engineSelect); addOptions(elements.engineSelect, next.engines, (record) => engineLabel(record, lang)); elements.engineSelect.disabled = !next.variant; elements.engineSelect.value = next.engine;
+      clear(elements.variantSelect); addOptions(elements.variantSelect, next.variants, (key) => variantLabel(key, lang)); elements.variantSelect.disabled = !next.model; elements.variantSelect.value = next.variant;
+      clear(elements.engineSelect); addOptions(elements.engineSelect, next.engines, (record) => engineOptionLabel(record, lang)); elements.engineSelect.disabled = !next.variant; elements.engineSelect.value = next.engine;
       return next;
     }
 
@@ -386,7 +410,16 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
     elements.oilQuickSearch.addEventListener('keydown', (event) => { if (event.key === 'Enter') elements.findButton.click(); });
     elements.resetButton.addEventListener('click', () => { populate(); elements.oilQuickSearch.value = ''; hideResult('available'); win.history.pushState({}, '', resetUrl(win.location.href, lang)); updateRequest(); });
     elements.copyLinkButton.addEventListener('click', async () => { await win.navigator.clipboard.writeText(win.location.href); elements.copyLinkButton.textContent = ui[lang].copied; });
-    doc.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => { lang = button.dataset.lang; win.history.replaceState({}, '', selectionUrl(win.location.href, currentState(), lang)); translate(); const record = data.records.find((item) => item.id === elements.engineSelect.value); if (record && !elements.resultPanel.hidden) renderRecord(record, false); updateRequest(); }));
+    doc.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => {
+      lang = button.dataset.lang;
+      const state = currentState();
+      win.history.replaceState({}, '', selectionUrl(win.location.href, state, lang));
+      populate(state);
+      translate();
+      const record = data.records.find((item) => item.id === state.engine);
+      if (record && !elements.resultPanel.hidden) renderRecord(record, false);
+      updateRequest();
+    }));
     win.addEventListener('popstate', restoreFromUrl);
     restoreFromUrl();
     return { restoreFromUrl, populate };

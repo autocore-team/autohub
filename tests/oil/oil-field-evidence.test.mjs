@@ -196,6 +196,35 @@ function showById(id) {
   elements.findButton.click();
   assert.equal(elements.engineSelect.value, id);
 }
+const optionLabel = (select, value = elements[select].value) =>
+  elements[select].options.find((option) => option.value === value)?.textContent;
+const selectorCases = [
+  ['toyota-corolla-sedan-2024-ca-m20a-fks', 'unknown|||2024-2024', 'M20A-FKS'],
+  ['volvo-v90-2021-b420t', 'unknown|||2021-2021', 'B420T — B6 AWD'],
+  ['honda-civic-hatchback-2017-l15ba', 'FK7|||2017-2017', 'L15BA — LX'],
+  ['honda-accord-sedan-2017-j35y1', 'CR3|||2017-2017', 'J35Y1']
+];
+const unknownGeneration = {
+  en: 'Generation not specified', es: 'Generación no indicada',
+  fr: 'Génération non précisée', de: 'Generation nicht angegeben'
+};
+for (const [id, variant, label] of selectorCases) {
+  win.location.href = `https://d3orient.com/oil-guide.html?engine=${id}&variant=${encodeURIComponent(variant)}`;
+  events.popstate();
+  for (const [lang, heading] of Object.entries(unknownGeneration)) {
+    buttons.find((button) => button.dataset.lang === lang).click();
+    assert.equal(elements.engineSelect.value, id);
+    assert.equal(elements.variantSelect.value, variant);
+    assert.equal(new URL(win.location.href).searchParams.get('variant'), variant);
+    const [generation, years] = variant.split('|||');
+    assert.equal(optionLabel('variantSelect'), `${generation === 'unknown' ? heading : generation} · ${years.split('-')[0]}`);
+    assert.equal(optionLabel('engineSelect'), label);
+    if (id === 'volvo-v90-2021-b420t') {
+      assert.equal(optionLabel('engineSelect', 'volvo-v90-2021-d420t8'), 'D420T8');
+    }
+  }
+}
+console.log('PASS Selector labels preserve URL keys and identify only unambiguous documented variants');
 buttons.find(b => b.dataset.lang === 'en').click();
 showById('volvo-xc40-2021-b3154t9');
 const selectedQuantity = () => elements.resultContent.innerHTML.match(/<section class="oil-quantity">([\s\S]*?)<\/section>/)[1];
