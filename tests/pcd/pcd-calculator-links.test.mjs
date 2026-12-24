@@ -67,6 +67,26 @@ assert.equal(buildRecordLinks(nonM, basePath).find((link) => link.label === '205
 assert.equal(buildRecordLinks(nonM, basePath).find((link) => link.label === '195/65 R15').href, '../../tire-calculator.html?w1=195&p1=65&d1=15&j1=6.5&et1=42');
 console.log('PASS Prefill URLs contain validated Original values and deduplicate by tire size');
 
+const documentedLinks = (record) =>
+  Array.from(buildRecordLinks(record, basePath, 'fr', { documentedOnly: true }), ({ href }) => href);
+assert.deepEqual(documentedLinks(astra), ['../../tire-calculator.html?w1=195&p1=60&d1=15&lang=fr']);
+assert.deepEqual(documentedLinks({
+  tireSizes: [firstFitment.tire],
+  wheelSizes: [firstFitment.wheel],
+  sources: [{ id: 'tires', fields: ['tireSizes'] }, ...nonM.sources],
+  fitments: [firstFitment]
+}), ['../../tire-calculator.html?w1=195&p1=65&d1=15&j1=6.5&et1=42&lang=fr']);
+assert.deepEqual(documentedLinks({
+  tireSizes: [firstFitment.tire],
+  sources: [{ id: 'hardware', fields: ['boltPattern'] }],
+  fitments: [firstFitment]
+}), []);
+assert.deepEqual(documentedLinks({
+  sources: nonM.sources,
+  fitments: [{ ...firstFitment, wheel: { ...firstFitment.wheel, offsetEt: undefined } }]
+}), ['../../tire-calculator.html?w1=195&p1=65&d1=15&lang=fr']);
+console.log('PASS Generated links require documented tires and an explicit sourced pair for both wheel parameters');
+
 const pcd = read('pcd.html');
 assert.match(pcd, /<script src="assets\/js\/tire-size-links\.js"><\/script>\s*<script src="assets\/js\/pcd-search\.js">/);
 const publicData = vm.runInContext(`${read('pcd-data.js')}\nPCD_DATA`, context);

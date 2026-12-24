@@ -62,13 +62,17 @@
     return { href: `${basePath}?${params}`, label: sizeLabel(tire), rel: 'nofollow' };
   }
 
-  function buildRecordLinks(record, basePath, lang) {
+  function buildRecordLinks(record, basePath, lang, { documentedOnly = false } = {}) {
+    const sources = record?.sources || [];
+    const sourceIds = new Set(sources.map(({ id }) => id));
+    const hasTireSource = !documentedOnly || sources.some(({ fields }) => fields?.includes('tireSizes'));
     const sizes = new Map();
-    for (const value of record?.tireSizes || []) {
+    for (const value of (hasTireSource ? record?.tireSizes : []) || []) {
       const tire = parseTireSize(value);
       if (tire) sizes.set(sizeLabel(tire), { tire, pairedWheels: [] });
     }
     for (const fitment of record?.fitments || []) {
+      if (documentedOnly && (!fitment.sourceRefs?.length || !fitment.sourceRefs.every((id) => sourceIds.has(id)))) continue;
       const tire = parseTireSize(fitment.tire);
       if (!tire) continue;
       const label = sizeLabel(tire);
@@ -77,10 +81,10 @@
     }
     const links = [];
     for (const { tire, pairedWheels } of sizes.values()) {
-      // Exact fitments take precedence over separate record-level wheel lists.
-      const wheelRecord = pairedWheels.length ? { wheelSizes: pairedWheels } : record;
+      // Generated pages use only wheels explicitly paired with this tire in a sourced fitment.
+      const wheelRecord = documentedOnly || pairedWheels.length ? { wheelSizes: pairedWheels } : record;
       const wheel = matchWheelForTire(wheelRecord, tire.rim);
-      const link = buildTireCalcLink({ tire, wheel, basePath, lang });
+      const link = buildTireCalcLink({ tire, wheel: documentedOnly && wheel?.et == null ? null : wheel, basePath, lang });
       if (link) links.push(link);
     }
     return links;
