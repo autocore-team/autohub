@@ -50,7 +50,13 @@ for (const lang of ['en', 'es', 'fr', 'de']) {
     assert.ok(visible.includes(record.market[0])); assert.ok(visible.includes(record.engineCode));
     const identity = nodes(markup, n => n.attrs?.['data-field'] === 'engineIdentity')[0]; assert.ok(text(identity).includes(ui.evidenceText[lang].engineeringCode));
     const quantity = nodes(markup, n => n.attrs?.['data-field'] === 'serviceFillCapacity')[0];
-    assert.ok(text(quantity).includes(record.serviceFillCapacity == null ? ui.evidenceText[lang].unknown : String(record.serviceFillCapacity)));
+    if (record.serviceFillCapacity == null) {
+      assert.ok(text(quantity).includes(ui.evidenceText[lang].unknown));
+    } else {
+      const rawVolume = String(record.serviceFillCapacity);
+      const volume = lang === 'en' ? rawVolume : rawVolume.replace('.', ',');
+      assert.ok(text(quantity).includes(volume + ' ' + record.capacityUnit));
+    }
     assert.ok(!visible.includes(ui.evidenceText[lang].secondary + ' ' + ui.evidenceText[lang].displacement));
   }
   const markup = tree(ui.renderOilCard(honda, lang)), visible = text(markup, true);
@@ -78,12 +84,12 @@ assert.equal(state.record.id, honda.id); assert.equal(ui.selectionUrl('https://d
 const conflict = structuredClone(honda); conflict.fieldEvidence.serviceFillCapacity.state = 'conflict'; conflict.evidenceAssessment.fields.serviceFillCapacity = 'conflict'; conflict.serviceFillCapacity = 99.9; conflict.capacityUnit = 'L';
 for (const lang of ['en', 'es', 'fr', 'de']) {
   const markup = tree(ui.renderOilCard(conflict, lang)), field = nodes(markup, n => n.attrs?.['data-field'] === 'serviceFillCapacity')[0];
-  assert.equal(count(text(field), ui.evidenceText[lang].conflict), 1); assert.ok(!text(field).includes('99.9')); assert.ok(!text(field).includes(ui.evidenceText[lang].unknown));
+  assert.equal(count(text(field), ui.evidenceText[lang].conflict), 1); assert.doesNotMatch(text(field), /99[.,]9/); assert.ok(!text(field).includes(ui.evidenceText[lang].unknown));
   for (const unitState of ['unknown', 'conflict']) {
     const unitIssue = structuredClone(honda); unitIssue.serviceFillCapacity = 99.9; unitIssue.capacityUnit = 'L';
     unitIssue.evidenceAssessment.fields.serviceFillCapacity = 'confirmed'; unitIssue.evidenceAssessment.fields.capacityUnit = unitState;
     const quantity = nodes(tree(ui.renderOilCard(unitIssue, lang)), n => n.attrs?.['data-field'] === 'serviceFillCapacity')[0];
-    assert.equal(count(text(quantity), ui.evidenceText[lang][unitState]), 1); assert.ok(!text(quantity).includes('99.9'));
+    assert.equal(count(text(quantity), ui.evidenceText[lang][unitState]), 1); assert.doesNotMatch(text(quantity), /99[.,]9/);
   }
   const badRequirement = structuredClone(honda); badRequirement.oilRequirements.state = 'conflict';
   const visible = text(tree(ui.renderOilCard(badRequirement, lang)), true);

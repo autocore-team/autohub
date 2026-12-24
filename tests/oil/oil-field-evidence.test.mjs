@@ -364,7 +364,7 @@ for (const [id, preferredSae, temporarySae, quality, litres, publication, page] 
   for (const [lang, wording] of Object.entries(temporaryWording)) {
     const html = ui.renderOilCard(published, lang);
     const quantity = html.match(/<section class="oil-quantity">([\s\S]*?)<\/section>/)[1];
-    assert.ok(quantity.includes(litres + ' L'));
+    assert.ok(quantity.includes((lang === 'en' ? String(litres) : String(litres).replace('.', ',')) + ' L'));
     assert.match(quantity, /with filter|con filtro|avec filtre|mit Filter/);
     const requirements = html.match(/<section class="oil-selection"[^>]*>([\s\S]*?)<\/section>/)[1];
     const [main, supplemental] = requirements.split('data-temporary-viscosity');
@@ -399,6 +399,26 @@ for (const [id, preferredSae, temporarySae, quality, litres, publication, page] 
 }
 assert.doesNotMatch(ui.renderOilCard(publicData.records.find(r => r.id === 'toyota-corolla-sedan-2020-ca-m20a-fks')), /data-temporary-viscosity/);
 console.log('PASS three Corolla temporary viscosities keep primary quality separate and require scoped permission, unavailability and next-change return');
+
+const corollaVolume = publicData.records.find(({ id }) => id === temporaryCases[0][0]);
+const volvoVolume = publicData.records.find(({ id }) => id === 'volvo-v90-2021-b420t');
+const hondaVolume = publicData.records.find(({ id }) => id === 'honda-civic-hatchback-2017-l15ba');
+const renderedQuantity = (record, lang) =>
+  ui.renderOilCard(record, lang).match(/<section class="oil-quantity">([\s\S]*?)<\/section>/)[1];
+for (const lang of ui.languages) {
+  const decimal = lang === 'en' ? '.' : ',';
+  assert.ok(renderedQuantity(corollaVolume, lang).includes(`4${decimal}2 L — `));
+  assert.ok(renderedQuantity(volvoVolume, lang).includes(`6${decimal}1 L`));
+  assert.match(renderedQuantity(hondaVolume, lang), /data-evidence-state="unknown"/);
+  assert.doesNotMatch(renderedQuantity(hondaVolume, lang), /class="spec-value"/);
+  for (const [value, expected] of [[4.123456, `4${decimal}123456`], [4, '4']]) {
+    const confirmed = { ...corollaVolume, serviceFillCapacity: value, capacityNote: { [lang]: 'Test note 0.125' } };
+    const reference = { ...volvoVolume, filterInclusiveVolumeReference: { ...volvoVolume.filterInclusiveVolumeReference, litres: value } };
+    assert.ok(renderedQuantity(confirmed, lang).includes(`>${expected} L — Test note 0.125<`));
+    assert.ok(renderedQuantity(reference, lang).includes(` ${expected} L`));
+  }
+}
+console.log('PASS Both oil volume fields localize the decimal without rounding, padding, or changing the note');
 
 // Exercise the controller's placement and live media-query changes.
 const layoutElements = Object.fromEntries(ids.map((id) => [id, new Element(id)]));
