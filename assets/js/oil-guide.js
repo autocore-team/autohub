@@ -260,6 +260,11 @@ function renderReferenceInformation(entry, lang) {
   }).join('');
   return '<details class="result-reference" data-reference-only="true"><summary>' + escapeHtml(text.title) + ' — ' + escapeHtml(text.warning) + '</summary><p class="result-note">' + escapeHtml(text.warning) + '</p>' + documents + '</details>';
 }
+function formatOilVolume(value, lang) {
+  const number = String(value);
+  return lang === 'en' ? number : number.replace('.', ',');
+}
+
 function renderFilterInclusiveVolume(record, lang, text) {
   const reference = record.filterInclusiveVolumeReference;
   if (!Number.isFinite(reference?.litres) || reference.litres <= 0) return '';
@@ -267,7 +272,7 @@ function renderFilterInclusiveVolume(record, lang, text) {
   let url;
   try { url = new URL(source?.url); } catch { return ''; }
   if (url.protocol !== 'https:' || url.hostname !== 'www.volvocars.com' || url.username || url.password) return '';
-  const volume = new Intl.NumberFormat(lang, { maximumFractionDigits: 3 }).format(reference.litres);
+  const volume = formatOilVolume(reference.litres, lang);
   return '<span class="spec-label">' + escapeHtml(text.volvoVolume.title) + '</span>'
     + '<p><strong>' + escapeHtml(text.volvoVolume.value.replace('{volume}', volume)) + '</strong></p>'
     + '<p class="oil-volume-reference">' + escapeHtml(text.volvoVolume.note) + '</p>'
@@ -304,7 +309,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
   const climate = (['unknown', 'conflict'].includes(fieldState(record, 'climateLimitations')) ? [] : record.climateLimitations).map(c => (c.sae ? c.sae + ': ' : '') + (c.condition === evidenceText.en.temporarySae ? text.temporarySae : localize(c.condition, lang))).join('; ');
   const unitState = fieldState(record, 'capacityUnit');
   const quantityState = unitState === 'conflict' || fieldState(record, 'serviceFillCapacity') === 'conflict' ? 'conflict' : assessed && unitState !== 'confirmed' ? 'unknown' : fieldState(record, 'serviceFillCapacity');
-  const quantity = record.serviceFillCapacity == null || !record.capacityUnit || ['unknown', 'conflict'].includes(quantityState) ? '' : record.serviceFillCapacity + ' ' + record.capacityUnit + (record.capacityNote && (!assessed || fieldState(record, 'capacityNote') === 'confirmed') ? ' — ' + localize(record.capacityNote, lang) : '');
+  const quantity = record.serviceFillCapacity == null || !record.capacityUnit || ['unknown', 'conflict'].includes(quantityState) ? '' : formatOilVolume(record.serviceFillCapacity, lang) + ' ' + record.capacityUnit + (record.capacityNote && (!assessed || fieldState(record, 'capacityNote') === 'confirmed') ? ' — ' + localize(record.capacityNote, lang) : '');
   const volumeReference = quantityState === 'unknown' && !blocked ? renderFilterInclusiveVolume(record, lang, text) : '';
   const requirementsConflict = record.oilRequirements?.state === 'conflict' || !record.oilRequirements && ['allowedSaeViscosities', 'industrySpecifications', 'requiredManufacturerApprovals'].some(field => fieldState(record, field) === 'conflict');
   const requirements = blocked ? '<p class="result-note">' + escapeHtml(text.blocked) + '</p>' : requirementsConflict ? '<p class="evidence-status" data-evidence-state="conflict">' + escapeHtml(text.conflict) + '</p>' : record.oilRequirements ? renderRequirements(record, lang)
