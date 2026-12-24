@@ -13,6 +13,8 @@ const linksContext = { window: {}, URLSearchParams };
 vm.runInNewContext(fs.readFileSync(new URL('../../assets/js/tire-size-links.js', import.meta.url), 'utf8'), linksContext);
 const { buildRecordLinks } = linksContext.window.AUTOHUB_TIRE_LINKS;
 
+const tiguanLifeRecordId = 'pcd-b4-volkswagen-tiguan-iii-2026-5x112';
+const tiguanLifeSource = 'https://www.volkswagen.com.au/idhub/content/dam/onehub_pkw/importers/au/pdfs/showroom-brochures-live/Tiguan-eHybrid-MY26-Brochure.pdf#page=4';
 const missing = 'Not verified';
 const markets = { EU: 'EU', US: 'US', JP: 'Japan', GLOBAL: 'Global', OTHER: 'Some markets' };
 const fasteners = { bolt: 'Wheel bolts', nut: 'Wheel nuts' };
@@ -78,12 +80,15 @@ function sourceMarkup(source) {
 
 export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
   if (!isPublishable(record)) throw new Error(`PCD record ${record.id} is not publishable.`);
+  const isTiguanLife = record.id === tiguanLifeRecordId;
   const { identity, generation, years } = formatPcdIdentity(record);
   const heading = `${identity} wheel fitment`;
-  const market = record.market.map((code) => markets[code] ?? code).join(' / ');
+  const market = isTiguanLife ? 'Australia · 110TSI Life' : record.market.map((code) => markets[code] ?? code).join(' / ');
   const bolt = `${record.boltPattern.holes}x${record.boltPattern.diameterMm}`;
   const status = record.verificationStatus === 'verified' ? 'Verified' : 'Corroborated';
-  const description = `${identity}, ${bolt} bolt pattern. See centre bore, wheel hardware, offset, and documented tire sizes for ${market}.`;
+  const description = isTiguanLife
+    ? `${identity}, ${bolt} bolt pattern. See the 215/65 R17 tires and 17 × 7 in Venezia wheels for the Australian 110TSI Life.`
+    : `${identity}, ${bolt} bolt pattern. See centre bore, wheel hardware, offset, and documented tire sizes for ${market}.`;
   const title = `${identity} ${bolt} PCD | D3 Orient`;
   const canonical = `${origin}/${pagePath}`;
   const graph = [breadcrumbList(
@@ -98,18 +103,25 @@ export function renderPcdPage(record, { pagePath, shell, relatedBlock = '' }) {
     ['Centre bore', `${record.centerBore} mm`],
     ['Fastener type', fasteners[record.fastenerType] ?? missing],
     ['Thread size', record.threadSize],
-    ['Wheel offset', offsetLabel(record.offset)],
+    ['Wheel offset', isTiguanLife ? missing : offsetLabel(record.offset)],
     ['Tightening torque', torqueLabel(record.torque)],
-    ['Wheel sizes', record.wheelSizes?.map(wheelLabel).join(' / ')],
+    ['Wheel sizes', isTiguanLife ? '17 × 7 in (Venezia)' : record.wheelSizes?.map(wheelLabel).join(' / ')],
     ['Tire sizes', record.tireSizes.map(tireLabel).join(' / ')]
   ].filter(([, value]) => value);
   const fitmentRows = rows.map(([label, value]) => `          <tr><th scope="row">${label}</th><td>${escapeHtml(value)}</td></tr>`).join('\n');
-  const notes = (record.notes || []).filter((note) => note.language === 'en')
-    .map((note) => `      <p class="lead">${escapeHtml(note.text)}</p>\n`).join('');
+  const notes = isTiguanLife
+    ? '      <p class="lead">The technical references below cover wheel mounting. Volkswagen Australia documents the Life tire and wheel size separately.</p>\n'
+    : (record.notes || []).filter((note) => note.language === 'en')
+      .map((note) => `      <p class="lead">${escapeHtml(note.text)}</p>\n`).join('');
   const sources = record.sources.map(sourceMarkup).join('\n');
-  const links = buildRecordLinks(record, '../../tire-calculator.html');
+  // The Australian Life brochure gives the tire and rim width, but no offset for the Venezia wheel.
+  const calculatorRecord = isTiguanLife ? { tireSizes: record.tireSizes } : record;
+  const links = buildRecordLinks(calculatorRecord, '../../tire-calculator.html');
   if (!links.length) throw new Error(`PCD record ${record.id} has no calculator-compatible tire size.`);
   const chips = links.map(({ href, label, rel }) => `        <a href="${escapeHtml(href)}" rel="${escapeHtml(rel)}">${escapeHtml(label)}</a>`).join('\n');
+  const calculatorNote = isTiguanLife
+    ? `      <p class="lead">The link passes only the tire size. The calculator shows its default rim width and offset. The MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels. The <a href="${escapeHtml(tiguanLifeSource)}">Volkswagen Australia brochure (page 4)</a> does not specify their offset.</p>\n`
+    : '';
   const verifiedAt = record.lastVerifiedAt
     ? ` · Checked <time datetime="${escapeHtml(record.lastVerifiedAt)}">${escapeHtml(record.lastVerifiedAt)}</time>` : '';
   return `<!doctype html>
@@ -142,7 +154,7 @@ ${fitmentRows}
     </section>
     <section class="panel">
       <h2>Compare these sizes</h2>
-      <div class="links">
+${calculatorNote}      <div class="links">
 ${chips}
       </div>
     </section>

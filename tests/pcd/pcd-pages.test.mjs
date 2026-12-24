@@ -97,10 +97,17 @@ for (const { path: file, record } of planned) {
   assert.match(html, /<span class="badge (?:verified|corroborated)">(?:Verified|Corroborated)<\/span>/);
   if (record.lastVerifiedAt) assert.ok(html.includes(`<time datetime="${record.lastVerifiedAt}">${record.lastVerifiedAt}</time>`));
   assert.match(html, /<a href="https:\/\/[^"]+" rel="nofollow noopener">/);
-  const expectedLinks = buildRecordLinks(record, '../../tire-calculator.html').map(({ href }) => href);
   const hrefs = [...html.matchAll(/href="([^"]*tire-calculator\.html\?[^"]+)"/g)].map((match) => match[1].replaceAll('&amp;', '&'));
   assert.ok(hrefs.length > 0);
-  assert.deepEqual(hrefs, Array.from(expectedLinks));
+  if (file === 'pcd/volkswagen/tiguan-iii.html') {
+    assert.deepEqual(hrefs, ['../../tire-calculator.html?w1=215&p1=65&d1=17']);
+    assert.match(html, /Compare these sizes<\/h2>\s*<p[^>]*>The link passes only the tire size\./);
+    assert.match(html, /MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels/);
+    assert.doesNotMatch(html, /6\.5J|ET 38/);
+  } else {
+    const expectedLinks = buildRecordLinks(record, '../../tire-calculator.html').map(({ href }) => href);
+    assert.deepEqual(hrefs, Array.from(expectedLinks), file);
+  }
   const declaredBolt = `pcd/bolt-pattern/${record.boltPattern.holes}x${record.boltPattern.diameterMm}.html`;
   assert.equal(html.includes(`href="../${declaredBolt.slice('pcd/'.length)}"`), fs.existsSync(path.join(root, declaredBolt)));
 }
