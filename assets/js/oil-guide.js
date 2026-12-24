@@ -342,6 +342,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
     const engineLinks = win.D3_ENGINE_OIL_LINKS || [];
     const translations = win.AUTOHUB_OIL_TRANSLATIONS || { en: {} };
     const elements = Object.fromEntries(['makeSelect', 'modelSelect', 'variantSelect', 'engineSelect', 'oilQuickSearch', 'oilSearchSuggestions', 'findButton', 'resetButton', 'copyLinkButton', 'requestLink', 'finderSummary', 'resultPanel', 'resultContent'].map((id) => [id, doc.getElementById(id)]));
+    const mobileLayout = win.matchMedia?.('(max-width: 520px)');
     let lang = resolveUrlState(data, win.location.href).lang;
     let summaryMode = 'available';
     const t = (key) => translations[lang]?.[key] || translations.en?.[key] || ui[lang]?.[key] || ui.en[key] || key;
@@ -368,9 +369,17 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
       elements.resultPanel.hidden = false; elements.finderSummary.textContent = '';
       if (updateHistory) win.history.pushState({}, '', selectionUrl(win.location.href, { engine: record.id }, lang));
     }
+    function arrangeTemporaryViscosity() {
+      if (!mobileLayout) return;
+      const note = elements.resultContent.querySelector('[data-temporary-viscosity]');
+      if (!note) return;
+      const previousBlock = mobileLayout.matches ? '.oil-quantity' : '.oil-selection > .path-coverage';
+      elements.resultContent.querySelector(previousBlock)?.after(note);
+    }
     function renderRecord(record, updateHistory = true) {
       summaryMode = 'empty';
       elements.resultContent.innerHTML = renderOilCard(record, lang, data.referenceInformation?.find(entry => entry.recordId === record.id), engineLinks);
+      arrangeTemporaryViscosity();
       elements.resultPanel.hidden = false; elements.finderSummary.textContent = '';
       if (updateHistory) win.history.pushState({}, '', selectionUrl(win.location.href, { make: record.make, model: record.model, variant: variantKey(record), engine: record.id }, lang));
     }
@@ -420,6 +429,7 @@ function renderOilCard(record, lang = 'en', referenceInformation = null, engineL
       if (record && !elements.resultPanel.hidden) renderRecord(record, false);
       updateRequest();
     }));
+    mobileLayout?.addEventListener('change', arrangeTemporaryViscosity);
     win.addEventListener('popstate', restoreFromUrl);
     restoreFromUrl();
     return { restoreFromUrl, populate };

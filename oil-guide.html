@@ -280,7 +280,8 @@
     .result-identity .spec-value { font-size: 1rem; }
     .legacy-assessment, .path-coverage, .oil-volume-reference { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: .5rem 0; }
     .result-primary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; margin: .75rem 0; }
-    .oil-selection, .oil-quantity { padding: 1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .oil-selection, .oil-quantity, .result-primary > [data-temporary-viscosity] { padding: 1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .result-primary > [data-temporary-viscosity] { margin: 0; }
     .oil-selection h4 { margin: 0 0 .5rem; }
     .oil-quantity .spec-item { border: 0; padding: 0; }
     .requirement-children { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
@@ -719,7 +720,7 @@
     window.AUTOHUB_OIL_TRANSLATIONS = translations;
   </script>
   <script src="data/engine-oil-links.js?v=20261206-4runner-context"></script>
-  <script src="assets/js/oil-guide.js?v=20261224-selector-labels"></script>
+  <script src="assets/js/oil-guide.js?v=20261224-mobile-volume-order"></script>
   <script>if (!window.AUTOHUB_OIL_DATA) throw new Error('AUTOHUB_OIL_DATA failed to load'); OilGuide.initBrowser(window, document);</script>
 <footer class="site-footer">
   <div class="site-footer-inner">

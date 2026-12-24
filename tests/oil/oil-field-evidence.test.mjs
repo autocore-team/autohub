@@ -400,6 +400,38 @@ for (const [id, preferredSae, temporarySae, quality, litres, publication, page] 
 assert.doesNotMatch(ui.renderOilCard(publicData.records.find(r => r.id === 'toyota-corolla-sedan-2020-ca-m20a-fks')), /data-temporary-viscosity/);
 console.log('PASS three Corolla temporary viscosities keep primary quality separate and require scoped permission, unavailability and next-change return');
 
+// Exercise the controller's placement and live media-query changes.
+const layoutElements = Object.fromEntries(ids.map((id) => [id, new Element(id)]));
+const layoutContent = layoutElements.resultContent;
+const temporaryNode = {};
+const placements = [];
+layoutContent.querySelector = (selector) => selector === '[data-temporary-viscosity]'
+  ? (layoutContent.innerHTML?.includes('data-temporary-viscosity') ? temporaryNode : null)
+  : { after(node) { assert.equal(node, temporaryNode); placements.push(selector); } };
+const media = { matches: true, addEventListener(event, handler) { assert.equal(event, 'change'); this.change = handler; } };
+const layoutWindow = {
+  ...win,
+  location: { href: `https://d3orient.com/oil-guide.html?engine=${temporaryCases[0][0]}` },
+  history: { pushState() {} },
+  matchMedia(query) { assert.equal(query, '(max-width: 520px)'); return media; },
+  addEventListener() {}
+};
+ui.initBrowser(layoutWindow, { ...doc, getElementById: (id) => layoutElements[id], querySelectorAll: () => [] });
+assert.deepEqual(placements, ['.oil-quantity']);
+media.matches = false;
+media.change();
+assert.equal(placements.at(-1), '.oil-selection > .path-coverage');
+media.matches = true;
+media.change();
+assert.deepEqual(placements, ['.oil-quantity', '.oil-selection > .path-coverage', '.oil-quantity']);
+for (const id of ['volvo-v90-2021-b420t', 'honda-civic-hatchback-2017-l15ba']) {
+  layoutElements.oilQuickSearch.value = id;
+  layoutElements.findButton.click();
+  assert.doesNotMatch(layoutContent.innerHTML, /data-temporary-viscosity/);
+  assert.equal(placements.length, 3);
+}
+console.log('PASS Mobile placement moves only the temporary note and restores its desktop position');
+
 const linksToCivic = engineLinks.filter(link => link.engineId === 'batch11-honda-k20c2-civic-x-usa-2019');
 assert.equal(linksToCivic.length, 6);
 const linkLabels = {
