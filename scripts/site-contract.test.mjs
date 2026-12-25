@@ -451,6 +451,13 @@ for (const { path: file, source, lang, origin } of languageManifest.pages) {
 }
 
 const expectedMenuFiles = ['index.html', 'tire-calculator.html', 'pcd.html', 'fuel.html', 'diagnostics.html', 'engines.html', 'oil-guide.html', 'guides.html'];
+const facebookLink = /<a class="site-facebook-link" href="https:\/\/www\.facebook\.com\/d3orient\/" target="_blank" rel="noopener noreferrer"><img src="([^"]+)" width="16" height="16" alt=""><span data-shell-i18n="followFacebook">([^<]+)<\/span><\/a>/g;
+const facebookLabels = {
+  en: 'Follow us on Facebook',
+  es: 'Síguenos en Facebook',
+  fr: 'Suivez-nous sur Facebook',
+  de: 'Folgen Sie uns auf Facebook'
+};
 
 const brokenLinks = [];
 for (const absoluteFile of htmlFiles) {
@@ -458,6 +465,16 @@ for (const absoluteFile of htmlFiles) {
   const content = fs.readFileSync(absoluteFile, 'utf8');
   check(!content.includes('href="/autohub/'), `${relativeFile} still contains a hard-coded /autohub/ navigation link`);
   check(!content.toLowerCase().includes('autocore.team@gmail.com'), `${relativeFile} contains the retired public contact address`);
+  const footer = content.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
+  if (footer) {
+    const links = [...footer.matchAll(facebookLink)];
+    check(links.length === 1, `${relativeFile} must have one Facebook link in the footer`);
+    const [, icon, label] = links[0];
+    check(new URL(icon, `https://d3orient.com/${relativeFile}`).href === 'https://d3orient.com/assets/icons/facebook.svg',
+      `${relativeFile} has an incorrect Facebook icon path`);
+    const lang = relativeFile.match(/^(es|fr|de)\//)?.[1] ?? 'en';
+    check(label === facebookLabels[lang], `${relativeFile} has an incorrect Facebook label`);
+  }
 
   if (!utilityPages.has(relativeFile) && !redirectPages.has(relativeFile)) {
     check(content.includes('class="site-header"'), `${relativeFile} is missing the shared header`);
@@ -606,6 +623,9 @@ check(!orphans.length, `Generated pages without crawlable inbound links:\n${orph
 console.log(`PASS Crawlable hub indexes and related blocks cover all ${indegree.size} generated pages`);
 
 const publicEmailMarkup = '<a href="mailto:contact@d3orient.com">contact@d3orient.com</a>';
+const contactBox = read('contact.html').match(/<div class="email-box">[\s\S]*?<\/article>/)?.[0];
+check(contactBox?.includes(publicEmailMarkup) && [...contactBox.matchAll(facebookLink)].length === 1,
+  'Contact must show the Facebook link alongside the public email');
 for (const relativeFile of ['contact.html', 'privacy.html']) {
   check(read(relativeFile).includes(publicEmailMarkup), `${relativeFile} does not expose the current public contact address`);
 }
