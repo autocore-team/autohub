@@ -164,6 +164,23 @@
   line-height: 1.5;
 }
 
+.site-facebook-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+.site-facebook-link img {
+  flex: none;
+}
+
+.site-footer .site-facebook-link {
+  color: var(--site-shell-link);
+  font-size: 13px;
+}
+
 .site-footer-links {
   display: flex;
   justify-content: flex-end;
