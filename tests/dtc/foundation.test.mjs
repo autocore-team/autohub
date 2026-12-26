@@ -1,0 +1,213 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadCatalog, validateCatalog } from '../../scripts/dtc/validate.mjs';
+
+const expected = [
+  'P0101', 'P0117', 'P0118', 'P0133', 'P0171', 'P0172', 'P0174', 'P0175',
+  'P0300', 'P0301', 'P0302', 'P0303', 'P0304', 'P0420', 'P0430'
+];
+const catalog = loadCatalog();
+const currentHonda = 'honda-21-007-v7';
+const p0301 = data => data.records.find(record => record.code === 'P0301');
+const honda = data => data.sources.find(source => source.id === currentHonda);
+const scope = data => structuredClone(honda(data).locators.find(row => row.id === 'my2019-cvt-after-vin').scope);
+const verified = { status: 'verified', checkedOn: '2026-12-26' };
+
+function rejects(name, change, reason) {
+  test(name, () => {
+    const data = structuredClone(catalog);
+    change(data, p0301(data));
+    assert.match(validateCatalog(data).join('\n'), reason);
+  });
+}
+
+function addCause(data, record) {
+  const claim = {
+    id: 'fit-intake-valve-deposits', kind: 'possibleCause', scope: scope(data),
+    text: { en: 'Intake valve deposits may contribute to this misfire.' },
+    verification: verified, evidence: [currentHonda + '#my2019-cvt-after-vin']
+  };
+  record.publication = 'hold';
+  record.claims = [claim];
+  return claim;
+}
+
+function addProcedure(data, record) {
+  // Synthetic evidence for the policy test, never a service instruction.
+  const source = honda(data);
+  source.locators.push({
+    id: 'test-procedure', section: 'Synthetic fixture', pdfPage: 2,
+    supports: ['procedure'], dtcKeys: ['obd2:P0301'], scope: scope(data)
+  });
+  const claim = {
+    id: 'test-step', kind: 'procedure', scope: scope(data),
+    text: { en: 'Synthetic fixture with no service instructions.' },
+    verification: verified, evidence: [currentHonda + '#test-procedure']
+  };
+  record.contentLevel = 'vehicleSpecific';
+  record.claims = [claim];
+  return claim;
+}
+
+test('the 15 pilot definitions are verified, Basic and eligible without additional claims or translations', () => {
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), expected);
+  for (const record of catalog.records) {
+    assert.equal(record.definition.verification.status, 'verified');
+    assert.equal(record.contentLevel, 'basic');
+    assert.equal(record.publication, 'eligible');
+    assert.deepEqual(record.checkBeforeYouReplace, []);
+  }
+  assert.deepEqual(validateCatalog(catalog), []);
+});
+
+test('accepts a complete translation independently of the verification status', () => {
+  const data = structuredClone(catalog);
+  p0301(data).definition.text.fr = {
+    title: 'Ratés de combustion au cylindre 1',
+    explanation: 'Le calculateur moteur a détecté des ratés de combustion au cylindre 1.'
+  };
+  assert.deepEqual(validateCatalog(data), []);
+});
+
+test('accepts the same numeric spelling in distinct legacy and OEM namespaces', () => {
+  const data = structuredClone(catalog);
+  const identityScope = { kind: 'vehicle', make: 'test-make', model: 'test-model', market: 'US',
+    module: 'engine', years: { from: 1998, to: 1999 } };
+  for (const kind of ['legacy', 'oem']) {
+    data.records.push({
+      id: kind + '-test-001', namespace: kind + ':test-make:test-system', code: '001',
+      category: 'powertrain', scope: identityScope, contentLevel: 'basic', publication: 'hold',
+      definition: { text: { en: { title: 'Fixture', explanation: 'Fixture' } },
+        verification: { status: 'research' }, evidence: [] }
+    });
+  }
+  assert.deepEqual(validateCatalog(data), []);
+});
+
+test('records the six current Honda, US-market applicability rows without grouping them', () => {
+  assert.equal(honda(catalog).edition, 'Version 7');
+  assert.equal(honda(catalog).publishedOn, '2023-06-02');
+  const applicability = honda(catalog).locators.map(({ scope: row }) => [
+    row.years.from, row.years.to, row.transmission ?? null, row.vinRule ?? null
+  ]);
+  assert.deepEqual(applicability, [
+    [2016, 2016, null, 'After 3HG......GM704625 or after JHM......GX026880'],
+    [2017, 2017, null, null],
+    [2018, 2018, 'manual', null],
+    [2019, 2019, 'manual', null],
+    [2019, 2019, 'cvt', 'After 3HG......KM710393'],
+    [2020, 2020, null, null]
+  ]);
+});
+
+test('accepts a documented Honda cause at the exact scope in a held record', () => {
+  const data = structuredClone(catalog);
+  addCause(data, p0301(data));
+  assert.deepEqual(validateCatalog(data), []);
+});
+
+test('accepts a verified procedure with a precise scope and current evidence', () => {
+  const data = structuredClone(catalog);
+  addProcedure(data, p0301(data));
+  assert.deepEqual(validateCatalog(data), []);
+});
+
+test('accepts Extended content with evidence for each scoped symptom, cause and preliminary check', () => {
+  const data = structuredClone(catalog);
+  const record = p0301(data);
+  const cause = addCause(data, record);
+  const source = honda(data);
+  source.locators.push({
+    id: 'test-preliminary-check', section: 'Synthetic fixture', supports: ['preliminaryCheck'],
+    dtcKeys: ['obd2:P0301'], scope: scope(data)
+  });
+  record.publication = 'eligible';
+  record.contentLevel = 'extended';
+  record.claims.push({ ...cause, id: 'test-symptom', kind: 'symptom', text: { en: 'The MIL illuminates.' } });
+  record.checkBeforeYouReplace = [{
+    ...cause, id: 'test-check', kind: 'preliminaryCheck', text: { en: 'Synthetic fixture.' },
+    evidence: [currentHonda + '#test-preliminary-check']
+  }];
+  assert.deepEqual(validateCatalog(data), []);
+});
+
+rejects('duplicate record IDs', (data, record) => data.records.push(record), /duplicate ID obd2-p0301/);
+rejects('a duplicate identity with a different ID', (data, record) => {
+  data.records.push({ ...record, id: 'another-p0301' });
+}, /duplicate code, namespace and scope/);
+rejects('duplicate source IDs', data => data.sources.push(data.sources[0]), /sources: duplicate ID/);
+rejects('a malformed OBD-II code', (data, record) => { record.code = 'P4301'; }, /invalid standard OBD-II code/);
+rejects('invalid legacy syntax in the schema', (data, record) => { record.code = '../001'; }, /code: invalid format/);
+rejects('an invalid code category', (data, record) => { record.category = 'network'; }, /category disagrees/);
+rejects('unverified definition marked eligible', (data, record) => {
+  record.definition.verification.status = 'research';
+}, /eligible definition must be verified/);
+rejects('missing evidence on a verified definition', (data, record) => {
+  record.definition.evidence = [];
+}, /verified content needs evidence/);
+rejects('missing evidence locator', (data, record) => {
+  record.definition.evidence = ['audi-a4s4-my2014#missing'];
+}, /unknown evidence locator/);
+rejects('evidence for a different code', (data, record) => {
+  record.definition.evidence = ['audi-a4s4-my2014#p0101'];
+}, /does not support this claim type and DTC/);
+rejects('missing evidence source', (data, record) => {
+  record.definition.evidence = ['missing-source#p0301'];
+}, /unknown evidence locator missing-source#p0301/);
+rejects('P0171 cannot use the P0172 entry from the same Ford table', data => {
+  data.records.find(record => record.code === 'P0171').definition.evidence = ['ford-obd-my2024-2025#p0172'];
+}, /obd2-p0171: ford-obd-my2024-2025#p0172 does not support this claim type and DTC/);
+rejects('a shared table locator cannot stand in for code-specific definition evidence', data => {
+  const ford = data.sources.find(source => source.id === 'ford-obd-my2024-2025');
+  ford.locators.find(locator => locator.id === 'p0171').dtcKeys.push('obd2:P0172');
+}, /definition locator must identify exactly one DTC/);
+for (const [code, other] of [['P0301', 'P0302'], ['P0302', 'P0303'], ['P0303', 'P0304'], ['P0304', 'P0301']]) {
+  rejects(code + ' cannot use the definition evidence for ' + other, data => {
+    data.records.find(record => record.code === code).definition.evidence = ['audi-a4s4-my2014#' + other.toLowerCase()];
+  }, /does not support this claim type and DTC/);
+}
+rejects('reference to a missing related record', (data, record) => {
+  record.relatedRecordIds = ['missing'];
+}, /invalid related record/);
+rejects('reversed model years', (data, record) => {
+  addCause(data, record).scope.years = { from: 2020, to: 2019 };
+}, /model year range is reversed/);
+rejects('expanding a Honda, US scope to another market', (data, record) => {
+  addCause(data, record).scope.market = 'CA';
+}, /does not cover the claimed scope/);
+rejects('expanding a 2019 Honda scope to earlier years', (data, record) => {
+  addCause(data, record).scope.years.from = 2015;
+}, /does not cover the claimed scope/);
+rejects('replacing a Honda transmission restriction with a different transmission', (data, record) => {
+  addCause(data, record).scope.transmission = 'manual';
+}, /does not cover the claimed scope/);
+rejects('dropping a Honda VIN restriction', (data, record) => {
+  delete addCause(data, record).scope.vinRule;
+}, /does not cover the claimed scope/);
+rejects('turning vehicle-specific evidence into a general claim', (data, record) => {
+  addCause(data, record).scope = { kind: 'standard' };
+}, /does not cover the claimed scope/);
+rejects('an unverified procedure in an eligible record', (data, record) => {
+  addProcedure(data, record).verification = { status: 'research' };
+}, /eligible record contains unverified claims or procedures/);
+rejects('using a definition to support a procedure', (data, record) => {
+  addProcedure(data, record).evidence = record.definition.evidence;
+}, /not vehicle-scoped evidence for a procedure/);
+rejects('using a superseded Honda edition for a verified procedure', (data, record) => {
+  const claim = addProcedure(data, record);
+  const old = data.sources.find(source => source.id === 'honda-21-007-v1');
+  old.locators.push(honda(data).locators.at(-1));
+  claim.evidence = [old.id + '#test-procedure'];
+}, /is a superseded edition/);
+rejects('omitting a known newer revision from metadata', data => {
+  delete data.sources.find(source => source.id === 'honda-21-007-v1').supersededBy;
+}, /newer registered edition requires supersededBy/);
+rejects('rejects a replacement reference to a different document', data => {
+  data.sources.find(source => source.id === 'honda-21-007-v1').supersededBy = 'ford-obd-my2024-2025';
+}, /registered newer edition of the same document/);
+rejects('unsupported check-before-replacement advice', (data, record) => {
+  record.publication = 'hold';
+  const claim = addCause(data, record);
+  record.claims = [];
+  record.checkBeforeYouReplace = [{ ...claim, kind: 'replacementGuard', evidence: [] }];
+}, /verified content needs evidence/);
