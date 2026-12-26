@@ -16,7 +16,10 @@ export function loadPageConfig() {
     || !Array.isArray(config.makerPriority) || !config.makerPriority.every((slug) => typeof slug === 'string' && slugPattern.test(slug))
     || new Set(config.makerPriority).size !== config.makerPriority.length
     || !Array.isArray(config.manualPages) || !config.manualPages.every((file) => typeof file === 'string' && isNormalizedPath(file))
-    || new Set(config.manualPages).size !== config.manualPages.length) {
+    || new Set(config.manualPages).size !== config.manualPages.length
+    || (config.catalogOnlyPages !== undefined && (!Array.isArray(config.catalogOnlyPages)
+      || !config.catalogOnlyPages.every((file) => config.manualPages.includes(file))
+      || new Set(config.catalogOnlyPages).size !== config.catalogOnlyPages.length))) {
     throw new Error('Invalid PCD page configuration.');
   }
   return config;

@@ -326,6 +326,7 @@ check(JSON.stringify([...redirectPages].sort()) === JSON.stringify(migrations.ma
   'Redirect pages differ from the PCD slug migration ledger');
 const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
 const manualPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.origin === 'manual').map((entry) => entry.path));
+const catalogOnlyPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.catalogOnly).map((entry) => entry.path));
 const generatedPages = pcdManifest.pages.filter((entry) => entry.origin === 'generated');
 const generatedCount = generatedPages.length;
 const engineManifest = JSON.parse(read('data/engines/pages-manifest.json'));
@@ -340,7 +341,7 @@ const languageManifest = JSON.parse(read('data/i18n/pages-manifest.json'));
 check(languageManifest.schemaVersion === 1 && Number.isInteger(languageManifest.batch) && Array.isArray(languageManifest.pages), 'Invalid language manifest');
 const languagePages = new Set(languageManifest.pages.map(({ path }) => path));
 check(languagePages.size === languageManifest.pages.length, 'Language manifest contains duplicate paths');
-const expectedContentCount = 20 + generatedCount + generatedEnginePages.length + languagePages.size;
+const expectedContentCount = 14 + manualPcdPages.size + generatedCount + generatedEnginePages.length + languagePages.size;
 check(contentFiles.length === expectedContentCount, `Expected ${expectedContentCount} content pages, found ${contentFiles.length}`);
 check(enOnlyPcdPages.size === pcdManifest.pages.length, 'PCD manifest contains duplicate paths');
 check(manualPcdPages.size + generatedCount === pcdManifest.pages.length, 'PCD manifest contains an unknown page origin');
@@ -400,7 +401,7 @@ for (const sourceFile of ['pcd.html', 'tire-calculator.html']) {
   const source = read(sourceFile);
   for (const target of enOnlyPcdPages) {
     const link = source.match(new RegExp(`<a[^>]*href="${target.replaceAll('.', '\\.')}"[^>]*>`));
-    if (manualPcdPages.has(target) || link) {
+    if (link || (manualPcdPages.has(target) && (sourceFile === 'pcd.html' || !catalogOnlyPcdPages.has(target)))) {
       check(link?.[0].includes('data-no-lang'), `${sourceFile} does not declare ${target} as EN-only`);
     }
   }

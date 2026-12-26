@@ -33,6 +33,12 @@
       "verificationStatus": "corroborated"
     },
     {
+      "path": "pcd/audi/a3-8p.html",
+      "origin": "manual",
+      "recordId": "audi-a3-8p-base-2003-2013-5x112",
+      "catalogOnly": true
+    },
+    {
       "path": "pcd/bmw/1-serie-e81.html",
       "origin": "generated",
       "recordId": "pcd-b5-bmw-1-serie-bmw-1-serie-e81-2007-5x120",

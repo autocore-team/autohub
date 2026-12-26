@@ -33,7 +33,8 @@ function buildOutputs(source, config) {
       if (!records.has(id)) throw new Error(`Manual PCD page ${path} references missing record ${id}.`);
     }
     if (isUtilityPage(html) || isRedirectPage(html)) throw new Error(`Manual PCD page ${path} is not indexable content.`);
-    return { path, origin: 'manual', recordId: recordIds[0] ?? null };
+    const catalogOnly = config.catalogOnlyPages?.includes(path);
+    return { path, origin: 'manual', recordId: recordIds[0] ?? null, ...(catalogOnly ? { catalogOnly } : {}) };
   });
   const eligible = source.records.filter(isPublishable).length;
   const candidates = selectPublishableRecords(source.records, config, { limit: source.records.length });
