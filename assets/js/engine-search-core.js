@@ -32,8 +32,11 @@
       .replace(/-+/g, '-').replace(/^-|-$/g, '');
   }
 
-  function pagePathForRecord(record, manualRoutes, generatedRoutes) {
+  function pagePathForRecord(record, manualRoutes, generatedRoutes, generatedRoutesByRecordId = {}) {
     if (Object.hasOwn(manualRoutes, record.id)) return { path: manualRoutes[record.id], localized: true };
+    if (Object.hasOwn(generatedRoutesByRecordId, record.id)) {
+      return { path: generatedRoutesByRecordId[record.id], localized: false };
+    }
     for (const identity of identityValues(record)) {
       const key = pageKey(identity);
       if (Object.hasOwn(generatedRoutes, key)) return { path: generatedRoutes[key], localized: false };

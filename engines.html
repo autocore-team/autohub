@@ -891,8 +891,8 @@
   <script src="data/engines/korea.js?v=20260624-1"></script>
   <script src="data/engines/north-america.js?v=20260929-1"></script>
   <script src="data/engines/south-america.js?v=20260929-1"></script>
-  <script src="data/engines/engine-pages.js"></script>
-  <script src="assets/js/engine-search-core.js?v=20261226-1"></script>
+  <script src="data/engines/engine-pages.js?v=20261226-2"></script>
+  <script src="assets/js/engine-search-core.js?v=20261226-2"></script>
   <script src="data/engine-oil-links.js?v=20261206-4runner-context"></script>
   <script>
     const translations = {
@@ -1527,7 +1527,9 @@
       const oilLink = record.oilRecord
         ? `<a class="primary" href="oil-guide.html?engine=${encodeURIComponent(record.oilRecord)}&lang=${encodeURIComponent(lang)}">${escapeHtml(t('oilGuideAction'))}</a>`
         : '';
-      const enginePage = engineSearchCore.pagePathForRecord(record, enginePagePaths, window.AUTOHUB_ENGINE_PAGES || {});
+      const enginePage = engineSearchCore.pagePathForRecord(
+        record, enginePagePaths, window.AUTOHUB_ENGINE_PAGES || {}, window.AUTOHUB_ENGINE_PAGES_BY_RECORD_ID
+      );
       let fullGuideLink = '';
       if (enginePage?.localized) {
         fullGuideLink = `<a href="${escapeHtml(enginePage.path)}?lang=${encodeURIComponent(lang)}">${escapeHtml(t('b5202FullGuide'))}</a>`;

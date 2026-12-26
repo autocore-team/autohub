@@ -158,5 +158,6 @@ export function buildEngineRoutes(selected, records, manualRoutes) {
     if (ids.length > 1) ambiguous.push(key);
     else routes[key] = published.get(ids[0]);
   }
-  return { routes, ambiguous };
+  const routesByRecordId = Object.fromEntries([...published].sort(([left], [right]) => compareText(left, right)));
+  return { routes, routesByRecordId, ambiguous };
 }

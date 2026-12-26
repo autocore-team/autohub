@@ -88,22 +88,49 @@ assert.doesNotMatch(escaped, /<script>alert/);
 assert.ok(escaped.includes('&lt;script&gt;alert(&quot;fixture&quot;)&lt;/script&gt;'));
 console.log('PASS Recorded power, torque, scope and sources render safely, with honest optional sections');
 
-const manualRoutes = readManualRoutes(read('engines.html'));
+const searchHtml = read('engines.html');
+const manualRoutes = readManualRoutes(searchHtml);
+for (const script of ['data/engines/engine-pages.js', 'assets/js/engine-search-core.js']) {
+  assert.ok(searchHtml.includes(`<script src="${script}?v=20261226-2"></script>`), script);
+}
 const routeCode = read('data/engines/engine-pages.js');
-const actualRoutes = loadBrowserGlobal(routeCode).window.AUTOHUB_ENGINE_PAGES;
-const { routes, ambiguous } = buildEngineRoutes(selected, records, manualRoutes);
+const { AUTOHUB_ENGINE_PAGES: actualRoutes, AUTOHUB_ENGINE_PAGES_BY_RECORD_ID: actualRoutesById } = loadBrowserGlobal(routeCode).window;
+const { routes, routesByRecordId, ambiguous } = buildEngineRoutes(selected, records, manualRoutes);
 assert.deepEqual({ ...actualRoutes }, { ...routes });
+assert.deepEqual({ ...actualRoutesById }, routesByRecordId);
+assert.deepEqual({ ...actualRoutesById }, Object.fromEntries(generated.map(({ recordId, path }) => [recordId, path])));
 assert.ok(Object.keys(routes).length > 0);
 assert.ok(Object.keys(routes).every((key) => /^[a-z0-9-]+$/.test(key) && !Object.hasOwn(manualRoutes, key)));
 assert.ok(ambiguous.every((key) => !Object.hasOwn(actualRoutes, key)));
+const publishedById = new Map(manifest.pages.map((entry) => [entry.recordId, entry]));
+const resolve = (record) => searchCore.pagePathForRecord(record, manualRoutes, actualRoutes, actualRoutesById);
 for (const record of records) {
-  const route = searchCore.pagePathForRecord(record, manualRoutes, actualRoutes);
-  if (!route) continue;
-  assert.equal(route.path, record.id === 'volvo-b5202s' ? manual[0].path : selected.find((entry) => entry.record.id === record.id)?.path);
+  const expected = publishedById.get(record.id);
+  const route = resolve(record);
+  if (!expected) assert.equal(route, null, record.id);
+  else assert.deepEqual({ ...route }, { path: expected.path, localized: expected.localized }, record.id);
 }
+for (const id of ['bmw-n47', 'bmw-n57']) {
+  const record = records.find((item) => item.id === id);
+  assert.ok(record, id);
+  assert.equal(resolve(record), null, id);
+}
+for (const [code, count] of [['B48B20', 2], ['B57D30', 3], ['M176 DE40', 2]]) {
+  const implementations = records.filter((record) => record.code === code && publishedById.has(record.id));
+  assert.equal(implementations.length, count, code);
+  assert.equal(new Set(implementations.map((record) => resolve(record).path)).size, count, code);
+  assert.ok(ambiguous.includes(searchCore.pageKey(code)), code);
+}
+const mercedes = records.find(({ id }) => id === 'mercedes-m111-983');
+assert.equal(searchCore.pagePathForRecord(mercedes, manualRoutes, actualRoutes)?.path, 'engines/mercedes-benz-m111983.html');
+const volvo = records.find(({ id }) => id === 'volvo-b5202s');
+assert.deepEqual({ ...searchCore.pagePathForRecord(volvo, manualRoutes, actualRoutes, {
+  ...actualRoutesById, [volvo.id]: 'engines/unused-generated-route.html'
+}) }, { path: 'engines/volvo-b5202.html', localized: true });
 const titles = new Set(), descriptions = new Set(), headings = new Set();
 for (const entry of generated) {
   const html = read(entry.path);
+  assert.equal(html.match(/<main data-engine-record="([^"]+)">/)?.[1], entry.recordId, entry.path);
   assert.ok(html.includes('<body data-language-mode="en-only">'));
   assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="../favicon.svg">'));
   assert.doesNotMatch(html, /data-lang=|id="(?:problems|maintenance|tuning|reliability)"/);
@@ -119,7 +146,7 @@ for (const entry of generated) {
     assert.ok(html.includes(new URL(source.url).href.replaceAll('&', '&amp;')), entry.path);
   }
 }
-console.log('PASS Normalized unambiguous routing, manual priority, unique metadata and EN-only generated pages');
+console.log(`PASS All ${generated.length} generated routes match their record markers, with ambiguous keys excluded and manual priority preserved`);
 
 const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.deepEqual(locations(read('sitemap.xml')), sitemapChildren.map((child) => `${publicOrigin}/${child}`));
