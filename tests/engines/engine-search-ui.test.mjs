@@ -892,6 +892,39 @@ for (const code of ['B5202S', 'EA888', 'K20', 'G4KD', 'LM7']) {
 check(core.searchRecords(records, 'BMW').some((record) => record.maker === 'BMW'), 'Manufacturer search failed');
 check(core.searchRecords(records, 'E46').some((record) => record.applications.some((application) => application.includes('E46'))), 'Model/application search failed');
 check(core.searchRecords(records, 'M54B30')[0]?.id === 'bmw-m54', 'Searchable alias search failed');
+const exactSearchCases = new Map([
+  ['M111.983', ['mercedes-m111-983']],
+  ['M111983', ['mercedes-m111-983']],
+  ['M111 983', ['mercedes-m111-983']],
+  ['M111.973', ['mercedes-m111-973']],
+  ['N47D20', ['batch12-bmw-bmw-220d-coupe-2014', 'bmw-n47']],
+  ['N57D30', ['batch12-bmw-bmw-435d-2014', 'bmw-n57']],
+  ['BMW 220d Coupe', ['batch12-bmw-bmw-220d-coupe-2014']],
+  ['SLK 230', ['mercedes-m111-973', 'mercedes-m111-983']]
+]);
+for (const [query, expected] of exactSearchCases) {
+  const found = core.searchRecords(records, query).map((record) => record.id);
+  check(JSON.stringify(found) === JSON.stringify(expected), `${query}: incorrect search results ${found.join(', ')}`);
+}
+
+const opened = [];
+const shortcutContext = {
+  engineSearchCore: core,
+  engineRecords: [...records, { id: 'alternate-m111-983', code: 'M111 983' }],
+  engineCodeSearch: { value: 'M111983' },
+  engineDetail: { hidden: true },
+  openEngine: (id) => opened.push(id)
+};
+const openBestMatch = vm.runInNewContext(`${html.match(/    function openBestMatch\(\) \{[\s\S]*?\n    \}/)[0]}\nopenBestMatch`, shortcutContext);
+openBestMatch();
+check(opened.length === 0, 'Ambiguous normalized codes automatically selected a record');
+const ambiguous = core.searchRecords(shortcutContext.engineRecords, 'M111983');
+check(ambiguous.length === 2 && ambiguous.every((record) => core.searchRank(record, 'M111983') === 0),
+  'Both exact matches must remain available when normalized codes collide');
+shortcutContext.engineCodeSearch.value = 'N47D20';
+openBestMatch();
+check(opened[0] === 'batch12-bmw-bmw-220d-coupe-2014', 'Unique exact result did not open ahead of the family result');
+pass('Exact engine codes ignore dot and space separators, keep nearby codes distinct and require a choice on a collision');
 const designationRecord = syntheticDesignationRecord('official');
 designationRecord.aliases = ['Quantum X1'];
 const corroboratedDesignationRecord = syntheticDesignationRecord('corroborated');

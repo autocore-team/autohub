@@ -74,6 +74,18 @@
     };
   }
 
+  function exactCodeKey(value) {
+    const text = normalize(value);
+    return /^[a-z0-9]+(?:[.\s]+[a-z0-9]+)*$/.test(text) ? text.replace(/[.\s]+/g, '') : '';
+  }
+
+  function matchesExactCode(record, query) {
+    const identity = primaryIdentity(record);
+    if (identity.type !== 'exactCode') return false;
+    const code = exactCodeKey(query);
+    return Boolean(code) && exactCodeKey(identity.value) === code;
+  }
+
   function recordSearchParts(record) {
     const identity = primaryIdentity(record);
     return {
@@ -93,7 +105,7 @@
     if (!needle) return Number.POSITIVE_INFINITY;
 
     const parts = recordSearchParts(record);
-    if (parts.identity === needle) return 0;
+    if (parts.identity === needle || matchesExactCode(record, needle)) return 0;
     if (parts.aliases.includes(needle)) return 1;
     if (parts.identity.startsWith(needle)) return 2;
     if (parts.maker === needle) return 3;
@@ -236,6 +248,7 @@
   API.primaryIdentity = primaryIdentity;
   API.identityValues = identityValues;
   API.identityDisplay = identityDisplay;
+  API.matchesExactCode = matchesExactCode;
   API.searchRank = searchRank;
   API.searchRecords = searchRecords;
   API.makersForRegion = makersForRegion;
