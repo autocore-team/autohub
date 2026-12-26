@@ -1,0 +1,451 @@
+[
+  {
+    "id": "obd2-p0300",
+    "namespace": "obd2",
+    "code": "P0300",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Random or multiple cylinder misfires",
+          "explanation": "The engine controller detected misfires that occurred at random or affected more than one cylinder."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0300"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0301",
+      "obd2-p0302",
+      "obd2-p0303",
+      "obd2-p0304"
+    ]
+  },
+  {
+    "id": "obd2-p0301",
+    "namespace": "obd2",
+    "code": "P0301",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 1 misfire",
+          "explanation": "The engine controller detected that cylinder 1 did not fire properly."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0301"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300"
+    ]
+  },
+  {
+    "id": "obd2-p0302",
+    "namespace": "obd2",
+    "code": "P0302",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 2 misfire",
+          "explanation": "The engine controller detected that cylinder 2 did not fire properly."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0302"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300"
+    ]
+  },
+  {
+    "id": "obd2-p0303",
+    "namespace": "obd2",
+    "code": "P0303",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 3 misfire",
+          "explanation": "The engine controller detected that cylinder 3 did not fire properly."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0303"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300"
+    ]
+  },
+  {
+    "id": "obd2-p0304",
+    "namespace": "obd2",
+    "code": "P0304",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 4 misfire",
+          "explanation": "The engine controller detected that cylinder 4 did not fire properly."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0304"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300"
+    ]
+  },
+  {
+    "id": "obd2-p0171",
+    "namespace": "obd2",
+    "code": "P0171",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Mixture too lean on bank 1",
+          "explanation": "The engine controller detected a lean mixture on bank 1, meaning there was too little fuel for the amount of air."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0171"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0174"
+    ]
+  },
+  {
+    "id": "obd2-p0172",
+    "namespace": "obd2",
+    "code": "P0172",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Mixture too rich on bank 1",
+          "explanation": "The engine controller detected a rich mixture on bank 1, meaning there was too much fuel for the amount of air."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0172"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0175"
+    ]
+  },
+  {
+    "id": "obd2-p0174",
+    "namespace": "obd2",
+    "code": "P0174",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Mixture too lean on bank 2",
+          "explanation": "The engine controller detected a lean mixture on bank 2, meaning there was too little fuel for the amount of air."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0174"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0171"
+    ]
+  },
+  {
+    "id": "obd2-p0175",
+    "namespace": "obd2",
+    "code": "P0175",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Mixture too rich on bank 2",
+          "explanation": "The engine controller detected a rich mixture on bank 2, meaning there was too much fuel for the amount of air."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0175"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0172"
+    ]
+  },
+  {
+    "id": "obd2-p0101",
+    "namespace": "obd2",
+    "code": "P0101",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Airflow sensor A range or performance",
+          "explanation": "Airflow sensor A gave a reading that the engine controller considered out of range or inconsistent with engine operation."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0101"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": []
+  },
+  {
+    "id": "obd2-p0117",
+    "namespace": "obd2",
+    "code": "P0117",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Coolant temperature sensor circuit low input",
+          "explanation": "The engine controller detected a lower-than-expected electrical signal from the coolant temperature sensor circuit."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0117"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0118"
+    ]
+  },
+  {
+    "id": "obd2-p0118",
+    "namespace": "obd2",
+    "code": "P0118",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Coolant temperature sensor circuit high input",
+          "explanation": "The engine controller detected a higher-than-expected electrical signal from the coolant temperature sensor circuit."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0118"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0117"
+    ]
+  },
+  {
+    "id": "obd2-p0133",
+    "namespace": "obd2",
+    "code": "P0133",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Slow oxygen sensor response, bank 1 sensor 1",
+          "explanation": "The first oxygen sensor on bank 1 took longer than expected to respond to a change in the exhaust."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0133"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": []
+  },
+  {
+    "id": "obd2-p0420",
+    "namespace": "obd2",
+    "code": "P0420",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Catalyst efficiency below threshold on bank 1",
+          "explanation": "The engine controller determined that the catalyst system on bank 1 was operating below the expected efficiency threshold."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "honda-catalyst-notice-2021#p0420"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0430"
+    ]
+  },
+  {
+    "id": "obd2-p0430",
+    "namespace": "obd2",
+    "code": "P0430",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Catalyst efficiency below threshold on bank 2",
+          "explanation": "The engine controller determined that the catalyst system on bank 2 was operating below the expected efficiency threshold."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-26"
+      },
+      "evidence": [
+        "honda-catalyst-notice-2021#p0430"
+      ]
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0420"
+    ]
+  }
+]

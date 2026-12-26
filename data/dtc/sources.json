@@ -1,0 +1,538 @@
+[
+  {
+    "id": "audi-a4s4-my2014",
+    "title": "2014 A4/S4 Quick Reference Specification Book",
+    "publisher": "Audi",
+    "documentNumber": "NHTSA archive MC-10204525-9999",
+    "publishedOn": "2013-09",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10204525-9999.pdf",
+    "checkedOn": "2026-12-26",
+    "locators": [
+      {
+        "id": "p0101",
+        "pdfPage": 187,
+        "section": "DTC Chart, P0101 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0101"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0133",
+        "pdfPage": 189,
+        "section": "DTC Chart, P0133 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0133"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0300",
+        "pdfPage": 196,
+        "section": "DTC Chart, Ignition System, P0300 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0300"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0301",
+        "pdfPage": 196,
+        "section": "DTC Chart, Ignition System, P0301 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0301"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0302",
+        "pdfPage": 196,
+        "section": "DTC Chart, Ignition System, P0302 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0302"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0303",
+        "pdfPage": 196,
+        "section": "DTC Chart, Ignition System, P0303 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0303"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0304",
+        "pdfPage": 196,
+        "section": "DTC Chart, Ignition System, P0304 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-my2024-2025",
+    "title": "2024–2025 MY OBD System Operation Summary for Gasoline Engines",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM2400 (PDF filename identifier)",
+    "publishedOn": "2024-04-16",
+    "edition": "Revision dated April 16, 2024",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD_Operation_Summary_to_Gasoline_MY_2024_2025.pdf",
+    "checkedOn": "2026-12-26",
+    "locators": [
+      {
+        "id": "p0171",
+        "pdfPage": 96,
+        "section": "Fuel Monitor Operation, P0171 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0171"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0172",
+        "pdfPage": 96,
+        "section": "Fuel Monitor Operation, P0172 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0172"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0174",
+        "pdfPage": 96,
+        "section": "Fuel Monitor Operation, P0174 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0174"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0175",
+        "pdfPage": 96,
+        "section": "Fuel Monitor Operation, P0175 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0175"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0117",
+        "pdfPage": 108,
+        "section": "Engine Coolant Temperature Sensor Check Operation, P0117 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0117"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0118",
+        "pdfPage": 108,
+        "section": "Engine Coolant Temperature Sensor Check Operation, P0118 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0118"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "honda-catalyst-notice-2021",
+    "title": "Warranty extension owner notice for P0420/P0430 and related codes",
+    "publisher": "American Honda Motor Co., Inc.",
+    "documentNumber": "NHTSA archive MC-10189943-0001",
+    "publishedOn": "2021-03",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10189943-0001.pdf",
+    "checkedOn": "2026-12-26",
+    "locators": [
+      {
+        "id": "p0420",
+        "pdfPage": 1,
+        "section": "Reason for warranty extension, DTC list, P0420 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0420"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0430",
+        "pdfPage": 1,
+        "section": "Reason for warranty extension, DTC list, P0430 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0430"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "honda-21-007-v1",
+    "title": "Carbon Buildup with Misfire DTCs",
+    "publisher": "American Honda Motor Co., Inc.",
+    "documentNumber": "21-007",
+    "publishedOn": "2021-04-30",
+    "edition": "Version 1",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10191759-0001.pdf",
+    "checkedOn": "2026-12-26",
+    "supersededBy": "honda-21-007-v7",
+    "revisionNotes": "Historical only. The replacement link points to the latest located text, not the next intervening revision.",
+    "locators": [
+      {
+        "id": "affected-vehicles",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2015,
+            "to": 2020
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "honda-21-007-v6",
+    "title": "Carbon Buildup with Misfire DTCs",
+    "publisher": "American Honda Motor Co., Inc.",
+    "documentNumber": "21-007",
+    "publishedOn": "2022-06-01",
+    "edition": "Version 6",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10215233-0001.pdf",
+    "checkedOn": "2026-12-26",
+    "supersededBy": "honda-21-007-v7",
+    "revisionNotes": "Version 7 is the later located revision and changes the applicability. Its printed supersession line cites the February 18, 2022 text.",
+    "locators": [
+      {
+        "id": "my2016-after-vin",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2016,
+            "to": 2016
+          },
+          "vinRule": "After 3HG......GM704625 or after JHM......GX026880"
+        }
+      },
+      {
+        "id": "my2017-2020",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2017,
+            "to": 2020
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "honda-21-007-v7",
+    "title": "Carbon Buildup with Misfire DTCs P0300–P0304",
+    "publisher": "American Honda Motor Co., Inc.",
+    "documentNumber": "21-007",
+    "publishedOn": "2023-06-02",
+    "edition": "Version 7",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10237806-0001.pdf",
+    "checkedOn": "2026-12-26",
+    "revisionNotes": "Latest public revision located on the checked date. The Affected Vehicles locators apply to symptom and possible cause only; they do not establish coverage for any particular repair branch.",
+    "locators": [
+      {
+        "id": "my2016-after-vin",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2016,
+            "to": 2016
+          },
+          "vinRule": "After 3HG......GM704625 or after JHM......GX026880"
+        }
+      },
+      {
+        "id": "my2017",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2017,
+            "to": 2017
+          }
+        }
+      },
+      {
+        "id": "my2018-manual",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2018,
+            "to": 2018
+          },
+          "transmission": "manual"
+        }
+      },
+      {
+        "id": "my2019-manual",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2019,
+            "to": 2019
+          },
+          "transmission": "manual"
+        }
+      },
+      {
+        "id": "my2019-cvt-after-vin",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2019,
+            "to": 2019
+          },
+          "transmission": "cvt",
+          "vinRule": "After 3HG......KM710393"
+        }
+      },
+      {
+        "id": "my2020",
+        "pdfPage": 1,
+        "section": "Affected Vehicles, Symptom and Possible Cause",
+        "supports": [
+          "symptom",
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0300",
+          "obd2:P0301",
+          "obd2:P0302",
+          "obd2:P0303",
+          "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "honda",
+          "model": "fit",
+          "market": "US",
+          "module": "engine",
+          "years": {
+            "from": 2020,
+            "to": 2020
+          }
+        }
+      }
+    ]
+  }
+]
