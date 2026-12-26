@@ -1588,7 +1588,9 @@
     }
 
     function openBestMatch() {
-      const matches = engineSearchCore.searchRecords(engineRecords, engineCodeSearch.value);
+      const query = engineCodeSearch.value;
+      const matches = engineSearchCore.searchRecords(engineRecords, query);
+      if (matches.filter((record) => engineSearchCore.matchesExactCode(record, query)).length > 1) return;
       if (matches[0]) openEngine(matches[0].id, true, true);
       else engineDetail.hidden = true;
     }
