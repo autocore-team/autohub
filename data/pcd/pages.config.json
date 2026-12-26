@@ -4,7 +4,8 @@
   "maxPages": 120,
   "makerPriority": ["volkswagen", "bmw", "audi", "toyota", "ford", "mercedes", "opel", "renault", "nissan", "mazda", "hyundai", "skoda", "seat", "volvo"],
   "manualPages": [
-    "pcd/bmw/e46.html", "pcd/opel/astra.html", "pcd/volvo/s70.html", "pcd/vw/golf-5.html",
+    "pcd/audi/a3-8p.html", "pcd/bmw/e46.html", "pcd/opel/astra.html", "pcd/volvo/s70.html", "pcd/vw/golf-5.html",
     "pcd/bolt-pattern/5x108.html", "pcd/bolt-pattern/5x110.html"
-  ]
+  ],
+  "catalogOnlyPages": ["pcd/audi/a3-8p.html"]
 }

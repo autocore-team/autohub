@@ -146,6 +146,9 @@ const manifestData = JSON.parse(read(manifestFile));
 assert.equal(manifestData.schemaVersion, 1);
 assert.equal(manifestData.batch, config.batch);
 const manifest = manifestData.pages;
+assert.deepEqual(manifest.filter(({ recordId }) => recordId === 'audi-a3-8p-base-2003-2013-5x112'), [{
+  path: 'pcd/audi/a3-8p.html', origin: 'manual', recordId: 'audi-a3-8p-base-2003-2013-5x112', catalogOnly: true
+}]);
 assert.deepEqual(manifest.map((entry) => entry.path), [...manualPaths, ...generatedPaths].sort());
 assert.deepEqual(manifest.filter((entry) => entry.origin === 'manual').map((entry) => entry.path), [...manualPaths].sort());
 const plannedByPath = new Map(planned.map(({ path, record }) => [path, record]));

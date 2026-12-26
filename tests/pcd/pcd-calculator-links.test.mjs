@@ -126,6 +126,7 @@ assert.equal(context.PCD_SEARCH.tireLinkForFitment({ tire: '205/55R16<script>' }
 console.log('PASS All live fitment rows preserve their exact wheel pairing and current language');
 
 const modelPages = {
+  'pcd/audi/a3-8p.html': ['audi-a3-8p-base-2003-2013-5x112'],
   'pcd/bmw/e46.html': ['bmw-3-series-e46-1998-2006-5x120', 'bmw-3-series-e46-m3-2000-2006-5x120', 'bmw-3-series-e46-m3-csl-2003-5x120'],
   'pcd/opel/astra.html': ['opel-vauxhall-astra-h-2004-2010-4x100', 'opel-vauxhall-astra-h-2004-2010-5x110'],
   'pcd/volvo/s70.html': ['volvo-s70-p80-1997-2000-5x108'],
@@ -137,7 +138,7 @@ for (const [file, ids] of Object.entries(modelPages)) {
   assert.deepEqual(sections.map((section) => section[1]), ids, file);
   for (const [, id, section] of sections) {
     const expected = plain(buildRecordLinks(recordById.get(id), basePath));
-    const actual = [...section.matchAll(/<a href="([^"]*tire-calculator\.html\?[^"]*)" rel="([^"]+)">([^<]+)<\/a>/g)]
+    const actual = [...section.matchAll(/<a href="([^"]*tire-calculator\.html\?[^"]*)" rel="([^"]+)"(?: data-preserve-url-lang)?>([^<]+)<\/a>/g)]
       .map(([, href, rel, label]) => ({ href: href.replaceAll('&amp;', '&'), label, rel }));
     assert.deepEqual(actual, expected, id);
     if (!expected.length) assert.ok(section.includes('<a href="../../tire-calculator.html">Open tire calculator</a>'), id);
@@ -164,6 +165,20 @@ for (const file of [...Object.keys(modelPages), ...boltPages]) {
   assert.ok(pcdShortcut?.[0].includes('data-no-lang'), file);
 }
 console.log('PASS Static links match their record and existing table, with EN-only shortcuts preserved');
+
+for (const [file, query, scope] of [
+  ['pcd/vw/golf-5.html', { w1: '195', p1: '65', d1: '15', j1: '6', et1: '47' }, /model years 2004–2006, 1\.4 petrol rated at 55 or 66 kW/],
+  ['pcd/audi/a3-8p.html', { w1: '225', p1: '40', d1: '18', j1: '7.5', et1: '51' }, /66–147 kW[\s\S]*S3 and RS3 are excluded/],
+  ['pcd/volkswagen/tiguan-iii.html', { w1: '215', p1: '65', d1: '17' }, /MY2026 Australian 110TSI Life/]
+]) {
+  const html = read(file);
+  const links = internalLinks(html, file).filter(({ target, url }) => target === 'tire-calculator.html' && url.searchParams.has('w1'));
+  assert.deepEqual(links.map(({ url }) => Object.fromEntries(url.searchParams)), [query], file);
+  assert.match(html, /tire-calculator\.html\?[^"]+" rel="nofollow" data-preserve-url-lang>/);
+  assert.match(html, scope);
+}
+assert.doesNotMatch(read('pcd/vw/golf-5.html').match(/<section class="panel" data-pcd-record[^>]*>[\s\S]*?<\/section>/)[0], /tire-calculator\.html\?/);
+console.log('PASS Golf V standard pair, Audi A3 8P accessory pair, and Tiguan Life tire-only links stay within scope');
 
 const generatedPage = JSON.parse(read('data/pcd/pages-manifest.json')).pages.find(({ origin }) => origin === 'generated').path;
 const generatedHtml = read(generatedPage);

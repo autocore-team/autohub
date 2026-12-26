@@ -42,7 +42,7 @@ function expectedGenerated(manifest, priority, maker, limit) {
   return [...ranked, ...unranked].slice(0, limit).map(({ path }) => path);
 }
 const expectedPaths = [
-  ...sortedPaths(pcd.filter(({ origin }) => origin === 'manual')),
+  ...sortedPaths(pcd.filter(({ origin, catalogOnly }) => origin === 'manual' && !catalogOnly)),
   'engines/volvo-b5202.html',
   ...expectedGenerated(pcd, browseInputs.pcdMakerPriority, ({ recordId }) => pcdById.get(recordId).makerSlug, 8),
   ...expectedGenerated(engines, browseInputs.engineMakerPriority, ({ recordId }) => enginePageMaker(engineById.get(recordId)).slug, 4)

@@ -108,7 +108,7 @@ function firstGeneratedPages(pages, makerPriority, limit) {
 export function homepageBrowsePages(pcd, engines, { pcdRecords, engineRecords, pcdMakerPriority, engineMakerPriority }) {
   const fitmentPages = pcdPages(pcd, pcdRecords);
   const specificationPages = enginePages(engines, engineRecords);
-  const manualPcd = fitmentPages.filter(({ origin }) => origin === 'manual')
+  const manualPcd = fitmentPages.filter(({ origin, catalogOnly }) => origin === 'manual' && !catalogOnly)
     .sort((a, b) => compare(a.path, b.path))
     .map(({ path, label, record }) => ({
       path, label: record ? `${record.maker} ${record.model}` : label, noLang: true
@@ -144,7 +144,8 @@ export function renderBrowseBlock(pages, { browseTitle, browseLead }) {
 }
 
 export function relatedPcd(record, manifest, records, limit = 8) {
-  const candidates = pcdPages(manifest, records).filter((page) => page.record && page.recordId !== record.id).sort(byLabel);
+  const candidates = pcdPages(manifest, records)
+    .filter((page) => page.record && !page.catalogOnly && page.recordId !== record.id).sort(byLabel);
   const generations = candidates.filter((page) =>
     modelIdentity(page.record) === modelIdentity(record) && page.record.generation !== record.generation).slice(0, limit);
   const used = new Set(generations.map((page) => page.path));
