@@ -484,8 +484,8 @@
           "explanation": "Le calculateur moteur a détecté un signal du circuit du débitmètre d’air A inférieur à la limite attendue."
         },
         "de": {
-          "title": "Luftmassensensor A: niedriges Eingangssignal",
-          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Luftmassensensors A unter dem erwarteten Grenzwert liegt."
+          "title": "Luftmengensensor A: niedriges Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Sensors A für den Luftmassen- oder Luftvolumenstrom unter dem erwarteten Grenzwert liegt."
         }
       },
       "verification": {
@@ -506,7 +506,7 @@
         },
         "de": {
           "reviewedOn": "2026-12-27",
-          "fingerprint": "522e63c54415482f0336f5b44e19d3793933d90ad91940496cc76185f63e8880"
+          "fingerprint": "e53e5cfa784c216fd5aa35baa42fcc4645be77165dbffd6c5e269a6e1b5e565e"
         }
       }
     },
@@ -541,8 +541,8 @@
           "explanation": "Le calculateur moteur a détecté un signal du circuit du débitmètre d’air A supérieur à la limite attendue."
         },
         "de": {
-          "title": "Luftmassensensor A: hohes Eingangssignal",
-          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Luftmassensensors A über dem erwarteten Grenzwert liegt."
+          "title": "Luftmengensensor A: hohes Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Sensors A für den Luftmassen- oder Luftvolumenstrom über dem erwarteten Grenzwert liegt."
         }
       },
       "verification": {
@@ -563,7 +563,7 @@
         },
         "de": {
           "reviewedOn": "2026-12-27",
-          "fingerprint": "fe67315c95010b1cefae5fa484b562c1dca1793b97bd1dd8647ba7b3f2d4794e"
+          "fingerprint": "dd96b5b1efa4e0453b71caa3759af2c9f8aeb6527d7bc908b4a65bcce92c7e58"
         }
       }
     },
