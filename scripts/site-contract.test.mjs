@@ -275,6 +275,60 @@ check(enOnlyLabel.textContent === 'Home', 'Declarative EN-only page accepted a n
 check(!read('assets/js/site-shell.js').includes('(?:bmw|opel|volvo|vw|bolt-pattern)'), 'Site shell still hard-codes PCD directories');
 console.log('PASS declarative EN-only page mode overrides lang without path-specific rules');
 
+function checkConsentPrivacy({ url, expectedLanguage, expectedLabel, lang = 'en', languageMode, variants }) {
+  const elements = [];
+  function createElement(tag) {
+    const element = mockElement();
+    element.tag = tag;
+    element.appendChild = () => {};
+    Object.defineProperty(element, 'href', { set(value) { element.setAttribute('href', value); } });
+    elements.push(element);
+    return element;
+  }
+  const localeButtons = supportedLanguages.map(language => mockElement({ dataset: { lang: language } }));
+  const document = {
+    createElement,
+    head: { appendChild() {} },
+    body: { dataset: { languageMode }, appendChild() {} },
+    documentElement: { lang, classList: new MockClassList(), dataset: { langVariants: variants } },
+    getElementById() { return null; },
+    querySelector() { return null; },
+    querySelectorAll(selector) {
+      if (selector === '[data-lang]') return localeButtons;
+      if (selector === 'a[href]') return elements.filter(element => element.tag === 'a' && element.hasAttribute('href'));
+      if (selector === '[data-shell-i18n]') {
+        return elements.filter(element => {
+          element.dataset.shellI18n = element.getAttribute('data-shell-i18n');
+          return element.dataset.shellI18n;
+        });
+      }
+      return [];
+    }
+  };
+  const location = new URL(url);
+  const window = { location, localStorage: { getItem() { return null; } } };
+  vm.runInNewContext(read('assets/js/site-shell.js'), { document, window, URL, URLSearchParams });
+  const privacy = elements.find(element => element.getAttribute('data-shell-i18n') === 'consentPrivacy');
+  check(privacy, 'Consent banner did not initialize on ' + location.hostname);
+  const expectedHref = location.origin + '/privacy.html?lang=';
+  check(new URL(privacy.getAttribute('href'), location).href === expectedHref + expectedLanguage,
+    'Consent privacy link did not resolve to the root policy on ' + location.pathname);
+  check(privacy.textContent === expectedLabel, 'Consent privacy label did not match the page language');
+  if (!languageMode) {
+    localeButtons.find(button => button.dataset.lang === 'es').dispatch('click');
+    check(new URL(privacy.getAttribute('href'), location).href === expectedHref + 'es' && privacy.textContent === 'Privacidad',
+      'Consent privacy link did not follow the language switch');
+  }
+}
+
+checkConsentPrivacy({ url: 'https://d3orient.com/pcd/audi/a3-8p.html?lang=de',
+  languageMode: 'en-only', expectedLanguage: 'en', expectedLabel: 'Privacy Policy' });
+checkConsentPrivacy({ url: 'https://d3orient.com/fr/index.html?lang=de',
+  lang: 'fr', variants: 'true', expectedLanguage: 'fr', expectedLabel: 'Confidentialité' });
+checkConsentPrivacy({ url: 'https://www.d3orient.com/section/nested/guide.html?lang=de',
+  expectedLanguage: 'de', expectedLabel: 'Datenschutz' });
+console.log('PASS consent privacy URL on production hosts and deep/localized pages');
+
 const redirectMatch = indexHtml.match(/<script data-compatibility-redirect>([\s\S]*?)<\/script>/);
 check(redirectMatch, 'Compatibility redirect script is missing');
 

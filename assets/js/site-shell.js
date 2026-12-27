@@ -224,7 +224,6 @@
 
     if (storedConsent === 'granted' || storedConsent === 'denied') return;
 
-    const privacyHref = document.querySelector('[data-shell-i18n="footerPrivacy"]')?.getAttribute('href') || 'privacy.html';
     const banner = document.createElement('div');
     banner.className = 'site-consent-banner';
     banner.setAttribute('role', 'region');
@@ -234,7 +233,7 @@
     text.setAttribute('data-shell-i18n', 'consentText');
 
     const privacyLink = document.createElement('a');
-    privacyLink.href = privacyHref;
+    privacyLink.href = '/privacy.html';
     privacyLink.setAttribute('data-shell-i18n', 'consentPrivacy');
 
     const actions = document.createElement('div');
