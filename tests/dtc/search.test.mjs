@@ -82,9 +82,9 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   };
 }
 
-test('the public index is reproducible and includes all 30 codes in four reviewed languages', () => {
+test('the public index is reproducible and includes all 50 codes in four reviewed languages', () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 30);
+  assert.equal(index.length, 50);
   assert.equal(read('assets/js/dtc-index.js').replaceAll('\r\n', '\n'), renderIndex(catalog));
   for (const entry of index) {
     assert.deepEqual(Object.keys(entry).sort(), ['category', 'checkedOn', 'code', 'related', 'sources', 'text']);
@@ -164,6 +164,35 @@ test('localized technical labels distinguish the relationships in the English de
     assert.match(lookup('P0172', lang), rich);
     assert.match(lookup('P0174', lang), lean);
     assert.match(lookup('P0175', lang), rich);
+  }
+});
+
+test('batch 3 keeps the oxygen sensor positions, monitored conditions and EVAP leak categories distinct in all locales', () => {
+  const labels = {
+    en: [/bank 1, sensor (\d)/i, /circuit fault/i, /low.*voltage/i, /high.*voltage/i, /no.*activity/i, /heater circuit/i, /slow.*response/i, /system fault/i, /incorrect.*purge.*flow/i, /^small leak/i, /^large leak/i, /^very small leak/i, /insufficient.*flow/i, /excessive.*flow/i],
+    es: [/banco 1, sonda (\d)/i, /fallo en el circuito/i, /tensión baja/i, /tensión alta/i, /sin actividad/i, /circuito del calentador/i, /respuesta lenta/i, /fallo del sistema/i, /flujo incorrecto.*purga/i, /^fuga pequeña/i, /^fuga grande/i, /^fuga muy pequeña/i, /flujo insuficiente/i, /flujo excesivo/i],
+    fr: [/banc 1, sonde (\d)/i, /défaut du circuit/i, /tension basse/i, /tension haute/i, /absence d’activité/i, /circuit de chauffage/i, /réponse lente/i, /défaut du système/i, /débit de purge incorrect/i, /^petite fuite/i, /^fuite importante/i, /^très petite fuite/i, /débit insuffisant/i, /débit excessif/i],
+    de: [/bank 1, sensor (\d)/i, /störung im stromkreis/i, /niedrige signalspannung/i, /hohe signalspannung/i, /keine signalaktivität/i, /heizstromkreis/i, /verzögerte reaktion/i, /störung im kraftstoffdampf/i, /unplausibler spülstrom/i, /^kleine undichtigkeit/i, /^große undichtigkeit/i, /^sehr kleine undichtigkeit/i, /zu geringer durchfluss/i, /zu hoher durchfluss/i]
+  };
+  for (const lang of languages) {
+    const [position, circuit, low, high, inactive, heater, slow, system, purge, small, large, verySmall, insufficient, excessive] = labels[lang];
+    const entryFor = code => index.find(row => row.code === code).text[lang];
+    const oxygenCodes = [
+      [1, [['P0130', circuit], ['P0131', low], ['P0132', high], ['P0134', inactive], ['P0135', heater]]],
+      [2, [['P0136', circuit], ['P0137', low], ['P0138', high], ['P0139', slow], ['P0140', inactive], ['P0141', heater]]]
+    ];
+    for (const [sensor, family] of oxygenCodes) {
+      for (const [code, meaning] of family) {
+        const { title, explanation } = entryFor(code);
+        assert.equal(title.match(position)?.[1], String(sensor), code + " " + lang);
+        assert.equal(explanation.match(position)?.[1], String(sensor), code + " " + lang);
+        assert.match(title, meaning, code + " " + lang);
+      }
+    }
+    for (const [code, meaning] of [
+      ['P0401', insufficient], ['P0402', excessive], ['P0440', system], ['P0441', purge],
+      ['P0442', small], ['P0455', large], ['P0456', verySmall]
+    ]) assert.match(entryFor(code).title, meaning, code + " " + lang);
   }
 });
 

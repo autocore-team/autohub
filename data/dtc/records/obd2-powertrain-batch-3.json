@@ -1,0 +1,1185 @@
+[
+  {
+    "id": "obd2-p0130",
+    "namespace": "obd2",
+    "code": "P0130",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit fault (bank 1, sensor 1)",
+          "explanation": "The engine controller detected a fault in the circuit that carries the oxygen sensor signal (bank 1, sensor 1)."
+        },
+        "es": {
+          "title": "Fallo en el circuito de la sonda de oxígeno (banco 1, sonda 1)",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito que transmite la señal de la sonda de oxígeno (banco 1, sonda 1)."
+        },
+        "fr": {
+          "title": "Défaut du circuit de la sonde à oxygène (banc 1, sonde 1)",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit qui transmet le signal de la sonde à oxygène (banc 1, sonde 1)."
+        },
+        "de": {
+          "title": "Störung im Stromkreis der Lambdasonde (Bank 1, Sensor 1)",
+          "explanation": "Das Motorsteuergerät hat eine Störung im Signalstromkreis der Lambdasonde erkannt (Bank 1, Sensor 1)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0130"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "02139880e086a521f68558a06baf6aa31c4e3d08202051932711581ceea37836"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "010df25029952bb3198e8edc2addea8afda0131384dfd3d4f3628692fbde1410"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a2ff3e9a50c0cb64b2086022a5d966d3871319280eb2ea231461d3893e2389b9"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0131",
+      "obd2-p0132",
+      "obd2-p0133",
+      "obd2-p0134",
+      "obd2-p0135"
+    ]
+  },
+  {
+    "id": "obd2-p0131",
+    "namespace": "obd2",
+    "code": "P0131",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Low oxygen sensor signal voltage (bank 1, sensor 1)",
+          "explanation": "The engine controller found that the oxygen sensor signal voltage (bank 1, sensor 1) was below the expected range."
+        },
+        "es": {
+          "title": "Tensión baja en la señal de la sonda de oxígeno (banco 1, sonda 1)",
+          "explanation": "La unidad de control del motor detectó que la tensión de la señal de la sonda de oxígeno (banco 1, sonda 1) estaba por debajo del rango esperado."
+        },
+        "fr": {
+          "title": "Tension basse du signal de la sonde à oxygène (banc 1, sonde 1)",
+          "explanation": "Le calculateur moteur a détecté une tension inférieure à la plage attendue sur le signal de la sonde à oxygène (banc 1, sonde 1)."
+        },
+        "de": {
+          "title": "Niedrige Signalspannung der Lambdasonde (Bank 1, Sensor 1)",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Signalspannung der Lambdasonde (Bank 1, Sensor 1) unter dem erwarteten Bereich lag."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0131"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "9f34afa288e98eccbe386c983054f149da61f14d0a9d0244378aa3fc965df8c1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "518dabe74957a113c8b9691f870c22cd201c467fe741b835a378ca4832ad14d1"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8aad91db09581de280d1715f26c7b8286c589bf7c7973c1bde4cfb2493e3996d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0130",
+      "obd2-p0132",
+      "obd2-p0133",
+      "obd2-p0134",
+      "obd2-p0135"
+    ]
+  },
+  {
+    "id": "obd2-p0132",
+    "namespace": "obd2",
+    "code": "P0132",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "High oxygen sensor signal voltage (bank 1, sensor 1)",
+          "explanation": "The engine controller found that the oxygen sensor signal voltage (bank 1, sensor 1) was above the expected range."
+        },
+        "es": {
+          "title": "Tensión alta en la señal de la sonda de oxígeno (banco 1, sonda 1)",
+          "explanation": "La unidad de control del motor detectó que la tensión de la señal de la sonda de oxígeno (banco 1, sonda 1) estaba por encima del rango esperado."
+        },
+        "fr": {
+          "title": "Tension haute du signal de la sonde à oxygène (banc 1, sonde 1)",
+          "explanation": "Le calculateur moteur a détecté une tension supérieure à la plage attendue sur le signal de la sonde à oxygène (banc 1, sonde 1)."
+        },
+        "de": {
+          "title": "Hohe Signalspannung der Lambdasonde (Bank 1, Sensor 1)",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Signalspannung der Lambdasonde (Bank 1, Sensor 1) über dem erwarteten Bereich lag."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0132"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "aac23f5caf58954d2e6dc285ac8878d16bf7ad340f2c3a53565f76917d5a6ce9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "164aeb84707e1abd2542cff23a406e923fd5c2572d484450dc7b54bd02898b7c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "ff40a13d44de7c1532d2fca9b55df1fae11996c9df6ed93cfb3157705f320ab6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0130",
+      "obd2-p0131",
+      "obd2-p0133",
+      "obd2-p0134",
+      "obd2-p0135"
+    ]
+  },
+  {
+    "id": "obd2-p0134",
+    "namespace": "obd2",
+    "code": "P0134",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "No oxygen sensor signal activity (bank 1, sensor 1)",
+          "explanation": "The engine controller detected no activity in the oxygen sensor signal (bank 1, sensor 1) during its check."
+        },
+        "es": {
+          "title": "Sin actividad en la señal de la sonda de oxígeno (banco 1, sonda 1)",
+          "explanation": "La unidad de control del motor no detectó actividad en la señal de la sonda de oxígeno (banco 1, sonda 1) durante su comprobación."
+        },
+        "fr": {
+          "title": "Absence d’activité du signal de la sonde à oxygène (banc 1, sonde 1)",
+          "explanation": "Lors de son contrôle, le calculateur moteur n’a détecté aucune activité dans le signal de la sonde à oxygène (banc 1, sonde 1)."
+        },
+        "de": {
+          "title": "Keine Signalaktivität der Lambdasonde (Bank 1, Sensor 1)",
+          "explanation": "Bei der Prüfung hat das Motorsteuergerät keine Aktivität im Signal der Lambdasonde festgestellt (Bank 1, Sensor 1)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0134"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b11b1678eff1448220cdf4c4d16321118b33344241cab4f3557d4d4737a8b1c1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "88a86273eca403602db95ebc28ec289be4f775f54dffd0b6bb990b565c4bcb1c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "93e3db8a529fa1d25b92081488b78fc7a7ea0207d76875e685d4b84b62fbfd6d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0130",
+      "obd2-p0131",
+      "obd2-p0132",
+      "obd2-p0133",
+      "obd2-p0135"
+    ]
+  },
+  {
+    "id": "obd2-p0135",
+    "namespace": "obd2",
+    "code": "P0135",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor heater circuit fault (bank 1, sensor 1)",
+          "explanation": "The engine controller detected a fault in the electrical circuit that heats the oxygen sensor (bank 1, sensor 1)."
+        },
+        "es": {
+          "title": "Fallo en el circuito del calentador de la sonda de oxígeno (banco 1, sonda 1)",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito eléctrico que calienta la sonda de oxígeno (banco 1, sonda 1)."
+        },
+        "fr": {
+          "title": "Défaut du circuit de chauffage de la sonde à oxygène (banc 1, sonde 1)",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit électrique qui chauffe la sonde à oxygène (banc 1, sonde 1)."
+        },
+        "de": {
+          "title": "Störung im Heizstromkreis der Lambdasonde (Bank 1, Sensor 1)",
+          "explanation": "Das Motorsteuergerät hat eine Störung im elektrischen Heizstromkreis der Lambdasonde erkannt (Bank 1, Sensor 1)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0135"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "eb7eb4cc541ba2dd93104a3e77bb3afbfb8173b078d2351ea0d89a12d3633858"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8703938abdba0cac15bdcfcc6d9139c8ec8e25685e4c52ed53c291e1e4abc9d5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b066a98b4f2e9642ad48f839881832724dc617e57b4b1beb3f06376f14855efe"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0130",
+      "obd2-p0131",
+      "obd2-p0132",
+      "obd2-p0133",
+      "obd2-p0134"
+    ]
+  },
+  {
+    "id": "obd2-p0136",
+    "namespace": "obd2",
+    "code": "P0136",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit fault (bank 1, sensor 2)",
+          "explanation": "The engine controller detected a fault in the circuit that carries the oxygen sensor signal (bank 1, sensor 2)."
+        },
+        "es": {
+          "title": "Fallo en el circuito de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito que transmite la señal de la sonda de oxígeno (banco 1, sonda 2)."
+        },
+        "fr": {
+          "title": "Défaut du circuit de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit qui transmet le signal de la sonde à oxygène (banc 1, sonde 2)."
+        },
+        "de": {
+          "title": "Störung im Stromkreis der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Das Motorsteuergerät hat eine Störung im Signalstromkreis der Lambdasonde erkannt (Bank 1, Sensor 2)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0136"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e4b3f4b978482e414cb24e9127c806395da6ca9d9dc03fcab6c168e78d1dd9e2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "394af691d250307c40317f2c1665d59a5150e1b8bd429dd22aab7c6be58eacdf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bc9b736589f282d39629679a915be9d0c2e0094470d25be6354ef5c54b08dc98"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0137",
+      "obd2-p0138",
+      "obd2-p0139",
+      "obd2-p0140",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0137",
+    "namespace": "obd2",
+    "code": "P0137",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Low oxygen sensor signal voltage (bank 1, sensor 2)",
+          "explanation": "The engine controller found that the oxygen sensor signal voltage (bank 1, sensor 2) was below the expected range."
+        },
+        "es": {
+          "title": "Tensión baja en la señal de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor detectó que la tensión de la señal de la sonda de oxígeno (banco 1, sonda 2) estaba por debajo del rango esperado."
+        },
+        "fr": {
+          "title": "Tension basse du signal de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Le calculateur moteur a détecté une tension inférieure à la plage attendue sur le signal de la sonde à oxygène (banc 1, sonde 2)."
+        },
+        "de": {
+          "title": "Niedrige Signalspannung der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Signalspannung der Lambdasonde (Bank 1, Sensor 2) unter dem erwarteten Bereich lag."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0137"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "30c25a1a8336addd0a9bc6cfb19b277fcbd0297388c64ed1e4e2b19f7fb8bf73"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "881726ec2ad4d2c1a896ed3dad05fc29149592487f0466f2fbd76f94329cea99"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a4cad53688e1fd5b7718c33f513046fc7638319f3c1033723f02e39d1aff14d4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0136",
+      "obd2-p0138",
+      "obd2-p0139",
+      "obd2-p0140",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0138",
+    "namespace": "obd2",
+    "code": "P0138",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "High oxygen sensor signal voltage (bank 1, sensor 2)",
+          "explanation": "The engine controller found that the oxygen sensor signal voltage (bank 1, sensor 2) was above the expected range."
+        },
+        "es": {
+          "title": "Tensión alta en la señal de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor detectó que la tensión de la señal de la sonda de oxígeno (banco 1, sonda 2) estaba por encima del rango esperado."
+        },
+        "fr": {
+          "title": "Tension haute du signal de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Le calculateur moteur a détecté une tension supérieure à la plage attendue sur le signal de la sonde à oxygène (banc 1, sonde 2)."
+        },
+        "de": {
+          "title": "Hohe Signalspannung der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Signalspannung der Lambdasonde (Bank 1, Sensor 2) über dem erwarteten Bereich lag."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0138"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "6a0c1728bedaa5171176e191556ecb595637487c5237a17ef6b16327aa62f240"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8b38be79e0e4e83e9f4b14dd7a02f9f5b85b6d7935c0897c18630e3ca9ef0ff7"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "02713d963a05cc689c5155a730c117bb8807f6f88fe3df224de6332e9c577337"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0136",
+      "obd2-p0137",
+      "obd2-p0139",
+      "obd2-p0140",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0139",
+    "namespace": "obd2",
+    "code": "P0139",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Slow oxygen sensor response (bank 1, sensor 2)",
+          "explanation": "The engine controller detected that the oxygen sensor (bank 1, sensor 2) took longer than expected to respond to a change in the exhaust."
+        },
+        "es": {
+          "title": "Respuesta lenta de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor detectó que la sonda de oxígeno (banco 1, sonda 2) tardó más de lo esperado en responder a un cambio en los gases de escape."
+        },
+        "fr": {
+          "title": "Réponse lente de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Le calculateur moteur a détecté que la sonde à oxygène (banc 1, sonde 2) mettait trop de temps à réagir à un changement dans les gaz d’échappement."
+        },
+        "de": {
+          "title": "Verzögerte Reaktion der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Lambdasonde (Bank 1, Sensor 2) langsamer als erwartet auf eine Änderung im Abgas reagierte."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0139"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bb5dd36731ddb43b3e87c15ef91e1e4d91693534694a15c10f11074dabc4d69b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3c5c4ef3c70d0ae5b6960e4cdf93cca8af0d8c09c32d37a7a681dbc69b38c3c2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "2889e1cb7170e3088698409c4f13fc03f7210f608975844541de369b247adc38"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0136",
+      "obd2-p0137",
+      "obd2-p0138",
+      "obd2-p0140",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0140",
+    "namespace": "obd2",
+    "code": "P0140",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "No oxygen sensor signal activity (bank 1, sensor 2)",
+          "explanation": "The engine controller detected no activity in the oxygen sensor signal (bank 1, sensor 2) during its check."
+        },
+        "es": {
+          "title": "Sin actividad en la señal de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor no detectó actividad en la señal de la sonda de oxígeno (banco 1, sonda 2) durante su comprobación."
+        },
+        "fr": {
+          "title": "Absence d’activité du signal de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Lors de son contrôle, le calculateur moteur n’a détecté aucune activité dans le signal de la sonde à oxygène (banc 1, sonde 2)."
+        },
+        "de": {
+          "title": "Keine Signalaktivität der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Bei der Prüfung hat das Motorsteuergerät keine Aktivität im Signal der Lambdasonde festgestellt (Bank 1, Sensor 2)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0140"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "98804bb594ba67ced3eeb5a497a18d6bf7dbf6f0fb04f79467370f6cf0dffbc1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3fe82bcca1b0ed33a6a83443501d9877debe93b4d7cee28f2ff9568542e6052c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "4d5a3f6af1214b42aa4e1c0f89ce3cfc776d329c87c5164ead8cc1a01cc63b07"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0136",
+      "obd2-p0137",
+      "obd2-p0138",
+      "obd2-p0139",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0141",
+    "namespace": "obd2",
+    "code": "P0141",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor heater circuit fault (bank 1, sensor 2)",
+          "explanation": "The engine controller detected a fault in the electrical circuit that heats the oxygen sensor (bank 1, sensor 2)."
+        },
+        "es": {
+          "title": "Fallo en el circuito del calentador de la sonda de oxígeno (banco 1, sonda 2)",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito eléctrico que calienta la sonda de oxígeno (banco 1, sonda 2)."
+        },
+        "fr": {
+          "title": "Défaut du circuit de chauffage de la sonde à oxygène (banc 1, sonde 2)",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit électrique qui chauffe la sonde à oxygène (banc 1, sonde 2)."
+        },
+        "de": {
+          "title": "Störung im Heizstromkreis der Lambdasonde (Bank 1, Sensor 2)",
+          "explanation": "Das Motorsteuergerät hat eine Störung im elektrischen Heizstromkreis der Lambdasonde erkannt (Bank 1, Sensor 2)."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0141"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5e5ffd5bfe9081c3c2760405ab5e022bec620fb542ef2905c32ddf3cc9642a58"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "2c06554913e5b1cadb74c8df7fb6390f77ef10d3fc6e32905f750cc4a75013ad"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "de3ceecb84e7c67bf6a3dd1d2673d12f55886ffe4bc89b036b7998415cb9e3dc"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0136",
+      "obd2-p0137",
+      "obd2-p0138",
+      "obd2-p0139",
+      "obd2-p0140"
+    ]
+  },
+  {
+    "id": "obd2-p0116",
+    "namespace": "obd2",
+    "code": "P0116",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Coolant temperature sensor 1 circuit range or performance",
+          "explanation": "The engine controller found that the reading from coolant temperature sensor 1 was outside the expected range or did not match the engine’s operating conditions."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor 1 de temperatura del refrigerante",
+          "explanation": "La unidad de control del motor detectó que la lectura del sensor 1 de temperatura del refrigerante estaba fuera del rango esperado o no concordaba con las condiciones de funcionamiento del motor."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du circuit du capteur 1 de température du liquide de refroidissement",
+          "explanation": "Le calculateur moteur a constaté que la mesure du capteur 1 de température du liquide de refroidissement était hors de la plage attendue ou ne correspondait pas aux conditions de fonctionnement du moteur."
+        },
+        "de": {
+          "title": "Kühlmitteltemperatursensor 1: Wertebereich oder Funktion des Stromkreises",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass der Messwert des Kühlmitteltemperatursensors 1 außerhalb des erwarteten Bereichs lag oder nicht zum Motorbetrieb passte."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0116"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f1f367acc7c3ef432b45f499c6a4366de34332f602c11ce39e32934d61e2ef45"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "95471d5bc08558df0ac9b56844678ec6d28c851e31e3c1221de091c63e874386"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5c34367ddd9b0e1a780085e232490ca4e812ec255d39bedaa5f02263143fa96a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0117",
+      "obd2-p0118",
+      "obd2-p0128"
+    ]
+  },
+  {
+    "id": "obd2-p0128",
+    "namespace": "obd2",
+    "code": "P0128",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Coolant temperature below the thermostat’s regulating range",
+          "explanation": "The engine controller found that the coolant stayed cooler than expected under conditions where the thermostat should be regulating its temperature."
+        },
+        "es": {
+          "title": "Temperatura del refrigerante por debajo del rango de regulación del termostato",
+          "explanation": "La unidad de control del motor detectó que el refrigerante seguía más frío de lo esperado en condiciones en las que el termostato debería regular su temperatura."
+        },
+        "fr": {
+          "title": "Température du liquide de refroidissement sous la plage de régulation du thermostat",
+          "explanation": "Le calculateur moteur a constaté que le liquide de refroidissement restait plus froid que prévu dans des conditions où le thermostat devrait réguler sa température."
+        },
+        "de": {
+          "title": "Kühlmitteltemperatur unterhalb des Regelbereichs des Thermostats",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Kühlmittel kälter blieb als erwartet, obwohl der Thermostat unter diesen Bedingungen seine Temperatur regeln sollte."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0128"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b1f1c1b6767b28156943e8c9f07c6b24a3f758550699ef85c5c0b7ff774d2db4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8f33581f275c4576187526f6161ebedab0623f92ff23b7249948e11aed51112b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8bc3153b9e48dfbdbf23ad1ec1a265117ef39cea05cbcae2ddcecac170e5491a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0116",
+      "obd2-p0117",
+      "obd2-p0118"
+    ]
+  },
+  {
+    "id": "obd2-p0401",
+    "namespace": "obd2",
+    "code": "P0401",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Insufficient exhaust gas recirculation (EGR) flow",
+          "explanation": "The engine controller detected less exhaust gas recirculation than expected under the current operating conditions."
+        },
+        "es": {
+          "title": "Flujo insuficiente de recirculación de gases de escape (EGR)",
+          "explanation": "La unidad de control del motor detectó menos recirculación de gases de escape de la esperada en esas condiciones de funcionamiento."
+        },
+        "fr": {
+          "title": "Débit insuffisant de recirculation des gaz d’échappement (EGR)",
+          "explanation": "Le calculateur moteur a détecté un débit de recirculation des gaz d’échappement inférieur à celui attendu dans ces conditions de fonctionnement."
+        },
+        "de": {
+          "title": "Zu geringer Durchfluss bei der Abgasrückführung (AGR)",
+          "explanation": "Das Motorsteuergerät hat festgestellt, dass unter den aktuellen Betriebsbedingungen weniger Abgas zurückgeführt wurde als erwartet."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0401"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "29ee5f51f3418733217db20938e70f1c92f282093dbf72cb6e3d2802910f4ac2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e076d61aaddf4062c50349e2bfbe9607e078d3cc530489ed30f519cee29d68d9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "525b1f8999e620b09feb5b46a0ccaa0f7c8887e261ad62db338f19080430f86c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0402"
+    ]
+  },
+  {
+    "id": "obd2-p0402",
+    "namespace": "obd2",
+    "code": "P0402",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Excessive exhaust gas recirculation (EGR) flow",
+          "explanation": "The engine controller detected more exhaust gas recirculation than expected under the current operating conditions."
+        },
+        "es": {
+          "title": "Flujo excesivo de recirculación de gases de escape (EGR)",
+          "explanation": "La unidad de control del motor detectó más recirculación de gases de escape de la esperada en esas condiciones de funcionamiento."
+        },
+        "fr": {
+          "title": "Débit excessif de recirculation des gaz d’échappement (EGR)",
+          "explanation": "Le calculateur moteur a détecté un débit de recirculation des gaz d’échappement supérieur à celui attendu dans ces conditions de fonctionnement."
+        },
+        "de": {
+          "title": "Zu hoher Durchfluss bei der Abgasrückführung (AGR)",
+          "explanation": "Das Motorsteuergerät hat festgestellt, dass unter den aktuellen Betriebsbedingungen mehr Abgas zurückgeführt wurde als erwartet."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0402"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0970a4ab70badb526d63db174692da6aeb128a989eb6be937dc7ae9f79aed10a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "639f56c265002b39848e7e0e6e836f469e412968c45fb8c4eff8a4e914ccf4e3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "9c2e7b360ad0ccd3a2fc72940edad112e57b9c7d4f5c96aec353e4e2b1c75020"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0401"
+    ]
+  },
+  {
+    "id": "obd2-p0440",
+    "namespace": "obd2",
+    "code": "P0440",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Fuel vapor control system fault (EVAP)",
+          "explanation": "The vehicle detected a fault in the system that controls fuel vapors from the tank."
+        },
+        "es": {
+          "title": "Fallo del sistema de control de vapores de combustible (EVAP)",
+          "explanation": "El vehículo detectó un fallo en el sistema que controla los vapores de combustible del depósito."
+        },
+        "fr": {
+          "title": "Défaut du système de contrôle des vapeurs de carburant (EVAP)",
+          "explanation": "Le véhicule a détecté un défaut dans le système qui contrôle les vapeurs de carburant du réservoir."
+        },
+        "de": {
+          "title": "Störung im Kraftstoffdampf-Rückhaltesystem (EVAP)",
+          "explanation": "Das Fahrzeug hat eine Störung im System erkannt, das Kraftstoffdämpfe aus dem Tank zurückhält."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-evap-2014658-2012#p0440"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "93f94bb8a901174ef53e86c3ee52d6d21f1d269bca6a2cd737864a96de27f8ad"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "d7e45615e34be395ae3ecadc220a49b1106f0721693b5702b85ad2bd5bba2cd4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "65952608afa39d91e730a7a922d02beb4bfedb37f8ff4f3c8f9f3833b19fdd7f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0441",
+      "obd2-p0442",
+      "obd2-p0455",
+      "obd2-p0456"
+    ]
+  },
+  {
+    "id": "obd2-p0441",
+    "namespace": "obd2",
+    "code": "P0441",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect fuel vapor purge flow (EVAP)",
+          "explanation": "The vehicle detected that the flow of fuel vapors sent to the engine during purge did not match the expected flow."
+        },
+        "es": {
+          "title": "Flujo incorrecto durante la purga de vapores de combustible (EVAP)",
+          "explanation": "El vehículo detectó que el flujo de vapores de combustible hacia el motor durante la purga no coincidía con el esperado."
+        },
+        "fr": {
+          "title": "Débit de purge incorrect des vapeurs de carburant (EVAP)",
+          "explanation": "Le véhicule a détecté que le débit de vapeurs de carburant envoyées vers le moteur pendant la purge ne correspondait pas au débit attendu."
+        },
+        "de": {
+          "title": "Unplausibler Spülstrom im Kraftstoffdampf-Rückhaltesystem (EVAP)",
+          "explanation": "Das Fahrzeug hat erkannt, dass beim Spülen eine andere Menge an Kraftstoffdämpfen zum Motor strömt als erwartet."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-evap-2014658-2012#p0441"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a440f929429b8d136423b26a6280d0b3b5e991024834c72919a2f8beb06f3430"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e6a0eeafdf3694467d31fb50b89d2cd751be75befee3d0e6349dea9db3132c6a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f85b03e3d7e327f60215b9794d65da2561045fe9c19335883b73f5ac9a1f8423"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0440",
+      "obd2-p0442",
+      "obd2-p0455",
+      "obd2-p0456"
+    ]
+  },
+  {
+    "id": "obd2-p0442",
+    "namespace": "obd2",
+    "code": "P0442",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Small leak detected in the fuel vapor system (EVAP)",
+          "explanation": "The vehicle’s fuel vapor system check detected a small leak."
+        },
+        "es": {
+          "title": "Fuga pequeña detectada en el sistema de vapores de combustible (EVAP)",
+          "explanation": "La comprobación del sistema de vapores de combustible detectó una fuga pequeña."
+        },
+        "fr": {
+          "title": "Petite fuite détectée dans le système de vapeurs de carburant (EVAP)",
+          "explanation": "Le contrôle du système de vapeurs de carburant a détecté une petite fuite."
+        },
+        "de": {
+          "title": "Kleine Undichtigkeit im Kraftstoffdampf-Rückhaltesystem erkannt (EVAP)",
+          "explanation": "Bei der Prüfung des Kraftstoffdampf-Rückhaltesystems wurde eine kleine Undichtigkeit erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-evap-2014658-2012#p0442"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bc05be5532506da20aa9de08a79e070cdbceca2d2e9dfd1b2b8c7a4d2bd657bc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5e24eed49587429b3b399638905bfb86bc389f258707fc3de3566dd473446b83"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "946c1a2f5ced15435711f436d9da9dbcf0250e6c0fd67804349ab2f26eceba2e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0440",
+      "obd2-p0441",
+      "obd2-p0455",
+      "obd2-p0456"
+    ]
+  },
+  {
+    "id": "obd2-p0455",
+    "namespace": "obd2",
+    "code": "P0455",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Large leak detected in the fuel vapor system (EVAP)",
+          "explanation": "The vehicle’s fuel vapor system check detected a large leak."
+        },
+        "es": {
+          "title": "Fuga grande detectada en el sistema de vapores de combustible (EVAP)",
+          "explanation": "La comprobación del sistema de vapores de combustible detectó una fuga grande."
+        },
+        "fr": {
+          "title": "Fuite importante détectée dans le système de vapeurs de carburant (EVAP)",
+          "explanation": "Le contrôle du système de vapeurs de carburant a détecté une fuite importante."
+        },
+        "de": {
+          "title": "Große Undichtigkeit im Kraftstoffdampf-Rückhaltesystem erkannt (EVAP)",
+          "explanation": "Bei der Prüfung des Kraftstoffdampf-Rückhaltesystems wurde eine große Undichtigkeit erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-evap-2014658-2012#p0455"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "7617fd15f7f2dbab1d10a779ca17121d41c9fd15c78a5c7076323105d041c49e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "af354afde848d5ace62711cc738d9d8aba30f7959aeb9ad36d6258f89be94729"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bde39ab02139b658a005ffd67d373ffb4e4734243b835021312db8b77a4026ba"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0440",
+      "obd2-p0441",
+      "obd2-p0442",
+      "obd2-p0456"
+    ]
+  },
+  {
+    "id": "obd2-p0456",
+    "namespace": "obd2",
+    "code": "P0456",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Very small leak detected in the fuel vapor system (EVAP)",
+          "explanation": "The vehicle’s fuel vapor system check detected a very small leak."
+        },
+        "es": {
+          "title": "Fuga muy pequeña detectada en el sistema de vapores de combustible (EVAP)",
+          "explanation": "La comprobación del sistema de vapores de combustible detectó una fuga muy pequeña."
+        },
+        "fr": {
+          "title": "Très petite fuite détectée dans le système de vapeurs de carburant (EVAP)",
+          "explanation": "Le contrôle du système de vapeurs de carburant a détecté une très petite fuite."
+        },
+        "de": {
+          "title": "Sehr kleine Undichtigkeit im Kraftstoffdampf-Rückhaltesystem erkannt (EVAP)",
+          "explanation": "Bei der Prüfung des Kraftstoffdampf-Rückhaltesystems wurde eine sehr kleine Undichtigkeit erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-evap-2014658-2012#p0456"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "df645cfef095f80f2aee680b2274e829bbe795819c4eccc94b5acbeb6cdceca0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f59f94137a4a21aeb447e30e47facb66657856fd32a66be1dda4f61ff72785b9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0fe5dda966d0f9881219003af9563a337ed1d222f3db7df574e5df76f709a166"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0440",
+      "obd2-p0441",
+      "obd2-p0442",
+      "obd2-p0455"
+    ]
+  }
+]
