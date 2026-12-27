@@ -1,0 +1,226 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { loadCatalog, translationFingerprint, validateCatalog } from '../../scripts/dtc/validate.mjs';
+import { buildIndex, renderIndex } from '../../scripts/dtc/generate-index.mjs';
+
+const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
+const catalog = loadCatalog();
+const index = buildIndex(catalog);
+const controller = read('assets/js/dtc-search.js');
+const languages = ['en', 'es', 'fr', 'de'];
+
+class Element extends EventTarget {
+  children = [];
+  dataset = {};
+  attributes = new Map();
+  hidden = false;
+  value = '';
+  textContent = '';
+  append(child) { this.children.push(child); }
+  replaceChildren() { this.children = []; }
+  setAttribute(key, value) { this.attributes.set(key, value); }
+  removeAttribute(key) { this.attributes.delete(key); }
+  focus() { this.focused = true; }
+  select() { this.selected = true; }
+}
+
+function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
+  const elements = new Map();
+  const get = id => {
+    if (!elements.has(id)) elements.set(id, new Element());
+    return elements.get(id);
+  };
+  const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder'];
+  const localized = labels.map(key => Object.assign(new Element(), { dataset: { dtcText: key } }));
+  const document = Object.assign(new EventTarget(), {
+    documentElement: { lang },
+    getElementById: id => get(id.slice(4)),
+    querySelectorAll: () => localized,
+    createElement: () => new Element()
+  });
+  const window = Object.assign(new EventTarget(), {
+    D3_DTC_INDEX: records,
+    location: { href: 'https://d3orient.com/diagnostics.html?lang=' + lang + query },
+    history: { pushState: (_state, _title, url) => { window.location.href = String(url); } }
+  });
+  const clipboard = [];
+  runInNewContext(controller, {
+    document, window, URL, navigator: { clipboard: { writeText: async url => {
+      if (!clipboardWorks) throw Error('unavailable');
+      clipboard.push(url);
+    } } }
+  });
+  return {
+    get,
+    url: () => new URL(window.location.href),
+    submit: value => {
+      get('query').value = value;
+      get('form').dispatchEvent(new Event('submit', { cancelable: true }));
+    },
+    language: next => {
+      document.documentElement.lang = next;
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', next);
+      window.location.href = url.href;
+      document.dispatchEvent(new Event('diagnostics:language'));
+    },
+    pop: url => {
+      window.location.href = url;
+      window.dispatchEvent(new Event('popstate'));
+    },
+    clipboard,
+    label: key => localized.find(node => node.dataset.dtcText === key).textContent
+  };
+}
+
+test('the public index is reproducible and includes all 15 codes in four reviewed languages', () => {
+  assert.deepEqual(validateCatalog(catalog), []);
+  assert.equal(index.length, 15);
+  assert.equal(read('assets/js/dtc-index.js').replaceAll('\r\n', '\n'), renderIndex(catalog));
+  for (const entry of index) {
+    assert.deepEqual(Object.keys(entry).sort(), ['category', 'checkedOn', 'code', 'related', 'sources', 'text']);
+    assert.deepEqual(Object.keys(entry.text), languages);
+    assert.ok(entry.sources.every(source => new URL(source.url).protocol === 'https:'));
+    for (const lang of languages) {
+      const page = open('', lang);
+      page.submit(entry.code);
+      assert.equal(page.get('result').hidden, false);
+      assert.equal(page.get('code').textContent, entry.code);
+      assert.equal(page.get('name').textContent, entry.text[lang].title);
+      assert.equal(page.get('explanation').textContent, entry.text[lang].explanation);
+      assert.equal(page.get('checked').dateTime, entry.checkedOn);
+      assert.equal(page.get('sources').children[0].children[0].href, entry.sources[0].url);
+    }
+  }
+});
+
+test('eligibility, verification, source revision and translation review independently gate the index', () => {
+  const fixture = structuredClone(catalog);
+  const [held, unverified, record] = fixture.records;
+  held.publication = 'hold';
+  unverified.definition.verification.status = 'research';
+  delete record.definition.translationReviews.fr;
+  const [ref] = record.definition.evidence;
+  const [sourceId, locatorId] = ref.split('#');
+  const current = fixture.sources.find(source => source.id === sourceId);
+  fixture.sources.push({ ...current, id: 'historical-copy', supersededBy: current.id });
+  record.definition.evidence.unshift('historical-copy#' + locatorId);
+  const generated = buildIndex(fixture);
+  assert.ok(!generated.some(row => row.code === held.code || row.code === unverified.code));
+  assert.equal(generated.find(row => row.code === record.code).text.fr, undefined);
+  assert.equal(generated.find(row => row.code === record.code).sources.length, 1);
+  assert.ok(!JSON.stringify(generated).includes('historical-copy'));
+  delete record.definition.text.de;
+  assert.ok(validateCatalog(fixture).some(message => message.includes('missing or stale translation review for de')));
+});
+
+test('a change to either reviewed text requires approval again', () => {
+  const fixture = structuredClone(catalog);
+  const record = fixture.records.find(row => row.code === 'P0301');
+  const definition = record.definition;
+  definition.text.en.explanation += ' Edited.';
+  const row = () => buildIndex(fixture).find(entry => entry.code === record.code);
+  assert.deepEqual(Object.keys(row().text), ['en']);
+  for (const locale of ['es', 'fr', 'de']) {
+    assert.ok(validateCatalog(fixture).includes(record.id + ': missing or stale translation review for ' + locale));
+  }
+  definition.translationReviews.fr.fingerprint = translationFingerprint(definition.text, 'fr');
+  assert.deepEqual(Object.keys(row().text), ['en', 'fr']);
+  definition.text.fr.title += ' modifié';
+  assert.deepEqual(Object.keys(row().text), ['en']);
+});
+
+test('localized technical labels distinguish the relationships in the English definitions', () => {
+  const lookup = (code, lang) => index.find(row => row.code === code).text[lang].title;
+  for (const lang of languages) {
+    for (const cylinder of [1, 2, 3, 4]) assert.match(lookup('P030' + cylinder, lang), new RegExp('\\b' + cylinder + '\\b'));
+    for (const [code, bank] of [['P0171', 1], ['P0172', 1], ['P0174', 2], ['P0175', 2], ['P0420', 1], ['P0430', 2]]) {
+      assert.match(lookup(code, lang), new RegExp('\\b' + bank + '\\b'));
+    }
+    assert.equal((lookup('P0133', lang).match(/\b1\b/g) ?? []).length, 2);
+    const low = { en: /low/i, es: /baja/i, fr: /bas/i, de: /niedrig/i }[lang];
+    const high = { en: /high/i, es: /alta/i, fr: /haut/i, de: /hoch|hohes/i }[lang];
+    const lean = { en: /lean/i, es: /pobre/i, fr: /pauvre/i, de: /mager/i }[lang];
+    const rich = { en: /rich/i, es: /rica/i, fr: /riche/i, de: /fett/i }[lang];
+    assert.match(lookup('P0117', lang), low);
+    assert.match(lookup('P0118', lang), high);
+    assert.match(lookup('P0171', lang), lean);
+    assert.match(lookup('P0172', lang), rich);
+    assert.match(lookup('P0174', lang), lean);
+    assert.match(lookup('P0175', lang), rich);
+  }
+});
+
+test('normalizes exact queries and distinguishes empty, malformed, missing and ambiguous results', () => {
+  const page = open();
+  page.submit('  p0301  ');
+  assert.equal(page.get('code').textContent, 'P0301');
+  assert.equal(page.url().searchParams.get('dtc'), 'P0301');
+  page.submit(' ');
+  assert.match(page.get('status').textContent, /start/);
+  page.submit('P301');
+  assert.match(page.get('status').textContent, /five-character/);
+  page.submit('P0309');
+  assert.match(page.get('status').textContent, /not in the .* database/);
+  assert.equal(page.get('result').hidden, true);
+  assert.equal(page.get('sources').children.length, 0);
+  const ambiguous = open('', 'en', [...index, index.find(row => row.code === 'P0301')]);
+  ambiguous.submit('P0301');
+  assert.match(ambiguous.get('status').textContent, /more than one/);
+  assert.equal(ambiguous.get('result').hidden, true);
+});
+
+test('direct URL, language change, replacement, clear and history restore preserve only current data', async () => {
+  const page = open('&dtc=P0301&extra=keep#dtc', 'de');
+  assert.equal(page.get('name').textContent, 'Verbrennungsaussetzer in Zylinder 1');
+  assert.equal(page.label('search'), 'Suchen');
+  page.language('fr');
+  assert.match(page.get('name').textContent, /cylindre 1/);
+  const firstUrl = page.url().href;
+  page.submit('P0171');
+  assert.match(page.get('name').textContent, /pauvre/);
+  assert.equal(page.get('sources').children.length, 1);
+  assert.match(page.get('sources').children[0].children[0].href, /fordservicecontent/);
+  assert.equal(page.get('related').children[0].children[0].dataset.dtcRelated, 'P0174');
+  page.get('copy').dispatchEvent(new Event('click'));
+  await new Promise(setImmediate);
+  assert.equal(new URL(page.clipboard[0]).searchParams.get('lang'), 'fr');
+  assert.equal(new URL(page.clipboard[0]).searchParams.get('dtc'), 'P0171');
+  page.get('clear').dispatchEvent(new Event('click'));
+  assert.equal(page.get('query').value, '');
+  assert.equal(page.get('result').hidden, true);
+  assert.equal(page.get('name').textContent, '');
+  assert.equal(page.get('related').children.length, 0);
+  assert.equal(page.get('sources').children.length, 0);
+  assert.equal(page.url().searchParams.has('dtc'), false);
+  assert.equal(page.url().searchParams.get('extra'), 'keep');
+  assert.equal(page.url().searchParams.get('lang'), 'fr');
+  assert.ok(page.get('query').focused);
+  page.pop(firstUrl);
+  assert.equal(page.get('code').textContent, 'P0301');
+
+  const denied = open('&dtc=P0301#dtc', 'en', index, false);
+  denied.get('copy').dispatchEvent(new Event('click'));
+  await new Promise(setImmediate);
+  assert.equal(denied.get('copy-field').hidden, false);
+  assert.ok(denied.get('copy-field').selected);
+  denied.submit('P0420');
+  assert.equal(denied.get('copy-field').value, '');
+  assert.equal(denied.get('copy-field').hidden, true);
+});
+
+test('Diagnostics retains finder, catalog and versioned scripts alongside the accessible DTC form', () => {
+  const html = read('diagnostics.html');
+  for (const id of ['vehicleMake', 'vehicleModel', 'vehicleYear', 'vehicleTask', 'vehicleModule', 'softwareSearch']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.match(html, /vehicleFindButton\.addEventListener\('click', renderVehicleResult\)/);
+  assert.match(html, /searchInput\.addEventListener\('input', applyFilters\)/);
+  assert.match(html, /<label for="dtc-query"/);
+  assert.match(html, /id="dtc-status" role="status"/);
+  assert.match(html, /dtc-search\.css\?v=\d+-\d+"/);
+  assert.match(html, /dtc-index\.js\?v=\d+-\d+" defer/);
+  assert.match(html, /dtc-search\.js\?v=\d+-\d+" defer/);
+});

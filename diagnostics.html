@@ -708,6 +708,9 @@
   </style>
   <link rel="stylesheet" href="assets/css/site-shell.css">
   <script src="assets/js/site-shell.js" defer></script>
+  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261227-2">
+  <script src="assets/js/dtc-index.js?v=20261227-2" defer></script>
+  <script src="assets/js/dtc-search.js?v=20261227-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -740,6 +743,38 @@
 </header>
 
   <main>
+    <section class="panel dtc-panel" id="dtc" aria-labelledby="dtc-title">
+      <h2 id="dtc-title" data-dtc-text="heading">Decode a fault code</h2>
+      <form class="dtc-form" id="dtc-form">
+        <label for="dtc-query" data-dtc-text="input">Enter an OBD-II trouble code, e.g. P0301</label>
+        <div class="dtc-controls">
+          <input id="dtc-query" name="dtc" type="search" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <button type="submit" data-dtc-text="search">Search</button>
+          <button type="button" class="dtc-secondary" id="dtc-clear" data-dtc-text="clear">Clear</button>
+        </div>
+      </form>
+      <p class="dtc-status" id="dtc-status" role="status"></p>
+      <article id="dtc-result" class="dtc-result" aria-labelledby="dtc-code" hidden>
+        <h3 id="dtc-code"></h3>
+        <p class="dtc-name" id="dtc-name"></p>
+        <p class="dtc-meta" id="dtc-category"></p>
+        <p id="dtc-explanation"></p>
+        <aside class="dtc-reminder" aria-labelledby="dtc-reminder-title">
+          <strong id="dtc-reminder-title" data-dtc-text="reminderTitle">Check before you replace</strong>
+          <p data-dtc-text="reminder">A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.</p>
+        </aside>
+        <div class="dtc-meta"><strong data-dtc-text="sources">Source</strong><ul id="dtc-sources"></ul></div>
+        <p class="dtc-meta"><strong data-dtc-text="checked">Checked</strong> <time id="dtc-checked"></time></p>
+        <div id="dtc-related-section" hidden>
+          <strong data-dtc-text="related">Related codes</strong>
+          <ul class="dtc-related" id="dtc-related"></ul>
+        </div>
+        <button type="button" class="dtc-secondary" id="dtc-copy" data-dtc-text="copy">Copy link</button>
+        <p class="dtc-status" id="dtc-copy-status" role="status"></p>
+        <input id="dtc-copy-field" type="text" readonly hidden>
+      </article>
+    </section>
+
     <section class="hero" aria-label="Diagnostics overview">
       <div class="hero-main">
         <p class="eyebrow" data-i18n="heroEyebrow">D3 Orient diagnostics guide</p>
@@ -1731,7 +1766,7 @@
     };
 
     const initialUrl = new URL(window.location.href);
-    let lang = translations[initialUrl.searchParams.get('lang')] ? initialUrl.searchParams.get('lang') : 'en';
+    let lang = Object.hasOwn(translations, initialUrl.searchParams.get('lang')) ? initialUrl.searchParams.get('lang') : 'en';
     const diagnosticsData = window.AUTOHUB_DIAGNOSTICS_DATA || { profiles: {}, vehicles: [] };
     const vehicles = Array.isArray(diagnosticsData.vehicles) ? diagnosticsData.vehicles : [];
     const profiles = diagnosticsData.profiles || {};
@@ -1960,6 +1995,7 @@
       applyFilters();
       if (!vehicleResultPanel.hidden) renderVehicleResult();
       else if (!vehicleFinderSummary.textContent) vehicleFinderSummary.textContent = t('chooseVehicle');
+      document.dispatchEvent(new Event('diagnostics:language'));
     }
 
     filterButtons.forEach((button) => {
@@ -1987,6 +2023,14 @@
         window.history.replaceState({}, '', url);
         translatePage();
       });
+    });
+
+    window.addEventListener('popstate', () => {
+      const requested = new URL(window.location.href).searchParams.get('lang');
+      const restored = Object.hasOwn(translations, requested) ? requested : 'en';
+      if (restored === lang) return;
+      lang = restored;
+      translatePage();
     });
 
     searchInput.addEventListener('input', applyFilters);
