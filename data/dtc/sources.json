@@ -7,7 +7,7 @@
     "publishedOn": "2013-09",
     "edition": null,
     "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10204525-9999.pdf",
-    "checkedOn": "2026-12-26",
+    "checkedOn": "2026-12-27",
     "locators": [
       {
         "id": "p0101",
@@ -102,6 +102,34 @@
         ],
         "dtcKeys": [
           "obd2:P0304"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0102",
+        "pdfPage": 187,
+        "section": "DTC Chart, P0102 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0102"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0103",
+        "pdfPage": 187,
+        "section": "DTC Chart, P0103 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0103"
         ],
         "scope": {
           "kind": "standard"
@@ -531,6 +559,236 @@
             "from": 2020,
             "to": 2020
           }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-19-na-219-apr-2023",
+    "title": "Diagnostic Tip for Misfire and MIL Illumination",
+    "publisher": "General Motors LLC",
+    "documentNumber": "19-NA-219",
+    "publishedOn": "2023-04",
+    "edition": "April 2023 issue",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235802-0001.pdf",
+    "checkedOn": "2026-12-27",
+    "locators": [
+      {
+        "id": "p0305",
+        "pdfPage": 1,
+        "section": "Condition, ECM diagnostic trouble code list, P0305 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0305"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0306",
+        "pdfPage": 1,
+        "section": "Condition, ECM diagnostic trouble code list, P0306 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0306"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0307",
+        "pdfPage": 1,
+        "section": "Condition, ECM diagnostic trouble code list, P0307 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0307"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0308",
+        "pdfPage": 1,
+        "section": "Condition, ECM diagnostic trouble code list, P0308 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0308"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "audi-a8s8-my2013",
+    "title": "2013 A8/A8L/S8 Quick Reference Specification Book",
+    "publisher": "Audi",
+    "documentNumber": "NHTSA archive MC-10243913-9999",
+    "publishedOn": "2013-03",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10243913-9999.pdf",
+    "checkedOn": "2026-12-27",
+    "locators": [
+      {
+        "id": "p0335",
+        "pdfPage": 265,
+        "section": "DTC Chart, P0335 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0335"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0336",
+        "pdfPage": 265,
+        "section": "DTC Chart, P0336 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0336"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0340",
+        "pdfPage": 265,
+        "section": "DTC Chart, P0340 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0340"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0341",
+        "pdfPage": 265,
+        "section": "DTC Chart, P0341 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0341"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vw-jetta-hybrid-2014",
+    "title": "Jetta Hybrid Quick Reference Specification Book",
+    "publisher": "Volkswagen",
+    "documentNumber": "NHTSA archive MC-10073289-2280",
+    "publishedOn": "2014-02",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10073289-2280.pdf",
+    "checkedOn": "2026-12-27",
+    "locators": [
+      {
+        "id": "p0106",
+        "pdfPage": 5,
+        "section": "DTC Chart, P0106 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0106"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0107",
+        "pdfPage": 5,
+        "section": "DTC Chart, P0107 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0107"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0108",
+        "pdfPage": 5,
+        "section": "DTC Chart, P0108 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0108"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "audi-tt-my2013",
+    "title": "2013 TT Quick Reference Specification Book",
+    "publisher": "Audi",
+    "documentNumber": "NHTSA archive MC-10124031-9999",
+    "publishedOn": "2013-01",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10124031-9999.pdf",
+    "checkedOn": "2026-12-27",
+    "locators": [
+      {
+        "id": "p0112",
+        "pdfPage": 192,
+        "section": "DTC Chart, P0112 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0112"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0113",
+        "pdfPage": 192,
+        "section": "DTC Chart, P0113 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0113"
+        ],
+        "scope": {
+          "kind": "standard"
         }
       }
     ]

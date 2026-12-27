@@ -82,9 +82,9 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   };
 }
 
-test('the public index is reproducible and includes all 15 codes in four reviewed languages', () => {
+test('the public index is reproducible and includes all 30 codes in four reviewed languages', () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 15);
+  assert.equal(index.length, 30);
   assert.equal(read('assets/js/dtc-index.js').replaceAll('\r\n', '\n'), renderIndex(catalog));
   for (const entry of index) {
     assert.deepEqual(Object.keys(entry).sort(), ['category', 'checkedOn', 'code', 'related', 'sources', 'text']);
@@ -105,7 +105,8 @@ test('the public index is reproducible and includes all 15 codes in four reviewe
 
 test('eligibility, verification, source revision and translation review independently gate the index', () => {
   const fixture = structuredClone(catalog);
-  const [held, unverified, record] = fixture.records;
+  const [held, unverified, record] = ['P0300', 'P0301', 'P0302']
+    .map(code => fixture.records.find(entry => entry.code === code));
   held.publication = 'hold';
   unverified.definition.verification.status = 'research';
   delete record.definition.translationReviews.fr;
@@ -142,7 +143,7 @@ test('a change to either reviewed text requires approval again', () => {
 test('localized technical labels distinguish the relationships in the English definitions', () => {
   const lookup = (code, lang) => index.find(row => row.code === code).text[lang].title;
   for (const lang of languages) {
-    for (const cylinder of [1, 2, 3, 4]) assert.match(lookup('P030' + cylinder, lang), new RegExp('\\b' + cylinder + '\\b'));
+    for (const cylinder of [1, 2, 3, 4, 5, 6, 7, 8]) assert.match(lookup('P030' + cylinder, lang), new RegExp('\\b' + cylinder + '\\b'));
     for (const [code, bank] of [['P0171', 1], ['P0172', 1], ['P0174', 2], ['P0175', 2], ['P0420', 1], ['P0430', 2]]) {
       assert.match(lookup(code, lang), new RegExp('\\b' + bank + '\\b'));
     }
@@ -151,8 +152,14 @@ test('localized technical labels distinguish the relationships in the English de
     const high = { en: /high/i, es: /alta/i, fr: /haut/i, de: /hoch|hohes/i }[lang];
     const lean = { en: /lean/i, es: /pobre/i, fr: /pauvre/i, de: /mager/i }[lang];
     const rich = { en: /rich/i, es: /rica/i, fr: /riche/i, de: /fett/i }[lang];
-    assert.match(lookup('P0117', lang), low);
-    assert.match(lookup('P0118', lang), high);
+    for (const code of ['P0102', 'P0107', 'P0112', 'P0117']) assert.match(lookup(code, lang), low);
+    for (const code of ['P0103', 'P0108', 'P0113', 'P0118']) assert.match(lookup(code, lang), high);
+    const range = { en: /range or performance/i, es: /rango o funcionamiento/i, fr: /plage ou fonctionnement/i, de: /wertebereich oder funktion/i }[lang];
+    const fault = { en: /circuit fault/i, es: /fallo en el circuito/i, fr: /défaut du circuit/i, de: /störung im stromkreis/i }[lang];
+    for (const code of ['P0106', 'P0336', 'P0341']) assert.match(lookup(code, lang), range);
+    for (const code of ['P0335', 'P0340']) assert.match(lookup(code, lang), fault);
+    for (const code of ['P0340', 'P0341']) assert.match(lookup(code, lang), /(?:bank|banco|banc) 1/i);
+    for (const code of ['P0112', 'P0113']) assert.match(lookup(code, lang), /\b1\b/);
     assert.match(lookup('P0171', lang), lean);
     assert.match(lookup('P0172', lang), rich);
     assert.match(lookup('P0174', lang), lean);

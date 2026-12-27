@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { loadCatalog, validateCatalog } from '../../scripts/dtc/validate.mjs';
 
-const expected = [
+const pilotCodes = [
   'P0101', 'P0117', 'P0118', 'P0133', 'P0171', 'P0172', 'P0174', 'P0175',
   'P0300', 'P0301', 'P0302', 'P0303', 'P0304', 'P0420', 'P0430'
 ];
+const batch2Codes = [
+  'P0102', 'P0103', 'P0106', 'P0107', 'P0108', 'P0112', 'P0113',
+  'P0305', 'P0306', 'P0307', 'P0308', 'P0335', 'P0336', 'P0340', 'P0341'
+];
+const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
 const currentHonda = 'honda-21-007-v7';
 const p0301 = data => data.records.find(record => record.code === 'P0301');
@@ -49,8 +55,9 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('the 15 pilot definitions are verified, Basic and eligible without additional claims or translations', () => {
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), expected);
+test('preserves the 15 pilot codes and adds the 15 verified Basic records from batch 2', () => {
+  assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -167,6 +174,17 @@ for (const [code, other] of [['P0301', 'P0302'], ['P0302', 'P0303'], ['P0303', '
     data.records.find(record => record.code === code).definition.evidence = ['audi-a4s4-my2014#' + other.toLowerCase()];
   }, /does not support this claim type and DTC/);
 }
+for (const [code, other] of [
+  ['P0305', 'P0306'], ['P0335', 'P0336'], ['P0340', 'P0341'], ['P0102', 'P0103'],
+  ['P0106', 'P0107'], ['P0107', 'P0108'], ['P0112', 'P0113']
+]) {
+  rejects(code + ' cannot use the definition evidence for ' + other, data => {
+    const target = data.records.find(record => record.code === code);
+    const neighboring = data.records.find(record => record.code === other);
+    target.definition.evidence = neighboring.definition.evidence;
+  }, /does not support this claim type and DTC/);
+}
+
 rejects('reference to a missing related record', (data, record) => {
   record.relatedRecordIds = ['missing'];
 }, /invalid related record/);

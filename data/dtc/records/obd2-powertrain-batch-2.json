@@ -1,0 +1,859 @@
+[
+  {
+    "id": "obd2-p0305",
+    "namespace": "obd2",
+    "code": "P0305",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 5 misfire",
+          "explanation": "The engine controller detected that cylinder 5 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 5",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 5 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 5",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 5."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 5",
+          "explanation": "Das Motorsteuergerät hat einen Verbrennungsaussetzer in Zylinder 5 erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "gm-19-na-219-apr-2023#p0305"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "4ba7d458f30fa75b8b5b4014c4f00284e181b649f2e688d9bfb31a575b04c31e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e692a1dc523c7ccae27214fd988a8347c55600a6e5041719ed19caef1518a78b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "580603dd3eb7d64b1258e10c0c06ddcb9c864dbbd53961ef566d5556ad1cf880"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300",
+      "obd2-p0306",
+      "obd2-p0307",
+      "obd2-p0308"
+    ]
+  },
+  {
+    "id": "obd2-p0306",
+    "namespace": "obd2",
+    "code": "P0306",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 6 misfire",
+          "explanation": "The engine controller detected that cylinder 6 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 6",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 6 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 6",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 6."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 6",
+          "explanation": "Das Motorsteuergerät hat einen Verbrennungsaussetzer in Zylinder 6 erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "gm-19-na-219-apr-2023#p0306"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "fec45ed4381f1f2207de8a8ece01fc17a80942b5360f3d66c0f2db2f514f2ba5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f698918497e3fae44b46252fd6be1f2bfd707ae63d94f619c2455096461136d6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b1c52ab1cbf0cbd3f439d46837d4442394ec04a8bd6663d341b41679d3085043"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300",
+      "obd2-p0305",
+      "obd2-p0307",
+      "obd2-p0308"
+    ]
+  },
+  {
+    "id": "obd2-p0307",
+    "namespace": "obd2",
+    "code": "P0307",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 7 misfire",
+          "explanation": "The engine controller detected that cylinder 7 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 7",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 7 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 7",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 7."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 7",
+          "explanation": "Das Motorsteuergerät hat einen Verbrennungsaussetzer in Zylinder 7 erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "gm-19-na-219-apr-2023#p0307"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f1a922b7a07b00490923cd9f2e643bce77c8408735559b183acde2eef410f533"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b377639a6867ed5403fc1835be27fb95bb8c102a9ac08171088be9fbf3bbe818"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "17404a9e9f083164031ed7d4a36b88afa750df860921e4b0478e4e1c96e1b421"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300",
+      "obd2-p0305",
+      "obd2-p0306",
+      "obd2-p0308"
+    ]
+  },
+  {
+    "id": "obd2-p0308",
+    "namespace": "obd2",
+    "code": "P0308",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 8 misfire",
+          "explanation": "The engine controller detected that cylinder 8 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 8",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 8 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 8",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 8."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 8",
+          "explanation": "Das Motorsteuergerät hat einen Verbrennungsaussetzer in Zylinder 8 erkannt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "gm-19-na-219-apr-2023#p0308"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "35f5f2f71f85cbfd8938875291be971c5d3f49891fe58f8d5ab86c25888fda53"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e37edfa0971051ec0cf92b413387965df7f2ffa68667b7585c7ddac7c9c96780"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e786f56b65143b1cc220c3a864a863562bdf1577274f493882cc8560126dd66b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0300",
+      "obd2-p0305",
+      "obd2-p0306",
+      "obd2-p0307"
+    ]
+  },
+  {
+    "id": "obd2-p0335",
+    "namespace": "obd2",
+    "code": "P0335",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Crankshaft position sensor A circuit fault",
+          "explanation": "The engine controller detected a fault in the circuit that carries the position signal from crankshaft sensor A."
+        },
+        "es": {
+          "title": "Fallo en el circuito del sensor A de posición del cigüeñal",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito que transmite la señal de posición del sensor A del cigüeñal."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de position du vilebrequin",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit qui transmet le signal de position du capteur A du vilebrequin."
+        },
+        "de": {
+          "title": "Störung im Stromkreis des Kurbelwellensensors A",
+          "explanation": "Das Motorsteuergerät hat eine Störung im Stromkreis erkannt, der das Positionssignal des Kurbelwellensensors A überträgt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0335"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "43c65bacb48c20ad51685464d612b3a0a823ccdf0c2ab5669744890e9b41abdb"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0d8b323e088e3e8df9b699a4ef61069d04dd14ff1306c6865526dc4856a346b0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f325dbcd397235ccd0bf45daf446c6c0f0068b7231e2008b62ef4d8420d83346"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0336"
+    ]
+  },
+  {
+    "id": "obd2-p0336",
+    "namespace": "obd2",
+    "code": "P0336",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Crankshaft position sensor A circuit range or performance",
+          "explanation": "The engine controller found that the crankshaft position signal from sensor A did not match the range or pattern it expected."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de posición del cigüeñal",
+          "explanation": "La unidad de control del motor detectó que la señal de posición del sensor A del cigüeñal no se ajustaba al rango o al patrón esperado."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du circuit du capteur A de position du vilebrequin",
+          "explanation": "Le calculateur moteur a constaté que le signal de position du capteur A du vilebrequin ne correspondait pas à la plage ou à la forme attendue."
+        },
+        "de": {
+          "title": "Kurbelwellensensor A: Wertebereich oder Funktion des Stromkreises",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Positionssignal des Kurbelwellensensors A außerhalb des erwarteten Bereichs liegt oder vom erwarteten Signalverlauf abweicht."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0336"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bf519bfab18a0a946c291a08987d4f5d0c62b0a548765dfa1e04b86a67fb96f4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "253e65491be2840bcb5149c37be3a454c88e9718d65fc3273eeb7aebc80e22cf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5fef3e3faa470cfcc27698ba5342a3fb11bcb52ccd2559457fef76ae499c0b20"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0335"
+    ]
+  },
+  {
+    "id": "obd2-p0340",
+    "namespace": "obd2",
+    "code": "P0340",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor A circuit fault (bank 1 or single sensor)",
+          "explanation": "The engine controller detected a fault in the camshaft position sensor A circuit on bank 1, or in the corresponding circuit on an engine with a single camshaft position sensor."
+        },
+        "es": {
+          "title": "Fallo en el circuito del sensor A de posición del árbol de levas (banco 1 o sensor único)",
+          "explanation": "La unidad de control del motor detectó un fallo en el circuito del sensor A del árbol de levas del banco 1, o en el circuito correspondiente si hay un solo sensor de posición del árbol de levas."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de position d’arbre à cames (banc 1 ou capteur unique)",
+          "explanation": "Le calculateur moteur a détecté un défaut dans le circuit du capteur A d’arbre à cames du banc 1, ou dans le circuit correspondant si le moteur ne possède qu’un seul capteur de position d’arbre à cames."
+        },
+        "de": {
+          "title": "Störung im Stromkreis des Nockenwellensensors A (Bank 1 oder Einzelsensor)",
+          "explanation": "Das Motorsteuergerät hat eine Störung im Stromkreis des Nockenwellensensors A an Bank 1 erkannt. Bei Motoren mit nur einem Nockenwellensensor bezieht sich der Code auf dessen Stromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0340"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "009fef4f9772035cf6384a69c00cef56a5c9ca564705d9313f3efca435e6f471"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "57050225a40bfa420aba16f83a230a384fd0da48eda5e3be8b3363292b460fd8"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "1fe6169f51de6e599b734d957fc4162e3c8053776256afba4fdd59ec919d216d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0341"
+    ]
+  },
+  {
+    "id": "obd2-p0341",
+    "namespace": "obd2",
+    "code": "P0341",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor A circuit range or performance (bank 1 or single sensor)",
+          "explanation": "The engine controller found an unexpected signal range or pattern from camshaft position sensor A on bank 1, or from the single sensor if the engine has only one."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de posición del árbol de levas (banco 1 o sensor único)",
+          "explanation": "La unidad de control del motor detectó un rango o patrón de señal inesperado en el sensor A del árbol de levas del banco 1, o en el sensor único si el motor solo tiene uno."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du circuit du capteur A de position d’arbre à cames (banc 1 ou capteur unique)",
+          "explanation": "Le calculateur moteur a détecté une plage ou une forme de signal inattendue sur le capteur A d’arbre à cames du banc 1, ou sur le capteur unique si le moteur n’en a qu’un."
+        },
+        "de": {
+          "title": "Nockenwellensensor A: Wertebereich oder Funktion des Stromkreises (Bank 1 oder Einzelsensor)",
+          "explanation": "Das Motorsteuergerät hat an Bank 1 einen unerwarteten Wertebereich oder Verlauf des Signals von Nockenwellensensor A erkannt. Bei Motoren mit nur einem Nockenwellensensor bezieht sich der Code auf dessen Signal."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0341"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "34472ab301cd2235d36ba4446de3e21c552f5f88a099e42f25ef360f5bd077e6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "d1e376d6ecab66c2f5499d61e00d52a6afdca98d476ebdc32a860ae89eac42df"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3b22dc34c8ecc605a1beaac41ee73f7e10613d3b3aff32412171cbc92bf75c3c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0340"
+    ]
+  },
+  {
+    "id": "obd2-p0102",
+    "namespace": "obd2",
+    "code": "P0102",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Airflow sensor A circuit low input",
+          "explanation": "The engine controller detected a signal from the airflow sensor A circuit that was below the expected limit."
+        },
+        "es": {
+          "title": "Señal baja del circuito del caudalímetro A",
+          "explanation": "La unidad de control del motor detectó que la señal del circuito del caudalímetro A estaba por debajo del límite esperado."
+        },
+        "fr": {
+          "title": "Signal bas du circuit du débitmètre d’air A",
+          "explanation": "Le calculateur moteur a détecté un signal du circuit du débitmètre d’air A inférieur à la limite attendue."
+        },
+        "de": {
+          "title": "Luftmassensensor A: niedriges Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Luftmassensensors A unter dem erwarteten Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0102"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "fc59b86349616d232ccab964d895acc202b16954d812238e19331bb67ce26698"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "cb32181f26c6acdb6803c662c27c0b2e52c0d6445c2b4768cf324543ad04a8db"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "522e63c54415482f0336f5b44e19d3793933d90ad91940496cc76185f63e8880"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0101",
+      "obd2-p0103"
+    ]
+  },
+  {
+    "id": "obd2-p0103",
+    "namespace": "obd2",
+    "code": "P0103",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Airflow sensor A circuit high input",
+          "explanation": "The engine controller detected a signal from the airflow sensor A circuit that was above the expected limit."
+        },
+        "es": {
+          "title": "Señal alta del circuito del caudalímetro A",
+          "explanation": "La unidad de control del motor detectó que la señal del circuito del caudalímetro A estaba por encima del límite esperado."
+        },
+        "fr": {
+          "title": "Signal haut du circuit du débitmètre d’air A",
+          "explanation": "Le calculateur moteur a détecté un signal du circuit du débitmètre d’air A supérieur à la limite attendue."
+        },
+        "de": {
+          "title": "Luftmassensensor A: hohes Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Stromkreis des Luftmassensensors A über dem erwarteten Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0103"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3ad84080d22612c4510fb4eea994871392e1e85deeb4188e08c90d98e99b89d1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "08fd29a6e2a3c37a97195afe557538df8c7c40b11faa21ed1a8e717465d7edb2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "fe67315c95010b1cefae5fa484b562c1dca1793b97bd1dd8647ba7b3f2d4794e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0101",
+      "obd2-p0102"
+    ]
+  },
+  {
+    "id": "obd2-p0106",
+    "namespace": "obd2",
+    "code": "P0106",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Manifold absolute or barometric pressure circuit range or performance",
+          "explanation": "The engine controller found that the pressure signal used for intake-manifold or barometric pressure did not agree with the expected range or with other readings."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito de presión absoluta del colector o presión barométrica",
+          "explanation": "La unidad de control del motor detectó que la señal de presión absoluta del colector de admisión o de presión barométrica no concordaba con el rango esperado o con otras lecturas."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du circuit de pression absolue d’admission ou de pression barométrique",
+          "explanation": "Le calculateur moteur a constaté que le signal de pression absolue dans le collecteur d’admission ou de pression barométrique ne correspondait pas à la plage attendue ou aux autres relevés."
+        },
+        "de": {
+          "title": "Saugrohr-Absolutdruck oder Umgebungsdruck: Wertebereich oder Funktion des Stromkreises",
+          "explanation": "Das Motorsteuergerät hat festgestellt, dass das Signal für den Saugrohr-Absolutdruck oder den Umgebungsdruck außerhalb des erwarteten Bereichs liegt oder nicht zu anderen Messwerten passt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-jetta-hybrid-2014#p0106"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5be2e34a4c7a86ac9c4b12fca325a15cfc6b1a83905214c1a97c4ccbeab73d68"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "8a2e3d274522d0b7445a7444ec0eae9784cb00c5f87b85011347000d7d85ace5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "baad17d52723018bd1bb66cebd4d3761d696cbc12d33360bbfff3d51509555cb"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0107",
+      "obd2-p0108"
+    ]
+  },
+  {
+    "id": "obd2-p0107",
+    "namespace": "obd2",
+    "code": "P0107",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Manifold absolute or barometric pressure circuit low input",
+          "explanation": "The engine controller detected a signal below the expected electrical limit in the circuit used to measure intake-manifold or barometric pressure."
+        },
+        "es": {
+          "title": "Señal baja del circuito de presión absoluta del colector o presión barométrica",
+          "explanation": "La unidad de control del motor detectó una señal por debajo del límite eléctrico esperado en el circuito que mide la presión del colector de admisión o la presión barométrica."
+        },
+        "fr": {
+          "title": "Signal bas du circuit de pression absolue d’admission ou de pression barométrique",
+          "explanation": "Le calculateur moteur a détecté un signal inférieur à la limite électrique attendue dans le circuit de mesure de la pression du collecteur d’admission ou de la pression barométrique."
+        },
+        "de": {
+          "title": "Saugrohr-Absolutdruck oder Umgebungsdruck: niedriges Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Messstromkreis für Saugrohr-Absolutdruck oder Umgebungsdruck unter dem erwarteten elektrischen Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-jetta-hybrid-2014#p0107"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "6add52ea3e0dc4f74ac8527233a779fcd0acd98f78ef204355f50a64c2687558"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b6d6c36fb913aa2f85b71ec8a499e4e8f2d277b10d2d9c944a8e1b7f7331d82c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b0fdc2758affbc109a15d90f62b8f756bbf6f0b1c77b92005860ed0fa2e28b7e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0106",
+      "obd2-p0108"
+    ]
+  },
+  {
+    "id": "obd2-p0108",
+    "namespace": "obd2",
+    "code": "P0108",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Manifold absolute or barometric pressure circuit high input",
+          "explanation": "The engine controller detected a signal above the expected electrical limit in the circuit used to measure intake-manifold or barometric pressure."
+        },
+        "es": {
+          "title": "Señal alta del circuito de presión absoluta del colector o presión barométrica",
+          "explanation": "La unidad de control del motor detectó una señal por encima del límite eléctrico esperado en el circuito que mide la presión del colector de admisión o la presión barométrica."
+        },
+        "fr": {
+          "title": "Signal haut du circuit de pression absolue d’admission ou de pression barométrique",
+          "explanation": "Le calculateur moteur a détecté un signal supérieur à la limite électrique attendue dans le circuit de mesure de la pression du collecteur d’admission ou de la pression barométrique."
+        },
+        "de": {
+          "title": "Saugrohr-Absolutdruck oder Umgebungsdruck: hohes Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Signal im Messstromkreis für Saugrohr-Absolutdruck oder Umgebungsdruck über dem erwarteten elektrischen Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "vw-jetta-hybrid-2014#p0108"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "be648ced907323613489ced09ec8a76fcd4cc5bf257713d710a37d78f1056e25"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "71027cd0dcff9f49c598c0089bf53b2a061319390ec6d11e38ac1e07ce68ebf0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "d21b5793ec1f9ddc8a860494afbae05be8e50aed856ce0b6275c50b754d9bbb5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0106",
+      "obd2-p0107"
+    ]
+  },
+  {
+    "id": "obd2-p0112",
+    "namespace": "obd2",
+    "code": "P0112",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Intake air temperature sensor 1 circuit low input",
+          "explanation": "The engine controller detected an electrical signal below the expected limit in the circuit for intake air temperature sensor 1."
+        },
+        "es": {
+          "title": "Señal baja del circuito del sensor 1 de temperatura del aire de admisión",
+          "explanation": "La unidad de control del motor detectó una señal eléctrica por debajo del límite esperado en el circuito del sensor 1 de temperatura del aire de admisión."
+        },
+        "fr": {
+          "title": "Signal bas du circuit du capteur 1 de température d’air d’admission",
+          "explanation": "Le calculateur moteur a détecté un signal électrique inférieur à la limite attendue dans le circuit du capteur 1 de température d’air d’admission."
+        },
+        "de": {
+          "title": "Ansauglufttemperatursensor 1: niedriges Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das elektrische Signal im Stromkreis von Ansauglufttemperatursensor 1 unter dem erwarteten Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-tt-my2013#p0112"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "71e57fba95c2b05f34f17a2f477b1b6e7e0e02bfcecbf69d721ebf3447a547d9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "64c4e3f1c10c2a1cfb618a0f1fa0a8d05b7354de58e38b81107a04ff15d53035"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "fc68357d743dc31fee1ea383663d1e41e3957e6d92115c1aeaa231d4d5c73557"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0113"
+    ]
+  },
+  {
+    "id": "obd2-p0113",
+    "namespace": "obd2",
+    "code": "P0113",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Intake air temperature sensor 1 circuit high input",
+          "explanation": "The engine controller detected an electrical signal above the expected limit in the circuit for intake air temperature sensor 1."
+        },
+        "es": {
+          "title": "Señal alta del circuito del sensor 1 de temperatura del aire de admisión",
+          "explanation": "La unidad de control del motor detectó una señal eléctrica por encima del límite esperado en el circuito del sensor 1 de temperatura del aire de admisión."
+        },
+        "fr": {
+          "title": "Signal haut du circuit du capteur 1 de température d’air d’admission",
+          "explanation": "Le calculateur moteur a détecté un signal électrique supérieur à la limite attendue dans le circuit du capteur 1 de température d’air d’admission."
+        },
+        "de": {
+          "title": "Ansauglufttemperatursensor 1: hohes Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das elektrische Signal im Stromkreis von Ansauglufttemperatursensor 1 über dem erwarteten Grenzwert liegt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-27"
+      },
+      "evidence": [
+        "audi-tt-my2013#p0113"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "bdc970d2ef2eaace365d9266384c990c114c31d373fe2c9335d2e353fff6e4a8"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "d705cc7aad815b8ec7a23ef9b2e1a36de28b31f3a6a010869c01ca4f6a95e529"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5705d9de295127728299c978d9055346edc88f90fd6a430ccef1a71c0e141592"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0112"
+    ]
+  }
+]
