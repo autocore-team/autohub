@@ -3,8 +3,10 @@
   "private": true,
   "scripts": {
     "dtc:validate": "node scripts/dtc/validate.mjs",
-    "dtc:test": "node --test tests/dtc/foundation.test.mjs",
-    "dtc:check": "npm run dtc:validate && npm run dtc:test",
+    "dtc:generate": "node scripts/dtc/generate-index.mjs",
+    "dtc:generate:check": "node scripts/dtc/generate-index.mjs --check",
+    "dtc:test": "node --test tests/dtc/*.test.mjs",
+    "dtc:check": "npm run dtc:validate && npm run dtc:generate:check && npm run dtc:test",
     "site:contract": "node scripts/site-contract.test.mjs",
     "site:links:generate": "node scripts/site/generate-link-blocks.mjs",
     "site:links:check": "node scripts/site/generate-link-blocks.mjs --check",

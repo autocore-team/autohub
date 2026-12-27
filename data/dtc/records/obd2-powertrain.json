@@ -14,6 +14,18 @@
         "en": {
           "title": "Random or multiple cylinder misfires",
           "explanation": "The engine controller detected misfires that occurred at random or affected more than one cylinder."
+        },
+        "es": {
+          "title": "Fallos de combustión aleatorios o en varios cilindros",
+          "explanation": "La unidad de control del motor detectó fallos de combustión que ocurrieron de forma aleatoria o afectaron a más de un cilindro."
+        },
+        "fr": {
+          "title": "Ratés de combustion aléatoires ou sur plusieurs cylindres",
+          "explanation": "Le calculateur moteur a détecté des ratés de combustion aléatoires ou touchant plusieurs cylindres."
+        },
+        "de": {
+          "title": "Zufällige Verbrennungsaussetzer oder Aussetzer in mehreren Zylindern",
+          "explanation": "Das Motorsteuergerät hat zufällige Verbrennungsaussetzer oder Aussetzer in mehreren Zylindern erkannt."
         }
       },
       "verification": {
@@ -22,7 +34,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0300"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5f47986851eb57184f4e86a6299c06b9558f9ea283445f1e9c1c20d91141d44d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3e4282e716634ccb377d12e4919a12a2fd34a6649d0eb6351b6ff94716ceeeb5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "ae98787b719880edd37cefe2f1482a9a52bf43b886a9febd7b6495126fb3fdf8"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -47,6 +73,18 @@
         "en": {
           "title": "Cylinder 1 misfire",
           "explanation": "The engine controller detected that cylinder 1 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 1",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 1 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 1",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 1."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 1",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Verbrennung in Zylinder 1 nicht ordnungsgemäß stattgefunden hat."
         }
       },
       "verification": {
@@ -55,7 +93,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0301"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a7120abbc69f651cc3e52345e6e863b284a5d2b5da421801b65c59c7142dba7f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f81f1b58d35679263e14383ac7e4837c04721792c058b1359dc28fa15fa4de59"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0797dbc9a9013e1e2637c4384a05b4438967227004288f471e304f41b9c9fb78"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -77,6 +129,18 @@
         "en": {
           "title": "Cylinder 2 misfire",
           "explanation": "The engine controller detected that cylinder 2 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 2",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 2 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 2",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 2."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 2",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Verbrennung in Zylinder 2 nicht ordnungsgemäß stattgefunden hat."
         }
       },
       "verification": {
@@ -85,7 +149,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0302"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "83d5c4e30a796882f92cca2877316a9864628809c96acfe1cd3e3eecbd742683"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "91c60acce18c11d0808e70c071c8a1b96a9bebb0c9f85d36f324708cf9cac94c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "918897bcfcba794bce8c8bb934660eacf0d6a46a7081e9b21d8bae59f5b6bfa6"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -107,6 +185,18 @@
         "en": {
           "title": "Cylinder 3 misfire",
           "explanation": "The engine controller detected that cylinder 3 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 3",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 3 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 3",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 3."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 3",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Verbrennung in Zylinder 3 nicht ordnungsgemäß stattgefunden hat."
         }
       },
       "verification": {
@@ -115,7 +205,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0303"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e1f003cd448de25f8a0381911cb10860374e00cbe5cd8bf722620af882d0b8f7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "640c40bd88afcd4e1802d3d83e0a5aae0c9ccceb3339c0f694ba929b8eb7f3e5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "42c723b80210f5b9532c614c9fa564fdd3143ae7d81a77cc7b214ad5ed8fd788"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -137,6 +241,18 @@
         "en": {
           "title": "Cylinder 4 misfire",
           "explanation": "The engine controller detected that cylinder 4 did not fire properly."
+        },
+        "es": {
+          "title": "Fallo de combustión en el cilindro 4",
+          "explanation": "La unidad de control del motor detectó que la combustión en el cilindro 4 no se produjo correctamente."
+        },
+        "fr": {
+          "title": "Raté de combustion au cylindre 4",
+          "explanation": "Le calculateur moteur a détecté un raté de combustion dans le cylindre 4."
+        },
+        "de": {
+          "title": "Verbrennungsaussetzer in Zylinder 4",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass die Verbrennung in Zylinder 4 nicht ordnungsgemäß stattgefunden hat."
         }
       },
       "verification": {
@@ -145,7 +261,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0304"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "9952164742b4c0a043eea49e000f03ad36f18251f2111c28c4b509e343b7c62f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b530283704ca17aebd7380e67198bd2ed0f138afa59536f79cab7347562b785c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a02c0645082a5d7fd2572ae3651eca38b6b04060e84abfa1e1c1f47a8f285b19"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -167,6 +297,18 @@
         "en": {
           "title": "Mixture too lean on bank 1",
           "explanation": "The engine controller detected a lean mixture on bank 1, meaning there was too little fuel for the amount of air."
+        },
+        "es": {
+          "title": "Mezcla demasiado pobre en el banco 1",
+          "explanation": "La unidad de control del motor detectó demasiado poco combustible en relación con la cantidad de aire en el banco 1."
+        },
+        "fr": {
+          "title": "Mélange trop pauvre sur le banc 1",
+          "explanation": "Le calculateur moteur a détecté trop peu de carburant par rapport à la quantité d’air sur le banc 1."
+        },
+        "de": {
+          "title": "Gemisch an Bank 1 zu mager",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Gemisch an Bank 1 im Verhältnis zur Luftmenge zu wenig Kraftstoff enthält."
         }
       },
       "verification": {
@@ -175,7 +317,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0171"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "91d64049cb2590968c9c4ae17aa3f96d08392299a00fce4a2a06a884a191ea1a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "ef021f5fb0b97d507ec25d87d1b440c2a29bae3fde21e428b4f3d0e5c05dc8ec"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e3113d224caddbcedfd29e7ee5ee7543d51208281ef11b19b88370439f60b38d"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -197,6 +353,18 @@
         "en": {
           "title": "Mixture too rich on bank 1",
           "explanation": "The engine controller detected a rich mixture on bank 1, meaning there was too much fuel for the amount of air."
+        },
+        "es": {
+          "title": "Mezcla demasiado rica en el banco 1",
+          "explanation": "La unidad de control del motor detectó demasiado combustible en relación con la cantidad de aire en el banco 1."
+        },
+        "fr": {
+          "title": "Mélange trop riche sur le banc 1",
+          "explanation": "Le calculateur moteur a détecté trop de carburant par rapport à la quantité d’air sur le banc 1."
+        },
+        "de": {
+          "title": "Gemisch an Bank 1 zu fett",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Gemisch an Bank 1 im Verhältnis zur Luftmenge zu viel Kraftstoff enthält."
         }
       },
       "verification": {
@@ -205,7 +373,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0172"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b8d28ad63ec129f65a138b1fb2b6fdf5bc0f58e0c0262ba2b5dae801b28261f4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "d8244c1bc17614401dc801b154eb242ea7f841e241381c628ecba6305149cdab"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "c94e2af82aed6c3d118fc60879ab0cb902430bbfff6ced31f2c80c80f237237f"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -227,6 +409,18 @@
         "en": {
           "title": "Mixture too lean on bank 2",
           "explanation": "The engine controller detected a lean mixture on bank 2, meaning there was too little fuel for the amount of air."
+        },
+        "es": {
+          "title": "Mezcla demasiado pobre en el banco 2",
+          "explanation": "La unidad de control del motor detectó demasiado poco combustible en relación con la cantidad de aire en el banco 2."
+        },
+        "fr": {
+          "title": "Mélange trop pauvre sur le banc 2",
+          "explanation": "Le calculateur moteur a détecté trop peu de carburant par rapport à la quantité d’air sur le banc 2."
+        },
+        "de": {
+          "title": "Gemisch an Bank 2 zu mager",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Gemisch an Bank 2 im Verhältnis zur Luftmenge zu wenig Kraftstoff enthält."
         }
       },
       "verification": {
@@ -235,7 +429,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0174"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "b40e97682ce9d79e21866a63431dd4dc3ed8d0c434d34a317ae46bb1edf25cc1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "5d1d6867c1194a2f72aa9951d2df1f1d6daad7e7491077d78d8e61b17140b69f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a6b4f6988f3aa6e163e892f37a9d251b06bebf4873e0cd53c999ad73a86df0da"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -257,6 +465,18 @@
         "en": {
           "title": "Mixture too rich on bank 2",
           "explanation": "The engine controller detected a rich mixture on bank 2, meaning there was too much fuel for the amount of air."
+        },
+        "es": {
+          "title": "Mezcla demasiado rica en el banco 2",
+          "explanation": "La unidad de control del motor detectó demasiado combustible en relación con la cantidad de aire en el banco 2."
+        },
+        "fr": {
+          "title": "Mélange trop riche sur le banc 2",
+          "explanation": "Le calculateur moteur a détecté trop de carburant par rapport à la quantité d’air sur le banc 2."
+        },
+        "de": {
+          "title": "Gemisch an Bank 2 zu fett",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass das Gemisch an Bank 2 im Verhältnis zur Luftmenge zu viel Kraftstoff enthält."
         }
       },
       "verification": {
@@ -265,7 +485,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0175"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "04c46622e5f5fa3080752f205bc2dd71894bb33078c3f756538525630bba864c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "da8a73b26fff81fd9510b41ce1c8504e705e466eeb2fa2251a878c051cf8908b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0a9ad775115ecb08f15e92a83f90820bcc6b72039eee2c81d40310e02d0c34cb"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -287,6 +521,18 @@
         "en": {
           "title": "Airflow sensor A range or performance",
           "explanation": "Airflow sensor A gave a reading that the engine controller considered out of range or inconsistent with engine operation."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del sensor de caudal de aire A",
+          "explanation": "La unidad de control del motor considera que la lectura del sensor de caudal de aire A está fuera del rango esperado o no concuerda con el funcionamiento del motor."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du capteur de débit d’air A",
+          "explanation": "Le calculateur moteur a jugé que la valeur du capteur de débit d’air A était hors plage ou incohérente avec le fonctionnement du moteur."
+        },
+        "de": {
+          "title": "Luftmengensensor A: Wertebereich oder Funktion",
+          "explanation": "Das Motorsteuergerät hat erkannt, dass der Messwert des Luftmengensensors A außerhalb des erwarteten Bereichs liegt oder nicht zum Motorbetrieb passt."
         }
       },
       "verification": {
@@ -295,7 +541,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0101"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "c8fb465ddef476706ca71454d718a0514138f640fc7c3763773f2444ab063d1f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "f6d046d4bac0b6a1c7cf0b82c058b4881cc5ee13268bfbe29e91d920b8b30c5c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "544273b3ae1a7b5f2a5a38c65beae315f1264f23779175babca97d5f735da4ff"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": []
@@ -315,6 +575,18 @@
         "en": {
           "title": "Coolant temperature sensor circuit low input",
           "explanation": "The engine controller detected a lower-than-expected electrical signal from the coolant temperature sensor circuit."
+        },
+        "es": {
+          "title": "Señal baja del circuito del sensor de temperatura del refrigerante",
+          "explanation": "La unidad de control del motor detectó una señal eléctrica más baja de lo esperado en el circuito del sensor de temperatura del refrigerante."
+        },
+        "fr": {
+          "title": "Signal bas du circuit du capteur de température du liquide de refroidissement",
+          "explanation": "Le calculateur moteur a détecté un signal électrique plus faible que prévu dans le circuit du capteur de température du liquide de refroidissement."
+        },
+        "de": {
+          "title": "Kühlmitteltemperatursensor: niedriges Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat im Stromkreis des Kühlmitteltemperatursensors ein niedrigeres elektrisches Signal als erwartet erkannt."
         }
       },
       "verification": {
@@ -323,7 +595,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0117"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a90e4467c4f5b417df6aa74365cbb8780d308557790a2e9ec0b74083a10e8407"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "95227540f2c493df28450f1d61c0267581d8304788745bf8b26be6d859141fb3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "a42c0ec133f294034ce2d371fcb8b8e2453570fe18a0fc06a6d4efc4dc0add48"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -345,6 +631,18 @@
         "en": {
           "title": "Coolant temperature sensor circuit high input",
           "explanation": "The engine controller detected a higher-than-expected electrical signal from the coolant temperature sensor circuit."
+        },
+        "es": {
+          "title": "Señal alta del circuito del sensor de temperatura del refrigerante",
+          "explanation": "La unidad de control del motor detectó una señal eléctrica más alta de lo esperado en el circuito del sensor de temperatura del refrigerante."
+        },
+        "fr": {
+          "title": "Signal haut du circuit du capteur de température du liquide de refroidissement",
+          "explanation": "Le calculateur moteur a détecté un signal électrique plus élevé que prévu dans le circuit du capteur de température du liquide de refroidissement."
+        },
+        "de": {
+          "title": "Kühlmitteltemperatursensor: hohes Eingangssignal",
+          "explanation": "Das Motorsteuergerät hat im Stromkreis des Kühlmitteltemperatursensors ein höheres elektrisches Signal als erwartet erkannt."
         }
       },
       "verification": {
@@ -353,7 +651,21 @@
       },
       "evidence": [
         "ford-obd-my2024-2025#p0118"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "7a7358ebc20292593d1818d3a0de9bef0191f82e106db57880cce02a2ecc2364"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e4aaf8fc11ebc5474627963c7b37117f4b91c0e34284f60aa2bcb8023460343b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0d47ee1a7155f34fef74eba90dcb72d743b3405bb19cc02287a462c0dab26ea4"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -375,6 +687,18 @@
         "en": {
           "title": "Slow oxygen sensor response, bank 1 sensor 1",
           "explanation": "The first oxygen sensor on bank 1 took longer than expected to respond to a change in the exhaust."
+        },
+        "es": {
+          "title": "Respuesta lenta del sensor de oxígeno, banco 1, sensor 1",
+          "explanation": "El primer sensor de oxígeno del banco 1 tardó más de lo esperado en responder a un cambio en los gases de escape."
+        },
+        "fr": {
+          "title": "Réponse lente de la sonde à oxygène, banc 1, sonde 1",
+          "explanation": "La première sonde à oxygène du banc 1 a réagi plus lentement que prévu à un changement dans les gaz d’échappement."
+        },
+        "de": {
+          "title": "Lambdasonde Bank 1, Sensor 1: verzögerte Reaktion",
+          "explanation": "Die erste Lambdasonde an Bank 1 hat langsamer als erwartet auf eine Änderung im Abgas reagiert."
         }
       },
       "verification": {
@@ -383,7 +707,21 @@
       },
       "evidence": [
         "audi-a4s4-my2014#p0133"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "fc1231d2bc717798251e56500ff6d239f40ed36b8ed3acf3895bedca874864cf"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "7acd4e8a76920d160aac2d91e49aa058b93609d0a82cb5f3b282b4797281f607"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "6b325c247370f715cfa7f7e82586350cf78f5257ed0e9313e82e4b370857c7e5"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": []
@@ -403,6 +741,18 @@
         "en": {
           "title": "Catalyst efficiency below threshold on bank 1",
           "explanation": "The engine controller determined that the catalyst system on bank 1 was operating below the expected efficiency threshold."
+        },
+        "es": {
+          "title": "Eficacia del catalizador por debajo del umbral en el banco 1",
+          "explanation": "La unidad de control del motor determinó que la eficacia del sistema catalítico en el banco 1 era inferior al umbral previsto."
+        },
+        "fr": {
+          "title": "Efficacité du catalyseur sous le seuil sur le banc 1",
+          "explanation": "Le calculateur moteur a déterminé que l’efficacité du système catalytique du banc 1 était inférieure au seuil attendu."
+        },
+        "de": {
+          "title": "Katalysatorwirkung an Bank 1 unter dem Schwellenwert",
+          "explanation": "Das Motorsteuergerät hat festgestellt, dass die Wirkung des Katalysatorsystems an Bank 1 unter dem erwarteten Schwellenwert liegt."
         }
       },
       "verification": {
@@ -411,7 +761,21 @@
       },
       "evidence": [
         "honda-catalyst-notice-2021#p0420"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "0aed804fa3726977c06e8f140d2626c8b4d6c459d04712aec13d388fcfc0122c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "7fa7dce45b2a8bf2d4c4f09975d698ec833d29f9b27f8c2d827d06ecf838bb29"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "e740a009f53793651a9eb38e5fe29d565bcdc2d8ce5fe0c6cd9b99a37ddd7700"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [
@@ -433,6 +797,18 @@
         "en": {
           "title": "Catalyst efficiency below threshold on bank 2",
           "explanation": "The engine controller determined that the catalyst system on bank 2 was operating below the expected efficiency threshold."
+        },
+        "es": {
+          "title": "Eficacia del catalizador por debajo del umbral en el banco 2",
+          "explanation": "La unidad de control del motor determinó que la eficacia del sistema catalítico en el banco 2 era inferior al umbral previsto."
+        },
+        "fr": {
+          "title": "Efficacité du catalyseur sous le seuil sur le banc 2",
+          "explanation": "Le calculateur moteur a déterminé que l’efficacité du système catalytique du banc 2 était inférieure au seuil attendu."
+        },
+        "de": {
+          "title": "Katalysatorwirkung an Bank 2 unter dem Schwellenwert",
+          "explanation": "Das Motorsteuergerät hat festgestellt, dass die Wirkung des Katalysatorsystems an Bank 2 unter dem erwarteten Schwellenwert liegt."
         }
       },
       "verification": {
@@ -441,7 +817,21 @@
       },
       "evidence": [
         "honda-catalyst-notice-2021#p0430"
-      ]
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "01ea6a0104ea57df606ad1dbbf54b34cfeff9d8d73c310563f1e153c29f7d0d3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "712cc50d882bf3c65d8467a4a4c085aa9e643553ce4ca3af29c4429e1e6c33ef"
+        },
+        "de": {
+          "reviewedOn": "2026-12-27",
+          "fingerprint": "3ab904958b94cdc87be6dda5c5e0619b8b0d709015d0ecb4cf6250477750da30"
+        }
+      }
     },
     "checkBeforeYouReplace": [],
     "relatedRecordIds": [

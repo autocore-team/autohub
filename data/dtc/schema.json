@@ -303,6 +303,21 @@
             },
             "evidence": {
               "$ref": "#/$defs/evidence"
+            },
+            "translationReviews": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "es": {
+                  "$ref": "#/$defs/translationReview"
+                },
+                "fr": {
+                  "$ref": "#/$defs/translationReview"
+                },
+                "de": {
+                  "$ref": "#/$defs/translationReview"
+                }
+              }
             }
           }
         },
@@ -437,6 +452,23 @@
             "$ref": "#/$defs/locator"
           },
           "minItems": 1
+        }
+      }
+    },
+    "translationReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewedOn",
+        "fingerprint"
+      ],
+      "properties": {
+        "reviewedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       }
     }

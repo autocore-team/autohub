@@ -62,6 +62,7 @@ test('the 15 pilot definitions are verified, Basic and eligible without addition
 
 test('accepts a complete translation independently of the verification status', () => {
   const data = structuredClone(catalog);
+  delete p0301(data).definition.translationReviews.fr;
   p0301(data).definition.text.fr = {
     title: 'Ratés de combustion au cylindre 1',
     explanation: 'Le calculateur moteur a détecté des ratés de combustion au cylindre 1.'

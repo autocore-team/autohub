@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { checkShape } from './schema-check.mjs';
@@ -27,6 +28,19 @@ export function loadCatalog() {
 function isDate(value) {
   const time = Date.parse(value);
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
+
+export function translationFingerprint(text, locale) {
+  const { en: source, [locale]: translation } = text;
+  return createHash('sha256')
+    .update(JSON.stringify([source.title, source.explanation, translation.title, translation.explanation]))
+    .digest('hex');
+}
+
+export function isTranslationReviewed(definition, locale) {
+  const review = definition.translationReviews?.[locale];
+  return Boolean(review && definition.text[locale] && isDate(review.reviewedOn)
+    && review.fingerprint === translationFingerprint(definition.text, locale));
 }
 
 function checkScope(scope, fail) {
@@ -183,6 +197,11 @@ export function validateCatalog(catalog) {
     }
     for (const target of record.relatedRecordIds ?? []) {
       if (target === record.id || !records.has(target)) fail('invalid related record ' + target);
+    }
+    for (const locale of Object.keys(record.definition.translationReviews ?? {})) {
+      if (!isTranslationReviewed(record.definition, locale)) {
+        fail('missing or stale translation review for ' + locale);
+      }
     }
     checkEvidence(record.definition, 'definition', record.scope, dtcKey, locators, fail);
     const claims = record.claims ?? [];
