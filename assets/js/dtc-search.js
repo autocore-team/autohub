@@ -177,6 +177,17 @@
     render();
   }
 
+  input.addEventListener('input', () => {
+    if (activeQuery === null || normalize(input.value) === activeQuery) return;
+    activeQuery = null;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('dtc')) {
+      url.searchParams.delete('dtc');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    render();
+  });
+
   get('form').addEventListener('submit', event => {
     event.preventDefault();
     search(input.value);
