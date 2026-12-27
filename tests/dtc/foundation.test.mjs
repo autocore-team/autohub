@@ -11,6 +11,10 @@ const batch2Codes = [
   'P0102', 'P0103', 'P0106', 'P0107', 'P0108', 'P0112', 'P0113',
   'P0305', 'P0306', 'P0307', 'P0308', 'P0335', 'P0336', 'P0340', 'P0341'
 ];
+const batch3Codes = [
+  'P0116', 'P0128', 'P0130', 'P0131', 'P0132', 'P0134', 'P0135', 'P0136', 'P0137', 'P0138',
+  'P0139', 'P0140', 'P0141', 'P0401', 'P0402', 'P0440', 'P0441', 'P0442', 'P0455', 'P0456'
+];
 const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
 const currentHonda = 'honda-21-007-v7';
@@ -55,9 +59,11 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('preserves the 15 pilot codes and adds the 15 verified Basic records from batch 2', () => {
+test('preserves the first 30 codes and adds the 20 verified Basic records from batch 3', () => {
+  const batch2 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-2.json', import.meta.url), 'utf8'));
   assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes].sort());
+  assert.deepEqual(batch2.map(record => record.code).sort(), batch2Codes);
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -176,7 +182,9 @@ for (const [code, other] of [['P0301', 'P0302'], ['P0302', 'P0303'], ['P0303', '
 }
 for (const [code, other] of [
   ['P0305', 'P0306'], ['P0335', 'P0336'], ['P0340', 'P0341'], ['P0102', 'P0103'],
-  ['P0106', 'P0107'], ['P0107', 'P0108'], ['P0112', 'P0113']
+  ['P0106', 'P0107'], ['P0107', 'P0108'], ['P0112', 'P0113'],
+  ['P0134', 'P0135'], ['P0135', 'P0141'], ['P0131', 'P0137'], ['P0139', 'P0140'],
+  ['P0116', 'P0128'], ['P0401', 'P0402'], ['P0440', 'P0441'], ['P0442', 'P0456'], ['P0455', 'P0456']
 ]) {
   rejects(code + ' cannot use the definition evidence for ' + other, data => {
     const target = data.records.find(record => record.code === code);
