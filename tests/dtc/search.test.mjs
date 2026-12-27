@@ -43,7 +43,10 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   const window = Object.assign(new EventTarget(), {
     D3_DTC_INDEX: records,
     location: { href: 'https://d3orient.com/diagnostics.html?lang=' + lang + query },
-    history: { pushState: (_state, _title, url) => { window.location.href = String(url); } }
+    history: {
+      pushState: (_state, _title, url) => { window.location.href = String(url); },
+      replaceState: (_state, _title, url) => { window.location.href = String(url); }
+    }
   });
   const clipboard = [];
   runInNewContext(controller, {
@@ -55,6 +58,10 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   return {
     get,
     url: () => new URL(window.location.href),
+    edit: value => {
+      get('query').value = value;
+      get('query').dispatchEvent(new Event('input'));
+    },
     submit: value => {
       get('query').value = value;
       get('form').dispatchEvent(new Event('submit', { cancelable: true }));
@@ -209,6 +216,38 @@ test('direct URL, language change, replacement, clear and history restore preser
   denied.submit('P0420');
   assert.equal(denied.get('copy-field').value, '');
   assert.equal(denied.get('copy-field').hidden, true);
+});
+
+test('editing a different normalized code clears the result and URL until the next search', async () => {
+  for (const language of languages) {
+    const page = open('&dtc=P0301&extra=keep#dtc', language);
+    page.edit('  p0301  ');
+    assert.equal(page.get('result').hidden, false);
+    assert.equal(page.url().searchParams.get('dtc'), 'P0301');
+    page.edit('p030');
+    assert.equal(page.get('result').hidden, true);
+    assert.equal(page.get('code').textContent, '');
+    assert.equal(page.get('sources').children.length, 0);
+    assert.equal(page.get('related').children.length, 0);
+    assert.equal(page.get('status').textContent, '');
+    assert.equal(page.url().searchParams.has('dtc'), false);
+    assert.equal(page.url().searchParams.get('lang'), language);
+    assert.equal(page.url().searchParams.get('extra'), 'keep');
+    assert.equal(page.url().hash, '#dtc');
+    page.edit('P0171');
+    assert.equal(page.get('result').hidden, true);
+    assert.equal(page.url().searchParams.has('dtc'), false);
+    page.get('copy').dispatchEvent(new Event('click'));
+    await new Promise(setImmediate);
+    assert.deepEqual(page.clipboard, []);
+    page.language(language === 'de' ? 'fr' : 'de');
+    assert.equal(page.get('query').value, 'P0171');
+    assert.equal(page.get('result').hidden, true);
+    page.submit('P0171');
+    assert.equal(page.get('result').hidden, false);
+    assert.equal(page.get('code').textContent, 'P0171');
+    assert.equal(page.url().searchParams.get('dtc'), 'P0171');
+  }
 });
 
 test('Diagnostics retains finder, catalog and versioned scripts alongside the accessible DTC form', () => {
