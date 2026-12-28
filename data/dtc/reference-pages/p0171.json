@@ -1,0 +1,802 @@
+{
+  "recordId": "obd2-p0171",
+  "heading": "System Too Lean (Bank 1)",
+  "description": "Learn what OBD-II code P0171 means, how to read fuel trims, and which air, fuel and exhaust checks to consider before replacing an oxygen sensor.",
+  "reviewedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "ford-monitor",
+      "catalogId": "ford-obd-my2024-2025",
+      "scope": "Ford and Lincoln gasoline applications covered by the 2024–2025 model-year summary."
+    },
+    {
+      "id": "ford-trim",
+      "publisher": "Ford Motor Company",
+      "title": "2018 MY OBD System Operation Summary for Gasoline Engines",
+      "edition": "June 28, 2017 revision",
+      "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1802-2018.pdf",
+      "scope": "Ford gasoline applications covered by the 2018 model-year summary. Used to explain closed-loop fuel control and the general misfire code."
+    },
+    {
+      "id": "ford-vacuum",
+      "publisher": "Ford Motor Company",
+      "title": "System Lean Diagnostic Trouble Codes — Service Tips",
+      "edition": "TSB 04-17-4, September 6, 2004",
+      "url": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf",
+      "scope": "The Ford, Lincoln and Mercury applications listed on page 1, spanning model years 2000–2004. The comparison is an example of a manufacturer procedure for those vehicles."
+    },
+    {
+      "id": "subaru-lean",
+      "publisher": "Subaru of America",
+      "title": "TechTIPS, DTC P0171 Diagnostics",
+      "edition": "December 2020, reprinted from December 2016",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10185095-0001.pdf",
+      "scope": "Subaru’s U.S. technician guidance for P0171. Its unmetered-air example applies to intake systems with a mass airflow sensor."
+    },
+    {
+      "id": "toyota-banks",
+      "publisher": "Toyota Motor Sales, USA",
+      "title": "Engine Bank 1 and Bank 2 A/F and O2 Identification",
+      "edition": "T-SB-0398-09, December 23, 2009",
+      "url": "https://alflash.com.ua/for/banks%20location09.pdf",
+      "scope": "U.S. Toyota model and engine combinations listed on pages 2–3, spanning model years 1993–2010. Manufacturer PDF hosted by a third party."
+    },
+    {
+      "id": "gm-pcv",
+      "publisher": "General Motors",
+      "title": "Engine Air Leak from the Foul PCV Tube, Whistle Noise, P0171 and/or P0174",
+      "edition": "PIP5686A, November 4, 2019",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10168955-9999.pdf",
+      "scope": "North American 2019–2020 Chevrolet Silverado 1500 and GMC Sierra 1500 (new models) with the 5.3 L L84 engine."
+    },
+    {
+      "id": "toyota-fuel-pressure",
+      "publisher": "Toyota Motor Sales, USA",
+      "title": "Fuel Pump (Loss of Fuel Pressure)",
+      "edition": "T-SB-0009-23, February 9, 2023",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235216-9999.pdf",
+      "scope": "Certain U.S. Toyota models from 2014–2020, as listed on pages 1–2. Used for the documented low-pressure symptoms and diagnostic evidence."
+    },
+    {
+      "id": "subaru-injector",
+      "publisher": "Subaru of America",
+      "title": "Fuel Injector Design Change",
+      "edition": "09-81-21, September 24, 2021",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10201811-0001.pdf",
+      "scope": "U.S. 2018–2021 Crosstrek 2.0 L DI and PHEV and 2017–2021 Impreza 2.0 L DI. Used for the injector restriction mechanism and related misfires."
+    },
+    {
+      "id": "infiniti-sensor",
+      "publisher": "Infiniti",
+      "title": "Infiniti P0171 and P0174 Service Information",
+      "edition": "ITB19-007, March 5, 2019",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10158424-9999.pdf",
+      "scope": "2017–2019 Infiniti Q50, Q60, QX60 and QX80 listed on page 1. Its sensor test is specific to these applications."
+    },
+    {
+      "id": "ford-maf",
+      "publisher": "Ford Motor Company",
+      "title": "Mass Air Flow (MAF) Sensor Contamination — Service Tip",
+      "edition": "TSB 98-23-10, November 23, 1998",
+      "url": "https://downloads.innova.com/tsb-files/38000/tsb98-23-10.pdf",
+      "scope": "Ford, Lincoln and Mercury applications listed on page 1, spanning model years 1990–1999. Manufacturer PDF hosted by a third party."
+    }
+  ],
+  "definitionClaim": {
+    "text": "The engine controller detected a lean condition on Bank 1. This may indicate too much air, too little fuel, or misleading sensor feedback.",
+    "evidence": [
+      {
+        "source": "ford-monitor",
+        "page": 96,
+        "section": "Fuel Monitor Operation, P0171 entry"
+      },
+      {
+        "source": "subaru-lean",
+        "page": 3,
+        "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+      },
+      {
+        "source": "toyota-fuel-pressure",
+        "page": 3,
+        "section": "Introduction, symptoms and measured loss of fuel pressure"
+      }
+    ]
+  },
+  "introClaims": [
+    {
+      "text": "P0171 does not automatically mean your oxygen sensor needs replacing.",
+      "evidence": [
+        {
+          "source": "ford-vacuum",
+          "page": 1,
+          "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+        },
+        {
+          "source": "subaru-lean",
+          "page": 3,
+          "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+        },
+        {
+          "source": "infiniti-sensor",
+          "page": 3,
+          "section": "Service Procedure, step 11, branches for sensor replacement or further diagnosis"
+        }
+      ],
+      "emphasis": "strong"
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What does P0171 mean?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "P0171 is the Bank 1 lean fuel-system code. The engine computer has seen a lean indication that calls for more fuel correction than its monitor allows under the conditions it checks. The code tells you which bank the monitor flagged. Finding the cause takes separate checks of air, fuel and the feedback signal.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 96,
+              "section": "Fuel Monitor Operation, common-mode codes and closed-loop entry conditions"
+            },
+            {
+              "source": "ford-trim",
+              "page": 61,
+              "section": "Fuel System Monitor, scan-tool percent adders and calibrated limits"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lean-mixture",
+      "heading": "What is a lean air-fuel mixture?",
+      "format": "paragraphs",
+      "figure": {
+        "image": "maf-airflow.svg",
+        "width": 360,
+        "height": 604,
+        "alt": "Two airflow paths for a MAF-equipped intake. In both, air flows through the air filter, MAF sensor, throttle body, intake manifold and engine. In the second, a leak between the throttle body and manifold lets extra air bypass the MAF and reach the engine.",
+        "caption": {
+          "text": "A simplified intake with a mass airflow (MAF) sensor. Solid blue arrows trace the measured air. Dashed orange arrows trace extra air entering through a leak downstream of the MAF.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        }
+      },
+      "claims": [
+        {
+          "text": "A mixture is lean when it contains too little fuel for the amount of air relative to the engine’s target. Extra air entering after the airflow sensor can lean out the mixture. Too little fuel reaching the cylinders can have the same effect. In either case, the computer may try to compensate by adding fuel.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-1",
+      "heading": "What does Bank 1 mean?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Bank 1 is the group of cylinders that includes cylinder No. 1. Bank 2 is the other group when the engine has two banks. Use the manufacturer’s diagram to locate cylinder No. 1 on your engine. Toyota’s identification bulletin illustrates why the physical side depends on the engine layout.",
+          "evidence": [
+            {
+              "source": "toyota-banks",
+              "page": 1,
+              "section": "Introduction, bank and sensor definitions"
+            },
+            {
+              "source": "toyota-banks",
+              "page": 5,
+              "section": "Engine Bank Identification, diagrams for specific engines"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuel-trim",
+      "heading": "How fuel trim works — STFT and LTFT",
+      "format": "paragraphs",
+      "table": {
+        "caption": {
+          "text": "Bank 1 total fuel correction. Ford TSB 04-17-4, PDF page 2, gives these illustrative readings for the vehicles covered by the bulletin. They are not universal diagnostic limits.",
+          "evidence": [
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, step 2i, example of the change in Bank 1 fuel correction"
+            }
+          ]
+        },
+        "labelHeading": "Condition",
+        "valueHeading": "Total correction",
+        "rows": [
+          { "label": "Idle", "value": "+31%" },
+          { "label": "2,500 RPM", "value": "+12%" },
+          { "label": "Difference", "value": "19 percentage points" }
+        ]
+      },
+      "claims": [
+        {
+          "text": "When the engine uses exhaust-sensor feedback to adjust fueling, it is operating in closed loop. Short-term fuel trim (STFT) is the quick adjustment the computer makes as that feedback changes. Long-term fuel trim (LTFT) is the adjustment it learns over time when the short-term correction keeps leaning in the same direction. The stored correction can vary by operating condition.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "ford-trim",
+              "page": 60,
+              "section": "Fuel System Monitor, learned corrections by operating condition"
+            }
+          ]
+        },
+        {
+          "text": "On a scan tool that shows fuel trim as a percentage, positive means the computer is commanding more fuel and negative means it is commanding less. Zero means no adjustment for the trim value you are looking at. Read STFT and LTFT together. A small short-term correction can appear alongside a larger learned correction.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "ford-trim",
+              "page": 60,
+              "section": "Fuel System Monitor, learned corrections by operating condition"
+            },
+            {
+              "source": "ford-trim",
+              "page": 61,
+              "section": "Fuel System Monitor, scan-tool percent adders and calibrated limits"
+            }
+          ]
+        },
+        {
+          "text": "Idle versus higher engine speed. Ford’s TSB 04-17-4 illustrates why a vacuum leak can have a bigger effect at idle. At idle, less air passes through the throttle, so the air entering through the leak can make up a larger share of the total. As the engine draws more air through the normal intake path, the leak may make up a smaller share and the computer may need to add less fuel.",
+          "evidence": [
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            },
+            {
+              "source": "ford-trim",
+              "page": 61,
+              "section": "Fuel System Monitor, scan-tool percent adders and calibrated limits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "heading": "Common symptoms",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "An illuminated check-engine light. GM lists it among the signs seen with the PCV leak in its bulletin.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            }
+          ]
+        },
+        {
+          "text": "A rough idle or an audible air leak around the crankcase ventilation system, as described in GM’s PCV example.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            }
+          ]
+        },
+        {
+          "text": "Hard starting can accompany a fuel supply fault. Toyota includes it in a loss-of-fuel-pressure bulletin for certain models.",
+          "evidence": [
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible-causes",
+      "heading": "Possible causes",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "Unmetered intake air. On a system with a mass airflow sensor (MAF), a split duct or loose connection after the sensor can admit air the computer did not count.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            }
+          ]
+        },
+        {
+          "text": "Crankcase ventilation (PCV). A loose fitting or damaged tube can admit air into the intake. Ford also calls for verifying that the PCV valve matches the application in its vacuum-leak bulletin.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            },
+            {
+              "source": "gm-pcv",
+              "page": 2,
+              "section": "Diagnostic Procedure continued and PCV tube locations"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            }
+          ]
+        },
+        {
+          "text": "MAF signal. The sensor measures incoming air. Incorrect readings or a poor electrical connection can lead the computer to calculate the wrong amount of fuel. Check the intake and the signal before deciding the sensor is faulty.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            }
+          ]
+        },
+        {
+          "text": "Fuel pressure and supply. Low pressure can leave too little fuel available. Toyota documents lean codes and positive trims with pressure loss on the vehicles in its bulletin.",
+          "evidence": [
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            }
+          ]
+        },
+        {
+          "text": "Injectors. A restriction inside an injector can leave its cylinder short of fuel. Subaru documents an example of internal wear restricting injector flow on specific Crosstrek and Impreza applications.",
+          "evidence": [
+            {
+              "source": "subaru-injector",
+              "page": 1,
+              "section": "Applicability and Introduction, injector restriction and misfire"
+            }
+          ]
+        },
+        {
+          "text": "Exhaust leaks ahead of the feedback sensor. Outside air entering the exhaust before that sensor can create a lean reading even if the mixture entering the cylinder was correct.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-before-you-replace",
+      "heading": "Check before you replace",
+      "format": "steps",
+      "claims": [
+        {
+          "text": "Save the codes and freeze-frame data before clearing anything. Freeze frame gives you the conditions when the code was recorded. Note whether the symptoms occurred at idle, on startup or under other conditions.",
+          "evidence": [
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            }
+          ]
+        },
+        {
+          "text": "Match the evidence to the bank and operating conditions. Read short- and long-term corrections together and compare banks where there are two. If the service procedure calls for a comparison at different speeds, record the results under its specified conditions.",
+          "evidence": [
+            {
+              "source": "toyota-banks",
+              "page": 1,
+              "section": "Introduction, bank and sensor definitions"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            },
+            {
+              "source": "ford-trim",
+              "page": 60,
+              "section": "Fuel System Monitor, learned corrections by operating condition"
+            }
+          ]
+        },
+        {
+          "text": "Check for air leaks and verify the readings. Ask the technician to inspect the ducting after the MAF, the PCV hoses and fittings, and the exhaust ahead of the feedback sensor. If the leak is hard to locate, an appropriate leak test can help find it.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            },
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            },
+            {
+              "source": "gm-pcv",
+              "page": 2,
+              "section": "Diagnostic Procedure continued and PCV tube locations"
+            }
+          ]
+        },
+        {
+          "text": "If the air and exhaust checks do not explain the trims, ask for the fuel delivery and sensor checks called for by the service manual. The tests may include measuring fuel pressure or checking whether the sensor signal responds as expected. Match the results to the exact engine before replacing parts.",
+          "evidence": [
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "infiniti-sensor",
+              "page": 3,
+              "section": "Service Procedure, step 11, branches for sensor replacement or further diagnosis"
+            }
+          ]
+        },
+        {
+          "text": "Confirm the repair under the conditions that exposed the fault. The GM PCV bulletin has a follow-up check for returning codes on its covered trucks. Use the verification procedure for your vehicle.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 2,
+              "section": "Diagnostic Procedure continued and PCV tube locations"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "documented-example",
+      "heading": "A documented GM PCV example",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "GM bulletin PIP5686A covers North American 2019–2020 Chevrolet Silverado 1500 and GMC Sierra 1500 new-model trucks with the 5.3 L L84 engine. Those trucks may have a rough idle or air-leak noise with P0171 or P0174 if the PCV tube is damaged or improperly seated. GM directs technicians to check the tube’s seating and, where indicated, use a smoke test to find and verify a leak. The bulletin then calls for checking whether the code returns.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            },
+            {
+              "source": "gm-pcv",
+              "page": 2,
+              "section": "Diagnostic Procedure continued and PCV tube locations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxygen-sensor",
+      "heading": "Why the oxygen sensor may not be the problem",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The upstream oxygen or air-fuel ratio sensor reports what it sees in the exhaust. A leak ahead of it can add oxygen to the sample. Poor combustion can leave oxygen in the exhaust as well. A sensor can correctly report those conditions while the underlying problem is somewhere else.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        },
+        {
+          "text": "A sensor or its circuit can also send misleading information. Look for an exhaust leak and use the manufacturer’s test to verify the signal before replacing the part. On models listed in Infiniti’s ITB19-007, the bulletin sends the technician to continue lean-code diagnosis with the air-fuel ratio sensor excluded if its specified test produces none of the qualifying codes.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "infiniti-sensor",
+              "page": 3,
+              "section": "Service Procedure, step 11, branches for sensor replacement or further diagnosis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "P0171 vs. P0172 vs. P0174",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "P0171 is a lean result for Bank 1. P0172 is the rich result for that same bank.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 96,
+              "section": "Fuel Monitor Operation, common-mode codes and closed-loop entry conditions"
+            }
+          ]
+        },
+        {
+          "text": "P0174 is a lean result for Bank 2 on an engine with a second bank. When both lean codes are stored, a system serving both banks is worth checking, but the code pair still needs diagnosis.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 96,
+              "section": "Fuel Monitor Operation, common-mode codes and closed-loop entry conditions"
+            },
+            {
+              "source": "toyota-banks",
+              "page": 1,
+              "section": "Introduction, bank and sensor definitions"
+            },
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            },
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p0171-and-p0300",
+      "heading": "P0171 and P0300",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "P0300 is a general misfire code. Too little fuel in a cylinder can contribute to misfires, as in Subaru’s restricted-injector example. The relationship can also go the other way. Poor combustion can leave unburned oxygen in the exhaust, making the air-fuel ratio sensor report lean. If both codes appear, save the code list and freeze-frame data and investigate the misfire and lean indication together.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 25,
+              "section": "Misfire Monitor, P0300 and cylinder attribution"
+            },
+            {
+              "source": "subaru-injector",
+              "page": 1,
+              "section": "Applicability and Introduction, injector restriction and misfire"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Frequently asked questions",
+      "format": "faq",
+      "claims": [
+        {
+          "question": "Can a faulty MAF sensor cause P0171?",
+          "text": "Yes. If the mass airflow sensor reports less air than is actually entering, the computer can command too little fuel before feedback correction. Ford’s TSB 98-23-10 documents this effect at higher airflow on the listed vehicles and includes P0171 among the codes that can occur. An intake leak after the MAF can produce a similar lean result, so check the intake and verify the sensor signal before replacing it.",
+          "evidence": [
+            {
+              "source": "ford-maf",
+              "page": 1,
+              "section": "Applicability, Issue and Action, MAF contamination and airflow measurement"
+            },
+            {
+              "source": "ford-maf",
+              "page": 2,
+              "section": "High airflow under-reporting and OBD-II fuel system codes"
+            },
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        },
+        {
+          "question": "Does P0171 identify which part failed?",
+          "text": "It identifies the bank and the lean monitor result. Intake leaks, fuel supply faults and misleading exhaust feedback are all documented possibilities. Tests are needed to distinguish them.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 96,
+              "section": "Fuel Monitor Operation, common-mode codes and closed-loop entry conditions"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            },
+            {
+              "source": "toyota-fuel-pressure",
+              "page": 3,
+              "section": "Introduction, symptoms and measured loss of fuel pressure"
+            }
+          ]
+        },
+        {
+          "question": "What does a positive fuel trim tell me?",
+          "text": "The computer is commanding additional fuel compared with its base calculation. Negative trim means it is commanding less. The values describe what the computer is doing in response to its inputs, so use them as evidence alongside other checks.",
+          "evidence": [
+            {
+              "source": "ford-trim",
+              "page": 58,
+              "section": "Fuel System Monitor, short-term correction and oxygen-sensor feedback"
+            },
+            {
+              "source": "ford-trim",
+              "page": 61,
+              "section": "Fuel System Monitor, scan-tool percent adders and calibrated limits"
+            },
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        },
+        {
+          "question": "Can a PCV leak cause P0171?",
+          "text": "Yes. GM documents that a damaged or unseated crankcase ventilation tube can be involved on the 2019–2020 L84 trucks in PIP5686A. Ask which PCV connections should be checked on your engine.",
+          "evidence": [
+            {
+              "source": "gm-pcv",
+              "page": 1,
+              "section": "Models, Condition, Cause and Diagnostic Procedure"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            }
+          ]
+        },
+        {
+          "question": "What if the fuel correction is higher at idle?",
+          "text": "Ford’s comparison on the vehicles in TSB 04-17-4 uses a drop in correction at raised speed as a clue to a vacuum leak. Keep the operating conditions in view and have the leak confirmed before replacing parts.",
+          "evidence": [
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            },
+            {
+              "source": "ford-vacuum",
+              "page": 2,
+              "section": "Service Procedure, PCV inspection and idle versus raised-speed comparison"
+            }
+          ]
+        },
+        {
+          "question": "Can an exhaust leak make the reading look lean?",
+          "text": "Yes. Subaru describes outside air entering between the cylinder head and the air-fuel ratio sensor. The extra oxygen can make the exhaust sample look lean.",
+          "evidence": [
+            {
+              "source": "subaru-lean",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, exhaust, metering and combustion"
+            }
+          ]
+        },
+        {
+          "question": "Should I clear P0171 before taking the car in?",
+          "text": "Save the codes and freeze-frame data first. Ford warns that a reset can make the freeze frame and learned fuel values unavailable when the technician needs them to reproduce the fault.",
+          "evidence": [
+            {
+              "source": "ford-vacuum",
+              "page": 1,
+              "section": "Applicability, freeze-frame information and idle sensitivity to unmetered air"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalRelatedRecordIds": [
+    "obd2-p0172",
+    "obd2-p0300",
+    "obd2-p0101",
+    "obd2-p0131"
+  ]
+}

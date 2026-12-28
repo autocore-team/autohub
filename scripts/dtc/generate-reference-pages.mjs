@@ -58,15 +58,23 @@ function makePage(data, catalog, shell, referenceIds) {
     const number = index + 1;
     return '<sup><a href="#source-' + number + '" aria-label="Source ' + number + '">[' + number + ']</a></sup>';
   }
-  const definitionReferences = record.definition.evidence.map(ref => {
-    const [sourceId, locatorId] = ref.split('#');
-    const doc = catalogueSources.get(sourceId);
-    const source = data.sources.find(entry => entry.catalogId === sourceId);
-    const locator = doc?.locators.find(entry => entry.id === locatorId);
-    requirePage(source && locator?.pdfPage && !doc.supersededBy, 'missing current PDF citation for the canonical definition');
-    return cite({ source: source.id, page: locator.pdfPage, section: locator.section });
-  }).join(' ');
-  const citedText = claim => escapeHtml(claim.text) + ' ' + [...new Set(claim.evidence.map(cite))].join(' ');
+  const citedText = claim => {
+    const text = escapeHtml(claim.text);
+    const citations = [...new Set(claim.evidence.map(cite))].join(' ');
+    return (claim.emphasis ? '<strong>' + text + '</strong>' : text) + ' ' + citations;
+  };
+  const definition = data.definitionClaim ?? {
+    text: record.definition.text.en.explanation,
+    evidence: record.definition.evidence.map(ref => {
+      const [sourceId, locatorId] = ref.split('#');
+      const doc = catalogueSources.get(sourceId);
+      const source = data.sources.find(entry => entry.catalogId === sourceId);
+      const locator = doc?.locators.find(entry => entry.id === locatorId);
+      requirePage(source && locator?.pdfPage && !doc.supersededBy, 'missing current PDF citation for the canonical definition');
+      return { source: source.id, page: locator.pdfPage, section: locator.section };
+    })
+  };
+  const definitionText = citedText(definition);
   const introClaims = (data.introClaims ?? []).map(claim => {
     requirePage(!Object.hasOwn(claim, 'question'), 'introductory claims cannot have questions');
     return '    <p>' + citedText(claim) + '</p>';
@@ -87,6 +95,8 @@ function makePage(data, catalog, shell, referenceIds) {
       '  <section id="' + section.id + '"' + (section.format === 'steps' ? ' class="dtc-reference-checks"' : '') + '>',
       '    <h2>' + escapeHtml(section.heading) + '</h2>',
       list ? '    <' + list + '>\n' + claims + '\n    </' + list + '>' : claims,
+      ...(section.figure ? renderFigure(section.figure, citedText) : []),
+      ...(section.table ? renderTable(section.table, citedText) : []),
       '  </section>'
     ].join('\n');
   });
@@ -137,7 +147,7 @@ function makePage(data, catalog, shell, referenceIds) {
     '  <article aria-labelledby="dtc-reference-title">',
     '  <header class="dtc-reference-intro" id="definition">',
     '    <h1 id="dtc-reference-title">' + escapeHtml(heading) + '</h1>',
-    '    <p>' + escapeHtml(record.definition.text.en.explanation) + ' ' + definitionReferences + '</p>',
+    '    <p>' + definitionText + '</p>',
     ...introClaims,
     '    <p><a data-preserve-url-lang href="' + diagnosticsUrl(record.code) + '">Back to ' + record.code + ' in Diagnostics</a></p>',
     '    <p class="dtc-reference-reviewed">Reviewed <time datetime="' + data.reviewedOn + '">' + date + '</time></p>',
@@ -148,6 +158,32 @@ function makePage(data, catalog, shell, referenceIds) {
     '  </article>', '</main>', shell.footer, '</body>', '</html>', ''
   ].join('\n');
   return { path, html };
+}
+
+function renderFigure(figure, citedText) {
+  const asset = 'assets/diagrams/' + figure.image;
+  if (!fs.existsSync(new URL(asset, root))) throw new Error('Missing DTC diagram: ' + asset);
+  return [
+    '    <figure class="dtc-reference-figure">',
+    '      <img src="../' + escapeHtml(asset) + '" width="' + figure.width + '" height="' + figure.height
+      + '" alt="' + escapeHtml(figure.alt) + '">',
+    '      <figcaption>' + citedText(figure.caption) + '</figcaption>',
+    '    </figure>'
+  ];
+}
+
+function renderTable(table, citedText) {
+  return [
+    '    <table class="dtc-reference-table">',
+    '      <caption>' + citedText(table.caption) + '</caption>',
+    '      <thead><tr><th scope="col">' + escapeHtml(table.labelHeading) + '</th><th scope="col">'
+      + escapeHtml(table.valueHeading) + '</th></tr></thead>',
+    '      <tbody>',
+    ...table.rows.map(row => '        <tr><th scope="row">' + escapeHtml(row.label) + '</th><td>'
+      + escapeHtml(row.value) + '</td></tr>'),
+    '      </tbody>',
+    '    </table>'
+  ];
 }
 
 export function buildReferencePages(catalog, definitions, diagnostics) {

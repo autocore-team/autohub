@@ -11,8 +11,10 @@ const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'ut
 const diagnostics = read('diagnostics.html');
 const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
 const misfireSource = JSON.parse(read('data/dtc/reference-pages/p0300.json'));
+const leanSource = JSON.parse(read('data/dtc/reference-pages/p0171.json'));
+const referenceSources = [pageSource, misfireSource, leanSource];
 const catalog = loadCatalog();
-const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, misfireSource], diagnostics)[0];
+const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, ...referenceSources.slice(1)], diagnostics)[0];
 const path = 'dtc/p0420.html';
 
 test('P0420 is generated from the exact published definition and has static links and SEO', () => {
@@ -44,7 +46,7 @@ test('P0420 is generated from the exact published definition and has static link
 });
 
 test('P0300 is a cited static reference with distinct SEO and the intended related destinations', () => {
-  const [, page] = buildReferencePages(catalog, [pageSource, misfireSource], diagnostics);
+  const [, page] = buildReferencePages(catalog, referenceSources, diagnostics);
   assert.equal(page.path, 'dtc/p0300.html');
   assert.equal(page.html, read(page.path));
   assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
@@ -56,7 +58,8 @@ test('P0300 is a cited static reference with distinct SEO and the intended relat
   assert.equal(sitemapChildren.flatMap(file =>
     [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0300\.html<\/loc>/g)]).length, 1);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0420\.html"/);
-  for (const code of ['P0301', 'P0302', 'P0303', 'P0304', 'P0305', 'P0306', 'P0307', 'P0308', 'P0171', 'P0172']) {
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0171\.html"/);
+  for (const code of ['P0301', 'P0302', 'P0303', 'P0304', 'P0305', 'P0306', 'P0307', 'P0308', 'P0172']) {
     assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
   }
   const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
@@ -69,6 +72,41 @@ test('P0300 is a cited static reference with distinct SEO and the intended relat
   const uncitedIntro = structuredClone(misfireSource);
   uncitedIntro.introClaims[0].evidence = [];
   assert.throws(() => buildReferencePages(catalog, [uncitedIntro], diagnostics), /expected at least 1 items/);
+});
+
+test('P0171 publishes the evidence-backed guide and preserves the intended related links', () => {
+  const [, , page] = buildReferencePages(catalog, referenceSources, diagnostics);
+  assert.equal(page.path, 'dtc/p0171.html');
+  assert.equal(page.html, read(page.path));
+  assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
+  assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === page.path));
+  const head = readHead(page.html);
+  assert.equal(head.canonical, 'https://d3orient.com/dtc/p0171.html');
+  assert.equal(JSON.parse(head.ld[0][1])['@graph'][0]['@type'], 'BreadcrumbList');
+  assert.equal(sitemapChildren.flatMap(file =>
+    [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0171\.html<\/loc>/g)]).length, 1);
+  assert.match(page.html, /<p>The engine controller detected a lean condition on Bank 1\. This may indicate too much air, too little fuel, or misleading sensor feedback\. <sup>/);
+  assert.doesNotMatch(page.html, /The engine controller detected a lean mixture on bank 1, meaning/);
+  assert.match(page.html, /<strong>P0171 does not automatically mean your oxygen sensor needs replacing\.<\/strong> <sup>/);
+  assert.match(page.html, /<h2>Check before you replace<\/h2>\s*<ol>/);
+  assert.match(page.html, /MC-10185095-0001\.pdf#page=3/);
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0300\.html"/);
+  for (const code of ['P0172', 'P0174', 'P0101', 'P0131']) {
+    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+  }
+  const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
+  assert.equal([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length, 7);
+  assert.match(faq, /<h3>Can a faulty MAF sensor cause P0171\?<\/h3>/);
+  assert.match(page.html, /tsb98-23-10\.pdf#page=2/);
+
+  const leanMixture = page.html.match(/<section id="lean-mixture">([\s\S]*?)<\/section>/)[1];
+  assert.match(leanMixture, /<img src="\.\.\/assets\/diagrams\/maf-airflow\.svg"[^>]+alt="[^"]+bypass the MAF[^"]*">/);
+  assert.match(leanMixture, /<figcaption>[^<]+<sup><a href="#source-\d+"/);
+  const trim = page.html.match(/<section id="fuel-trim">([\s\S]*?)<\/section>/)[1];
+  assert.match(trim, /<caption>Bank 1 total fuel correction\. Ford TSB 04-17-4, PDF page 2,[^<]+<sup><a href="#source-\d+"/);
+  assert.match(trim, /<th scope="row">Idle<\/th><td>\+31%<\/td>/);
+  assert.match(trim, /<th scope="row">2,500 RPM<\/th><td>\+12%<\/td>/);
+  assert.match(trim, /<th scope="row">Difference<\/th><td>19 percentage points<\/td>/);
 });
 
 test('P0420 leads with the replacement question and practical checks and keeps five cited FAQ answers visible', () => {
