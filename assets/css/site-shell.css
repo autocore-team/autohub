@@ -164,19 +164,30 @@
   line-height: 1.5;
 }
 
-.site-facebook-link {
+.site-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+}
+
+.site-social-links a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 10px;
   line-height: 1.4;
 }
 
-.site-facebook-link img {
+.site-social-links img {
   flex: none;
 }
 
-.site-footer .site-facebook-link {
+.site-social-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.site-footer .site-social-links a {
   color: var(--site-shell-link);
   font-size: 13px;
 }

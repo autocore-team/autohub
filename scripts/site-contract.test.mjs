@@ -515,6 +515,26 @@ const facebookLabels = {
   fr: 'Suivez-nous sur Facebook',
   de: 'Folgen Sie uns auf Facebook'
 };
+const youtubeLink = /<a class="site-youtube-link" href="https:\/\/www\.youtube\.com\/@D3Orient" target="_blank" rel="noopener noreferrer"><img src="([^"]+)" width="16" height="16" alt=""><span data-shell-i18n="followYouTube">([^<]+)<\/span><\/a>/g;
+const youtubeLabels = {
+  en: 'Follow us on YouTube',
+  es: 'Síguenos en YouTube',
+  fr: 'Suivez-nous sur YouTube',
+  de: 'Folgen Sie uns auf YouTube'
+};
+
+function checkSocialLinks(markup, relativeFile, lang) {
+  for (const [platform, link, labels] of [
+    ['facebook', facebookLink, facebookLabels], ['youtube', youtubeLink, youtubeLabels]
+  ]) {
+    const matches = [...markup.matchAll(link)];
+    check(matches.length === 1, `${relativeFile} must have one ${platform} link in its social links`);
+    const [, icon, label] = matches[0];
+    check(new URL(icon, `https://d3orient.com/${relativeFile}`).href === `https://d3orient.com/assets/icons/${platform}.svg`,
+      `${relativeFile} has an incorrect ${platform} icon path`);
+    check(label === labels[lang], `${relativeFile} has an incorrect ${platform} label`);
+  }
+}
 
 const brokenLinks = [];
 for (const absoluteFile of htmlFiles) {
@@ -524,13 +544,8 @@ for (const absoluteFile of htmlFiles) {
   check(!content.toLowerCase().includes('autocore.team@gmail.com'), `${relativeFile} contains the retired public contact address`);
   const footer = content.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
   if (footer) {
-    const links = [...footer.matchAll(facebookLink)];
-    check(links.length === 1, `${relativeFile} must have one Facebook link in the footer`);
-    const [, icon, label] = links[0];
-    check(new URL(icon, `https://d3orient.com/${relativeFile}`).href === 'https://d3orient.com/assets/icons/facebook.svg',
-      `${relativeFile} has an incorrect Facebook icon path`);
     const lang = relativeFile.match(/^(es|fr|de)\//)?.[1] ?? 'en';
-    check(label === facebookLabels[lang], `${relativeFile} has an incorrect Facebook label`);
+    checkSocialLinks(footer, relativeFile, lang);
   }
 
   if (!utilityPages.has(relativeFile) && !redirectPages.has(relativeFile)) {
@@ -681,8 +696,8 @@ console.log(`PASS Crawlable hub indexes and related blocks cover all ${indegree.
 
 const publicEmailMarkup = '<a href="mailto:contact@d3orient.com">contact@d3orient.com</a>';
 const contactBox = read('contact.html').match(/<div class="email-box">[\s\S]*?<\/article>/)?.[0];
-check(contactBox?.includes(publicEmailMarkup) && [...contactBox.matchAll(facebookLink)].length === 1,
-  'Contact must show the Facebook link alongside the public email');
+check(contactBox?.includes(publicEmailMarkup), 'Contact must show the public email');
+checkSocialLinks(contactBox, 'contact.html', 'en');
 for (const relativeFile of ['contact.html', 'privacy.html']) {
   check(read(relativeFile).includes(publicEmailMarkup), `${relativeFile} does not expose the current public contact address`);
 }
