@@ -390,7 +390,7 @@ const generatedEnginePages = engineManifest.pages.filter((entry) => entry.origin
 const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'manual' && entry.localized === true);
 check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
 check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
-const dtcReferencePages = ['dtc/p0420.html'];
+const dtcReferencePages = ['dtc/p0300.html', 'dtc/p0420.html'];
 const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path), ...dtcReferencePages]);
 const languageManifest = JSON.parse(read('data/i18n/pages-manifest.json'));
 check(languageManifest.schemaVersion === 1 && Number.isInteger(languageManifest.batch) && Array.isArray(languageManifest.pages), 'Invalid language manifest');
@@ -751,6 +751,12 @@ const publicSeoFiles = [
 for (const file of publicSeoFiles) {
   check(!fs.readFileSync(file, 'utf8').includes(oldPublicHost), `Old public host remains in ${path.relative(root, file)}`);
 }
+const localPath = /\.worktree-|file:\/{2}(?=\/{1}|[a-z0-9])|\b[a-z]:[\\/]|https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/\s"']|$)|(?:["'\s>])\/(?:Users|home|tmp|mnt)\//i;
+for (const file of [...htmlFiles, ...['sitemap.xml', ...childSitemaps].map(name => path.join(root, name))]) {
+  const content = decodeHtml(fs.readFileSync(file, 'utf8')).replace(/%([0-9a-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+  check(!localPath.test(content), `Local path remains in public HTML or sitemap: ${path.relative(root, file)}`);
+}
+console.log('PASS public HTML and sitemaps contain no worktree or local filesystem paths');
 
 const deployableFiles = allProjectFiles.filter((file) => {
   const relativeFile = path.relative(root, file).replaceAll('\\', '/');

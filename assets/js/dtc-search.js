@@ -10,7 +10,7 @@
       reminderTitle: 'Check before you replace',
       reminder: 'A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.',
       copy: 'Copy link', copied: 'Link copied.', copyManual: 'Select and copy this link.',
-      english: 'Available in English.', reference: 'P0420 diagnostic guide'
+      english: 'Available in English.', reference: '{code} diagnostic guide'
     },
     es: {
       heading: 'Descifra un código de avería', input: 'Introduce un código de avería OBD-II, p. ej., P0301', search: 'Buscar', clear: 'Borrar',
@@ -22,7 +22,7 @@
       reminderTitle: 'Comprueba antes de sustituir',
       reminder: 'Un código de avería indica una condición detectada. No significa necesariamente que haya que sustituir un componente concreto.',
       copy: 'Copiar enlace', copied: 'Enlace copiado.', copyManual: 'Selecciona y copia este enlace.',
-      english: 'Disponible en inglés.', reference: 'Guía de diagnóstico de P0420'
+      english: 'Disponible en inglés.', reference: 'Guía de diagnóstico de {code}'
     },
     fr: {
       heading: 'Décodez un code défaut', input: 'Saisissez un code défaut OBD-II, par ex. P0301', search: 'Rechercher', clear: 'Effacer',
@@ -34,7 +34,7 @@
       reminderTitle: 'Vérifiez avant de remplacer',
       reminder: 'Un code défaut indique une anomalie détectée. Il ne signifie pas nécessairement qu’un composant précis doit être remplacé.',
       copy: 'Copier le lien', copied: 'Lien copié.', copyManual: 'Sélectionnez et copiez ce lien.',
-      english: 'Disponible en anglais.', reference: 'Guide de diagnostic du code P0420'
+      english: 'Disponible en anglais.', reference: 'Guide de diagnostic du code {code}'
     },
     de: {
       heading: 'Fehlercode entschlüsseln', input: 'OBD-II-Fehlercode eingeben, z. B. P0301', search: 'Suchen', clear: 'Löschen',
@@ -46,7 +46,7 @@
       reminderTitle: 'Vor dem Austausch prüfen',
       reminder: 'Ein Fehlercode weist auf einen erkannten Zustand hin. Er bedeutet nicht zwangsläufig, dass ein bestimmtes Bauteil ausgetauscht werden muss.',
       copy: 'Link kopieren', copied: 'Link kopiert.', copyManual: 'Markieren und kopieren Sie diesen Link.',
-      english: 'Auf Englisch verfügbar.', reference: 'Diagnoseleitfaden für P0420'
+      english: 'Auf Englisch verfügbar.', reference: 'Diagnoseleitfaden für {code}'
     }
   };
 
@@ -55,7 +55,7 @@
   const status = get('status');
   const result = get('result');
   const related = get('related');
-  const referenceLink = get('reference-link');
+  const referenceLinks = [...document.querySelectorAll('[data-dtc-reference]')];
   const resultReferenceLink = get('result-reference-link');
   const copyStatus = get('copy-status');
   const copyField = get('copy-field');
@@ -104,15 +104,20 @@
     for (const element of document.querySelectorAll('[data-dtc-text]')) {
       element.textContent = t[element.dataset.dtcText];
     }
-    const referenceUrl = new URL(referenceLink.href, window.location.href);
-    if (lang === 'en') referenceUrl.searchParams.delete('lang');
-    else referenceUrl.searchParams.set('lang', lang);
-    referenceLink.href = referenceUrl.href;
-    get('reference-badge').hidden = lang === 'en';
+    const referenceLabel = code => t.reference.replace('{code}', code);
+    for (const link of referenceLinks) {
+      const url = new URL(link.href, window.location.href);
+      if (lang === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang);
+      link.href = url.href;
+      link.querySelector('[data-dtc-reference-label]').textContent = referenceLabel(link.dataset.dtcReference);
+      link.querySelector('.dtc-language-badge').hidden = lang === 'en';
+      link.parentElement.hidden = false;
+    }
     get('result-reference-badge').hidden = lang === 'en';
-    get('reference-featured').hidden = false;
     get('result-reference').hidden = true;
     resultReferenceLink.removeAttribute('href');
+    get('result-reference-label').textContent = '';
     result.hidden = true;
     activeCode = null;
     status.textContent = '';
@@ -157,10 +162,12 @@
     get('category').textContent = t.category + ' · ' + t[record.category];
     get('explanation').textContent = words.explanation;
     get('explanation').lang = recordLang;
-    if (record.code === referenceLink.dataset.dtcReference) {
-      resultReferenceLink.href = referenceUrl.href;
+    const referenceLink = referenceLinks.find(link => link.dataset.dtcReference === record.code);
+    if (referenceLink) {
+      resultReferenceLink.href = referenceLink.href;
+      get('result-reference-label').textContent = referenceLabel(record.code);
       get('result-reference').hidden = false;
-      get('reference-featured').hidden = true;
+      referenceLink.parentElement.hidden = true;
     }
     for (const source of record.sources) {
       const locator = source.page ? t.page + ' ' + source.page : source.section;

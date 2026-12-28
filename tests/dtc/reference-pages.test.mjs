@@ -10,8 +10,9 @@ import { sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const diagnostics = read('diagnostics.html');
 const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
+const misfireSource = JSON.parse(read('data/dtc/reference-pages/p0300.json'));
 const catalog = loadCatalog();
-const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page], diagnostics)[0];
+const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, misfireSource], diagnostics)[0];
 const path = 'dtc/p0420.html';
 
 test('P0420 is generated from the exact published definition and has static links and SEO', () => {
@@ -27,6 +28,7 @@ test('P0420 is generated from the exact published definition and has static link
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0420&amp;lang=en#dtc"/);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0430&amp;lang=en#dtc"/);
   assert.doesNotMatch(page.html, /p0430\.html/);
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0300\.html"/);
   assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === path));
   const head = readHead(page.html);
   assert.equal(head.canonical, 'https://d3orient.com/dtc/p0420.html');
@@ -39,6 +41,34 @@ test('P0420 is generated from the exact published definition and has static link
   for (const [, id] of page.html.matchAll(/<sup><a href="#(source-\d+)"/g)) {
     assert.ok(page.html.includes('id="' + id + '"'), id);
   }
+});
+
+test('P0300 is a cited static reference with distinct SEO and the intended related destinations', () => {
+  const [, page] = buildReferencePages(catalog, [pageSource, misfireSource], diagnostics);
+  assert.equal(page.path, 'dtc/p0300.html');
+  assert.equal(page.html, read(page.path));
+  assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
+  assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === page.path));
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html" data-shell-i18n="navDiagnostics"/);
+  const head = readHead(page.html);
+  assert.equal(head.canonical, 'https://d3orient.com/dtc/p0300.html');
+  assert.equal(JSON.parse(head.ld[0][1])['@graph'][0]['@type'], 'BreadcrumbList');
+  assert.equal(sitemapChildren.flatMap(file =>
+    [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0300\.html<\/loc>/g)]).length, 1);
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0420\.html"/);
+  for (const code of ['P0301', 'P0302', 'P0303', 'P0304', 'P0305', 'P0306', 'P0307', 'P0308', 'P0171', 'P0172']) {
+    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+  }
+  const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
+  assert.ok([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length >= 5);
+  const intro = page.html.match(/<header class="dtc-reference-intro" id="definition">([\s\S]*?)<\/header>/)[1];
+  const introParagraphs = [...intro.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, paragraph]) => paragraph);
+  assert.match(introParagraphs[1], /^P0300 does not automatically mean you need new spark plugs or ignition coils\.[\s\S]+<sup>/);
+  assert.match(introParagraphs[2], /^If the check-engine light flashes while the engine is running,[\s\S]+2015 Ford Transit Connect[\s\S]+<sup>/);
+  assert.match(page.html, /<h2>Why replacing parts can get expensive<\/h2>\s*<p>Hypothetical example\.[\s\S]+?<\/p>\s*<p>A documented GM example\.[\s\S]+?PI1178F/);
+  const uncitedIntro = structuredClone(misfireSource);
+  uncitedIntro.introClaims[0].evidence = [];
+  assert.throws(() => buildReferencePages(catalog, [uncitedIntro], diagnostics), /expected at least 1 items/);
 });
 
 test('P0420 leads with the replacement question and practical checks and keeps five cited FAQ answers visible', () => {

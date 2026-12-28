@@ -16,7 +16,7 @@ const schema = JSON.parse(read(new URL('data/dtc/reference-page.schema.json', ro
 const diagnosticsUrl = code => '../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc';
 const pathFor = code => 'dtc/' + code.toLowerCase() + '.html';
 
-function makePage(data, catalog, shell) {
+function makePage(data, catalog, shell, referenceIds) {
   const shapeErrors = checkShape(data, schema);
   if (shapeErrors.length) throw new Error(shapeErrors.join('\n'));
   const requirePage = (valid, message) => {
@@ -66,6 +66,11 @@ function makePage(data, catalog, shell) {
     requirePage(source && locator?.pdfPage && !doc.supersededBy, 'missing current PDF citation for the canonical definition');
     return cite({ source: source.id, page: locator.pdfPage, section: locator.section });
   }).join(' ');
+  const citedText = claim => escapeHtml(claim.text) + ' ' + [...new Set(claim.evidence.map(cite))].join(' ');
+  const introClaims = (data.introClaims ?? []).map(claim => {
+    requirePage(!Object.hasOwn(claim, 'question'), 'introductory claims cannot have questions');
+    return '    <p>' + citedText(claim) + '</p>';
+  });
   const ids = new Set(['definition', 'related-codes', 'sources']);
   const sections = data.sections.map(section => {
     requirePage(!ids.has(section.id) && !/^source-\d+$/.test(section.id), 'duplicate section ' + section.id);
@@ -76,8 +81,7 @@ function makePage(data, catalog, shell) {
     const claims = section.claims.map(claim => {
       requirePage(faq === Object.hasOwn(claim, 'question'), 'a question is required only for FAQ entries in ' + section.id);
       const question = faq ? '    <h3>' + escapeHtml(claim.question) + '</h3>\n' : '';
-      return question + '    <' + tag + '>' + escapeHtml(claim.text) + ' '
-        + [...new Set(claim.evidence.map(cite))].join(' ') + '</' + tag + '>';
+      return question + '    <' + tag + '>' + citedText(claim) + '</' + tag + '>';
     }).join('\n');
     return [
       '  <section id="' + section.id + '"' + (section.format === 'steps' ? ' class="dtc-reference-checks"' : '') + '>',
@@ -88,8 +92,11 @@ function makePage(data, catalog, shell) {
   });
   const related = [...new Set([...(record.relatedRecordIds ?? []), ...data.additionalRelatedRecordIds])].map(getRecord);
   requirePage(!related.includes(record), 'a reference page cannot link to its own code as related');
-  const relatedLinks = related.map(entry => '      <li><a data-preserve-url-lang href="' + diagnosticsUrl(entry.code)
-    + '">' + entry.code + ' — ' + escapeHtml(entry.definition.text.en.title) + '</a></li>').join('\n');
+  const relatedLinks = related.map(entry => {
+    const href = referenceIds.has(entry.id) ? '../' + pathFor(entry.code) : diagnosticsUrl(entry.code);
+    return '      <li><a data-preserve-url-lang href="' + href + '">' + entry.code
+      + ' — ' + escapeHtml(entry.definition.text.en.title) + '</a></li>';
+  }).join('\n');
   const sourceGroups = Map.groupBy(references, ref => ref.source);
   const sourceLinks = [...sourceGroups].map(([source, pages]) => {
     const pageLinks = pages.toSorted((a, b) => a.page - b.page).map(ref => {
@@ -131,6 +138,7 @@ function makePage(data, catalog, shell) {
     '  <header class="dtc-reference-intro" id="definition">',
     '    <h1 id="dtc-reference-title">' + escapeHtml(heading) + '</h1>',
     '    <p>' + escapeHtml(record.definition.text.en.explanation) + ' ' + definitionReferences + '</p>',
+    ...introClaims,
     '    <p><a data-preserve-url-lang href="' + diagnosticsUrl(record.code) + '">Back to ' + record.code + ' in Diagnostics</a></p>',
     '    <p class="dtc-reference-reviewed">Reviewed <time datetime="' + data.reviewedOn + '">' + date + '</time></p>',
     '  </header>', ...sections,
@@ -146,12 +154,14 @@ export function buildReferencePages(catalog, definitions, diagnostics) {
   const relative = block => block.replace(/ (href|src)="(?!https?:|#)([^"]+)"/g, ' $1="../$2"');
   const header = diagnostics.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0]
     ?.replace(/\n *<div class="site-language-switcher"[^>]*>[\s\S]*?<\/div>/, '')
-    .replace(' class="active" aria-current="page"', '');
+    .replace(' class="active" aria-current="page"', '')
+    .replace('href="diagnostics.html"', 'data-preserve-url-lang href="diagnostics.html"');
   const footer = diagnostics.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
   if (!header || !footer || header.includes('data-lang=')) throw new Error('Missing Diagnostics shell');
   const paths = new Set();
+  const referenceIds = new Set(definitions.map(data => data.recordId));
   return definitions.map(data => {
-    const page = makePage(data, catalog, { header: relative(header), footer: relative(footer) });
+    const page = makePage(data, catalog, { header: relative(header), footer: relative(footer) }, referenceIds);
     if (paths.has(page.path)) throw new Error('Duplicate DTC reference page ' + page.path);
     paths.add(page.path);
     return page;

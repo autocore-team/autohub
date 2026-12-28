@@ -32,14 +32,20 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id);
   };
-  get('reference-link').href = 'dtc/p0420.html';
-  get('reference-link').dataset.dtcReference = 'P0420';
-  const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder', 'reference'];
+  const references = ['P0300', 'P0420'].map(code => {
+    const link = get('reference-' + code);
+    link.href = 'dtc/' + code.toLowerCase() + '.html';
+    link.dataset.dtcReference = code;
+    link.parentElement = new Element();
+    link.querySelector = selector => get(code + selector);
+    return link;
+  });
+  const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder'];
   const localized = labels.map(key => Object.assign(new Element(), { dataset: { dtcText: key } }));
   const document = Object.assign(new EventTarget(), {
     documentElement: { lang },
     getElementById: id => get(id.slice(4)),
-    querySelectorAll: () => localized,
+    querySelectorAll: selector => selector === '[data-dtc-reference]' ? references : localized,
     createElement: () => new Element()
   });
   const window = Object.assign(new EventTarget(), {
@@ -84,24 +90,27 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   };
 }
 
-test('only the P0420 result links to the English reference and the return language follows the search', () => {
+test('published code guides preserve the search language and appear only for matching results', () => {
   for (const lang of languages) {
-    const page = open('&dtc=P0420#dtc', lang);
-    const target = new URL(page.get('result-reference-link').href);
-    assert.equal(target.pathname, '/dtc/p0420.html');
-    assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
-    assert.equal(page.get('reference-featured').hidden, true);
-    assert.equal(page.get('result-reference').hidden, false);
-    assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
-    assert.match(page.label('reference'), /P0420/);
-    page.language('de');
-    assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
-    page.edit('P0430');
-    assert.equal(page.get('result-reference').hidden, true);
-    page.submit('P0430');
-    assert.equal(page.get('result-reference').hidden, true);
-    assert.equal(page.get('reference-featured').hidden, false);
-    assert.equal(page.get('reference-badge').hidden, false);
+    for (const code of ['P0300', 'P0420']) {
+      const page = open('&dtc=' + code + '#dtc', lang);
+      const featured = page.get('reference-' + code);
+      const target = new URL(page.get('result-reference-link').href);
+      assert.equal(target.pathname, '/dtc/' + code.toLowerCase() + '.html');
+      assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
+      assert.equal(featured.parentElement.hidden, true);
+      assert.equal(page.get('result-reference').hidden, false);
+      assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
+      assert.ok(page.get('result-reference-label').textContent.includes(code));
+      page.language('de');
+      assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
+      page.edit('P0430');
+      assert.equal(page.get('result-reference').hidden, true);
+      page.submit('P0430');
+      assert.equal(page.get('result-reference').hidden, true);
+      assert.equal(featured.parentElement.hidden, false);
+      assert.equal(page.get(code + '.dtc-language-badge').hidden, false);
+    }
   }
 });
 
