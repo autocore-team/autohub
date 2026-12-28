@@ -390,12 +390,14 @@ const generatedEnginePages = engineManifest.pages.filter((entry) => entry.origin
 const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'manual' && entry.localized === true);
 check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
 check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
-const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path)]);
+const dtcReferencePages = ['dtc/p0420.html'];
+const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path), ...dtcReferencePages]);
 const languageManifest = JSON.parse(read('data/i18n/pages-manifest.json'));
 check(languageManifest.schemaVersion === 1 && Number.isInteger(languageManifest.batch) && Array.isArray(languageManifest.pages), 'Invalid language manifest');
 const languagePages = new Set(languageManifest.pages.map(({ path }) => path));
 check(languagePages.size === languageManifest.pages.length, 'Language manifest contains duplicate paths');
-const expectedContentCount = 14 + manualPcdPages.size + generatedCount + generatedEnginePages.length + languagePages.size;
+const expectedContentCount = 14 + manualPcdPages.size + generatedCount + generatedEnginePages.length + languagePages.size
+  + dtcReferencePages.length;
 check(contentFiles.length === expectedContentCount, `Expected ${expectedContentCount} content pages, found ${contentFiles.length}`);
 check(enOnlyPcdPages.size === pcdManifest.pages.length, 'PCD manifest contains duplicate paths');
 check(manualPcdPages.size + generatedCount === pcdManifest.pages.length, 'PCD manifest contains an unknown page origin');

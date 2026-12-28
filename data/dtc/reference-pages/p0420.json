@@ -1,0 +1,469 @@
+{
+  "recordId": "obd2-p0420",
+  "heading": "Catalyst System Efficiency Below Threshold (Bank 1)",
+  "description": "What P0420 means, how Bank 1 is identified, and which checks can help narrow the cause before replacing a catalytic converter or oxygen sensor.",
+  "reviewedOn": "2026-12-28",
+  "sources": [
+    {
+      "id": "honda-notice",
+      "catalogId": "honda-catalyst-notice-2021",
+      "scope": "Certain U.S. 2016–17 Pilot, 2017 Ridgeline and 2018 Odyssey vehicles covered by the March 2021 owner notice."
+    },
+    {
+      "id": "ford-monitor",
+      "publisher": "Ford Motor Company",
+      "title": "2024–2025 MY OBD System Operation Summary for Gasoline Engines",
+      "edition": "July 16, 2024 revision",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBDSM2400OUTPUT_16Jul2024_WSM_final_V2_MCS7001.pdf",
+      "scope": "Gasoline applications covered by Ford’s 2024–2025 model-year summary."
+    },
+    {
+      "id": "ford-oxygen-storage",
+      "publisher": "Ford Motor Company",
+      "title": "2017 MY OBD System Operation Summary for Plug In and Hybrid Electric Vehicles",
+      "edition": "November 9, 2015 revision",
+      "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1700_HEV.pdf",
+      "scope": "Ford hybrid gasoline applications covered by the 2017 model-year summary, used here to explain the monitor principle."
+    },
+    {
+      "id": "subaru",
+      "publisher": "Subaru of America",
+      "title": "DTC P0420 Diagnostic Procedure",
+      "edition": "09-110-23R, revised November 7, 2023",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246083-0001.pdf",
+      "scope": "U.S. 2017–19 Legacy and Outback 2.5L, 2020–23 Legacy and Outback, 2017–23 Impreza and Crosstrek, 2017–18 Forester 2.5L, 2019–23 Forester, 2018–23 WRX and 2019–21 Ascent, as listed in the bulletin."
+    },
+    {
+      "id": "toyota-banks",
+      "publisher": "Toyota Motor Sales, USA",
+      "title": "Engine Bank 1 and Bank 2 A/F and O2 Identification",
+      "edition": "T-SB-0398-09, December 23, 2009",
+      "url": "https://alflash.com.ua/for/banks%20location09.pdf",
+      "scope": "Toyota’s U.S. engine identification bulletin for the specific 1993–2010 model and engine combinations listed on pages 2–3. Manufacturer PDF hosted by a third party."
+    },
+    {
+      "id": "gm-clamp",
+      "catalogId": "gm-15821-2016",
+      "scope": "Certain U.S. MY2013 Chevrolet Silverado and GMC Sierra chassis cabs (RPO ZW9) with the 6.0 L engine (RPO L96). GM identifies involved vehicles by VIN."
+    }
+  ],
+  "sections": [
+    {
+      "id": "need-a-new-converter",
+      "heading": "Does P0420 mean you need a new catalytic converter?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Not necessarily. P0420 means the catalyst monitor detected low efficiency on Bank 1. The code alone cannot establish that the converter needs replacement. Check the other stored codes and have the exhaust and sensor signals evaluated before buying parts.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 3,
+              "section": "Catalyst Efficiency Monitor, Mode $06 data and model-based monitor"
+            },
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, steps 4–5: exhaust inspection and air–fuel sensor response"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-before-you-replace",
+      "heading": "Check before you replace",
+      "format": "steps",
+      "claims": [
+        {
+          "text": "Save the complete code list before clearing anything. Include misfire, fuel-trim and oxygen-sensor codes so the technician can decide what to investigate first. Subaru’s bulletin sends related codes through their own diagnostic checks before further catalyst testing.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, step 2 continued"
+            },
+            {
+              "source": "subaru",
+              "page": 3,
+              "section": "Service procedure, steps 5–6: test branches and fault memory"
+            }
+          ]
+        },
+        {
+          "text": "Confirm which bank you are working on. Use the manufacturer’s cylinder numbering and exhaust diagram, and check whether there is a bulletin for your vehicle and the codes it stored.",
+          "evidence": [
+            {
+              "source": "toyota-banks",
+              "page": 1,
+              "section": "Introduction, bank identification and applicability"
+            },
+            {
+              "source": "toyota-banks",
+              "page": 4,
+              "section": "Engine Bank Identification, figures 1–2"
+            },
+            {
+              "source": "honda-notice",
+              "page": 1,
+              "section": "Reason for warranty extension and dealer inspection"
+            }
+          ]
+        },
+        {
+          "text": "Ask for the exhaust and sensor checks that apply to your vehicle. On the Subaru applications in the bulletin, these include looking for leaks or damage, testing the front air–fuel sensor response and, where indicated, checking the rear sensor signal and wiring.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, steps 4–5: exhaust inspection and air–fuel sensor response"
+            },
+            {
+              "source": "subaru",
+              "page": 8,
+              "section": "Service procedure, step 9: rear oxygen sensor signal and harness"
+            }
+          ]
+        },
+        {
+          "text": "Ask which test supports the proposed repair and how it will be confirmed. A scan tool can help you collect the codes. Leave active tests and the vehicle-specific confirmation procedure to a technician with the right equipment.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 3,
+              "section": "Service procedure, steps 5–6: test branches and fault memory"
+            },
+            {
+              "source": "subaru",
+              "page": 5,
+              "section": "Service procedure, step 6-C: evaluate the catalyst test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalyst-and-sensors",
+      "heading": "What the catalytic converter and oxygen sensors do",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The catalytic converter treats the exhaust as it passes through, reducing pollutants such as unburned fuel compounds. Oxygen sensors give the engine computer information about the exhaust. In the layout Ford describes, the sensor before the converter helps control the air–fuel mixture. The sensor after the converter helps the computer check how well the converter is working.",
+          "evidence": [
+            {
+              "source": "ford-oxygen-storage",
+              "page": 14,
+              "section": "Catalyst Efficiency Monitor, oxygen storage and deterioration"
+            },
+            {
+              "source": "ford-oxygen-storage",
+              "page": 16,
+              "section": "Catalyst Efficiency Monitor, front and rear sensor layouts"
+            },
+            {
+              "source": "ford-oxygen-storage",
+              "page": 69,
+              "section": "Front UEGO Monitor, front sensor signal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "heading": "What you might notice",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The check-engine light may come on. P0420 can show up by itself or alongside other codes. If you also notice rough running or see a misfire code, mention it when you describe the problem. Those clues help the technician decide what to check first.",
+          "evidence": [
+            {
+              "source": "honda-notice",
+              "page": 1,
+              "section": "Reason for warranty extension and dealer inspection"
+            },
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, step 2 continued"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible-causes",
+      "heading": "Possible causes and related faults",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "The converter itself may have deteriorated and lost some of its ability to store oxygen.",
+          "evidence": [
+            {
+              "source": "ford-oxygen-storage",
+              "page": 14,
+              "section": "Catalyst Efficiency Monitor, oxygen storage and deterioration"
+            }
+          ]
+        },
+        {
+          "text": "Subaru’s diagnostic procedure also checks for exhaust leaks, damage and sensor signal or wiring problems on the vehicles it covers.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, steps 4–5: exhaust inspection and air–fuel sensor response"
+            },
+            {
+              "source": "subaru",
+              "page": 8,
+              "section": "Service procedure, step 9: rear oxygen sensor signal and harness"
+            }
+          ]
+        },
+        {
+          "text": "Misfire and fuel-trim codes can point to another condition that needs attention first. Honda documents a separate case involving control-module software and fuel injectors on specified vehicles.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, step 2 continued"
+            },
+            {
+              "source": "honda-notice",
+              "page": 1,
+              "section": "Reason for warranty extension and dealer inspection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank-1",
+      "heading": "What Bank 1 means",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Bank 1 is the cylinder bank that contains cylinder No. 1. Its physical location depends on the engine and installation. Use the manufacturer’s cylinder numbering and exhaust layout to identify the monitored bank before inspecting parts.",
+          "evidence": [
+            {
+              "source": "toyota-banks",
+              "page": 1,
+              "section": "Introduction, bank identification and applicability"
+            },
+            {
+              "source": "toyota-banks",
+              "page": 4,
+              "section": "Engine Bank Identification, figures 1–2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p0420-vs-p0430",
+      "heading": "P0420 vs. P0430",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "P0420 identifies the Bank 1 catalyst monitor. P0430 is the corresponding result for Bank 2, where the system monitors a second bank. Use the vehicle’s exhaust diagram to locate the monitored catalyst. Ford, for example, also documents P0420 for certain shared Y-pipe layouts.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 2,
+              "section": "Catalyst Efficiency Monitor, code list and integrated monitor operation"
+            },
+            {
+              "source": "toyota-banks",
+              "page": 4,
+              "section": "Engine Bank Identification, figures 1–2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturer-example",
+      "heading": "A documented Honda example",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Honda’s March 2021 notice covers certain U.S. 2016–17 Pilots, 2017 Ridgelines and 2018 Odysseys. On those vehicles it describes Bank 1 as the rear bank and Bank 2 as the front bank. Depending on which codes were stored, Honda identified control-module software or fuel injectors as possible areas of concern. The notice illustrates why P0420 alone is insufficient to order a catalytic converter. Check coverage and diagnosis for the individual vehicle.",
+          "evidence": [
+            {
+              "source": "honda-notice",
+              "page": 1,
+              "section": "Reason for warranty extension and dealer inspection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Frequently asked questions",
+      "format": "faq",
+      "claims": [
+        {
+          "question": "Does P0420 always mean a bad catalytic converter?",
+          "text": "No. The code reports a result from the catalyst monitor. For example, Subaru’s diagnostic process checks for companion faults and assesses the exhaust and sensor response before drawing a conclusion.",
+          "evidence": [
+            {
+              "source": "ford-monitor",
+              "page": 3,
+              "section": "Catalyst Efficiency Monitor, Mode $06 data and model-based monitor"
+            },
+            {
+              "source": "subaru",
+              "page": 1,
+              "section": "Technician notice and service procedure, steps 1–2"
+            },
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, steps 4–5: exhaust inspection and air–fuel sensor response"
+            }
+          ]
+        },
+        {
+          "question": "Can an exhaust leak trigger P0420?",
+          "text": "Yes. For certain 2013 Chevrolet Silverado and GMC Sierra chassis cabs (RPO ZW9) with the 6.0 L engine (RPO L96), GM documented P0420 from a leak where the Bank 1 converter outlet joins the pipe to the muffler. On a truck covered by the bulletin, ask the technician to check that joint for a leak before deciding whether the converter needs replacement.",
+          "evidence": [
+            {
+              "source": "gm-clamp",
+              "page": 2,
+              "section": "Applicability table and Condition"
+            },
+            {
+              "source": "gm-clamp",
+              "page": 3,
+              "section": "Service Procedure, step 1: verify the leak at the clamp"
+            }
+          ]
+        },
+        {
+          "question": "Can a faulty oxygen sensor cause P0420?",
+          "text": "A sensor problem can be involved. On the vehicles in Subaru’s bulletin, the technician checks whether the front air–fuel sensor responds as expected. The procedure also includes a check of the rear oxygen sensor signal and its electrical connection. P0420 alone does not tell you that either sensor is faulty.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 2,
+              "section": "Service procedure, steps 4–5: exhaust inspection and air–fuel sensor response"
+            },
+            {
+              "source": "subaru",
+              "page": 3,
+              "section": "Service procedure, steps 5–6: test branches and fault memory"
+            },
+            {
+              "source": "subaru",
+              "page": 8,
+              "section": "Service procedure, step 9: rear oxygen sensor signal and harness"
+            }
+          ]
+        },
+        {
+          "question": "Will clearing P0420 fix the problem?",
+          "text": "No. Clearing the code removes the recorded fault from the engine computer’s memory where the scan tool can erase it. It does not repair the cause. The monitor can report the fault again when its test conditions are met. Subaru treats clearing the fault memory as preparation for a confirmation test.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 3,
+              "section": "Service procedure, steps 5–6: test branches and fault memory"
+            },
+            {
+              "source": "ford-monitor",
+              "page": 2,
+              "section": "Catalyst Efficiency Monitor, code list and integrated monitor operation"
+            }
+          ]
+        },
+        {
+          "question": "Can P0420 return after replacing the catalytic converter?",
+          "text": "Yes, if the catalyst monitor still fails after the repair. Subaru’s procedure calls for a confirmation test and continues diagnosis if the result still fails. Its bulletin also addresses vehicles that have already had exhaust components replaced during that procedure.",
+          "evidence": [
+            {
+              "source": "subaru",
+              "page": 3,
+              "section": "Service procedure, steps 5–6: test branches and fault memory"
+            },
+            {
+              "source": "subaru",
+              "page": 5,
+              "section": "Service procedure, step 6-C: evaluate the catalyst test"
+            },
+            {
+              "source": "subaru",
+              "page": 8,
+              "section": "Service procedure, step 9: rear oxygen sensor signal and harness"
+            },
+            {
+              "source": "subaru",
+              "page": 10,
+              "section": "Service procedure, step 10-C: further diagnosis and previously replaced parts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-the-monitor-detects",
+      "heading": "What the catalyst monitor detects",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The engine computer uses the sensor signals to estimate catalyst performance. In Ford’s documented oxygen-storage monitors, a deteriorated catalyst can hold less oxygen, which changes the downstream sensor response. The computer runs the monitor under defined conditions and compares its result with a calibrated limit. Ford documents more than one strategy for doing this, so the test conditions and limits depend on the vehicle.",
+          "evidence": [
+            {
+              "source": "ford-oxygen-storage",
+              "page": 14,
+              "section": "Catalyst Efficiency Monitor, oxygen storage and deterioration"
+            },
+            {
+              "source": "ford-monitor",
+              "page": 2,
+              "section": "Catalyst Efficiency Monitor, code list and integrated monitor operation"
+            },
+            {
+              "source": "ford-monitor",
+              "page": 3,
+              "section": "Catalyst Efficiency Monitor, Mode $06 data and model-based monitor"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalRelatedRecordIds": [
+    "obd2-p0300",
+    "obd2-p0171",
+    "obd2-p0172",
+    "obd2-p0133",
+    "obd2-p0139"
+  ]
+}

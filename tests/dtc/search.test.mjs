@@ -32,7 +32,9 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id);
   };
-  const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder'];
+  get('reference-link').href = 'dtc/p0420.html';
+  get('reference-link').dataset.dtcReference = 'P0420';
+  const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder', 'reference'];
   const localized = labels.map(key => Object.assign(new Element(), { dataset: { dtcText: key } }));
   const document = Object.assign(new EventTarget(), {
     documentElement: { lang },
@@ -81,6 +83,27 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
     label: key => localized.find(node => node.dataset.dtcText === key).textContent
   };
 }
+
+test('only the P0420 result links to the English reference and the return language follows the search', () => {
+  for (const lang of languages) {
+    const page = open('&dtc=P0420#dtc', lang);
+    const target = new URL(page.get('result-reference-link').href);
+    assert.equal(target.pathname, '/dtc/p0420.html');
+    assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
+    assert.equal(page.get('reference-featured').hidden, true);
+    assert.equal(page.get('result-reference').hidden, false);
+    assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
+    assert.match(page.label('reference'), /P0420/);
+    page.language('de');
+    assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
+    page.edit('P0430');
+    assert.equal(page.get('result-reference').hidden, true);
+    page.submit('P0430');
+    assert.equal(page.get('result-reference').hidden, true);
+    assert.equal(page.get('reference-featured').hidden, false);
+    assert.equal(page.get('reference-badge').hidden, false);
+  }
+});
 
 test('the public index is reproducible and includes all 50 codes in four reviewed languages', () => {
   assert.deepEqual(validateCatalog(catalog), []);

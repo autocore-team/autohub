@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { buildReferencePages } from '../../scripts/dtc/generate-reference-pages.mjs';
+import { loadCatalog } from '../../scripts/dtc/validate.mjs';
+import { crawlableLinks } from '../../scripts/site/link-graph.mjs';
+import { readHead } from '../../scripts/site/seo-head.mjs';
+import { sitemapChildren } from '../../scripts/site-sitemaps.mjs';
+
+const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const diagnostics = read('diagnostics.html');
+const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
+const catalog = loadCatalog();
+const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page], diagnostics)[0];
+const path = 'dtc/p0420.html';
+
+test('P0420 is generated from the exact published definition and has static links and SEO', () => {
+  const page = build();
+  const canonicalRecord = catalog.records.find(record => record.id === pageSource.recordId);
+  assert.equal(page.path, path);
+  assert.equal(page.html, read(path));
+  assert.equal(canonicalRecord.contentLevel, 'basic');
+  assert.match(page.html, new RegExp(canonicalRecord.definition.text.en.explanation.replaceAll('.', '\\.')));
+  assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(page.html, /<h2>Check before you replace<\/h2>\s*<ol>/);
+  assert.match(page.html, /<html lang="en">[\s\S]*<body data-language-mode="en-only">/);
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0420&amp;lang=en#dtc"/);
+  assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0430&amp;lang=en#dtc"/);
+  assert.doesNotMatch(page.html, /p0430\.html/);
+  assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === path));
+  const head = readHead(page.html);
+  assert.equal(head.canonical, 'https://d3orient.com/dtc/p0420.html');
+  assert.equal(JSON.parse(head.ld[0][1])['@graph'][0]['@type'], 'BreadcrumbList');
+  assert.equal(sitemapChildren.flatMap(file =>
+    Array.from(read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0420\.html<\/loc>/g))).length, 1);
+  const pdfLinks = [...page.html.matchAll(/<li id="source-\d+"><a href="([^"]+)"/g)].map(([, href]) => href);
+  assert.ok(pdfLinks.length >= pageSource.sources.length);
+  assert.equal(pdfLinks.length, new Set(pdfLinks).size);
+  for (const [, id] of page.html.matchAll(/<sup><a href="#(source-\d+)"/g)) {
+    assert.ok(page.html.includes('id="' + id + '"'), id);
+  }
+});
+
+test('P0420 leads with the replacement question and practical checks and keeps five cited FAQ answers visible', () => {
+  const { html } = build();
+  const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map(([, heading]) => heading);
+  assert.deepEqual(headings.slice(0, 3), [
+    'Does P0420 mean you need a new catalytic converter?',
+    'Check before you replace',
+    'What the catalytic converter and oxygen sensors do'
+  ]);
+  assert.match(html, /<h2>Does P0420 mean you need a new catalytic converter\?<\/h2>\s*<p>Not necessarily\./);
+  assert.ok(headings.indexOf('Frequently asked questions') < headings.indexOf('What the catalyst monitor detects'));
+  const faq = html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(faq, /<details|\shidden\b/);
+  assert.deepEqual([...faq.matchAll(/<h3>([^<]+)<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)]
+    .map(([, question]) => question), [
+    'Does P0420 always mean a bad catalytic converter?',
+    'Can an exhaust leak trigger P0420?',
+    'Can a faulty oxygen sensor cause P0420?',
+    'Will clearing P0420 fix the problem?',
+    'Can P0420 return after replacing the catalytic converter?'
+  ]);
+  const sources = html.match(/<section id="sources">([\s\S]*?)<\/section>/)[1];
+  assert.equal((sources.match(/<h3>/g) ?? []).length, 6);
+  for (const source of pageSource.sources) assert.ok(sources.includes(source.scope.replaceAll('&', '&amp;')));
+
+  const missingAnswerEvidence = structuredClone(pageSource);
+  missingAnswerEvidence.sections.find(section => section.format === 'faq').claims[0].evidence = [];
+  assert.throws(() => build(missingAnswerEvidence), /expected at least 1 items/);
+  const missingQuestion = structuredClone(pageSource);
+  delete missingQuestion.sections.find(section => section.format === 'faq').claims[0].question;
+  assert.throws(() => build(missingQuestion), /a question is required/);
+});
+
+test('the exhaust leak example cites GM and stays within the 2013 ZW9 and L96 applications', () => {
+  const faq = pageSource.sections.find(section => section.format === 'faq');
+  const claim = faq.claims.find(claim => claim.question === 'Can an exhaust leak trigger P0420?');
+  assert.match(claim.text, /certain 2013 Chevrolet Silverado and GMC Sierra chassis cabs \(RPO ZW9\) with the 6\.0 L engine \(RPO L96\)/);
+  const gm = catalog.sources.find(source => source.id === 'gm-15821-2016');
+  const { html } = build();
+  for (const { source, page, section } of claim.evidence) {
+    assert.equal(source, 'gm-clamp');
+    assert.match(html, new RegExp('href="' + gm.url.replaceAll('.', '\\.') + '#page=' + page + '"'));
+    const locators = gm.locators.filter(locator => locator.pdfPage === page && locator.section === section);
+    assert.deepEqual(locators.map(({ scope }) => [scope.make, scope.model]), [
+      ['chevrolet', 'silverado'], ['gmc', 'sierra']
+    ]);
+    for (const { scope, dtcKeys } of locators) {
+      assert.deepEqual(dtcKeys, ['obd2:P0420']);
+      assert.deepEqual(scope.years, { from: 2013, to: 2013 });
+      assert.equal(scope.market, 'US');
+      assert.equal(scope.engine, 'l96');
+      assert.equal(scope.trim, 'zw9');
+      assert.match(scope.vinRule, /VIN/);
+    }
+  }
+});
+
+test('the generator gates page publication, scope metadata, claim evidence and related records', () => {
+  const missingEvidence = structuredClone(pageSource);
+  missingEvidence.sections[0].claims[0].evidence = [];
+  assert.throws(() => build(missingEvidence), /expected at least 1 items/);
+  const unknownSource = structuredClone(pageSource);
+  unknownSource.sections[0].claims[0].evidence[0].source = 'unknown-source';
+  assert.throws(() => build(unknownSource), /unknown evidence source/);
+  const missingScope = structuredClone(pageSource);
+  delete missingScope.sources[0].scope;
+  assert.throws(() => build(missingScope), /missing scope/);
+  const held = structuredClone(catalog);
+  held.records.find(record => record.id === pageSource.recordId).publication = 'hold';
+  assert.throws(() => build(pageSource, held), /expected an unambiguous published record/);
+  const superseded = structuredClone(catalog);
+  superseded.sources.find(source => source.id === 'honda-catalyst-notice-2021').supersededBy = 'other';
+  assert.throws(() => build(pageSource, superseded), /invalid source metadata/);
+  const noRelated = { ...pageSource, additionalRelatedRecordIds: ['obd2-p1234'] };
+  assert.throws(() => build(noRelated), /expected an unambiguous published record/);
+});
+
+test('the generator escapes editorial text and rejects unsafe external evidence URLs', () => {
+  const changed = structuredClone(pageSource);
+  changed.sections[0].claims[0].text = '<img src=x onerror=alert(1)>';
+  const page = build(changed);
+  assert.match(page.html, /&lt;img/);
+  assert.doesNotMatch(page.html, /<img src=x/);
+  changed.sources[1].url = 'https://user@unsafe.example/secret.pdf';
+  assert.throws(() => build(changed), /expected a direct HTTPS document URL/);
+});

@@ -208,7 +208,7 @@ const dependencies = [
   'scripts/site/seo-head.mjs',
   'data/i18n/pages.config.json', pcdManifestPath, engineManifestPath, 'assets/js/pcd-security.js',
   'assets/js/pcd-search.js', 'assets/js/site-shell.js', 'data/tires/rim-width-ranges.js',
-  ...htmlFiles(root).filter((file) => !file.includes('/'))
+  ...htmlFiles(root).filter((file) => !file.includes('/') || file.startsWith('dtc/'))
 ];
 const outputs = [...sources, ...pages.keys(), manifestPath, 'sitemap.xml', ...sitemapChildren];
 const run = (...args) => execFileSync(process.execPath, [generator, ...args], { cwd: temp, encoding: 'utf8' });

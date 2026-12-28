@@ -23,7 +23,7 @@ const content = paths.filter((file) => {
   const html = read(file);
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
-assert.equal(content.length, 300);
+assert.equal(content.length, 301);
 assert.equal(corePages.size, 14);
 assert.equal(manualPcd.length, 7);
 assert.equal(generated.length, 270);
@@ -48,7 +48,7 @@ for (const file of content) {
     assert.ok(head.head.indexOf('<!-- seo:start -->') > head.head.indexOf('<!-- hreflang:end -->'), file);
   }
 }
-console.log('PASS 300 SEO heads have valid local PNG previews, exact canonicals, favicon, Twitter card and unique metadata');
+console.log(`PASS ${content.length} SEO heads have valid local PNG previews, exact canonicals, favicon, Twitter card and unique metadata`);
 
 const graphFor = (file) => {
   const value = JSON.parse(readHead(read(file)).ld[0][1]);

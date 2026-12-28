@@ -428,6 +428,118 @@
     ]
   },
   {
+    "id": "gm-15821-2016",
+    "title": "Special Coverage Adjustment 15821: Catalytic Converter Clamp Exhaust Leak",
+    "publisher": "General Motors",
+    "documentNumber": "15821 / N15170274",
+    "publishedOn": "2016-06",
+    "edition": "June 2016, Rev. 00, reference N15170274",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10089319-2280.pdf",
+    "checkedOn": "2026-12-28",
+    "locators": [
+      {
+        "id": "silverado-p0420-condition",
+        "pdfPage": 2,
+        "section": "Applicability table and Condition",
+        "supports": [
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0420"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "chevrolet",
+          "model": "silverado",
+          "market": "US",
+          "module": "engine-control",
+          "years": {
+            "from": 2013,
+            "to": 2013
+          },
+          "engine": "l96",
+          "trim": "zw9",
+          "vinRule": "Vehicle involvement confirmed by VIN in GM records"
+        }
+      },
+      {
+        "id": "silverado-p0420-clamp-check",
+        "pdfPage": 3,
+        "section": "Service Procedure, step 1: verify the leak at the clamp",
+        "supports": [
+          "preliminaryCheck"
+        ],
+        "dtcKeys": [
+          "obd2:P0420"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "chevrolet",
+          "model": "silverado",
+          "market": "US",
+          "module": "engine-control",
+          "years": {
+            "from": 2013,
+            "to": 2013
+          },
+          "engine": "l96",
+          "trim": "zw9",
+          "vinRule": "Vehicle involvement confirmed by VIN in GM records"
+        }
+      },
+      {
+        "id": "sierra-p0420-condition",
+        "pdfPage": 2,
+        "section": "Applicability table and Condition",
+        "supports": [
+          "possibleCause"
+        ],
+        "dtcKeys": [
+          "obd2:P0420"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "gmc",
+          "model": "sierra",
+          "market": "US",
+          "module": "engine-control",
+          "years": {
+            "from": 2013,
+            "to": 2013
+          },
+          "engine": "l96",
+          "trim": "zw9",
+          "vinRule": "Vehicle involvement confirmed by VIN in GM records"
+        }
+      },
+      {
+        "id": "sierra-p0420-clamp-check",
+        "pdfPage": 3,
+        "section": "Service Procedure, step 1: verify the leak at the clamp",
+        "supports": [
+          "preliminaryCheck"
+        ],
+        "dtcKeys": [
+          "obd2:P0420"
+        ],
+        "scope": {
+          "kind": "vehicle",
+          "make": "gmc",
+          "model": "sierra",
+          "market": "US",
+          "module": "engine-control",
+          "years": {
+            "from": 2013,
+            "to": 2013
+          },
+          "engine": "l96",
+          "trim": "zw9",
+          "vinRule": "Vehicle involvement confirmed by VIN in GM records"
+        }
+      }
+    ]
+  },
+  {
     "id": "honda-21-007-v1",
     "title": "Carbon Buildup with Misfire DTCs",
     "publisher": "American Honda Motor Co., Inc.",
