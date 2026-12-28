@@ -36,6 +36,13 @@
         "$ref": "#/$defs/source"
       }
     },
+    "introClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
     "sections": {
       "type": "array",
       "minItems": 1,

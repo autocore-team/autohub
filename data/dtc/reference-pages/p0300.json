@@ -1,0 +1,644 @@
+{
+  "recordId": "obd2-p0300",
+  "heading": "Random or Multiple Cylinder Misfires",
+  "description": "Learn what OBD-II code P0300 means, how to narrow down an engine misfire before replacing parts, and when a flashing check-engine light needs urgent attention.",
+  "reviewedOn": "2026-12-28",
+  "sources": [
+    {
+      "id": "audi-reference",
+      "catalogId": "audi-a4s4-my2014",
+      "scope": "Audi’s September 2013 quick reference for the 2014 A4 and S4. Cited for the P0300 entry."
+    },
+    {
+      "id": "ford-misfire",
+      "publisher": "Ford Motor Company",
+      "title": "2018 MY OBD System Operation Summary for Gasoline Engines",
+      "edition": "June 28, 2017 revision",
+      "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1802-2018.pdf",
+      "scope": "Ford gasoline applications covered by the 2018 model-year summary. Used to illustrate crankshaft-based detection and Ford’s code logic."
+    },
+    {
+      "id": "ford-monitors",
+      "publisher": "Ford Motor Company",
+      "title": "2024–2025 MY OBD System Operation Summary for Gasoline Engines",
+      "edition": "April 16, 2024 revision",
+      "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD_Operation_Summary_to_Gasoline_MY_2024_2025.pdf",
+      "scope": "Ford and Lincoln gasoline applications covered by the 2024–2025 model-year summary. Used for the fuel and catalyst monitor definitions."
+    },
+    {
+      "id": "vw-misfire",
+      "publisher": "Volkswagen Group of America",
+      "title": "Engine, Misfire Diagnostic Aid",
+      "edition": "V011528, December 7, 2015",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2015/MC-10122144-9999.pdf",
+      "scope": "U.S. 2008–2016 Volkswagen gasoline models covered by this edition, excluding Routan."
+    },
+    {
+      "id": "audi-bulletin",
+      "publisher": "Audi of America",
+      "title": "MIL on (P0300 and/or P0301–P0304 for misfire stored in ECM)",
+      "edition": "2033630/1, April 15, 2013",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10225042-9999.pdf",
+      "scope": "U.S. 2012–2015 Audi A6/A7 with CAEB and 2008–2015 A3, A4, A5, A5 Cabriolet, Q5 and TT with the engine codes in the applicability table."
+    },
+    {
+      "id": "toyota-cold",
+      "publisher": "Toyota Motor Sales, USA",
+      "title": "MIL ON With Misfire DTC(s) in Cold Temperatures",
+      "edition": "T-SB-0010-24 Rev2",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11020670-0001.pdf",
+      "scope": "Certain U.S. 2021–2022 Avalon, 2018–2024 Camry, 2019–2025 Corolla, 2022–2025 Corolla Cross and 2019–2025 RAV4 with A25A-FKS or M20A-FKS engines and the cold-start conditions specified in the bulletin."
+    },
+    {
+      "id": "gm-compression",
+      "publisher": "General Motors",
+      "title": "Engine Runs Rough with Malfunction Indicator Lamp (MIL) ON, Low Compression on Cylinder with Misfire, DTC P0300 Set",
+      "edition": "PI1178F, November 2018",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10155075-9999.pdf",
+      "scope": "Specified 2013–2018 Buick, Cadillac, Chevrolet, GMC and Holden applications with the 2.0 L turbo LTG engine, including listed North American export vehicles."
+    },
+    {
+      "id": "subaru-mixture",
+      "publisher": "Subaru of America",
+      "title": "TechTIPS, DTC P0171 Diagnostics",
+      "edition": "December 2020",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10185095-0001.pdf",
+      "scope": "Subaru’s U.S. technician guidance for P0171. Its unmetered-air example applies to intake systems with a mass airflow sensor."
+    },
+    {
+      "id": "ford-manual",
+      "publisher": "Ford Motor Company",
+      "title": "2015 Transit Connect Owner’s Manual",
+      "edition": "Canada and United States, first printing",
+      "url": "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2015-Transit-Connect-Owners-Manual-version-1_om_EN-US_08_2014.pdf",
+      "scope": "2015 Ford Transit Connect for Canada and the United States. Use the manual for your own vehicle for driving instructions."
+    },
+    {
+      "id": "subaru-catalyst",
+      "publisher": "Subaru of America",
+      "title": "DTC P0420 Diagnostic Procedure",
+      "edition": "09-110-23R, revised November 7, 2023",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246083-0001.pdf",
+      "scope": "U.S. Legacy, Outback, Impreza, Crosstrek, Forester, WRX and Ascent applications with the model years and engines listed on page 1."
+    }
+  ],
+  "introClaims": [
+    {
+      "text": "P0300 does not automatically mean you need new spark plugs or ignition coils. It tells you that the engine is misfiring, not why.",
+      "evidence": [
+        {
+          "source": "audi-reference",
+          "page": 196,
+          "section": "DTC Chart, Ignition System, P0300 entry"
+        },
+        {
+          "source": "vw-misfire",
+          "page": 4,
+          "section": "Service, compression, targeted repair and verification"
+        }
+      ]
+    },
+    {
+      "text": "If the check-engine light flashes while the engine is running, follow your vehicle’s owner’s manual and get prompt help. The 2015 Ford Transit Connect manual warns that a misfire can damage the catalytic converter and calls for immediate service.",
+      "evidence": [
+        {
+          "source": "ford-manual",
+          "page": 85,
+          "section": "Instrument Cluster, Service Engine Soon"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What does P0300 mean?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "P0300 is a general misfire code. It can cover misfires across several cylinders, and some systems also use it when they detect a misfire but cannot identify which cylinder fired poorly. The code gives you a starting point for diagnosis. You need more evidence to decide whether a spark plug, coil, injector or something else is responsible.",
+          "evidence": [
+            {
+              "source": "audi-reference",
+              "page": 196,
+              "section": "DTC Chart, Ignition System, P0300 entry"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 25,
+              "section": "General Misfire Algorithm Processing, detection without cylinder attribution"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-is-a-misfire",
+      "heading": "What is an engine misfire?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "In a gasoline engine, each cylinder should burn its air–fuel charge at the right moment and help turn the crankshaft. A misfire occurs when that burn fails or is too weak to produce the expected push. When it happens repeatedly, the engine can run unevenly and feel down on power.",
+          "evidence": [
+            {
+              "source": "ford-misfire",
+              "page": 19,
+              "section": "Misfire Monitor, crankshaft position and acceleration"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 24,
+              "section": "General Misfire Algorithm Processing"
+            },
+            {
+              "source": "audi-bulletin",
+              "page": 1,
+              "section": "Condition and Technical Background"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detection",
+      "heading": "How the engine detects a misfire",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "One method, documented by Ford, uses the crankshaft position sensor to track tiny changes in rotational speed. A cylinder that fires normally speeds the crankshaft up slightly. If that increase is smaller than expected, the computer can count a misfire after checking for disturbances in the signal. The monitor detects the effect of poor combustion. Finding the cause takes separate checks.",
+          "evidence": [
+            {
+              "source": "ford-misfire",
+              "page": 19,
+              "section": "Misfire Monitor, crankshaft position and acceleration"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 24,
+              "section": "General Misfire Algorithm Processing"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "heading": "Common symptoms",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "A check-engine light that stays on or flashes while the engine is running.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 1,
+              "section": "Condition, misfire code table and reduced performance"
+            },
+            {
+              "source": "ford-manual",
+              "page": 85,
+              "section": "Instrument Cluster, Service Engine Soon"
+            }
+          ]
+        },
+        {
+          "text": "Rough or uneven idling. You may also notice reduced engine performance.",
+          "evidence": [
+            {
+              "source": "audi-bulletin",
+              "page": 1,
+              "section": "Condition and Technical Background"
+            }
+          ]
+        },
+        {
+          "text": "The fault may show up only under certain conditions. For example, Toyota documented cold-temperature misfires on specific gasoline models and uses the recorded coolant temperature to check whether the bulletin applies.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 4,
+              "section": "Repair Procedure, code and freeze-frame checks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible-causes",
+      "heading": "Possible causes",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "Ignition is what starts the burn. A plug or coil fault can leave the cylinder without an effective spark. Testing the ignition system can show whether the plug, coil or its electrical connection is involved.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 6,
+              "section": "Repair Procedure, spark plug and ignition coil checks"
+            },
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            }
+          ]
+        },
+        {
+          "text": "Fuel delivery is how gasoline reaches the cylinder. An injector that leaks can put too much fuel into that cylinder. A supply problem can leave too little fuel available to burn.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "ford-manual",
+              "page": 127,
+              "section": "Fuel and Refueling, On-Board Diagnostics (OBD-II)"
+            }
+          ]
+        },
+        {
+          "text": "Mixture is the balance of air and fuel. Lean means too little fuel for the amount of air. Rich means too much. A leak that lets air enter after the airflow sensor can make the mixture lean even when the pump and injectors work. A fuel delivery fault can also change the mixture.",
+          "evidence": [
+            {
+              "source": "subaru-mixture",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, metering and combustion"
+            },
+            {
+              "source": "ford-monitors",
+              "page": 21,
+              "section": "Fuel System Monitor, Bank 1 lean and rich codes"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "ford-manual",
+              "page": 127,
+              "section": "Fuel and Refueling, On-Board Diagnostics (OBD-II)"
+            }
+          ]
+        },
+        {
+          "text": "Compression is the pressure the cylinder builds before the spark. A cylinder that cannot hold pressure can misfire even with spark and fuel. GM documented an example involving piston damage on specified 2.0 L turbo LTG applications.",
+          "evidence": [
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 24,
+              "section": "General Misfire Algorithm Processing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-before-you-replace",
+      "heading": "Check before you replace",
+      "format": "steps",
+      "claims": [
+        {
+          "text": "Record all the codes and save the freeze-frame data before clearing anything, if your scan tool shows it. Freeze frame is a snapshot of operating conditions when the fault was recorded. Write down when you felt the problem, such as on a cold start or during acceleration.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 4,
+              "section": "Repair Procedure, code and freeze-frame checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 2,
+              "section": "Service, fault memory, freeze frame and applicable bulletins"
+            }
+          ]
+        },
+        {
+          "text": "Look for a pattern in the other codes and the conditions you recorded. A cylinder-specific code gives the technician a cylinder to investigate. A lean or rich code gives a reason to check mixture control. Use the service information for your exact engine to match cylinder numbers, tests and bulletins.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 1,
+              "section": "Condition, misfire code table and reduced performance"
+            },
+            {
+              "source": "ford-monitors",
+              "page": 21,
+              "section": "Fuel System Monitor, Bank 1 lean and rich codes"
+            },
+            {
+              "source": "subaru-mixture",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, metering and combustion"
+            },
+            {
+              "source": "toyota-cold",
+              "page": 4,
+              "section": "Repair Procedure, code and freeze-frame checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 2,
+              "section": "Service, fault memory, freeze frame and applicable bulletins"
+            }
+          ]
+        },
+        {
+          "text": "Ask what test supports the repair. Depending on the evidence, the next check might involve spark, injector operation, an intake air leak or cylinder compression. If compression is low, a cylinder leakage test can help find where pressure escapes. Test methods and specifications come from the service information for your vehicle.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 6,
+              "section": "Repair Procedure, spark plug and ignition coil checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "subaru-mixture",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, metering and combustion"
+            },
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            }
+          ]
+        },
+        {
+          "text": "Ask how the repair will be confirmed. When it is safe to do so, a technician can check whether the fault returns under the conditions recorded before the repair.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replacement-costs",
+      "heading": "Why replacing parts can get expensive",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Hypothetical example. A cylinder is misfiring because it cannot hold enough compression. Replacing the spark plugs and coils without testing adds parts and labor, and the engine still misfires because the cylinder still loses pressure. You end up paying for the ignition work and still need to diagnose the compression problem.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            }
+          ]
+        },
+        {
+          "text": "A documented GM example. Bulletin PI1178F covers specified vehicles with the 2.0 L turbo LTG engine. GM identified a crack between the piston’s compression rings as a possible cause of low compression in one cylinder alongside P0300. The bulletin calls for a cylinder leakage test to verify that pressure is escaping past the piston into the crankcase on an affected vehicle.",
+          "evidence": [
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cylinder-codes",
+      "heading": "P0300 vs. P0301–P0308",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "P0300 describes a general misfire. P0301 through P0308 identify cylinders 1 through 8 respectively, where those cylinders are present. For example, P0304 points to cylinder 4, whose physical location you can look up for your engine. You may see P0300 together with one or more cylinder codes. A cylinder code narrows the area to test while leaving the cause open.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 1,
+              "section": "Condition, misfire code table and reduced performance"
+            },
+            {
+              "source": "audi-bulletin",
+              "page": 1,
+              "section": "Condition and Technical Background"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalytic-converter",
+      "heading": "Can a misfire damage the catalytic converter?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "Yes. A severe misfire can raise exhaust temperatures enough to overheat and damage the converter. If the check-engine light flashes while the engine is running, follow your owner’s manual and get prompt help. The 2015 Transit Connect manual, for example, calls for immediate service and advises avoiding hard acceleration and deceleration.",
+          "evidence": [
+            {
+              "source": "ford-misfire",
+              "page": 24,
+              "section": "General Misfire Algorithm Processing"
+            },
+            {
+              "source": "ford-manual",
+              "page": 85,
+              "section": "Instrument Cluster, Service Engine Soon"
+            }
+          ]
+        },
+        {
+          "text": "P0420 reports that the Bank 1 catalyst efficiency monitor found efficiency below its threshold. If P0300 and P0420 both appear, record both and have the misfire investigated before deciding whether the converter needs replacement.",
+          "evidence": [
+            {
+              "source": "ford-monitors",
+              "page": 2,
+              "section": "Catalyst Efficiency Monitor, Bank 1 definition"
+            },
+            {
+              "source": "subaru-catalyst",
+              "page": 1,
+              "section": "Service Procedure, steps 1–2 and companion codes"
+            },
+            {
+              "source": "subaru-catalyst",
+              "page": 2,
+              "section": "Service Procedure, step 2 continued, misfire and fuel-trim codes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Frequently asked questions",
+      "format": "faq",
+      "claims": [
+        {
+          "question": "Should I buy spark plugs or coils when I see P0300?",
+          "text": "Have the ignition system tested if the symptoms and codes point there. Volkswagen’s diagnostic bulletin calls for identifying the faulty component before replacing parts, and GM documents a case where low compression was involved.",
+          "evidence": [
+            {
+              "source": "vw-misfire",
+              "page": 3,
+              "section": "Service, Guided Fault Finding and single-cylinder checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            }
+          ]
+        },
+        {
+          "question": "Can P0300 come from just one cylinder?",
+          "text": "Yes. GM’s bulletin for specified 2.0 L turbo LTG vehicles describes P0300 with low compression in one cylinder. Ford also documents cases where the monitor detects a misfire without assigning it to a cylinder. Use the companion codes and test results to narrow the search.",
+          "evidence": [
+            {
+              "source": "gm-compression",
+              "page": 1,
+              "section": "Models, Condition/Concern and Recommendation/Instructions"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 25,
+              "section": "General Misfire Algorithm Processing, detection without cylinder attribution"
+            }
+          ]
+        },
+        {
+          "question": "What if P0300 only appears on a cold start?",
+          "text": "Note how long the vehicle had been parked and save the freeze frame. Toyota’s cold-misfire bulletin uses the recorded coolant temperature on the listed models. Share the conditions with the technician so they can look for a pattern and check whether any bulletin applies.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 4,
+              "section": "Repair Procedure, code and freeze-frame checks"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            }
+          ]
+        },
+        {
+          "question": "What if P0171 or P0172 is stored as well?",
+          "text": "P0171 is a Bank 1 lean code and P0172 is a Bank 1 rich code. Include both the misfire and mixture codes in the diagnosis. On the systems Subaru describes, poor combustion itself can leave extra oxygen in the exhaust and create a lean reading, so the codes alone cannot tell you what happened first.",
+          "evidence": [
+            {
+              "source": "ford-monitors",
+              "page": 21,
+              "section": "Fuel System Monitor, Bank 1 lean and rich codes"
+            },
+            {
+              "source": "subaru-mixture",
+              "page": 3,
+              "section": "DTC P0171 Diagnostics, unmetered air, metering and combustion"
+            }
+          ]
+        },
+        {
+          "question": "Will clearing P0300 fix the misfire?",
+          "text": "Clearing the code can remove diagnostic information. Save it first. If the cause is still present, the monitor can detect the misfire again when it runs. The repair should be confirmed with a follow-up check.",
+          "evidence": [
+            {
+              "source": "toyota-cold",
+              "page": 4,
+              "section": "Repair Procedure, code and freeze-frame checks"
+            },
+            {
+              "source": "ford-misfire",
+              "page": 24,
+              "section": "General Misfire Algorithm Processing"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 4,
+              "section": "Service, compression, targeted repair and verification"
+            },
+            {
+              "source": "vw-misfire",
+              "page": 2,
+              "section": "Service, fault memory, freeze frame and applicable bulletins"
+            }
+          ]
+        },
+        {
+          "question": "Can I drive with P0300?",
+          "text": "Use your owner’s manual and pay attention to how the engine is running. A flashing light while the engine runs can warn of a misfire severe enough to damage the converter and calls for immediate attention. Arrange diagnosis promptly if the light is steady and P0300 is stored.",
+          "evidence": [
+            {
+              "source": "ford-manual",
+              "page": 85,
+              "section": "Instrument Cluster, Service Engine Soon"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalRelatedRecordIds": [
+    "obd2-p0305",
+    "obd2-p0306",
+    "obd2-p0307",
+    "obd2-p0308",
+    "obd2-p0171",
+    "obd2-p0172",
+    "obd2-p0420"
+  ]
+}

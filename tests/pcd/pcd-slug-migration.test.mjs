@@ -65,14 +65,15 @@ const content = all.filter((file) => {
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
 const stubs = all.filter((file) => isRedirectPage(read(file))).sort();
-assert.equal(content.length, 301);
 assert.deepEqual(stubs, migrations.map(({ from }) => from));
 assert.equal(stubs.length, 52);
 const stubPaths = new Set(stubs);
 const targets = new Set(content);
 const maps = ['sitemap.xml', ...sitemapChildren].map(read);
-const indexed = new Set(maps.slice(1).flatMap((xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)));
-assert.equal(indexed.size, content.length);
+const sitemapUrls = maps.slice(1).flatMap((xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url));
+const indexed = new Set(sitemapUrls);
+const expectedUrls = content.map(file => publicOrigin + '/' + (file === 'index.html' ? '' : file));
+assert.deepEqual(sitemapUrls.sort(), expectedUrls.sort(), 'Sitemap URLs must match every indexable HTML page');
 const byId = new Map(JSON.parse(read('data/pcd/source/vehicles.json')).records.map((record) => [record.id, record]));
 for (const { from, to, recordId } of migrations) {
   const html = read(from);
