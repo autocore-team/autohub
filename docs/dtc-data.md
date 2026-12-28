@@ -48,3 +48,11 @@ Version 7's affected-vehicles table covers the US-market applications below. Its
 ## What offline checks can establish
 
 The checks enforce the data contract, including that definition evidence points to a single registered code. The pilot has no structured cylinder-number field. The validator does not interpret English prose or verify that the cited passage actually says what the record claims. The wording and cylinder numbers in titles and explanations, source authenticity, translation quality, technical accuracy and whether a new source revision has appeared still require editorial review. The schema checker implements the subset of JSON Schema used here and rejects unsupported keywords encountered during validation. No external package or browser is needed for the DTC checks.
+
+## Static reference pages
+
+The English reference at `dtc/p0420.html` combines the published definition from the canonical record with reviewed editorial content in `data/dtc/reference-pages/p0420.json`. The basic catalog record and public search index do not include the editorial claims. Each claim cites a document, PDF page and section. Each document records its applicability. Cite a catalog document via its existing ID and use the exact source passage for each additional claim.
+
+For another reference, add a separate JSON file under `data/dtc/reference-pages/` and reference the exact ID of a verified, eligible, unambiguous record. The template creates the canonical URL, breadcrumbs and Diagnostics links from the code. Review the content and its sources for the exact stated scope. Add a crawlable inbound link and update the public page contract for the new URL.
+
+Run `npm run dtc:pages:generate` and then `npm run i18n:generate` to refresh the HTML and shared core sitemap. Run `npm run dtc:check` to check the generated pages, evidence structure and publication gate. Applicability, revision history and the meaning of prose still need editorial review.

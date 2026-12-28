@@ -65,14 +65,14 @@ const content = all.filter((file) => {
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
 const stubs = all.filter((file) => isRedirectPage(read(file))).sort();
-assert.equal(content.length, 300);
+assert.equal(content.length, 301);
 assert.deepEqual(stubs, migrations.map(({ from }) => from));
 assert.equal(stubs.length, 52);
 const stubPaths = new Set(stubs);
 const targets = new Set(content);
 const maps = ['sitemap.xml', ...sitemapChildren].map(read);
 const indexed = new Set(maps.slice(1).flatMap((xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)));
-assert.equal(indexed.size, 300);
+assert.equal(indexed.size, content.length);
 const byId = new Map(JSON.parse(read('data/pcd/source/vehicles.json')).records.map((record) => [record.id, record]));
 for (const { from, to, recordId } of migrations) {
   const html = read(from);
@@ -108,7 +108,7 @@ const audi = read('pcd/audi/80-1991-1995.html');
 assert.match(audi, /<h1>Audi 80 1995 \(1991–1995 generation\) wheel fitment<\/h1>/);
 assert.match(audi, /<th scope="row">Application years<\/th><td>1995<\/td>/);
 assert.match(audi, /<th scope="row">Generation<\/th><td>1991–1995<\/td>/);
-console.log('PASS 52 stubs are excluded from 300 sitemap URLs and receive no internal links; all migrated heads agree');
+console.log(`PASS 52 stubs are excluded from ${indexed.size} sitemap URLs and receive no internal links; all migrated heads agree`);
 
 const first = migrations[0];
 const old = { path: first.to, recordId: first.recordId, origin: 'generated' };

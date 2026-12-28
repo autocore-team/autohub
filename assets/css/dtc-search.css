@@ -114,6 +114,19 @@
   width: 100%;
   margin-top: .5rem;
 }
+.dtc-language-badge {
+  display: inline-block;
+  margin-inline-start: .2em;
+  padding-inline: .35em;
+  border: 1px solid currentColor;
+  border-radius: .3em;
+  font-size: .75em;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dtc-language-badge[hidden] {
+  display: none;
+}
 @media (max-width: 460px) {
   .dtc-controls input {
     flex-basis: 100%;
