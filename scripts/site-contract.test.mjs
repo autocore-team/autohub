@@ -390,7 +390,7 @@ const generatedEnginePages = engineManifest.pages.filter((entry) => entry.origin
 const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'manual' && entry.localized === true);
 check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
 check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
-const dtcReferencePages = ['dtc/p0300.html', 'dtc/p0420.html'];
+const dtcReferencePages = ['dtc/p0171.html', 'dtc/p0300.html', 'dtc/p0420.html'];
 const enOnlyPages = new Set([...enOnlyPcdPages, ...generatedEnginePages.map((entry) => entry.path), ...dtcReferencePages]);
 const languageManifest = JSON.parse(read('data/i18n/pages-manifest.json'));
 check(languageManifest.schemaVersion === 1 && Number.isInteger(languageManifest.batch) && Array.isArray(languageManifest.pages), 'Invalid language manifest');

@@ -82,6 +82,45 @@ body {
   border-color: #e6c982;
 }
 
+.dtc-reference-figure {
+  margin: 1.25rem 0 0;
+}
+
+.dtc-reference-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.dtc-reference-figure figcaption {
+  margin-top: .75rem;
+  color: #475569;
+}
+
+.dtc-reference-table {
+  width: 100%;
+  max-width: 28rem;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+}
+
+.dtc-reference-table caption {
+  margin-bottom: .5rem;
+  text-align: left;
+}
+
+.dtc-reference-table th,
+.dtc-reference-table td {
+  padding: .36rem .55rem;
+  border: 1px solid #d9e0e8;
+  text-align: left;
+}
+
+.dtc-reference-table thead {
+  background: #e6f4f2;
+}
+
 #faq h3,
 .dtc-reference-sources h3 {
   font-size: 1rem;

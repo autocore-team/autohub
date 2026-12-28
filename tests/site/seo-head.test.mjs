@@ -23,7 +23,7 @@ const content = paths.filter((file) => {
   const html = read(file);
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
-assert.equal(content.length, 302);
+assert.equal(content.length, 303);
 assert.equal(corePages.size, 14);
 assert.equal(manualPcd.length, 7);
 assert.equal(generated.length, 270);

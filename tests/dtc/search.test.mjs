@@ -10,6 +10,7 @@ const catalog = loadCatalog();
 const index = buildIndex(catalog);
 const controller = read('assets/js/dtc-search.js');
 const languages = ['en', 'es', 'fr', 'de'];
+const referenceCodes = ['P0171', 'P0300', 'P0420'];
 
 class Element extends EventTarget {
   children = [];
@@ -32,7 +33,7 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id);
   };
-  const references = ['P0300', 'P0420'].map(code => {
+  const references = referenceCodes.map(code => {
     const link = get('reference-' + code);
     link.href = 'dtc/' + code.toLowerCase() + '.html';
     link.dataset.dtcReference = code;
@@ -92,7 +93,7 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
 
 test('published code guides preserve the search language and appear only for matching results', () => {
   for (const lang of languages) {
-    for (const code of ['P0300', 'P0420']) {
+    for (const code of referenceCodes) {
       const page = open('&dtc=' + code + '#dtc', lang);
       const featured = page.get('reference-' + code);
       const target = new URL(page.get('result-reference-link').href);

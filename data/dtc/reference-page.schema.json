@@ -43,6 +43,9 @@
         "$ref": "#/$defs/claim"
       }
     },
+    "definitionClaim": {
+      "$ref": "#/$defs/claim"
+    },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -129,6 +132,47 @@
           "items": {
             "$ref": "#/$defs/claim"
           }
+        },
+        "figure": {
+          "$ref": "#/$defs/figure"
+        },
+        "table": {
+          "$ref": "#/$defs/table"
+        }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "width", "height", "alt", "caption"],
+      "properties": {
+        "image": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.svg$" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "alt": { "$ref": "#/$defs/text" },
+        "caption": { "$ref": "#/$defs/claim" }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caption", "labelHeading", "valueHeading", "rows"],
+      "properties": {
+        "caption": { "$ref": "#/$defs/claim" },
+        "labelHeading": { "$ref": "#/$defs/text" },
+        "valueHeading": { "$ref": "#/$defs/text" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "$ref": "#/$defs/text" },
+              "value": { "$ref": "#/$defs/text" }
+            }
+          }
         }
       }
     },
@@ -142,6 +186,9 @@
       "properties": {
         "question": {
           "$ref": "#/$defs/text"
+        },
+        "emphasis": {
+          "const": "strong"
         },
         "text": {
           "$ref": "#/$defs/text"

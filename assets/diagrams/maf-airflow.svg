@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="604" viewBox="0 0 360 604" role="img" aria-labelledby="title description">
+  <title id="title">Normal airflow and unmetered air in a MAF-equipped intake</title>
+  <desc id="description">In both panels, air flows through the air filter, MAF sensor, throttle body, intake manifold and engine. In the lower panel, a leak between the throttle body and intake manifold lets extra air bypass the MAF sensor. Solid blue arrows show measured air. Dashed orange arrows show the unmetered air entering the manifold and continuing to the engine.</desc>
+  <defs>
+    <path id="arrow" d="M0 0 8 4 0 8Z"/>
+    <marker id="gray-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <use href="#arrow" fill="#526172"/>
+    </marker>
+    <marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <use href="#arrow" fill="#155d9b"/>
+    </marker>
+    <marker id="orange-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <use href="#arrow" fill="#a7440b"/>
+    </marker>
+    <g id="intake" font-size="17" font-weight="600" text-anchor="middle">
+      <g fill="#fff" stroke="#aab9c5" stroke-width="1.25">
+        <rect x="25" y="58" width="170" height="31" rx="6"/>
+        <rect x="25" y="103" width="170" height="31" rx="6"/>
+        <rect x="25" y="148" width="170" height="31" rx="6"/>
+        <rect x="25" y="201" width="170" height="31" rx="6"/>
+        <rect x="25" y="246" width="170" height="31" rx="6"/>
+      </g>
+      <g fill="#172033">
+        <text x="110" y="80">Air filter</text>
+        <text x="110" y="125">MAF sensor</text>
+        <text x="110" y="170">Throttle body</text>
+        <text x="110" y="223">Intake manifold</text>
+        <text x="110" y="268">Engine</text>
+      </g>
+      <path d="M110 89v14" fill="none" stroke="#526172" stroke-width="2.5" marker-end="url(#gray-arrow)"/>
+    </g>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="358" height="292" rx="13" fill="#f3f8fc" stroke="#c5d6e5"/>
+    <text x="25" y="39" fill="#172033" font-size="22" font-weight="700">Normal airflow</text>
+    <use href="#intake"/>
+    <g fill="none" stroke="#155d9b" stroke-width="3" marker-end="url(#blue-arrow)">
+      <path d="M110 134v14"/>
+      <path d="M110 179v22"/>
+      <path d="M110 232v14"/>
+      <path d="M214 120h25"/>
+    </g>
+    <text x="214" y="145" fill="#155d9b" font-size="17" font-weight="600">Measured air</text>
+    <text x="214" y="167" fill="#405469" font-size="15">Passes the MAF</text>
+
+    <g transform="translate(0 304)">
+      <rect x="1" y="1" width="358" height="298" rx="13" fill="#fff8ef" stroke="#e0c7aa"/>
+      <text x="25" y="39" fill="#172033" font-size="22" font-weight="700">Unmetered air</text>
+      <use href="#intake"/>
+      <g fill="none" stroke="#155d9b" stroke-width="3" marker-end="url(#blue-arrow)">
+        <path d="M110 134v14"/>
+        <path d="M99 179v22"/>
+        <path d="M99 232v14"/>
+        <path d="M214 120h25"/>
+      </g>
+      <text x="214" y="145" fill="#155d9b" font-size="17" font-weight="600">Measured air</text>
+      <g fill="none" stroke="#a7440b" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#orange-arrow)">
+        <path d="M329 190H122v11"/>
+        <path d="M122 232v14"/>
+      </g>
+      <text x="214" y="214" fill="#a7440b" font-size="17" font-weight="700">Air leak</text>
+      <text x="214" y="235" fill="#803508" font-size="17">downstream</text>
+      <text x="214" y="257" fill="#803508" font-size="17">of MAF</text>
+    </g>
+  </g>
+</svg>
