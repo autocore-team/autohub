@@ -708,9 +708,9 @@
   </style>
   <link rel="stylesheet" href="assets/css/site-shell.css">
   <script src="assets/js/site-shell.js" defer></script>
-  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261228-1">
-  <script src="assets/js/dtc-index.js?v=20261227-5" defer></script>
-  <script src="assets/js/dtc-search.js?v=20261228-1" defer></script>
+  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261229-2">
+  <script src="assets/js/dtc-index.js?v=20261229-1" defer></script>
+  <script src="assets/js/dtc-search.js?v=20261229-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -746,21 +746,17 @@
     <section class="panel dtc-panel" id="dtc" aria-labelledby="dtc-title">
       <h2 id="dtc-title" data-dtc-text="heading">Decode a fault code</h2>
       <form class="dtc-form" id="dtc-form">
-        <label for="dtc-query" data-dtc-text="input">Enter an OBD-II trouble code, e.g. P0301</label>
+        <label for="dtc-query" data-dtc-text="input">Search by code or description</label>
         <div class="dtc-controls">
-          <input id="dtc-query" name="dtc" type="search" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <input id="dtc-query" name="dtc" type="search" placeholder="e.g. P0420, 0335, oxygen sensor" autocapitalize="characters" autocomplete="off" spellcheck="false">
           <button type="submit" data-dtc-text="search">Search</button>
           <button type="button" class="dtc-secondary" id="dtc-clear" data-dtc-text="clear">Clear</button>
         </div>
       </form>
       <p class="dtc-status" id="dtc-status" role="status"></p>
-      <p><a href="dtc/p0128.html" data-dtc-reference="P0128" data-no-lang><span data-dtc-reference-label>P0128 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-      <p><a href="dtc/p0171.html" data-dtc-reference="P0171" data-no-lang><span data-dtc-reference-label>P0171 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-      <p><a href="dtc/p0300.html" data-dtc-reference="P0300" data-no-lang><span data-dtc-reference-label>P0300 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-      <p><a href="dtc/p0335.html" data-dtc-reference="P0335" data-no-lang><span data-dtc-reference-label>P0335 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-      <p><a href="dtc/p0420.html" data-dtc-reference="P0420" data-no-lang><span data-dtc-reference-label>P0420 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+      <button type="button" class="dtc-secondary" id="dtc-retry-card" data-dtc-text="retry" hidden>Retry</button>
       <article id="dtc-result" class="dtc-result" aria-labelledby="dtc-code" hidden>
-        <h3 id="dtc-code"></h3>
+        <h3 id="dtc-code" tabindex="-1"></h3>
         <p class="dtc-name" id="dtc-name"></p>
         <p class="dtc-meta" id="dtc-category"></p>
         <p id="dtc-explanation"></p>
@@ -779,6 +775,37 @@
         <p class="dtc-status" id="dtc-copy-status" role="status"></p>
         <input id="dtc-copy-field" type="text" readonly hidden>
       </article>
+      <div id="dtc-guide-links">
+        <p><a href="dtc/p0128.html" data-dtc-reference="P0128" data-no-lang><span data-dtc-reference-label>P0128 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+        <p><a href="dtc/p0171.html" data-dtc-reference="P0171" data-no-lang><span data-dtc-reference-label>P0171 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+        <p><a href="dtc/p0300.html" data-dtc-reference="P0300" data-no-lang><span data-dtc-reference-label>P0300 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+        <p><a href="dtc/p0335.html" data-dtc-reference="P0335" data-no-lang><span data-dtc-reference-label>P0335 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+        <p><a href="dtc/p0420.html" data-dtc-reference="P0420" data-no-lang><span data-dtc-reference-label>P0420 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+      </div>
+      <div class="dtc-catalog-nav">
+        <a href="#software-catalog" data-dtc-text="software">Diagnostic software and adapters</a>
+      </div>
+      <details class="dtc-catalog" id="dtc-catalog" open hidden>
+        <summary><span id="dtc-catalog-title" data-dtc-text="database">OBD-II Trouble Code Database</span><span id="dtc-total" class="dtc-total"></span></summary>
+        <div class="dtc-catalog-filters" id="dtc-filters" hidden>
+          <label><span data-dtc-text="category">Category</span> <select id="dtc-filter-category"></select></label>
+        </div>
+        <p class="dtc-status" id="dtc-count" role="status"></p>
+        <button type="button" class="dtc-secondary" id="dtc-retry-list" data-dtc-text="retry" hidden>Retry</button>
+        <table class="dtc-catalog-table" id="dtc-table" aria-labelledby="dtc-catalog-title" hidden>
+          <thead><tr>
+            <th id="dtc-code-sort" scope="col" aria-sort="ascending"><button id="dtc-sort" class="dtc-sort" type="button"><span data-dtc-text="code">Code</span> <span id="dtc-sort-arrow" aria-hidden="true">↑</span></button></th>
+            <th scope="col" data-dtc-text="description">Description</th>
+            <th scope="col" data-dtc-text="details">Details</th>
+          </tr></thead>
+          <tbody id="dtc-rows"></tbody>
+        </table>
+        <div class="dtc-pagination" id="dtc-pagination" hidden>
+          <button type="button" class="dtc-secondary" id="dtc-previous" data-dtc-text="previous">Previous</button>
+          <span id="dtc-page"></span>
+          <button type="button" class="dtc-secondary" id="dtc-next" data-dtc-text="next">Next</button>
+        </div>
+      </details>
     </section>
 
     <section class="hero" aria-label="Diagnostics overview">
@@ -869,7 +896,7 @@
       </div>
     </section>
 
-    <section class="toolbar" aria-label="Diagnostics filters">
+    <section class="toolbar" id="software-catalog" aria-label="Diagnostics filters">
       <div class="search-row">
         <input id="softwareSearch" type="search" placeholder="Search: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota">
         <div class="summary" id="softwareCount" data-i18n="catalogSummary">Showing all diagnostic tools.</div>

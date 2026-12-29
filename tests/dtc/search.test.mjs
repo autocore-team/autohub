@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { loadCatalog, translationFingerprint, validateCatalog } from '../../scripts/dtc/validate.mjs';
-import { buildIndex, renderIndex } from '../../scripts/dtc/generate-index.mjs';
+import { buildCatalogAssets, buildIndex } from '../../scripts/dtc/generate-index.mjs';
 
 const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
 const catalog = loadCatalog();
 const index = buildIndex(catalog);
+const assets = buildCatalogAssets(index);
 const controller = read('assets/js/dtc-search.js');
 const languages = ['en', 'es', 'fr', 'de'];
 const referenceCodes = ['P0128', 'P0171', 'P0300', 'P0335', 'P0420'];
@@ -19,15 +20,17 @@ class Element extends EventTarget {
   hidden = false;
   value = '';
   textContent = '';
-  append(child) { this.children.push(child); }
-  replaceChildren() { this.children = []; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
   setAttribute(key, value) { this.attributes.set(key, value); }
   removeAttribute(key) { this.attributes.delete(key); }
   focus() { this.focused = true; }
   select() { this.selected = true; }
+  scrollIntoView(options) { this.scrollOptions = options; }
 }
 
-function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
+function open(query = '', lang = 'en', records = index, clipboardWorks = true, intercept) {
+  const files = records === index ? assets : buildCatalogAssets(records);
   const elements = new Map();
   const get = id => {
     if (!elements.has(id)) elements.set(id, new Element());
@@ -50,22 +53,30 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
     createElement: () => new Element()
   });
   const window = Object.assign(new EventTarget(), {
-    D3_DTC_INDEX: records,
     location: { href: 'https://d3orient.com/diagnostics.html?lang=' + lang + query },
     history: {
       pushState: (_state, _title, url) => { window.location.href = String(url); },
       replaceState: (_state, _title, url) => { window.location.href = String(url); }
     }
   });
+  runInNewContext(files.get('js/dtc-index.js'), { window });
   const clipboard = [];
+  const requests = [];
   runInNewContext(controller, {
-    document, window, URL, navigator: { clipboard: { writeText: async url => {
+    document, window, URL, fetch: async url => {
+      const path = url.split('?')[0].replace(/^assets\//, '');
+      requests.push(path);
+      if (intercept) await intercept(path);
+      return { ok: files.has(path), json: async () => JSON.parse(files.get(path)) };
+    }, navigator: { clipboard: { writeText: async url => {
       if (!clipboardWorks) throw Error('unavailable');
       clipboard.push(url);
     } } }
   });
   return {
     get,
+    requests,
+    ready: () => new Promise(setImmediate),
     url: () => new URL(window.location.href),
     edit: value => {
       get('query').value = value;
@@ -91,34 +102,37 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true) {
   };
 }
 
-test('published code guides preserve the search language and appear only for matching results', () => {
+test('published code guides preserve the search language and appear only for matching results', async () => {
   for (const lang of languages) {
     for (const code of referenceCodes) {
       const page = open('&dtc=' + code + '#dtc', lang);
-      const featured = page.get('reference-' + code);
+      await page.ready();
       const target = new URL(page.get('result-reference-link').href);
       assert.equal(target.pathname, '/dtc/' + code.toLowerCase() + '.html');
       assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
-      assert.equal(featured.parentElement.hidden, true);
+      assert.equal(page.get('guide-links').hidden, true);
       assert.equal(page.get('result-reference').hidden, false);
       assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
       assert.ok(page.get('result-reference-label').textContent.includes(code));
       page.language('de');
+      await page.ready();
       assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
       page.edit('P0430');
       assert.equal(page.get('result-reference').hidden, true);
       page.submit('P0430');
+      await page.ready();
       assert.equal(page.get('result-reference').hidden, true);
-      assert.equal(featured.parentElement.hidden, false);
       assert.equal(page.get(code + '.dtc-language-badge').hidden, false);
     }
   }
 });
 
-test('the public index is reproducible and includes all 50 codes in four reviewed languages', () => {
+test('the public index is reproducible and includes all 50 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
   assert.equal(index.length, 50);
-  assert.equal(read('assets/js/dtc-index.js').replaceAll('\r\n', '\n'), renderIndex(catalog));
+  for (const [path, content] of assets) {
+    assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
+  }
   for (const entry of index) {
     assert.deepEqual(Object.keys(entry).sort(), ['category', 'checkedOn', 'code', 'related', 'sources', 'text']);
     assert.deepEqual(Object.keys(entry.text), languages);
@@ -126,6 +140,7 @@ test('the public index is reproducible and includes all 50 codes in four reviewe
     for (const lang of languages) {
       const page = open('', lang);
       page.submit(entry.code);
+      await page.ready();
       assert.equal(page.get('result').hidden, false);
       assert.equal(page.get('code').textContent, entry.code);
       assert.equal(page.get('name').textContent, entry.text[lang].title);
@@ -229,37 +244,46 @@ test('batch 3 keeps the oxygen sensor positions, monitored conditions and EVAP l
   }
 });
 
-test('normalizes exact queries and distinguishes empty, malformed, missing and ambiguous results', () => {
+test('normalizes exact queries and distinguishes empty, malformed, missing and ambiguous results', async () => {
   const page = open();
   page.submit('  p0301  ');
+  await page.ready();
   assert.equal(page.get('code').textContent, 'P0301');
   assert.equal(page.url().searchParams.get('dtc'), 'P0301');
   page.submit(' ');
   assert.match(page.get('status').textContent, /start/);
   page.submit('P301');
-  assert.match(page.get('status').textContent, /five-character/);
+  await page.ready();
+  assert.match(page.get('count').textContent, /No matching codes/);
+  assert.match(open('&dtc=P301').get('status').textContent, /five-character/);
   page.submit('P0309');
+  await page.ready();
   assert.match(page.get('status').textContent, /not in the .* database/);
   assert.equal(page.get('result').hidden, true);
   assert.equal(page.get('sources').children.length, 0);
   const ambiguous = open('', 'en', [...index, index.find(row => row.code === 'P0301')]);
   ambiguous.submit('P0301');
+  await ambiguous.ready();
   assert.match(ambiguous.get('status').textContent, /more than one/);
   assert.equal(ambiguous.get('result').hidden, true);
 });
 
 test('direct URL, language change, replacement, clear and history restore preserve only current data', async () => {
   const page = open('&dtc=P0301&extra=keep#dtc', 'de');
+  await page.ready();
   assert.equal(page.get('name').textContent, 'Verbrennungsaussetzer in Zylinder 1');
   assert.equal(page.label('search'), 'Suchen');
   page.language('fr');
+  assert.equal(page.get('name').textContent, '');
+  await page.ready();
   assert.match(page.get('name').textContent, /cylindre 1/);
   const firstUrl = page.url().href;
   page.submit('P0171');
+  await page.ready();
   assert.match(page.get('name').textContent, /pauvre/);
   assert.equal(page.get('sources').children.length, 1);
   assert.match(page.get('sources').children[0].children[0].href, /fordservicecontent/);
-  assert.equal(page.get('related').children[0].children[0].dataset.dtcRelated, 'P0174');
+  assert.equal(page.get('related').children[0].children[0].dataset.dtcCode, 'P0174');
   page.get('copy').dispatchEvent(new Event('click'));
   await new Promise(setImmediate);
   assert.equal(new URL(page.clipboard[0]).searchParams.get('lang'), 'fr');
@@ -275,9 +299,11 @@ test('direct URL, language change, replacement, clear and history restore preser
   assert.equal(page.url().searchParams.get('lang'), 'fr');
   assert.ok(page.get('query').focused);
   page.pop(firstUrl);
+  await page.ready();
   assert.equal(page.get('code').textContent, 'P0301');
 
   const denied = open('&dtc=P0301#dtc', 'en', index, false);
+  await denied.ready();
   denied.get('copy').dispatchEvent(new Event('click'));
   await new Promise(setImmediate);
   assert.equal(denied.get('copy-field').hidden, false);
@@ -290,6 +316,7 @@ test('direct URL, language change, replacement, clear and history restore preser
 test('editing a different normalized code clears the result and URL until the next search', async () => {
   for (const language of languages) {
     const page = open('&dtc=P0301&extra=keep#dtc', language);
+    await page.ready();
     page.edit('  p0301  ');
     assert.equal(page.get('result').hidden, false);
     assert.equal(page.url().searchParams.get('dtc'), 'P0301');
@@ -313,10 +340,177 @@ test('editing a different normalized code clears the result and URL until the ne
     assert.equal(page.get('query').value, 'P0171');
     assert.equal(page.get('result').hidden, true);
     page.submit('P0171');
+    await page.ready();
     assert.equal(page.get('result').hidden, false);
     assert.equal(page.get('code').textContent, 'P0171');
     assert.equal(page.url().searchParams.get('dtc'), 'P0171');
   }
+});
+
+const shownCodes = page => Array.from(page.get('rows').children, row => row.children[0].children[0].textContent);
+
+test('localized row actions name their code and only guide links navigate to an article', async () => {
+  const expected = {
+    en: ['View', 'Full guide', 'e.g. P0420, 0335, oxygen sensor'],
+    es: ['Ver', 'Guía completa', 'Ej.: P0420, 0335, oxígeno'],
+    fr: ['Voir', 'Guide complet', 'Ex. P0420, 0335, oxygène'],
+    de: ['Ansehen', 'Leitfaden', 'z. B. P0420, 0335, Lambdasonde']
+  };
+  const page = open();
+  for (const [lang, [view, guide, placeholder]] of Object.entries(expected)) {
+    page.language(lang);
+    await page.ready();
+    assert.equal(page.get('query').placeholder, placeholder);
+    const rows = page.get('rows');
+    const [codeLink] = rows.children[0].children[0].children;
+    const [viewLink] = rows.children[0].children[2].children;
+    assert.equal(viewLink.textContent, view);
+    assert.equal(viewLink.attributes.get('aria-label'), view + ' P0101');
+    assert.equal(codeLink.attributes.get('aria-label'), view + ' P0101');
+    assert.equal(viewLink.href, codeLink.href);
+    assert.equal(viewLink.dataset.dtcCode, 'P0101');
+    const guideRow = rows.children.find(row => row.children[0].children[0].textContent === 'P0128');
+    const [guideLink] = guideRow.children[2].children;
+    assert.equal(guideLink.children[0].textContent, guide);
+    assert.equal(guideLink.children[0].className, 'dtc-guide-badge');
+    assert.match(guideLink.attributes.get('aria-label'), /P0128/);
+    assert.equal(new URL(guideLink.href).pathname, '/dtc/p0128.html');
+    assert.equal(guideLink.dataset.dtcCode, undefined);
+    assert.equal(guideLink.children[1]?.textContent, lang === 'en' ? undefined : 'EN');
+  }
+  const rows = page.get('rows');
+  rows.closest = () => rows.children[0].children[2].children[0];
+  rows.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), { button: 0 }));
+  await page.ready();
+  assert.equal(page.get('code').textContent, 'P0101');
+  assert.equal(page.get('code').focused, true);
+  assert.equal(page.get('result').scrollOptions.block, 'start');
+});
+
+test('one input filters, pages and sorts the catalog without fetching cards', async () => {
+  const page = open();
+  await page.ready();
+  assert.equal(page.get('total').textContent, '50 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 50 results');
+  assert.equal(shownCodes(page).length, 20);
+  assert.equal(page.get('filters').hidden, true);
+  assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
+  page.get('next').dispatchEvent(new Event('click'));
+  await page.ready();
+  assert.equal(page.get('count').textContent, '21–40 of 50 results');
+  page.get('sort').dispatchEvent(new Event('click'));
+  await page.ready();
+  assert.equal(shownCodes(page)[0], 'P0456');
+  assert.equal(page.get('code-sort').attributes.get('aria-sort'), 'descending');
+
+  for (const [query, expected] of [['P03', 'P0335'], ['OXygen', 'P0130'], ['temperature', 'P0117'],
+    ['misfire', 'P0300'], ['crankshaft', 'P0335'], ['0335', 'P0335']]) {
+    page.edit(query);
+    await page.ready();
+    assert.ok(shownCodes(page).includes(expected), query);
+    assert.equal(page.get('result').hidden, true);
+  }
+  assert.deepEqual(shownCodes(page), ['P0335']);
+  assert.deepEqual(page.requests, ['dtc/list-en.json']);
+  page.submit('0335');
+  await page.ready();
+  assert.equal(page.url().searchParams.get('dtc'), 'P0335');
+  assert.equal(page.get('code').textContent, 'P0335');
+  page.submit('P0301');
+  await page.ready();
+  assert.deepEqual(page.requests, ['dtc/list-en.json', 'dtc/cards-en-0.json']);
+});
+
+test('category choices follow the catalog and Clear resets the filter and query', async () => {
+  const extra = { ...index[0], code: 'U0100', category: 'network' };
+  const page = open('', 'en', [...index, extra]);
+  await page.ready();
+  const filter = page.get('filter-category');
+  assert.equal(page.get('filters').hidden, false);
+  assert.deepEqual(filter.children.map(option => option.value), ['', 'P', 'U']);
+  filter.value = 'U';
+  filter.dispatchEvent(new Event('change'));
+  await page.ready();
+  assert.deepEqual(shownCodes(page), ['U0100']);
+  page.edit('oxygen');
+  await page.ready();
+  assert.equal(page.get('filters').hidden, false);
+  assert.equal(page.get('table').hidden, true);
+  assert.equal(page.get('count').textContent, 'No matching codes.');
+  page.get('clear').dispatchEvent(new Event('click'));
+  await page.ready();
+  assert.equal(filter.value, '');
+  assert.equal(page.get('query').value, '');
+  assert.equal(page.get('count').textContent, '1–20 of 51 results');
+});
+
+test('slow and failed requests never show a previous card and can be retried', async () => {
+  let releaseEnglish;
+  const pending = new Promise(resolve => { releaseEnglish = resolve; });
+  let fail = true;
+  const page = open('&dtc=P0335', 'en', index, true, path => {
+    if (path === 'dtc/cards-en-0.json') return pending;
+    if (path === 'dtc/cards-fr-0.json' && fail) {
+      fail = false;
+      throw new Error('test network error');
+    }
+  });
+  await page.ready();
+  page.submit('P0301');
+  page.language('fr');
+  await page.ready();
+  assert.equal(page.get('result').hidden, true);
+  assert.equal(page.get('sources').children.length, 0);
+  assert.equal(page.get('retry-card').hidden, false);
+  page.get('retry-card').dispatchEvent(new Event('click'));
+  await page.ready();
+  assert.equal(page.get('code').textContent, 'P0301');
+  assert.equal(page.get('name').lang, 'fr');
+  releaseEnglish();
+  await page.ready();
+  assert.equal(page.get('code').textContent, 'P0301');
+  assert.equal(page.get('name').lang, 'fr');
+  assert.equal(page.requests.filter(path => path === 'dtc/cards-en-0.json').length, 1);
+  assert.equal(page.requests.filter(path => path === 'dtc/cards-fr-0.json').length, 2);
+});
+
+test('switching back before a locale loads restores the cached category filter and rows', async () => {
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const extra = { ...index[0], code: 'U0100', category: 'network' };
+  const page = open('', 'en', [...index, extra], true, path => {
+    if (path === 'dtc/list-fr.json') return pending;
+  });
+  await page.ready();
+  page.language('fr');
+  assert.equal(page.get('filters').hidden, true);
+  page.language('en');
+  await page.ready();
+  release();
+  await page.ready();
+  assert.equal(page.get('filters').hidden, false);
+  assert.equal(page.get('rows').children[0].children[1].lang, 'en');
+  assert.deepEqual(page.requests, ['dtc/list-en.json', 'dtc/list-fr.json']);
+});
+
+test('catalog assets shard 5000+ cards without putting explanations or sources in list indexes', () => {
+  const records = Array.from({ length: 5001 }, (_, i) => ({
+    ...index[0], code: 'P' + i.toString(16).toUpperCase().padStart(4, '0')
+  }));
+  const files = buildCatalogAssets(records);
+  const context = { window: {} };
+  runInNewContext(files.get('js/dtc-index.js'), context);
+  const manifest = context.window.D3_DTC_MANIFEST;
+  const load = url => JSON.parse(files.get(url.split('?')[0].replace(/^assets\//, '')));
+  assert.equal(manifest.total, 5001);
+  assert.equal(manifest.lastCodes.length, 51);
+  const { list, cards } = manifest.languages.en;
+  assert.equal(load(list).length, 5001);
+  assert.deepEqual(load(list)[0], ['P0000', index[0].text.en.title]);
+  assert.equal(load(cards[0]).cards.length, 100);
+  assert.equal(load(cards.at(-1)).cards.length, 1);
+  assert.equal(load(cards[0]).sources.length, 1);
+  assert.ok(cards.every(url => /\?v=[a-f0-9]{16}$/.test(url)));
 });
 
 test('Diagnostics retains finder, catalog and versioned scripts alongside the accessible DTC form', () => {
@@ -328,6 +522,9 @@ test('Diagnostics retains finder, catalog and versioned scripts alongside the ac
   assert.match(html, /searchInput\.addEventListener\('input', applyFilters\)/);
   assert.match(html, /<label for="dtc-query"/);
   assert.match(html, /id="dtc-status" role="status"/);
+  assert.match(html, /<details[^>]+id="dtc-catalog"/);
+  assert.match(html, /<table[^>]+aria-labelledby="dtc-catalog-title"/);
+  assert.match(html, /href="#software-catalog"[\s\S]*id="software-catalog"/);
   assert.match(html, /dtc-search\.css\?v=\d+-\d+"/);
   assert.match(html, /dtc-index\.js\?v=\d+-\d+" defer/);
   assert.match(html, /dtc-search\.js\?v=\d+-\d+" defer/);
