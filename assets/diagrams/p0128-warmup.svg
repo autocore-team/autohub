@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="365" viewBox="0 0 360 365" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative engine warm-up curves</title>
+  <desc id="description">The horizontal axis is time and the vertical axis is coolant temperature. Both curves start at the same cold point. The solid blue curve for a normally regulating system rises quickly and levels off higher. The dashed orange curve for a thermostat stuck open rises more slowly and stays lower over the interval shown. There are no measured values.</desc>
+  <defs>
+    <marker id="axis-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#405469"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="358" height="363" rx="13" fill="#f6f9fc" stroke="#c5d6e5"/>
+  <g font-family="system-ui, sans-serif" fill="#172033">
+    <text x="24" y="34" font-size="20" font-weight="700">Engine warm-up</text>
+    <g fill="none" stroke="#405469" stroke-width="2" marker-end="url(#axis-arrow)">
+      <path d="M59 243V54"/>
+      <path d="M59 243H332"/>
+    </g>
+    <text x="27" y="155" transform="rotate(-90 27 155)" font-size="16" text-anchor="middle">Coolant temperature</text>
+    <text x="194" y="269" font-size="16" text-anchor="middle">Time</text>
+    <g fill="none" stroke-width="3.5" stroke-linecap="round">
+      <path d="M67 229C105 221 116 148 161 110S239 93 323 93" stroke="#155d9b"/>
+      <path d="M67 229C107 227 131 212 165 195S246 168 323 166" stroke="#a7440b" stroke-dasharray="8 6"/>
+      <path d="M27 295H55" stroke="#155d9b"/>
+      <path d="M27 321H55" stroke="#a7440b" stroke-dasharray="7 5"/>
+    </g>
+    <text x="66" y="301" font-size="17">Normal cooling system</text>
+    <text x="66" y="327" font-size="17">Thermostat stuck open</text>
+    <text x="25" y="350" fill="#405469" font-size="15">Illustrative curves · no measured values</text>
+  </g>
+</svg>

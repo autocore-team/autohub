@@ -12,7 +12,8 @@ const diagnostics = read('diagnostics.html');
 const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
 const misfireSource = JSON.parse(read('data/dtc/reference-pages/p0300.json'));
 const leanSource = JSON.parse(read('data/dtc/reference-pages/p0171.json'));
-const referenceSources = [pageSource, misfireSource, leanSource];
+const coolantSource = JSON.parse(read('data/dtc/reference-pages/p0128.json'));
+const referenceSources = [pageSource, misfireSource, leanSource, coolantSource];
 const catalog = loadCatalog();
 const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, ...referenceSources.slice(1)], diagnostics)[0];
 const path = 'dtc/p0420.html';
@@ -107,6 +108,32 @@ test('P0171 publishes the evidence-backed guide and preserves the intended relat
   assert.match(trim, /<th scope="row">Idle<\/th><td>\+31%<\/td>/);
   assert.match(trim, /<th scope="row">2,500 RPM<\/th><td>\+12%<\/td>/);
   assert.match(trim, /<th scope="row">Difference<\/th><td>19 percentage points<\/td>/);
+});
+
+test('P0128 publishes two accessible figures, the coolant warning and cited diagnostics', () => {
+  const [, , , page] = buildReferencePages(catalog, referenceSources, diagnostics);
+  assert.equal(page.path, 'dtc/p0128.html');
+  assert.equal(page.html, read(page.path));
+  assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
+  assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === page.path));
+  const head = readHead(page.html);
+  assert.equal(head.canonical, 'https://d3orient.com/dtc/p0128.html');
+  assert.equal(JSON.parse(head.ld[0][1])['@graph'][0]['@type'], 'BreadcrumbList');
+  assert.equal(sitemapChildren.flatMap(file =>
+    [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0128\.html<\/loc>/g)]).length, 1);
+  assert.match(page.html, /<strong>P0128 does not automatically mean your thermostat needs replacing\.<\/strong> <sup>/);
+  assert.match(page.html, /<strong>Safety warning\. Never open a hot cooling system\.[^<]+<\/strong> <sup>/);
+  assert.match(page.html, /<h2>Check before you replace<\/h2>\s*<ol>/);
+  for (const code of ['P0116', 'P0117', 'P0118']) {
+    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+  }
+  for (const image of ['p0128-coolant-flow.svg', 'p0128-warmup.svg']) {
+    assert.ok(page.html.includes('<img src="../assets/diagrams/' + image + '"'));
+    assert.match(read('assets/diagrams/' + image), /<title[^>]*>[^<]+<\/title>\s*<desc[^>]*>[^<]+<\/desc>/);
+  }
+  assert.equal([...page.html.matchAll(/<figcaption>[^<]+<sup><a href="#source-\d+"/g)].length, 2);
+  const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
+  assert.equal([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length, 8);
 });
 
 test('P0420 leads with the replacement question and practical checks and keeps five cited FAQ answers visible', () => {

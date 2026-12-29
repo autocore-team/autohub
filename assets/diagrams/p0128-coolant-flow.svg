@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="536" viewBox="0 0 360 536" role="img" aria-labelledby="title description">
+  <title id="title">Coolant circulation with the thermostat closed and open</title>
+  <desc id="description">With the thermostat closed, the pump sends coolant through the engine and back through the bypass. The radiator route is blocked. With the thermostat open, coolant travels from the pump through the engine and thermostat, through the radiator, and back to the pump. The bypass is restricted in this simplified example.</desc>
+  <defs>
+    <path id="arrow" d="M0 0 8 4 0 8Z"/>
+    <marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <use href="#arrow" fill="#155d9b"/>
+    </marker>
+    <marker id="orange-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <use href="#arrow" fill="#a7440b"/>
+    </marker>
+    <g id="parts" font-size="17" font-weight="600" text-anchor="middle" fill="#172033">
+      <g fill="#fff" stroke="#aab9c5" stroke-width="1.25">
+        <rect x="24" y="58" width="104" height="32" rx="6"/>
+        <rect x="211" y="58" width="125" height="32" rx="6"/>
+        <rect x="232" y="135" width="104" height="32" rx="6"/>
+        <rect x="24" y="179" width="104" height="32" rx="6"/>
+      </g>
+      <text x="76" y="80">Engine</text>
+      <text x="273.5" y="80">Thermostat</text>
+      <text x="284" y="157">Radiator</text>
+      <text x="76" y="201">Pump</text>
+    </g>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="358" height="260" rx="13" fill="#f3f8fc" stroke="#c5d6e5"/>
+    <text x="24" y="30" fill="#172033" font-size="20" font-weight="700">Cold engine</text>
+    <text x="336" y="30" text-anchor="end" fill="#405469" font-size="16">Thermostat closed</text>
+    <use href="#parts"/>
+    <g fill="none" stroke="#9ba8b5" stroke-width="2.5" stroke-dasharray="5 5">
+      <path d="M273 120V135"/>
+      <path d="M284 167V224H76V211"/>
+    </g>
+    <g fill="none" stroke="#155d9b" stroke-width="3" marker-end="url(#blue-arrow)" stroke-linejoin="round">
+      <path d="M76 179V90"/>
+      <path d="M128 74H211"/>
+      <path d="M273 90V111H159V195H128"/>
+    </g>
+    <text x="171" y="132" fill="#155d9b" font-size="16" font-weight="600">Bypass</text>
+    <text x="24" y="247" fill="#155d9b" font-size="16" font-weight="600">Bypass flow</text>
+    <text x="336" y="247" text-anchor="end" fill="#405469" font-size="16">Radiator path blocked</text>
+  </g>
+  <g transform="translate(0 274)" font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="358" height="260" rx="13" fill="#fff8ef" stroke="#e0c7aa"/>
+    <text x="24" y="30" fill="#172033" font-size="20" font-weight="700">Warm engine</text>
+    <text x="336" y="30" text-anchor="end" fill="#405469" font-size="16">Thermostat open</text>
+    <use href="#parts"/>
+    <path d="M273 111H159V195H128" fill="none" stroke="#9ba8b5" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <g fill="none" stroke="#a7440b" stroke-width="3" marker-end="url(#orange-arrow)" stroke-linejoin="round">
+      <path d="M76 179V90"/>
+      <path d="M128 74H211"/>
+      <path d="M273 90V135"/>
+      <path d="M284 167V224H76V211"/>
+    </g>
+    <text x="171" y="132" fill="#405469" font-size="16">Bypass</text>
+    <text x="24" y="247" fill="#a7440b" font-size="16" font-weight="600">Radiator flow</text>
+    <text x="336" y="247" text-anchor="end" fill="#405469" font-size="16">Bypass restricted</text>
+  </g>
+</svg>

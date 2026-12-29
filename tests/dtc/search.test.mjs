@@ -10,7 +10,7 @@ const catalog = loadCatalog();
 const index = buildIndex(catalog);
 const controller = read('assets/js/dtc-search.js');
 const languages = ['en', 'es', 'fr', 'de'];
-const referenceCodes = ['P0171', 'P0300', 'P0420'];
+const referenceCodes = ['P0128', 'P0171', 'P0300', 'P0420'];
 
 class Element extends EventTarget {
   children = [];
