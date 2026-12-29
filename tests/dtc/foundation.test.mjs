@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { loadCatalog, validateCatalog } from '../../scripts/dtc/validate.mjs';
+import { isTranslationReviewed, loadCatalog, validateCatalog } from '../../scripts/dtc/validate.mjs';
 
 const pilotCodes = [
   'P0101', 'P0117', 'P0118', 'P0133', 'P0171', 'P0172', 'P0174', 'P0175',
@@ -14,6 +14,13 @@ const batch2Codes = [
 const batch3Codes = [
   'P0116', 'P0128', 'P0130', 'P0131', 'P0132', 'P0134', 'P0135', 'P0136', 'P0137', 'P0138',
   'P0139', 'P0140', 'P0141', 'P0401', 'P0402', 'P0440', 'P0441', 'P0442', 'P0455', 'P0456'
+];
+const batch4Codes = [
+  'P0010', 'P0011', 'P0013', 'P0014', 'P0016', 'P0017', 'P0018', 'P0020', 'P0021', 'P0024',
+  'P0071', 'P0072', 'P0073', 'P0087', 'P0088', 'P0100', 'P0104', 'P0111', 'P0121', 'P0122', 'P0123',
+  'P0181', 'P0182', 'P0191', 'P0192', 'P0193', 'P0201', 'P0202', 'P0203', 'P0204', 'P0205', 'P0206',
+  'P0207', 'P0208', 'P0221', 'P0222', 'P0223', 'P0234', 'P0236', 'P0237', 'P0238', 'P0261', 'P0262',
+  'P0264', 'P0265', 'P0299', 'P0351', 'P0352', 'P0353', 'P0354'
 ];
 const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
@@ -59,11 +66,13 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('preserves the first 30 codes and adds the 20 verified Basic records from batch 3', () => {
+test('preserves the first 50 codes and adds the 50 verified Basic records from batch 4', () => {
   const batch2 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-2.json', import.meta.url), 'utf8'));
+  const batch3 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-3.json', import.meta.url), 'utf8'));
   assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
   assert.deepEqual(batch2.map(record => record.code).sort(), batch2Codes);
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes].sort());
+  assert.deepEqual(batch3.map(record => record.code).sort(), batch3Codes);
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -71,6 +80,58 @@ test('preserves the first 30 codes and adds the 20 verified Basic records from b
     assert.deepEqual(record.checkBeforeYouReplace, []);
   }
   assert.deepEqual(validateCatalog(catalog), []);
+});
+
+test('batch 4 definitions resolve to code-specific Audi and Ford pages and reviewed translations', () => {
+  const batch = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-4.json', import.meta.url), 'utf8'));
+  assert.deepEqual(batch.map(record => record.code), batch4Codes);
+  const publications = new Map(catalog.sources.map(source => [source.id, source]));
+  for (const { code, definition, relatedRecordIds } of batch) {
+    assert.ok(relatedRecordIds.length > 0, code);
+    for (const lang of ['es', 'fr', 'de']) assert.ok(isTranslationReviewed(definition, lang), code + ' ' + lang);
+    const publishers = definition.evidence.map(reference => {
+      const [sourceId, locatorId] = reference.split('#');
+      const source = publications.get(sourceId);
+      const locator = source.locators.find(entry => entry.id === locatorId);
+      assert.deepEqual(locator.dtcKeys, ['obd2:' + code]);
+      assert.deepEqual(locator.scope, { kind: 'standard' });
+      assert.ok(locator.pdfPage > 0 && locator.section.includes(code));
+      return source.publisher;
+    });
+    assert.deepEqual(publishers, ['Audi', 'Ford Motor Company']);
+  }
+});
+
+test('batch 4 keeps the injector open-circuit descriptor without diagnosing a physical break', () => {
+  const wording = {
+    en: [/open circuit/i, /physical break requires separate confirmation/i],
+    es: [/circuito abierto/i, /interrupción física requiere confirmación/i],
+    fr: [/circuit ouvert/i, /coupure physique reste à confirmer/i],
+    de: [/Unterbrechung/i, /physische Unterbrechung muss separat bestätigt werden/i]
+  };
+  for (let cylinder = 1; cylinder <= 8; cylinder++) {
+    const record = catalog.records.find(row => row.code === 'P020' + cylinder);
+    for (const [locale, [open, caution]] of Object.entries(wording)) {
+      const { title, explanation } = record.definition.text[locale];
+      assert.match(title, new RegExp('\\b' + cylinder + '\\b'));
+      assert.match(title, open);
+      assert.match(explanation, caution);
+    }
+  }
+});
+
+test('batch 4 distinguishes the Audi coil definition from the Ford primary-circuit monitor', () => {
+  const ford = catalog.sources.find(source => source.id === 'ford-obd-my2024-2025');
+  for (const [offset, coil] of [...'ABCD'].entries()) {
+    const code = 'P0' + (351 + offset);
+    const { definition } = catalog.records.find(record => record.code === code);
+    assert.equal(definition.text.en.title, 'Ignition coil ' + coil + ' primary or secondary circuit fault');
+    assert.match(definition.text.en.explanation, /Audi.*primary or the secondary.*Ford.*primary circuit only/);
+    assert.equal(definition.evidence[1], ford.id + '#' + code.toLowerCase());
+    const source = ford.locators.find(locator => locator.id === code.toLowerCase());
+    assert.equal(source.pdfPage, 131);
+    assert.match(source.section, /primary-circuit monitoring only/);
+  }
 });
 
 test('accepts a complete translation independently of the verification status', () => {
