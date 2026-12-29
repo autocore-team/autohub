@@ -207,7 +207,6 @@
       "additionalProperties": false,
       "required": [
         "source",
-        "page",
         "section"
       ],
       "properties": {

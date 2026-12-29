@@ -52,7 +52,10 @@ function makePage(data, catalog, shell, referenceIds) {
   function cite(evidence) {
     const source = sources.get(evidence.source);
     requirePage(source, 'unknown evidence source ' + evidence.source);
-    let index = references.findIndex(ref => ref.source === source && ref.page === evidence.page);
+    requirePage(evidence.page !== undefined || !/\.pdf$/i.test(new URL(source.url).pathname),
+      'expected a page for PDF evidence from ' + evidence.source);
+    let index = references.findIndex(ref => ref.source === source && ref.page === evidence.page &&
+      (ref.page !== undefined || ref.sections.has(evidence.section)));
     if (index === -1) index = references.push({ source, page: evidence.page, sections: new Set() }) - 1;
     references[index].sections.add(evidence.section);
     const number = index + 1;
@@ -111,10 +114,13 @@ function makePage(data, catalog, shell, referenceIds) {
   const sourceLinks = [...sourceGroups].map(([source, pages]) => {
     const pageLinks = pages.toSorted((a, b) => a.page - b.page).map(ref => {
       const url = new URL(source.url);
-      url.hash = 'page=' + ref.page;
+      if (ref.page !== undefined) url.hash = 'page=' + ref.page;
       const number = references.indexOf(ref) + 1;
-      return '          <li id="source-' + number + '"><a href="' + escapeHtml(url.href) + '">PDF p. ' + ref.page
-        + '</a> — ' + escapeHtml([...ref.sections].join(' · ')) + '</li>';
+      const sections = escapeHtml([...ref.sections].join(' · '));
+      const locator = ref.page === undefined ? sections : 'PDF p. ' + ref.page;
+      const detail = ref.page === undefined ? '' : ' — ' + sections;
+      return '          <li id="source-' + number + '"><a href="' + escapeHtml(url.href) + '">' + locator
+        + '</a>' + detail + '</li>';
     }).join('\n');
     const attribution = [source.publisher, source.title, source.edition].filter(Boolean).join(' · ');
     return [
