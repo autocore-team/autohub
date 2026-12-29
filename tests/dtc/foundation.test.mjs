@@ -22,6 +22,13 @@ const batch4Codes = [
   'P0207', 'P0208', 'P0221', 'P0222', 'P0223', 'P0234', 'P0236', 'P0237', 'P0238', 'P0261', 'P0262',
   'P0264', 'P0265', 'P0299', 'P0351', 'P0352', 'P0353', 'P0354'
 ];
+const batch5Codes = [
+  'P0150', 'P0151', 'P0152', 'P0153', 'P0154', 'P0155', 'P0156', 'P0157', 'P0158', 'P0159',
+  'P0160', 'P0161', 'P0263', 'P0266', 'P0267', 'P0268', 'P0270', 'P0271', 'P0273', 'P0274',
+  'P0276', 'P0277', 'P0326', 'P0327', 'P0328', 'P0331', 'P0332', 'P0333', 'P0339', 'P0342',
+  'P0343', 'P0345', 'P0355', 'P0356', 'P0357', 'P0358', 'P0367', 'P0403', 'P0404', 'P0405',
+  'P0406', 'P0444', 'P0451', 'P0452', 'P0453', 'P0506', 'P0507', 'P0562', 'P0563', 'P2181'
+];
 const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
 const currentHonda = 'honda-21-007-v7';
@@ -66,13 +73,13 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('preserves the first 50 codes and adds the 50 verified Basic records from batch 4', () => {
+test('preserves the first 100 codes and adds the 50 verified Basic records from batch 5', () => {
   const batch2 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-2.json', import.meta.url), 'utf8'));
   const batch3 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-3.json', import.meta.url), 'utf8'));
   assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
   assert.deepEqual(batch2.map(record => record.code).sort(), batch2Codes);
   assert.deepEqual(batch3.map(record => record.code).sort(), batch3Codes);
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes].sort());
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes, ...batch5Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -80,6 +87,43 @@ test('preserves the first 50 codes and adds the 50 verified Basic records from b
     assert.deepEqual(record.checkBeforeYouReplace, []);
   }
   assert.deepEqual(validateCatalog(catalog), []);
+});
+
+test('batch 5 has reviewed translations, related codes, and exact primary source pages', () => {
+  const batch = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-5.json', import.meta.url), 'utf8'));
+  assert.deepEqual(batch.map(record => record.code), batch5Codes);
+  const sources = new Map(catalog.sources.map(source => [source.id, source]));
+  for (const { code, definition, relatedRecordIds } of batch) {
+    assert.ok(relatedRecordIds.length > 0, code);
+    for (const lang of ['es', 'fr', 'de']) assert.ok(isTranslationReviewed(definition, lang), code + ' ' + lang);
+    assert.ok(definition.evidence.length > 0, code);
+    for (const reference of definition.evidence) {
+      const [sourceId, locatorId] = reference.split('#');
+      const locator = sources.get(sourceId).locators.find(item => item.id === locatorId);
+      assert.ok(Number.isInteger(locator.pdfPage) && locator.pdfPage > 0, reference);
+      assert.deepEqual(locator.dtcKeys, ['obd2:' + code], reference);
+      assert.deepEqual(locator.supports, ['definition'], reference);
+    }
+  }
+});
+
+test('P0154 has independent Ford and GM evidence while P0444 has two pages from one Audi edition', () => {
+  const sources = new Map(catalog.sources.map(source => [source.id, source]));
+  const evidenceFor = code => catalog.records.find(record => record.code === code).definition.evidence.map(reference => {
+    const [sourceId, locatorId] = reference.split('#');
+    const source = sources.get(sourceId);
+    const locator = source.locators.find(item => item.id === locatorId);
+    return [source.publisher, locator.pdfPage, locator.section];
+  });
+  const oxygen = evidenceFor('P0154');
+  assert.deepEqual(oxygen.map(([publisher, page]) => [publisher, page]), [['Ford Motor Company', 56], ['General Motors', 34]]);
+  assert.match(oxygen[0][2], /No Activity Detected/);
+  assert.match(oxygen[1][2], /Insufficient Activity/);
+
+  const purge = evidenceFor('P0444');
+  assert.deepEqual(purge.map(([publisher, page]) => [publisher, page]), [['Audi', 198], ['Audi', 227]]);
+  assert.match(purge[0][2], /valve A/);
+  assert.match(purge[1][2], /low-current criterion/);
 });
 
 test('batch 4 definitions resolve to code-specific Audi and Ford pages and reviewed translations', () => {

@@ -1,0 +1,2943 @@
+[
+  {
+    "id": "obd2-p0150",
+    "namespace": "obd2",
+    "code": "P0150",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit fault (bank 2, sensor 1)",
+          "explanation": "The controller detected an abnormal electrical signal or circuit condition at the oxygen sensor. Bank 2, sensor 1 is the upstream position."
+        },
+        "es": {
+          "title": "Fallo del circuito de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "La unidad de control detectó una señal eléctrica o un estado anómalo en el circuito de la sonda. El sensor 1 del banco 2 está antes del catalizador."
+        },
+        "fr": {
+          "title": "Défaut du circuit de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "Le calculateur a détecté un signal électrique ou un état anormal du circuit de la sonde. Le capteur 1 du banc 2 est situé en amont du catalyseur."
+        },
+        "de": {
+          "title": "Stromkreisfehler der Lambdasonde (Bank 2, Sensor 1)",
+          "explanation": "Das Steuergerät hat ein auffälliges elektrisches Signal oder einen fehlerhaften Zustand im Sondenstromkreis erkannt. Sensor 1 an Bank 2 sitzt vor dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0150",
+        "ford-pe13-003-engineering-review#p0150"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "5ca34709cce3c04fff1be85ac3b5437c970315aa9b7ccc613a722d3a7b70fb24"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "cc32b27ecf8ec2623ab32676d3ebdedc3c56a726173ff07fb039080f5602d059"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f0127b4d5bad157d3e77a5342a37b2b9cc56240c4f6bcbb2458356e4bd6e8721"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0151",
+      "obd2-p0152",
+      "obd2-p0154",
+      "obd2-p0130"
+    ]
+  },
+  {
+    "id": "obd2-p0151",
+    "namespace": "obd2",
+    "code": "P0151",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit voltage low (bank 2, sensor 1)",
+          "explanation": "The monitored signal voltage fell below the diagnostic limit. Bank 2, sensor 1 is the upstream position."
+        },
+        "es": {
+          "title": "Tensión baja en el circuito de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "La tensión de la señal supervisada cayó por debajo del umbral de diagnóstico. El sensor 1 del banco 2 está antes del catalizador."
+        },
+        "fr": {
+          "title": "Tension basse dans le circuit de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "La tension du signal surveillé est passée sous le seuil de diagnostic. Le capteur 1 du banc 2 est situé en amont du catalyseur."
+        },
+        "de": {
+          "title": "Niedrige Spannung im Lambdasondenstromkreis (Bank 2, Sensor 1)",
+          "explanation": "Die überwachte Signalspannung lag unter der Diagnoseschwelle. Sensor 1 an Bank 2 sitzt vor dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0151",
+        "ford-obd-my2024-2025#p0151"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "974f6842c53ee2aba1f5a25c7dee73f2606f312bbaf487db42ec04cdbf92c5b5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "35777ae39c7c246c4f69c0e078fd7a0d0f67d537ad044acc58a87b0d7d7ea040"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d6edf9fc2a7d3814fc2aa5d72b924bb852e4f76d6a088bdf2912f4611705d1f5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0150",
+      "obd2-p0152",
+      "obd2-p0131"
+    ]
+  },
+  {
+    "id": "obd2-p0152",
+    "namespace": "obd2",
+    "code": "P0152",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit voltage high (bank 2, sensor 1)",
+          "explanation": "The monitored signal voltage exceeded the diagnostic limit. Bank 2, sensor 1 is the upstream position."
+        },
+        "es": {
+          "title": "Tensión alta en el circuito de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "La tensión de la señal supervisada superó el umbral de diagnóstico. El sensor 1 del banco 2 está antes del catalizador."
+        },
+        "fr": {
+          "title": "Tension élevée dans le circuit de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "La tension du signal surveillé a dépassé le seuil de diagnostic. Le capteur 1 du banc 2 est situé en amont du catalyseur."
+        },
+        "de": {
+          "title": "Hohe Spannung im Lambdasondenstromkreis (Bank 2, Sensor 1)",
+          "explanation": "Die überwachte Signalspannung lag über der Diagnoseschwelle. Sensor 1 an Bank 2 sitzt vor dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0152",
+        "ford-obd-my2024-2025#p0152"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "a9421dc52ddc32a7063a7f5c07325dfa4ebcaa4db05547fe0670688a32a74f06"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "177cac6d0024544e517e29a071664d1d9e1674288e6614da0e8f8e55174ad145"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "1a851e794071a64ae383451b08b3565a018b38feb6544d325edbb739130c2bfd"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0150",
+      "obd2-p0151",
+      "obd2-p0132"
+    ]
+  },
+  {
+    "id": "obd2-p0153",
+    "namespace": "obd2",
+    "code": "P0153",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit response too slow (bank 2, sensor 1)",
+          "explanation": "The oxygen sensor signal changed more slowly than the monitor allows during the response check. Bank 2, sensor 1 is the upstream position."
+        },
+        "es": {
+          "title": "Respuesta lenta del circuito de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "Durante la comprobación de respuesta, la señal de la sonda cambió más despacio de lo permitido por el monitor. El sensor 1 del banco 2 está antes del catalizador."
+        },
+        "fr": {
+          "title": "Réponse lente du circuit de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "Pendant le contrôle de réponse, le signal de la sonde a évolué plus lentement que le moniteur ne l’autorise. Le capteur 1 du banc 2 est situé en amont du catalyseur."
+        },
+        "de": {
+          "title": "Verzögerte Reaktion im Lambdasondenstromkreis (Bank 2, Sensor 1)",
+          "explanation": "Bei der Reaktionsprüfung änderte sich das Signal langsamer, als die Diagnose zulässt. Sensor 1 an Bank 2 sitzt vor dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0153",
+        "ford-pe13-003-engineering-review#p0153"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f9c45b1e82c8ad0206d70150822724394d06dceafcaaf1bbf5f9dd38f4cbbb55"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ea52e137b4329bc4b63b2504852f0ed8a0b601a3966027686bfa9d4e4d7f70a5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9078b87ddda6668a56203a073694a60ad514c54eb798c760eb9c72a6e3a3fbf5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0150",
+      "obd2-p0154",
+      "obd2-p0133"
+    ]
+  },
+  {
+    "id": "obd2-p0154",
+    "namespace": "obd2",
+    "code": "P0154",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit lacks expected activity (bank 2, sensor 1)",
+          "explanation": "The upstream oxygen sensor signal did not show the expected activity during the test. Ford describes this as no activity detected. GM describes it as insufficient activity and uses the signal check to look for an open circuit."
+        },
+        "es": {
+          "title": "Falta de actividad esperada en el circuito de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "Durante la prueba, la señal de la sonda situada antes del catalizador no mostró la actividad esperada. Ford indica que no se detectó actividad. GM habla de actividad insuficiente y comprueba la señal para detectar un posible circuito abierto."
+        },
+        "fr": {
+          "title": "Activité attendue non détectée dans le circuit de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "Lors du test, le signal de la sonde en amont du catalyseur n’a pas montré l’activité attendue. Ford indique une absence d’activité détectée. GM parle d’activité insuffisante et contrôle le signal pour rechercher un circuit ouvert."
+        },
+        "de": {
+          "title": "Erwartete Signalaktivität im Lambdasondenstromkreis fehlt (Bank 2, Sensor 1)",
+          "explanation": "Bei der Prüfung zeigte das Signal der Lambdasonde vor dem Katalysator nicht die erwartete Aktivität. Ford spricht von nicht erkannter Aktivität. GM spricht von unzureichender Aktivität und prüft das Signal auf Hinweise auf einen offenen Stromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-pe13-003-engineering-review#p0154",
+        "gm-13-obdg10#p0154"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "af1bee803042c01b570a51b1ca8d752f6142890f6f6fb951b8b981833418ff19"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "239c373ddde0ba026535c5c288b0c9abf1eb82ce7878aec271ab6015ecfdd4a9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e9e30e8065d03aede69c87cb37d89bb3f6bf88ce69548e99ad0f14ffd9aba3da"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0150",
+      "obd2-p0153",
+      "obd2-p0134"
+    ]
+  },
+  {
+    "id": "obd2-p0155",
+    "namespace": "obd2",
+    "code": "P0155",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor heater circuit fault (bank 2, sensor 1)",
+          "explanation": "The heater circuit failed its diagnostic check. This check is separate from the oxygen signal check. Bank 2, sensor 1 is the upstream position."
+        },
+        "es": {
+          "title": "Fallo del circuito del calentador de la sonda de oxígeno (banco 2, sensor 1)",
+          "explanation": "El circuito del calentador no superó su comprobación de diagnóstico. Esta prueba es independiente de la comprobación de la señal de oxígeno. El sensor 1 del banco 2 está antes del catalizador."
+        },
+        "fr": {
+          "title": "Défaut du circuit de chauffage de la sonde à oxygène (banc 2, capteur 1)",
+          "explanation": "Le circuit de chauffage a échoué à son contrôle de diagnostic. Ce contrôle est distinct de celui du signal d’oxygène. Le capteur 1 du banc 2 est situé en amont du catalyseur."
+        },
+        "de": {
+          "title": "Stromkreisfehler der Lambdasondenheizung (Bank 2, Sensor 1)",
+          "explanation": "Der Heizstromkreis hat seine Diagnoseprüfung nicht bestanden. Diese Prüfung ist von der Prüfung des Sauerstoffsignals getrennt. Sensor 1 an Bank 2 sitzt vor dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0155",
+        "ford-obd-my2024-2025#p0155"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "90deac852fae6f3c39fd5508069a2af73a0d2ff7d7cf027d67ac9786c00835d3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e502c1718fc6d8ccc12b59bf0738dc050fb4e8ea05eb1b71102549dab6df8372"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "63fbe68300d5f0f15eba3f7d2de2414596127737e0a4b564e28b209412934a5d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0150",
+      "obd2-p0161",
+      "obd2-p0135"
+    ]
+  },
+  {
+    "id": "obd2-p0156",
+    "namespace": "obd2",
+    "code": "P0156",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit fault (bank 2, sensor 2)",
+          "explanation": "The controller detected an abnormal electrical signal or circuit condition at the oxygen sensor. Bank 2, sensor 2 is the downstream position."
+        },
+        "es": {
+          "title": "Fallo del circuito de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "La unidad de control detectó una señal eléctrica o un estado anómalo en el circuito de la sonda. El sensor 2 del banco 2 está después del catalizador."
+        },
+        "fr": {
+          "title": "Défaut du circuit de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "Le calculateur a détecté un signal électrique ou un état anormal du circuit de la sonde. Le capteur 2 du banc 2 est situé en aval du catalyseur."
+        },
+        "de": {
+          "title": "Stromkreisfehler der Lambdasonde (Bank 2, Sensor 2)",
+          "explanation": "Das Steuergerät hat ein auffälliges elektrisches Signal oder einen fehlerhaften Zustand im Sondenstromkreis erkannt. Sensor 2 an Bank 2 sitzt hinter dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0156",
+        "ford-pe13-003-engineering-review#p0156"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "056f4bc148a01503f304263ed4c4c683e224048cf21ad2f56dec9147d62942b9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6481a1b8759d72d0b76d7d5533ca2ea522075bd06c715d3fa109600f103ee1cd"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "aaf1327200258252de83d94b6fa9a6623056d6ebbb0914c083696c502d067cb6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0157",
+      "obd2-p0158",
+      "obd2-p0160",
+      "obd2-p0136"
+    ]
+  },
+  {
+    "id": "obd2-p0157",
+    "namespace": "obd2",
+    "code": "P0157",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit voltage low (bank 2, sensor 2)",
+          "explanation": "The monitored signal voltage fell below the diagnostic limit. Bank 2, sensor 2 is the downstream position."
+        },
+        "es": {
+          "title": "Tensión baja en el circuito de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "La tensión de la señal supervisada cayó por debajo del umbral de diagnóstico. El sensor 2 del banco 2 está después del catalizador."
+        },
+        "fr": {
+          "title": "Tension basse dans le circuit de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "La tension du signal surveillé est passée sous le seuil de diagnostic. Le capteur 2 du banc 2 est situé en aval du catalyseur."
+        },
+        "de": {
+          "title": "Niedrige Spannung im Lambdasondenstromkreis (Bank 2, Sensor 2)",
+          "explanation": "Die überwachte Signalspannung lag unter der Diagnoseschwelle. Sensor 2 an Bank 2 sitzt hinter dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0157",
+        "ford-obd-my2024-2025#p0157"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9e74c0eaa4196947fe558fca6bb3e2d82766f1a384f7840b16f64b37947f797e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ce36f42a3dc5e0679d29b9c7ca01ac57e636d0b859be0c8b3d12dd14b2126ed8"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6924a349237ce56d71dac288b71e9c8a649e5a9c0fc72b7a3f50219f61cd308d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0156",
+      "obd2-p0158",
+      "obd2-p0137"
+    ]
+  },
+  {
+    "id": "obd2-p0158",
+    "namespace": "obd2",
+    "code": "P0158",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit voltage high (bank 2, sensor 2)",
+          "explanation": "The monitored signal voltage exceeded the diagnostic limit. Bank 2, sensor 2 is the downstream position."
+        },
+        "es": {
+          "title": "Tensión alta en el circuito de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "La tensión de la señal supervisada superó el umbral de diagnóstico. El sensor 2 del banco 2 está después del catalizador."
+        },
+        "fr": {
+          "title": "Tension élevée dans le circuit de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "La tension du signal surveillé a dépassé le seuil de diagnostic. Le capteur 2 du banc 2 est situé en aval du catalyseur."
+        },
+        "de": {
+          "title": "Hohe Spannung im Lambdasondenstromkreis (Bank 2, Sensor 2)",
+          "explanation": "Die überwachte Signalspannung lag über der Diagnoseschwelle. Sensor 2 an Bank 2 sitzt hinter dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0158",
+        "ford-obd-my2024-2025#p0158"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "2ea57b4c0dc895202cff96d79c55759ed44dd4cd3c7f3799570dee8eadf122ba"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8da5cdc4e3a4076636aa38f6d966f8d8e528f65f8c7ef89c87708c7312aad404"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "48e02b154bbc66e40fd896794a3f8a33944fb3d64a93cb428a02c3eced23355c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0156",
+      "obd2-p0157",
+      "obd2-p0138"
+    ]
+  },
+  {
+    "id": "obd2-p0159",
+    "namespace": "obd2",
+    "code": "P0159",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit response too slow (bank 2, sensor 2)",
+          "explanation": "The oxygen sensor signal changed more slowly than the monitor allows during the response check. Bank 2, sensor 2 is the downstream position."
+        },
+        "es": {
+          "title": "Respuesta lenta del circuito de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "Durante la comprobación de respuesta, la señal de la sonda cambió más despacio de lo permitido por el monitor. El sensor 2 del banco 2 está después del catalizador."
+        },
+        "fr": {
+          "title": "Réponse lente du circuit de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "Pendant le contrôle de réponse, le signal de la sonde a évolué plus lentement que le moniteur ne l’autorise. Le capteur 2 du banc 2 est situé en aval du catalyseur."
+        },
+        "de": {
+          "title": "Verzögerte Reaktion im Lambdasondenstromkreis (Bank 2, Sensor 2)",
+          "explanation": "Bei der Reaktionsprüfung änderte sich das Signal langsamer, als die Diagnose zulässt. Sensor 2 an Bank 2 sitzt hinter dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0159",
+        "ford-pe13-003-engineering-review#p0159"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ff67a4f647a4dfecf1e97be034ca82dd3ff43dc8f617180fef20a3d48dc302fa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6e16045e0767c5c3d837e1c0365eeb0d93dbd802a3fbe86dc93c312f80806e98"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "2064fcae58d735126c06a20602b2878d25f4b86919e467ac49b044770bd10cd5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0156",
+      "obd2-p0160",
+      "obd2-p0139"
+    ]
+  },
+  {
+    "id": "obd2-p0160",
+    "namespace": "obd2",
+    "code": "P0160",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor circuit lacks expected activity (bank 2, sensor 2)",
+          "explanation": "The downstream oxygen sensor signal did not show the expected activity during the test."
+        },
+        "es": {
+          "title": "Falta de actividad esperada en el circuito de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "Durante la prueba, la señal de la sonda situada después del catalizador no mostró la actividad esperada."
+        },
+        "fr": {
+          "title": "Activité attendue non détectée dans le circuit de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "Lors du test, le signal de la sonde en aval du catalyseur n’a pas montré l’activité attendue."
+        },
+        "de": {
+          "title": "Erwartete Signalaktivität im Lambdasondenstromkreis fehlt (Bank 2, Sensor 2)",
+          "explanation": "Bei der Prüfung zeigte das Signal der Lambdasonde hinter dem Katalysator nicht die erwartete Aktivität."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0160",
+        "gm-12-obdg05b#p0160"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f556f285ba6bf08425ce08a1d84ee6e19a82f16467b5cf382eec4200cec3575b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e71c66c513960d07d3a5f7ad4ab40dcdef160a9f248b1cde32303cdc998cff37"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e5784cacda6dfc4d897b354940f00f02f8b80407a2886a00028ff2ca300bdce1"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0156",
+      "obd2-p0159",
+      "obd2-p0140"
+    ]
+  },
+  {
+    "id": "obd2-p0161",
+    "namespace": "obd2",
+    "code": "P0161",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Oxygen sensor heater circuit fault (bank 2, sensor 2)",
+          "explanation": "The heater circuit failed its diagnostic check. This check is separate from the oxygen signal check. Bank 2, sensor 2 is the downstream position."
+        },
+        "es": {
+          "title": "Fallo del circuito del calentador de la sonda de oxígeno (banco 2, sensor 2)",
+          "explanation": "El circuito del calentador no superó su comprobación de diagnóstico. Esta prueba es independiente de la comprobación de la señal de oxígeno. El sensor 2 del banco 2 está después del catalizador."
+        },
+        "fr": {
+          "title": "Défaut du circuit de chauffage de la sonde à oxygène (banc 2, capteur 2)",
+          "explanation": "Le circuit de chauffage a échoué à son contrôle de diagnostic. Ce contrôle est distinct de celui du signal d’oxygène. Le capteur 2 du banc 2 est situé en aval du catalyseur."
+        },
+        "de": {
+          "title": "Stromkreisfehler der Lambdasondenheizung (Bank 2, Sensor 2)",
+          "explanation": "Der Heizstromkreis hat seine Diagnoseprüfung nicht bestanden. Diese Prüfung ist von der Prüfung des Sauerstoffsignals getrennt. Sensor 2 an Bank 2 sitzt hinter dem Katalysator."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0161",
+        "ford-obd-my2024-2025#p0161"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9cd4ff79d6b625f8bb3fe968df6b927e36fd534b68e80f040250e6efa82ff746"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "33c3d57e11757acb3d5535ae991cca3f055cee7e0d06a59b2520d5c4ef4c723c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "c2d83b3e92f295592b91fbb0087b87d7ddc6e33e84837ab8e023690ba31a3390"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0156",
+      "obd2-p0155",
+      "obd2-p0141"
+    ]
+  },
+  {
+    "id": "obd2-p0263",
+    "namespace": "obd2",
+    "code": "P0263",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 1 contribution / balance fault",
+          "explanation": "The monitor flagged cylinder 1 for an abnormal contribution to engine output or for a balance correction outside its allowed range."
+        },
+        "es": {
+          "title": "Anomalía de contribución o equilibrio del cilindro 1",
+          "explanation": "El monitor detectó que el aporte del cilindro 1 al funcionamiento del motor era anómalo o que la corrección de equilibrio superaba el margen permitido."
+        },
+        "fr": {
+          "title": "Anomalie de contribution ou d’équilibrage du cylindre 1",
+          "explanation": "Le moniteur a relevé une contribution anormale du cylindre 1 au fonctionnement du moteur ou une correction d’équilibrage hors plage."
+        },
+        "de": {
+          "title": "Abweichung bei Zylinderbeitrag oder Zylinderausgleich an Zylinder 1",
+          "explanation": "Die Diagnose meldet einen auffälligen Beitrag von Zylinder 1 zum Motorlauf oder eine Ausgleichskorrektur außerhalb des zulässigen Bereichs."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0263",
+        "ford-obd-diesel-my2023#p0263"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "dabca705be6bf8047cadb2d15ca0e1c6d9827542c7e2f3a44334b777b82ce8c9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "16569eab1417cebe3007a855824b9bff3a0040eff0d12eee9dd2fbf563d40ff2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "30b039a677a496751a06d8561050f693fe0e3eb4c450759e38905a7963fa7aed"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0261",
+      "obd2-p0262",
+      "obd2-p0201",
+      "obd2-p0301",
+      "obd2-p0266"
+    ]
+  },
+  {
+    "id": "obd2-p0266",
+    "namespace": "obd2",
+    "code": "P0266",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 2 contribution / balance fault",
+          "explanation": "The monitor flagged cylinder 2 for an abnormal contribution to engine output or for a balance correction outside its allowed range."
+        },
+        "es": {
+          "title": "Anomalía de contribución o equilibrio del cilindro 2",
+          "explanation": "El monitor detectó que el aporte del cilindro 2 al funcionamiento del motor era anómalo o que la corrección de equilibrio superaba el margen permitido."
+        },
+        "fr": {
+          "title": "Anomalie de contribution ou d’équilibrage du cylindre 2",
+          "explanation": "Le moniteur a relevé une contribution anormale du cylindre 2 au fonctionnement du moteur ou une correction d’équilibrage hors plage."
+        },
+        "de": {
+          "title": "Abweichung bei Zylinderbeitrag oder Zylinderausgleich an Zylinder 2",
+          "explanation": "Die Diagnose meldet einen auffälligen Beitrag von Zylinder 2 zum Motorlauf oder eine Ausgleichskorrektur außerhalb des zulässigen Bereichs."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0266",
+        "ford-obd-diesel-my2023#p0266"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "4d748516d560c578c7b8431bcffc6bb774c790aed670ec02d9368c8ae56ce1e5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "b82378cd30ca533e820f45b448903d271e2f9b8f9b05135c2015a7be8f29e2c6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "59b1930123a03f2a08b833f7aec6a4ac0fc937adff5bc2e791d5e5d293179c73"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0264",
+      "obd2-p0265",
+      "obd2-p0202",
+      "obd2-p0302",
+      "obd2-p0263"
+    ]
+  },
+  {
+    "id": "obd2-p0267",
+    "namespace": "obd2",
+    "code": "P0267",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 3 injector A circuit low",
+          "explanation": "The injector A circuit monitor detected an electrical level below its limit for cylinder 3. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del inyector A del cilindro 3",
+          "explanation": "El monitor detectó un nivel eléctrico por debajo del umbral en el circuito del inyector A del cilindro 3. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit de l’injecteur A du cylindre 3",
+          "explanation": "Le moniteur a détecté un niveau électrique inférieur au seuil dans le circuit de l’injecteur A du cylindre 3. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Einspritzventil A an Zylinder 3",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 3 einen elektrischen Pegel unter dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0267",
+        "audi-a8s8-my2013#p0267"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "dc6eb368340aecdcfb98ebc893001d9e60585be1f6a98dbba9181196441f88de"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "c51e109cf6b6fd10e053face3e8a974baced0b25055d9db7a5f997268878c9c9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8717274ce6eedc9c6697711f7f7da22c144e7455395219a55558fa27e3b2ef60"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0268",
+      "obd2-p0203",
+      "obd2-p0303"
+    ]
+  },
+  {
+    "id": "obd2-p0268",
+    "namespace": "obd2",
+    "code": "P0268",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 3 injector A circuit high",
+          "explanation": "The injector A circuit monitor detected an electrical level above its limit for cylinder 3. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del inyector A del cilindro 3",
+          "explanation": "El monitor detectó un nivel eléctrico por encima del umbral en el circuito del inyector A del cilindro 3. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit de l’injecteur A du cylindre 3",
+          "explanation": "Le moniteur a détecté un niveau électrique supérieur au seuil dans le circuit de l’injecteur A du cylindre 3. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Einspritzventil A an Zylinder 3",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 3 einen elektrischen Pegel über dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0268",
+        "audi-a8s8-my2013#p0268"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "4a0eb920fcc36f22049d35abf448558cfc4ec0a0946770e1870e5d35d444e2a9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "07c5be4a1d5a01a272deb69eb12aeed8782d34700571e77abc4b0922325c94c0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0f62eb6c43d064037291a61e3a931c1151fa7d8f3dbdd80fa01f072ae33f46cd"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0267",
+      "obd2-p0203",
+      "obd2-p0303"
+    ]
+  },
+  {
+    "id": "obd2-p0270",
+    "namespace": "obd2",
+    "code": "P0270",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 4 injector A circuit low",
+          "explanation": "The injector A circuit monitor detected an electrical level below its limit for cylinder 4. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del inyector A del cilindro 4",
+          "explanation": "El monitor detectó un nivel eléctrico por debajo del umbral en el circuito del inyector A del cilindro 4. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit de l’injecteur A du cylindre 4",
+          "explanation": "Le moniteur a détecté un niveau électrique inférieur au seuil dans le circuit de l’injecteur A du cylindre 4. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Einspritzventil A an Zylinder 4",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 4 einen elektrischen Pegel unter dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0270",
+        "audi-a8s8-my2013#p0270"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "10556123c35f224c490314453adb1623551ff3e925ed660030d09081fafbd812"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d9c5f70eda0cdea01b46a7c42b6ba8ada9554ba5517e634b37c931306202f341"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9d058f595c831b7dfb40b90a971e7779edc09eef08901463ea7d60e790a2b443"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0271",
+      "obd2-p0204",
+      "obd2-p0304"
+    ]
+  },
+  {
+    "id": "obd2-p0271",
+    "namespace": "obd2",
+    "code": "P0271",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 4 injector A circuit high",
+          "explanation": "The injector A circuit monitor detected an electrical level above its limit for cylinder 4. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del inyector A del cilindro 4",
+          "explanation": "El monitor detectó un nivel eléctrico por encima del umbral en el circuito del inyector A del cilindro 4. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit de l’injecteur A du cylindre 4",
+          "explanation": "Le moniteur a détecté un niveau électrique supérieur au seuil dans le circuit de l’injecteur A du cylindre 4. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Einspritzventil A an Zylinder 4",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 4 einen elektrischen Pegel über dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0271",
+        "audi-a8s8-my2013#p0271"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d132cf06f99188499e4b55130a6820c43d74f092fa240b9a6fd0f73645ccafcf"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "1e3098b9e9cb395dd95acadd06be23ac5c35310eb433d3f3b068be12c5ce4715"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e4472b8ed671e6ee772f4a9da96aaf766675e3b1c42f0619704fec4c706305c0"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0270",
+      "obd2-p0204",
+      "obd2-p0304"
+    ]
+  },
+  {
+    "id": "obd2-p0273",
+    "namespace": "obd2",
+    "code": "P0273",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 5 injector A circuit low",
+          "explanation": "The injector A circuit monitor detected an electrical level below its limit for cylinder 5. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del inyector A del cilindro 5",
+          "explanation": "El monitor detectó un nivel eléctrico por debajo del umbral en el circuito del inyector A del cilindro 5. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit de l’injecteur A du cylindre 5",
+          "explanation": "Le moniteur a détecté un niveau électrique inférieur au seuil dans le circuit de l’injecteur A du cylindre 5. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Einspritzventil A an Zylinder 5",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 5 einen elektrischen Pegel unter dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0273",
+        "audi-a8s8-my2013#p0273"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "2fd2b6bfed779594832d66046964b28f238f6819366c598347e4f5deff1e3cb0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "87a5702b10a0633bf2a4c37c6105d325e38d747865be09091b8d968d7c428db5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f39a37225f07305d66aef96c53171276edccd115c3f695285583e6b02d5ad426"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0274",
+      "obd2-p0205",
+      "obd2-p0305"
+    ]
+  },
+  {
+    "id": "obd2-p0274",
+    "namespace": "obd2",
+    "code": "P0274",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 5 injector A circuit high",
+          "explanation": "The injector A circuit monitor detected an electrical level above its limit for cylinder 5. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del inyector A del cilindro 5",
+          "explanation": "El monitor detectó un nivel eléctrico por encima del umbral en el circuito del inyector A del cilindro 5. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit de l’injecteur A du cylindre 5",
+          "explanation": "Le moniteur a détecté un niveau électrique supérieur au seuil dans le circuit de l’injecteur A du cylindre 5. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Einspritzventil A an Zylinder 5",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 5 einen elektrischen Pegel über dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0274",
+        "audi-a8s8-my2013#p0274"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e0c95f274c29759caad9894e378ce35de6bd98aa0be28a30e9fba702843e5f93"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "80d7d56ffc3535c9a1b39c7bbb93a68121854b1f38117cd9c9dfa16ffa43ccaa"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f4c61d09505215f319812727a5d7fd8511c36f381d2ce7671670979543132441"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0273",
+      "obd2-p0205",
+      "obd2-p0305"
+    ]
+  },
+  {
+    "id": "obd2-p0276",
+    "namespace": "obd2",
+    "code": "P0276",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 6 injector A circuit low",
+          "explanation": "The injector A circuit monitor detected an electrical level below its limit for cylinder 6. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del inyector A del cilindro 6",
+          "explanation": "El monitor detectó un nivel eléctrico por debajo del umbral en el circuito del inyector A del cilindro 6. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit de l’injecteur A du cylindre 6",
+          "explanation": "Le moniteur a détecté un niveau électrique inférieur au seuil dans le circuit de l’injecteur A du cylindre 6. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Einspritzventil A an Zylinder 6",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 6 einen elektrischen Pegel unter dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0276",
+        "audi-a8s8-my2013#p0276"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "a2d48a402bd808afdd0c3c0e30e4e860e7550a686abcb52ae7d49154995ce717"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "55be60db2c9920ecad29075a3b1a48886bfb98acb43df950dc5525fd3ad043f3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "1b0c6defbbb7931c9f13f6162d3800225551fe01be506bec4435d28855fc488e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0277",
+      "obd2-p0206",
+      "obd2-p0306"
+    ]
+  },
+  {
+    "id": "obd2-p0277",
+    "namespace": "obd2",
+    "code": "P0277",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 6 injector A circuit high",
+          "explanation": "The injector A circuit monitor detected an electrical level above its limit for cylinder 6. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del inyector A del cilindro 6",
+          "explanation": "El monitor detectó un nivel eléctrico por encima del umbral en el circuito del inyector A del cilindro 6. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit de l’injecteur A du cylindre 6",
+          "explanation": "Le moniteur a détecté un niveau électrique supérieur au seuil dans le circuit de l’injecteur A du cylindre 6. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Einspritzventil A an Zylinder 6",
+          "explanation": "Die Diagnose hat im Stromkreis von Einspritzventil A an Zylinder 6 einen elektrischen Pegel über dem Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0277",
+        "audi-a8s8-my2013#p0277"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d61deacd0a2c1de3639e4a604acd5b0f143af82b510fe48535d1354375dbfae0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "55252fe8cb5026dce5d36e09af837e33aa14b40b3451e7dac491653ee6b91471"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "25976f6343005a6861371178cd85323bbf46504729f73c95fea233832586c0ff"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0276",
+      "obd2-p0206",
+      "obd2-p0306"
+    ]
+  },
+  {
+    "id": "obd2-p0326",
+    "namespace": "obd2",
+    "code": "P0326",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 1 circuit range / performance (bank 1 or single sensor)",
+          "explanation": "The knock sensor signal was outside the expected range or did not behave as expected during its functional check. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor de detonación 1 (banco 1 o sensor único)",
+          "explanation": "La señal del sensor de detonación quedó fuera del rango previsto o no respondió como se esperaba en la prueba funcional. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur de cliquetis 1 (banc 1 ou capteur unique)",
+          "explanation": "Le signal du capteur de cliquetis était hors de la plage prévue ou son comportement s’est écarté de l’attendu lors du contrôle fonctionnel. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis von Klopfsensor 1 (Bank 1 oder Einzelsensor)",
+          "explanation": "Bei der Funktionsprüfung lag das Signal des Klopfsensors außerhalb des erwarteten Bereichs oder verhielt sich anders als vorgesehen. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0326",
+        "kia-eng056-sa017#p0326"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0e3f1f747314a45f5273407509efc6425ba649c88bd20fed03cfc62e848d4424"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0e96c05d51fd150cc885ce2e23a490d0d1d6d4b7dfbc55d2caf0e6c9a1fe30ad"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "566bfd856bfe8efc75ad687e4207f5b55992bb9edfcd20e209a02f607dfd9934"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0327",
+      "obd2-p0328",
+      "obd2-p0331"
+    ]
+  },
+  {
+    "id": "obd2-p0327",
+    "namespace": "obd2",
+    "code": "P0327",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 1 circuit low (bank 1 or single sensor)",
+          "explanation": "The monitor detected a knock sensor circuit signal below its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor de detonación 1 (banco 1 o sensor único)",
+          "explanation": "El monitor detectó una señal del circuito del sensor de detonación por debajo de su límite eléctrico. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur de cliquetis 1 (banc 1 ou capteur unique)",
+          "explanation": "Le moniteur a détecté un signal du circuit du capteur de cliquetis inférieur au seuil électrique. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Klopfsensor 1 (Bank 1 oder Einzelsensor)",
+          "explanation": "Die Diagnose hat im Klopfsensorstromkreis ein Signal unter dem elektrischen Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0327",
+        "ford-obd-my2024-2025#p0327"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "4ecc0203e2518685871f9e6179a0bb2c25b8bb94b0783787d83412590f20fece"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "a4195eeadd9b952a9375ff2f24d14047a6889991f77a5a6158e241a0acf7e884"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "4da19e35f0b08ef8039d08367455a81e8d52940807ef30621f0119b8519ebbe4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0326",
+      "obd2-p0328",
+      "obd2-p0331"
+    ]
+  },
+  {
+    "id": "obd2-p0328",
+    "namespace": "obd2",
+    "code": "P0328",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 1 circuit high (bank 1 or single sensor)",
+          "explanation": "The monitor detected a knock sensor circuit signal above its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor de detonación 1 (banco 1 o sensor único)",
+          "explanation": "El monitor detectó una señal del circuito del sensor de detonación por encima de su límite eléctrico. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur de cliquetis 1 (banc 1 ou capteur unique)",
+          "explanation": "Le moniteur a détecté un signal du circuit du capteur de cliquetis supérieur au seuil électrique. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Klopfsensor 1 (Bank 1 oder Einzelsensor)",
+          "explanation": "Die Diagnose hat im Klopfsensorstromkreis ein Signal über dem elektrischen Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0328",
+        "ford-obd-my2024-2025#p0328"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "71a750fc294be9550a0923986a3e5fa1e58c704c6ff1936418bd6d299a35684e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d5778bf9ffe5fe859eca6be99b2207649bfa9dde77889b3b683b7d38dfe8265f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "5f39d52a77032d7a297842407437cbb06d0ba684c20dd43cb23a20cd42513591"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0326",
+      "obd2-p0327",
+      "obd2-p0331"
+    ]
+  },
+  {
+    "id": "obd2-p0331",
+    "namespace": "obd2",
+    "code": "P0331",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 2 circuit range / performance (bank 2)",
+          "explanation": "The knock sensor signal was outside the expected range or did not behave as expected during its functional check. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor de detonación 2 (banco 2)",
+          "explanation": "La señal del sensor de detonación quedó fuera del rango previsto o no respondió como se esperaba en la prueba funcional. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur de cliquetis 2 (banc 2)",
+          "explanation": "Le signal du capteur de cliquetis était hors de la plage prévue ou son comportement s’est écarté de l’attendu lors du contrôle fonctionnel. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis von Klopfsensor 2 (Bank 2)",
+          "explanation": "Bei der Funktionsprüfung lag das Signal des Klopfsensors außerhalb des erwarteten Bereichs oder verhielt sich anders als vorgesehen. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0331",
+        "gm-12-obdg08#p0331"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6f873030af7a097d531d3ae9ac3ab98e21c448c4817323ecc28f94bff751b069"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "900077bc08ec98a0784a6c0a17a74f8d0e4c910a60694fc4791627d1f628c095"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "1bd840c2eb649e2504cbde4c40d12107809c16d95eb40c44b3929fd2804b6ece"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0332",
+      "obd2-p0333",
+      "obd2-p0326"
+    ]
+  },
+  {
+    "id": "obd2-p0332",
+    "namespace": "obd2",
+    "code": "P0332",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 2 circuit low (bank 2)",
+          "explanation": "The monitor detected a knock sensor circuit signal below its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor de detonación 2 (banco 2)",
+          "explanation": "El monitor detectó una señal del circuito del sensor de detonación por debajo de su límite eléctrico. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur de cliquetis 2 (banc 2)",
+          "explanation": "Le moniteur a détecté un signal du circuit du capteur de cliquetis inférieur au seuil électrique. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Klopfsensor 2 (Bank 2)",
+          "explanation": "Die Diagnose hat im Klopfsensorstromkreis ein Signal unter dem elektrischen Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0332",
+        "ford-obd-my2024-2025#p0332"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "c690de4c45df9a9a488e130cf9ac2e49ee23c49493d3db6c410016843281e7ab"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "269dced6e01a7fbf931a802c65eaf9fb153f4f10aaa7aa4134347436ca24e710"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "12d0b2ad57f7f6eb62d904c2da69f2f9557cb9e06e8bfc528858c7ec650e0968"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0331",
+      "obd2-p0333",
+      "obd2-p0326"
+    ]
+  },
+  {
+    "id": "obd2-p0333",
+    "namespace": "obd2",
+    "code": "P0333",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Knock sensor 2 circuit high (bank 2)",
+          "explanation": "The monitor detected a knock sensor circuit signal above its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor de detonación 2 (banco 2)",
+          "explanation": "El monitor detectó una señal del circuito del sensor de detonación por encima de su límite eléctrico. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur de cliquetis 2 (banc 2)",
+          "explanation": "Le moniteur a détecté un signal du circuit du capteur de cliquetis supérieur au seuil électrique. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Klopfsensor 2 (Bank 2)",
+          "explanation": "Die Diagnose hat im Klopfsensorstromkreis ein Signal über dem elektrischen Grenzwert erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0333",
+        "gm-20-na-207#p0333",
+        "ford-obd-my2024-2025#p0333"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "be3a22b054f8cf04c8d41461dca46512a14a09603636b4996a89b4f85dd9ab8c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "a6cb88a3276c3813b30847a570fe39f534304c8aa0d56f7702bdebab84bb4e85"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "7603f0cf2bc8884a669a66ab42487102f84f33d388b4fb4d2f702922f9c5f4e4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0331",
+      "obd2-p0332",
+      "obd2-p0326"
+    ]
+  },
+  {
+    "id": "obd2-p0339",
+    "namespace": "obd2",
+    "code": "P0339",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Intermittent crankshaft position sensor A circuit",
+          "explanation": "The controller detected intermittent interruptions or irregularities in the crankshaft position input on channel A. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Fallo intermitente en el circuito del sensor A de posición del cigüeñal",
+          "explanation": "La unidad de control detectó interrupciones o irregularidades intermitentes en la entrada A de posición del cigüeñal. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Défaut intermittent du circuit du capteur A de position du vilebrequin",
+          "explanation": "Le calculateur a détecté des interruptions ou des irrégularités intermittentes sur l’entrée A de position du vilebrequin. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Sporadischer Stromkreisfehler an Kurbelwellen-Positionssensor A",
+          "explanation": "Das Steuergerät hat zeitweilige Aussetzer oder Unregelmäßigkeiten am Eingang A für die Kurbelwellenposition erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0339",
+        "fca-18-069-17#p0339"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "75530e6c58fe4876684e84e7b1e759df9b6c1058aba8d1a2c047acfe872bd363"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e2d9a93057952a1b6ac4d131a798cd5186df9987965a1edbad5fcdfe7fd02114"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0effda310e7fcb7f6a8f626fb626be11c43efe6f5f7f6965e81e6bd9e8940f95"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0335",
+      "obd2-p0336"
+    ]
+  },
+  {
+    "id": "obd2-p0342",
+    "namespace": "obd2",
+    "code": "P0342",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor A circuit low (bank 1 or single sensor)",
+          "explanation": "The position signal on channel A was electrically below the allowed limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor A de posición del árbol de levas (banco 1 o sensor único)",
+          "explanation": "La señal de posición del canal A quedó por debajo del límite eléctrico admitido. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur A de position d’arbre à cames (banc 1 ou capteur unique)",
+          "explanation": "Le signal de position du canal A se situait sous la limite électrique admise. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Nockenwellen-Positionssensor A (Bank 1 oder Einzelsensor)",
+          "explanation": "Das Positionssignal auf Kanal A lag unter dem zulässigen elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0342",
+        "ford-obd-diesel-my2023#p0342"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8d9c98e4b8dbe07c01c4f35d3e01e8b4baa9b9df20762b1603927e55f8954a37"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8529509260f8ba4af10d8a1f9f098882ab0b74c4da9e800221277a32e78ae511"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "727f60885cef253b394db677cbe59c404f1e07531fbdd5d8ef8445819ebf85ff"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0340",
+      "obd2-p0341",
+      "obd2-p0343"
+    ]
+  },
+  {
+    "id": "obd2-p0343",
+    "namespace": "obd2",
+    "code": "P0343",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor A circuit high (bank 1 or single sensor)",
+          "explanation": "The position signal on channel A was electrically above the allowed limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor A de posición del árbol de levas (banco 1 o sensor único)",
+          "explanation": "La señal de posición del canal A quedó por encima del límite eléctrico admitido. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur A de position d’arbre à cames (banc 1 ou capteur unique)",
+          "explanation": "Le signal de position du canal A se situait au-dessus de la limite électrique admise. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von Nockenwellen-Positionssensor A (Bank 1 oder Einzelsensor)",
+          "explanation": "Das Positionssignal auf Kanal A lag über dem zulässigen elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0343",
+        "ford-obd-diesel-my2023#p0343"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "647801d6ac04b3496f09ee20bdd1c0dc66153e99bda51f1f56908780c24491b8"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "51c5a202c757485373efb863328bd7f51185d56265caa7fea664a38d1414ff09"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "55658eb2fa41a40e753ffebe99340095c43d81113d6001f17aacc1406abf65a4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0340",
+      "obd2-p0341",
+      "obd2-p0342"
+    ]
+  },
+  {
+    "id": "obd2-p0345",
+    "namespace": "obd2",
+    "code": "P0345",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor A circuit fault (bank 2)",
+          "explanation": "The controller detected an abnormal electrical condition in the bank 2 camshaft position sensor A circuit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de posición del árbol de levas (banco 2)",
+          "explanation": "La unidad de control detectó una condición eléctrica anómala en el circuito del sensor A de posición del árbol de levas del banco 2. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de position d’arbre à cames (banc 2)",
+          "explanation": "Le calculateur a détecté une anomalie électrique dans le circuit du capteur A de position d’arbre à cames du banc 2. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Stromkreisfehler an Nockenwellen-Positionssensor A (Bank 2)",
+          "explanation": "Das Steuergerät hat einen auffälligen elektrischen Zustand im Stromkreis von Nockenwellen-Positionssensor A an Bank 2 erkannt. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0345",
+        "ford-obd-my2024-2025#p0345"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ad5ecd259bf3cd649dce7a7f2650c59f14266eae205318c557d61f3aa514b161"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "7123ed9fdcfcb847f441b3d0261bcbc8fe06221712f0d0786bf7ca182247e926"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "840d714bb3a9e4f9830b4eee4a78bbb0ec9671d012f77935110fa1d88dd05014"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0340",
+      "obd2-p0018",
+      "obd2-p0342"
+    ]
+  },
+  {
+    "id": "obd2-p0355",
+    "namespace": "obd2",
+    "code": "P0355",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Ignition coil E primary or secondary circuit fault",
+          "explanation": "Audi defines the code for either circuit. The cited Ford monitor checks the primary circuit only."
+        },
+        "es": {
+          "title": "Fallo en el circuito primario o secundario de la bobina de encendido E",
+          "explanation": "Audi define el código para cualquiera de los dos circuitos. El monitor de Ford citado solo comprueba el circuito primario."
+        },
+        "fr": {
+          "title": "Défaut du circuit primaire ou secondaire de la bobine d’allumage E",
+          "explanation": "Audi définit le code pour l’un ou l’autre des circuits. Le moniteur Ford cité contrôle uniquement le circuit primaire."
+        },
+        "de": {
+          "title": "Fehler im Primär- oder Sekundärstromkreis der Zündspule E",
+          "explanation": "Audi definiert den Code für beide möglichen Stromkreise. Die zitierte Ford-Diagnose prüft nur den Primärstromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0355",
+        "ford-obd-my2024-2025#p0355"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ce4b44298e16f2f440d808bf7011d7cc8c0e0a178ea939ea9bb3eeda806c6443"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "124e1ec0459888f6357996f8b5aab6c6fd69ebf89ea2ec915aba37e5d4696154"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d00d9e1d7c6ee1926a45616dd20f7327dfa29f133c2e7939c5ae3a2b2a3826f9"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0354",
+      "obd2-p0356"
+    ]
+  },
+  {
+    "id": "obd2-p0356",
+    "namespace": "obd2",
+    "code": "P0356",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Ignition coil F primary or secondary circuit fault",
+          "explanation": "Audi defines the code for either circuit. The cited Ford monitor checks the primary circuit only."
+        },
+        "es": {
+          "title": "Fallo en el circuito primario o secundario de la bobina de encendido F",
+          "explanation": "Audi define el código para cualquiera de los dos circuitos. El monitor de Ford citado solo comprueba el circuito primario."
+        },
+        "fr": {
+          "title": "Défaut du circuit primaire ou secondaire de la bobine d’allumage F",
+          "explanation": "Audi définit le code pour l’un ou l’autre des circuits. Le moniteur Ford cité contrôle uniquement le circuit primaire."
+        },
+        "de": {
+          "title": "Fehler im Primär- oder Sekundärstromkreis der Zündspule F",
+          "explanation": "Audi definiert den Code für beide möglichen Stromkreise. Die zitierte Ford-Diagnose prüft nur den Primärstromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0356",
+        "ford-obd-my2024-2025#p0356"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "490235c43f6811fb7941404dbb40da313d5df7cbf253248dd6579ef0db0a2f69"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d17f32597d81fe16bfd223ba0b2930564b5972789d95906774622f2bf0e9c3f2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "c524c7bf66bc09f2da29c69ba1fef43ed808ab48b69932c9bb367fb0533e8ebf"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0355",
+      "obd2-p0357"
+    ]
+  },
+  {
+    "id": "obd2-p0357",
+    "namespace": "obd2",
+    "code": "P0357",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Ignition coil G primary or secondary circuit fault",
+          "explanation": "Audi defines the code for either circuit. The cited Ford monitor checks the primary circuit only."
+        },
+        "es": {
+          "title": "Fallo en el circuito primario o secundario de la bobina de encendido G",
+          "explanation": "Audi define el código para cualquiera de los dos circuitos. El monitor de Ford citado solo comprueba el circuito primario."
+        },
+        "fr": {
+          "title": "Défaut du circuit primaire ou secondaire de la bobine d’allumage G",
+          "explanation": "Audi définit le code pour l’un ou l’autre des circuits. Le moniteur Ford cité contrôle uniquement le circuit primaire."
+        },
+        "de": {
+          "title": "Fehler im Primär- oder Sekundärstromkreis der Zündspule G",
+          "explanation": "Audi definiert den Code für beide möglichen Stromkreise. Die zitierte Ford-Diagnose prüft nur den Primärstromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0357",
+        "ford-obd-my2024-2025#p0357"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e9df1cb29144546cce86a82dad836f6186bd39c9848674a109f114334a328956"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9e610ae9fec8eeb65b9f6be4734bcae9d182785dd609f4a71d620288d836ada4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ca57a3aa83d779807e54d63a8ecaf165ca6c580ff09d3ee49b0d0ae9fccacfc8"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0356",
+      "obd2-p0358"
+    ]
+  },
+  {
+    "id": "obd2-p0358",
+    "namespace": "obd2",
+    "code": "P0358",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Ignition coil H primary or secondary circuit fault",
+          "explanation": "Audi defines the code for either circuit. The cited Ford monitor checks the primary circuit only."
+        },
+        "es": {
+          "title": "Fallo en el circuito primario o secundario de la bobina de encendido H",
+          "explanation": "Audi define el código para cualquiera de los dos circuitos. El monitor de Ford citado solo comprueba el circuito primario."
+        },
+        "fr": {
+          "title": "Défaut du circuit primaire ou secondaire de la bobine d’allumage H",
+          "explanation": "Audi définit le code pour l’un ou l’autre des circuits. Le moniteur Ford cité contrôle uniquement le circuit primaire."
+        },
+        "de": {
+          "title": "Fehler im Primär- oder Sekundärstromkreis der Zündspule H",
+          "explanation": "Audi definiert den Code für beide möglichen Stromkreise. Die zitierte Ford-Diagnose prüft nur den Primärstromkreis."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0358",
+        "ford-obd-my2024-2025#p0358"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "b718d5c066a47836436991bef6a0d3ead5cb53403cd57035315839a999db472b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6379506e43ffa5731029658beed84786ee867f4509776a84ec3d8b01a563c5fb"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e30787ac77c98b837567b68e32ddeeb0e1fd2339fb4f32fdd84a78f67c86b56f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0356",
+      "obd2-p0357"
+    ]
+  },
+  {
+    "id": "obd2-p0367",
+    "namespace": "obd2",
+    "code": "P0367",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Camshaft position sensor B circuit low (bank 1)",
+          "explanation": "The position signal on channel B was electrically below the allowed limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor B de posición del árbol de levas (banco 1)",
+          "explanation": "La señal de posición del canal B quedó por debajo del límite eléctrico admitido. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur B de position d’arbre à cames (banc 1)",
+          "explanation": "Le signal de position du canal B se situait sous la limite électrique admise. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von Nockenwellen-Positionssensor B (Bank 1)",
+          "explanation": "Das Positionssignal auf Kanal B lag unter dem zulässigen elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0367",
+        "gm-10-obdg02#p0367"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "3e3c9e7d0f499afcdd80546c8c186405413aaab331301a7b969ee4ab39bb500e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "814670a17d6674cfeb57f6df7a87b83ccc2f2d68b8f0a68be2c98a7e91ccdc01"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "3f64531606d440269b216b360a32ef50e206f9d1c4a26b2edf36dbfa3cfe83e4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0342",
+      "obd2-p0343",
+      "obd2-p0017"
+    ]
+  },
+  {
+    "id": "obd2-p0403",
+    "namespace": "obd2",
+    "code": "P0403",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EGR control circuit fault",
+          "explanation": "The exhaust gas recirculation control circuit failed a diagnostic check. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Fallo del circuito de control de la EGR",
+          "explanation": "El circuito de control de la recirculación de gases de escape no superó una comprobación de diagnóstico. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Défaut du circuit de commande EGR",
+          "explanation": "Le circuit de commande de la recirculation des gaz d’échappement a échoué à un contrôle de diagnostic. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Stromkreisfehler in der AGR-Ansteuerung",
+          "explanation": "Der Ansteuerstromkreis der Abgasrückführung hat eine Diagnoseprüfung nicht bestanden. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0403",
+        "audi-a8s8-my2013#p0403"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "977462e7119b5bfbef883d91b73cd185f5b793d7fd371b36b37ced73a7a96996"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "791d3d4bdec1540109a3e8a49ce31b1c2df09e3b4c70ad36c4a29f13925d7504"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "31499e13f16da3f6df4ab51dc63485414b79a81bde2680e04efa96f658c2ea85"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0401",
+      "obd2-p0402",
+      "obd2-p0404",
+      "obd2-p0405"
+    ]
+  },
+  {
+    "id": "obd2-p0404",
+    "namespace": "obd2",
+    "code": "P0404",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EGR control circuit range / performance",
+          "explanation": "The exhaust gas recirculation response was outside the expected range for the commanded position. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito de control de la EGR",
+          "explanation": "La respuesta de la recirculación de gases de escape quedó fuera del margen esperado para la posición solicitada. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit de commande EGR",
+          "explanation": "La réponse de la recirculation des gaz d’échappement est sortie de la plage attendue pour la position commandée. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im AGR-Ansteuerstromkreis",
+          "explanation": "Die Rückmeldung der Abgasrückführung lag für die angeforderte Stellung außerhalb des erwarteten Bereichs. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "honda-13-095-v3#p0404",
+        "ford-obd-my2024-2025#p0404"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "b9799acf9464c9cff5d11cc1fe4a78ede6147e6dc470cc9be674e34b97cedec4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f3da53741e167913b314b4369aac68a59deb58cf5b770faf0ea37986cc97b495"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ef0fe6fb45dab016e569508249de1a01b125664da9242a7ed9366e434c7f79d7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0403",
+      "obd2-p0405",
+      "obd2-p0406"
+    ]
+  },
+  {
+    "id": "obd2-p0405",
+    "namespace": "obd2",
+    "code": "P0405",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EGR sensor A circuit low",
+          "explanation": "The EGR sensor A signal was below the allowed electrical threshold. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor A de la EGR",
+          "explanation": "La señal del sensor A de la EGR quedó por debajo del umbral eléctrico admitido. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur A d’EGR",
+          "explanation": "Le signal du capteur A d’EGR se situait sous la limite électrique admise. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis von AGR-Sensor A",
+          "explanation": "Das Signal von AGR-Sensor A lag unter dem zulässigen elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0405",
+        "ford-obd-my2024-2025#p0405"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "15b48c7449f4c71b42bd2d8f4e3c9b959556ec2deffb39c8f81a63978ba2509d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ee79bc76f9afa749c89319b5a20db3fb2d1aaf30023595149aea4b1b0c6b045e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "c6b85726973e83cf5f266eb0e1a07d63976a11fb6a8a9027e3fcf5a81b5e8ca6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0406",
+      "obd2-p0403",
+      "obd2-p0404"
+    ]
+  },
+  {
+    "id": "obd2-p0406",
+    "namespace": "obd2",
+    "code": "P0406",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EGR sensor A circuit high",
+          "explanation": "The EGR sensor A signal was above the allowed electrical threshold. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor A de la EGR",
+          "explanation": "La señal del sensor A de la EGR quedó por encima del umbral eléctrico admitido. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur A d’EGR",
+          "explanation": "Le signal du capteur A d’EGR se situait au-dessus de la limite électrique admise. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis von AGR-Sensor A",
+          "explanation": "Das Signal von AGR-Sensor A lag über dem zulässigen elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0406",
+        "ford-obd-my2024-2025#p0406"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6a534a9eeae8bac5db00aee648eae94cbc516d2f1787f7ac61f51676de02c279"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "cb4745038726c429b72e8074bb14527e1ec7bc06e8663767227c247a15e31892"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "4582241a7fff3c324c877ae8be3045b9b91d0dd28ab251f90d3ea90821ec964f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0405",
+      "obd2-p0403",
+      "obd2-p0404"
+    ]
+  },
+  {
+    "id": "obd2-p0444",
+    "namespace": "obd2",
+    "code": "P0444",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EVAP purge valve A control circuit open",
+          "explanation": "The evaporative emissions purge valve A monitor detected an electrical condition consistent with an open circuit. A physical break requires separate confirmation."
+        },
+        "es": {
+          "title": "Circuito de mando abierto de la válvula de purga A del EVAP",
+          "explanation": "El monitor de la válvula de purga A del sistema EVAP detectó una condición eléctrica compatible con un circuito abierto. Una interrupción física requiere confirmación por separado."
+        },
+        "fr": {
+          "title": "Circuit de commande ouvert de la vanne de purge A du système EVAP",
+          "explanation": "Le moniteur de la vanne de purge A du système EVAP a détecté un état électrique compatible avec un circuit ouvert. Une coupure physique doit être confirmée séparément."
+        },
+        "de": {
+          "title": "Offener Ansteuerstromkreis am EVAP-Spülventil A",
+          "explanation": "Die Diagnose des EVAP-Spülventils A hat einen elektrischen Zustand erkannt, der auf einen offenen Stromkreis hinweist. Eine tatsächliche Unterbrechung muss gesondert bestätigt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0444",
+        "audi-a4s4-my2014#p0444-purge-current"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "b12209bcb2dc833f097a1c5ab2d8775015de0aa6bceb96311b6d2f035750cd20"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "bc766936524d2596e559e1a7c78c76bfd224815d81e0259e6d6c3d6e48a2c937"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "1cd8edc31a95b01a5b4f14b41c806c1fda987af37fa7b5d8a9185d3dc3593796"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0441",
+      "obd2-p0440"
+    ]
+  },
+  {
+    "id": "obd2-p0451",
+    "namespace": "obd2",
+    "code": "P0451",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EVAP pressure sensor or switch circuit range / performance",
+          "explanation": "The pressure input for the evaporative emissions system did not meet its plausibility or response check. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor o interruptor de presión del EVAP",
+          "explanation": "La entrada de presión del sistema de control de emisiones evaporativas no superó la prueba de plausibilidad o de respuesta. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur ou contacteur de pression EVAP",
+          "explanation": "L’entrée de pression du système de contrôle des vapeurs de carburant a échoué au contrôle de plausibilité ou de réponse. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis des EVAP-Drucksensors oder -schalters",
+          "explanation": "Das Drucksignal des Kraftstoffdampf-Rückhaltesystems hat die Plausibilitäts- oder Reaktionsprüfung nicht bestanden. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0451",
+        "ford-obd-my2024-2025#p0451"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "13def0a458a490c3d2f1d85e7bb6a54399b05b245782c55e4ef1696a408671c0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "cfceb96b98b944b6f6963a26024c6dbb31b15ff14414bb7c8b86d6b6616189e6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8de72071451c55a67ee8193501ebcd38ee56e019f197c076b07724fe194b05f1"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0452",
+      "obd2-p0453",
+      "obd2-p0440"
+    ]
+  },
+  {
+    "id": "obd2-p0452",
+    "namespace": "obd2",
+    "code": "P0452",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EVAP pressure sensor or switch circuit low",
+          "explanation": "The monitored EVAP pressure input was below its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor o interruptor de presión del EVAP",
+          "explanation": "La entrada de presión del EVAP quedó por debajo del umbral eléctrico supervisado. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur ou contacteur de pression EVAP",
+          "explanation": "L’entrée de pression EVAP était inférieure au seuil électrique surveillé. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Niedriger Pegel im Stromkreis des EVAP-Drucksensors oder -schalters",
+          "explanation": "Das überwachte EVAP-Drucksignal lag unter dem elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0452",
+        "ford-obd-my2024-2025#p0452"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "fc73c489aa724adc9d32cab102adc69b11db74cab433ec5e1347187d9031cf5e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0b98e3f167ef48f0564183a8c63b71237645edf9b7979aca941f259463321b03"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "76409245bcc792da299ce914c736dc8d7651592beef6cd4e980a0bf1314b202b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0451",
+      "obd2-p0453"
+    ]
+  },
+  {
+    "id": "obd2-p0453",
+    "namespace": "obd2",
+    "code": "P0453",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "EVAP pressure sensor or switch circuit high",
+          "explanation": "The monitored EVAP pressure input was above its electrical limit. The code alone does not establish that the component itself has failed."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor o interruptor de presión del EVAP",
+          "explanation": "La entrada de presión del EVAP superó el umbral eléctrico supervisado. El código por sí solo no confirma que el componente esté averiado."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur ou contacteur de pression EVAP",
+          "explanation": "L’entrée de pression EVAP était supérieure au seuil électrique surveillé. Ce code seul ne suffit pas à établir une défaillance du composant lui-même."
+        },
+        "de": {
+          "title": "Hoher Pegel im Stromkreis des EVAP-Drucksensors oder -schalters",
+          "explanation": "Das überwachte EVAP-Drucksignal lag über dem elektrischen Grenzwert. Der Code allein belegt keinen Defekt des Bauteils selbst."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a4s4-my2014#p0453",
+        "ford-obd-my2024-2025#p0453"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f4db01c15b2c385928ea76525c3ead944d76cacc08ad66367ed8997c6c94fb70"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d0c4a68ea28a17aa46766adf8999dff7ffca84587778a4b10edaaf43b15eef75"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "f9e29a4b87cf1c7d7f910325633778a0f87252f9f35486f5c9c175ccb98953d6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0451",
+      "obd2-p0452"
+    ]
+  },
+  {
+    "id": "obd2-p0506",
+    "namespace": "obd2",
+    "code": "P0506",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Idle speed lower than expected",
+          "explanation": "While idle control was active, measured engine speed stayed below the target by more than the monitor allows."
+        },
+        "es": {
+          "title": "Régimen de ralentí inferior al esperado",
+          "explanation": "Con el control de ralentí activo, el régimen medido se mantuvo por debajo del objetivo con una desviación mayor que la permitida."
+        },
+        "fr": {
+          "title": "Régime de ralenti inférieur à la valeur attendue",
+          "explanation": "Avec la régulation de ralenti active, le régime mesuré est resté sous la consigne au-delà de l’écart toléré."
+        },
+        "de": {
+          "title": "Leerlaufdrehzahl unter dem Sollwert",
+          "explanation": "Bei aktiver Leerlaufregelung lag die gemessene Drehzahl unter dem Sollwert und außerhalb der zulässigen Abweichung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0506",
+        "ford-obd-my2024-2025#p0506"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "d40891251c94851c4c853d650b554b5338756683a259ddb541405b42d6fffb27"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "e40612c2f7296d49f2767d523974c99cc239882d60f62a8f5ad8e2dc842a23f9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "63eb87a34e7e5f4c23d59d77c71b8096b5278c04c6c406ccf27f13c116960c3b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0507"
+    ]
+  },
+  {
+    "id": "obd2-p0507",
+    "namespace": "obd2",
+    "code": "P0507",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Idle speed higher than expected",
+          "explanation": "While idle control was active, measured engine speed stayed above the target by more than the monitor allows."
+        },
+        "es": {
+          "title": "Régimen de ralentí superior al esperado",
+          "explanation": "Con el control de ralentí activo, el régimen medido se mantuvo por encima del objetivo con una desviación mayor que la permitida."
+        },
+        "fr": {
+          "title": "Régime de ralenti supérieur à la valeur attendue",
+          "explanation": "Avec la régulation de ralenti active, le régime mesuré est resté au-dessus de la consigne au-delà de l’écart toléré."
+        },
+        "de": {
+          "title": "Leerlaufdrehzahl über dem Sollwert",
+          "explanation": "Bei aktiver Leerlaufregelung lag die gemessene Drehzahl über dem Sollwert und außerhalb der zulässigen Abweichung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p0507",
+        "ford-obd-my2024-2025#p0507"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ba8c16fa9c6e1cdbedbf5f3441cb2325fb7ef7ed696571f341da741ab236faff"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "0fe561d6e862445526c3f42ecb7ce8a2aa9f3971c919d3732ba13e77763eb744"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "9f0bd18abce83b28c01c88f88686024abfb9cec03ce587c762df3f2f5bcf7e8d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0506"
+    ]
+  },
+  {
+    "id": "obd2-p0562",
+    "namespace": "obd2",
+    "code": "P0562",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle system voltage low",
+          "explanation": "The reporting control module measured system supply voltage below its diagnostic limit. The code only describes the voltage condition."
+        },
+        "es": {
+          "title": "Tensión baja en la red eléctrica del vehículo",
+          "explanation": "La unidad que registró el código midió una tensión de alimentación inferior al umbral de diagnóstico. El código solo describe el estado de la tensión."
+        },
+        "fr": {
+          "title": "Tension basse du réseau électrique du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a mesuré une tension d’alimentation inférieure au seuil de diagnostic. Le code décrit seulement l’état de la tension."
+        },
+        "de": {
+          "title": "Zu niedrige Bordnetzspannung",
+          "explanation": "Das meldende Steuergerät hat eine Versorgungsspannung unter dem Diagnosegrenzwert gemessen. Der Code beschreibt nur den Spannungszustand."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-hev-my2013#p0562",
+        "fca-star-s2208000041#p0562"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "8cada62aa419f50f7ff893f586f3476df824c26b8176a5e566e5ce8a3f3916ef"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "6e1bd4b53ce0c8a1aadd8e4bf20ca2a649ef79b8dc69f84b9cfc46c760d7db91"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "cded05f9e369996a02745caf9a85edd24f4484b4212d1be245f6fbdd75cdf800"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0563"
+    ]
+  },
+  {
+    "id": "obd2-p0563",
+    "namespace": "obd2",
+    "code": "P0563",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle system voltage high",
+          "explanation": "The reporting control module measured system supply voltage above its diagnostic limit. The code only describes the voltage condition."
+        },
+        "es": {
+          "title": "Tensión alta en la red eléctrica del vehículo",
+          "explanation": "La unidad que registró el código midió una tensión de alimentación superior al umbral de diagnóstico. El código solo describe el estado de la tensión."
+        },
+        "fr": {
+          "title": "Tension élevée du réseau électrique du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a mesuré une tension d’alimentation supérieure au seuil de diagnostic. Le code décrit seulement l’état de la tension."
+        },
+        "de": {
+          "title": "Zu hohe Bordnetzspannung",
+          "explanation": "Das meldende Steuergerät hat eine Versorgungsspannung über dem Diagnosegrenzwert gemessen. Der Code beschreibt nur den Spannungszustand."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "ford-obd-hev-my2013#p0563",
+        "fca-08-166-22#p0563"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "b401b118b885ce5d74fdf5ca8f31845fedfc1288398e7a805392bcd0d29cbb12"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "57029cbda10c28d722882c07d36bc2eb14e4549575552e5bc416f5e739bd55c3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "17000053bf9ffbf66a3f6d08464941977ab95acc15b7bfd6f29d8816812794bd"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0562"
+    ]
+  },
+  {
+    "id": "obd2-p2181",
+    "namespace": "obd2",
+    "code": "P2181",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Engine cooling system performance fault",
+          "explanation": "The coolant temperature behavior did not match what the cooling system monitor expected during its test."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo del sistema de refrigeración del motor",
+          "explanation": "Durante la prueba, la evolución de la temperatura del refrigerante no coincidió con la esperada por el monitor del sistema de refrigeración."
+        },
+        "fr": {
+          "title": "Fonctionnement anormal du système de refroidissement du moteur",
+          "explanation": "Pendant le test, l’évolution de la température du liquide de refroidissement s’est écartée de celle attendue par le moniteur."
+        },
+        "de": {
+          "title": "Funktionsabweichung im Motorkühlsystem",
+          "explanation": "Der Verlauf der Kühlmitteltemperatur wich bei der Prüfung vom erwarteten Verhalten des Kühlsystems ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-29"
+      },
+      "evidence": [
+        "audi-a8s8-my2013#p2181",
+        "dtna-6l-engine-diagnostics#p2181"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "28b9fc417e9116366e8c04d48fc79c07c6808b2cd173d3a3dc38c01a65c0b6ac"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "174c06c16c814d2224b1970d7e9145b4d4005dff319fc3d82bc8920cdf3fd04b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-29",
+          "fingerprint": "ce4dd59be0b8164f5c53e7966036ae3acede64bc6493a28406b8779c9bf7060c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0128",
+      "obd2-p0116"
+    ]
+  }
+]

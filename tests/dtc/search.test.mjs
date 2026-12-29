@@ -127,9 +127,9 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 100 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 150 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 100);
+  assert.equal(index.length, 150);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
@@ -392,20 +392,20 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '100 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 100 results');
+  assert.equal(page.get('total').textContent, '150 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 150 results');
   assert.equal(shownCodes(page).length, 20);
   assert.equal(page.get('filters').hidden, true);
   assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 100 results');
+  assert.equal(page.get('count').textContent, '21–40 of 150 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(shownCodes(page)[0], 'P0456');
+  assert.equal(shownCodes(page)[0], 'P2181');
   assert.equal(page.get('code-sort').attributes.get('aria-sort'), 'descending');
 
-  for (const [query, expected] of [['P03', 'P0335'], ['OXygen', 'P0130'], ['temperature', 'P0117'],
+  for (const [query, expected] of [['P03', 'P0335'], ['OXygen', 'P0161'], ['temperature', 'P0117'],
     ['misfire', 'P0300'], ['crankshaft', 'P0335'], ['0335', 'P0335']]) {
     page.edit(query);
     await page.ready();
@@ -420,7 +420,7 @@ test('one input filters, pages and sorts the catalog without fetching cards', as
   assert.equal(page.get('code').textContent, 'P0335');
   page.submit('P0301');
   await page.ready();
-  assert.deepEqual(page.requests, ['dtc/list-en.json', 'dtc/cards-en-0.json']);
+  assert.deepEqual(page.requests, ['dtc/list-en.json', 'dtc/cards-en-1.json', 'dtc/cards-en-0.json']);
 });
 
 test('category choices follow the catalog and Clear resets the filter and query', async () => {
@@ -443,14 +443,14 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 101 results');
+  assert.equal(page.get('count').textContent, '1–20 of 151 results');
 });
 
 test('slow and failed requests never show a previous card and can be retried', async () => {
   let releaseEnglish;
   const pending = new Promise(resolve => { releaseEnglish = resolve; });
   let fail = true;
-  const page = open('&dtc=P0335', 'en', index, true, path => {
+  const page = open('&dtc=P0302', 'en', index, true, path => {
     if (path === 'dtc/cards-en-0.json') return pending;
     if (path === 'dtc/cards-fr-0.json' && fail) {
       fail = false;
