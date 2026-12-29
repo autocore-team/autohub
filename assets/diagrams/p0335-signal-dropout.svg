@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="288" viewBox="0 0 360 288" role="img" aria-labelledby="title description">
+<title id="title">Normal signal and additional dropout</title>
+<desc id="description">The expected reference interval appears in both digital traces, where two designed missing positions pass the sensor. One extra missing pulse appears only in the lower trace and represents a possible fault.</desc>
+<style>
+text { font: 600 14px system-ui, sans-serif; fill: #17304a; }
+.small { font-size: 12px; }
+.label { font-size: 16px; }
+.frame { fill: #fff; stroke: #ccd9e5; }
+.guide { fill: none; stroke: #8094aa; stroke-width: 1.25; }
+.signal { fill: none; stroke: #136599; stroke-width: 2.4; stroke-linejoin: round; }
+.hall { stroke: #08736b; }
+.accent { fill: #914219; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#415f7c"/></marker>
+</defs>
+<rect class="frame" x="0.5" y="0.5" width="359" height="287" rx="14"/>
+<text class="label" x="16" y="26">Normal signal vs. signal dropout</text>
+<text class="small" x="16" y="47">Illustrative digital traces</text>
+<rect x="146" y="99" width="51" height="134" rx="4" fill="#e1eff8"/>
+<path d="M171.5 98V79" stroke="#235f88" stroke-width="1.5"/>
+<text class="small" x="171.5" y="74" text-anchor="middle">Designed reference interval</text>
+<text x="23" y="106">Normal signal</text>
+<path class="signal" d="M23 144H32v-26h11v26H56v-26h11v26H80v-26h11v26H104v-26h11v26H128v-26h11v26H200v-26h11v26H224v-26h11v26H248v-26h11v26H272v-26h11v26H296v-26h11v26H320v-26h11v26H338"/>
+<text x="23" y="177">Additional dropout</text>
+<rect x="268" y="183" width="23" height="51" rx="3" fill="#fff2e4" stroke="#a75424" stroke-dasharray="4 3"/>
+<path class="signal" d="M23 218H32v-26h11v26H56v-26h11v26H80v-26h11v26H104v-26h11v26H128v-26h11v26H200v-26h11v26H224v-26h11v26H248v-26h11v26H296v-26h11v26H320v-26h11v26H338"/>
+<path d="M279.5 234v8" stroke="#a75424" stroke-width="1.5"/>
+<text class="small accent" x="279.5" y="254" text-anchor="middle">Unexpected gap</text>
+<path class="guide" d="M23 270h315" marker-end="url(#arrow)"/>
+<rect x="158" y="261" width="44" height="17" fill="#fff"/>
+<text class="small" x="180" y="273" text-anchor="middle">Time</text>
+</svg>

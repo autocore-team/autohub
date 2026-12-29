@@ -1,0 +1,882 @@
+{
+  "recordId": "obd2-p0335",
+  "heading": "Crankshaft Position Sensor A Circuit Malfunction",
+  "description": "Learn what P0335 means, how to interpret cranking RPM and crankshaft sensor waveforms, and what to check before replacing the sensor.",
+  "reviewedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "audi",
+      "catalogId": "audi-a8s8-my2013",
+      "scope": "Audi’s March 2013 quick reference for the 2013 A8, A8L and S8. Used for the published DTC descriptions."
+    },
+    {
+      "id": "bosch-wheel",
+      "publisher": "Bosch Motorsport",
+      "title": "ECU MS 3 Sport — User Manual",
+      "edition": "Section 3, Technical Data",
+      "url": "https://www.bosch-motorsport.com/media/downloads/ecu_ms_3_sport_en.pdf",
+      "scope": "The MS 3 Sport ECU configuration with the illustrated 60−2 crank wheel. The document also lists another supported wheel pattern."
+    },
+    {
+      "id": "bosch-hall",
+      "publisher": "Bosch Motorsport",
+      "title": "Hall-Effect Speed Sensor Mini-HA-P Sealed",
+      "edition": "Product data sheet",
+      "url": "https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20sheet_69875339_Speed_Sensor_Hall-Effect_Mini-HA-P_sealed.pdf",
+      "scope": "The Mini-HA-P sealed Hall-effect product as a powered digital sensor example. Its electrical specifications are sensor-specific."
+    },
+    {
+      "id": "pico-inductive",
+      "publisher": "Pico Technology",
+      "title": "Crankshaft position sensor (floating, running)",
+      "edition": "Automotive guided test AGT-429",
+      "url": "https://www.picoauto.com/library/automotive-guided-tests/sensors/crankshaft-position/AGT-429-crankshaft-position-floating-running/",
+      "scope": "Floating inductive CKP sensors and pulse wheels. Signal shape and connections vary by vehicle."
+    },
+    {
+      "id": "pico-hall",
+      "publisher": "Pico Technology",
+      "title": "Crankshaft position (Hall effect, running)",
+      "edition": "Automotive guided test AGT-012",
+      "url": "https://www.picoauto.com/library/automotive-guided-tests/sensors/crankshaft-position/agt-012-crankshaft-position-hall-effect-running/",
+      "scope": "Digital Hall-effect CKP sensors of the type described in this guided test. Other active sensor designs exist."
+    },
+    {
+      "id": "hella",
+      "publisher": "HELLA",
+      "title": "Crankshaft sensor",
+      "edition": "Tech World workshop guide",
+      "url": "https://www.hella.com/techworld/uk/technical/sensors-and-actuators/crankshaft-sensor/",
+      "scope": "General workshop guidance for inductive and Hall-effect crankshaft sensors. Use the applicable vehicle specifications and wiring diagram."
+    },
+    {
+      "id": "ford",
+      "publisher": "Ford Motor Company / Continental",
+      "title": "2012 MY OBD System Operation Summary for Fiesta",
+      "edition": "July 27, 2011 revision",
+      "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1201_16.pdf",
+      "scope": "2012 model-year Fiesta OBD strategy covered by this summary. Monitor conditions are application-specific."
+    },
+    {
+      "id": "toyota-rpm",
+      "publisher": "Toyota",
+      "title": "2004 Prius Repair Manual — DTC P0335",
+      "edition": "RM1075U, preliminary release; OEM pages hosted by a third party",
+      "url": "https://toyotaspace.com/wp-content/uploads/2025/01/P0335-Toyota.pdf",
+      "scope": "2004 Prius in factory repair manual RM1075U. Used for the meaning of Engine Speed in Data List and the different CKP fault paths. This hybrid’s starting system is application-specific."
+    },
+    {
+      "id": "toyota-battery",
+      "publisher": "Toyota Motor Sales, USA",
+      "title": "MIL ON — P0335 and/or P0340 Due to Low Battery Voltage",
+      "edition": "Tech Tip T-TT-0010-10",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10132812-9999.pdf",
+      "scope": "Only Toyota models and model years in the bulletin’s U.S. applicability table. Used for the effect of low battery voltage and the freeze-frame example."
+    },
+    {
+      "id": "gm-harness",
+      "publisher": "General Motors",
+      "title": "Malfunction Indicator Lamp Illuminated — DTCs P0335 and/or P0336 Set",
+      "edition": "17-NA-175, May 2017",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2017/MC-10137670-9999.pdf",
+      "scope": "2016–2017 Chevrolet Cruze Gen II (VIN B), LE2 engine, in North America, South America, Korea and Europe. The bulletin applies to the contact condition it describes."
+    },
+    {
+      "id": "nissan-heat",
+      "publisher": "Nissan North America",
+      "title": "2003 Altima and Sentra With QR25DE Engine — Crank Angle Sensor / ECM Reprogramming",
+      "edition": "NTB06-051 / R0606, NHTSA 06V-242",
+      "url": "https://static.nhtsa.gov/odi/rcl/2006/RCRIT-06V242-9126.pdf",
+      "scope": "U.S. recall on certain 2003 Nissan Altima L31 and Sentra B15 vehicles with the QR25DE 2.5-litre engine, limited to listed VIN ranges and confirmed campaign eligibility."
+    },
+    {
+      "id": "gm-cooldown",
+      "publisher": "General Motors",
+      "title": "Crankshaft Position Sensor Engine Stall",
+      "edition": "06083, NHTSA 07V-521",
+      "url": "https://static.nhtsa.gov/odi/rcl/2007/RCRIT-07V521-7609.pdf",
+      "scope": "U.S. recall documentation for certain 2001 Chevrolet Silverado and Suburban, and GMC Sierra and Yukon XL vehicles with the 8.1-litre L18 V8 (VIN G), limited to listed VIN breakpoints."
+    }
+  ],
+  "introClaims": [
+    {
+      "text": "P0335 does not prove that the crankshaft position sensor itself has failed.",
+      "evidence": [
+        {
+          "source": "gm-harness",
+          "page": 1,
+          "section": "Applicability, cause and correction"
+        },
+        {
+          "source": "toyota-rpm",
+          "page": 1,
+          "section": "Circuit description, possible causes and monitor strategy"
+        }
+      ],
+      "emphasis": "strong"
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What does P0335 mean?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The engine control unit (ECU) has detected a fault involving the crankshaft position signal identified as sensor A. The 2012 Ford Fiesta monitor can set P0335 when it detects no crankshaft signal. That result tells you what the ECU detected. Finding the cause still requires checking the signal path and the parts that produce it.",
+          "evidence": [
+            {
+              "source": "ford",
+              "page": 101,
+              "section": "Crankshaft Position Sensor Monitor"
+            },
+            {
+              "source": "audi",
+              "page": 265,
+              "section": "DTC Chart, P0335, P0336, P0340 and P0341 rows"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensor-operation",
+      "heading": "How the crankshaft position sensor works",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "A fixed crankshaft position (CKP) sensor sits close to a wheel that turns with the crankshaft. There is a small air gap between the sensor tip and the tooth tips. As the teeth pass, they change the magnetic field at the sensor and produce a repeating electrical signal. The ECU uses the timing of that signal to work out how fast the crankshaft is turning and where it is in its rotation.",
+          "evidence": [
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "image": "p0335-crankshaft-detection.svg",
+        "width": 360,
+        "height": 344,
+        "alt": "A fixed sensor sits above a rotating wheel across an air gap. The wheel has 58 teeth and two adjacent empty positions for a reference mark. An arrow shows rotation and a wire carries the sensor signal to the ECU.",
+        "caption": {
+          "text": "Simplified 60 minus 2 wheel example. It has 58 teeth and two adjacent missing positions. Other engines can use different patterns. The air gap is drawn for clarity and has no dimension here.",
+          "evidence": [
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "signal-purpose",
+      "heading": "Why the engine needs a crankshaft signal",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The ECU uses crankshaft speed and angle to time fuel injection and, on spark-ignition engines, the spark. On systems that also use a camshaft position sensor, the camshaft signal adds engine-cycle information so the ECU can distinguish strokes that share the same crankshaft position.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            },
+            {
+              "source": "ford",
+              "page": 100,
+              "section": "Camshaft Position Sensor Monitor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensor-types",
+      "heading": "Inductive vs. Hall-effect sensors",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "An inductive pickup uses a coil and magnet to generate an alternating signal. At the same sensor gap, faster rotation normally produces more cycles per second and greater signal amplitude. At low cranking speed the signal can be smaller.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            }
+          ]
+        },
+        {
+          "text": "A digital Hall-effect sensor of the type shown needs electrical power and a ground. Its electronics switch the output between low and high levels. Faster rotation means more pulses in the same time. The output levels are set by the circuit.",
+          "evidence": [
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "bosch-hall",
+              "page": 1,
+              "section": "Application, Electrical Data and connector signals"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "image": "p0335-sensor-signals.svg",
+        "width": 360,
+        "height": 360,
+        "alt": "Two equal time windows per sensor compare slower and faster rotation. The inductive signal has taller, closer waves at higher speed. The digital Hall signal has closer pulses of the same height.",
+        "caption": {
+          "text": "Illustrative waveforms over equal time windows. The inductive trace swings around a reference line. The Hall trace switches between two levels. Actual output and circuit details depend on the sensor.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "bosch-hall",
+              "page": 1,
+              "section": "Application, Electrical Data and connector signals"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reluctor-wheel",
+      "heading": "How the reluctor wheel works",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The reluctor wheel, also called a trigger wheel, gives the sensor a pattern to read. A missing-tooth design has an intentional long interval in that pattern. The ECU uses the interval as an angular reference. In the illustrated example, an extra interruption among the regular pulses is a separate event. The Fiesta monitor illustrates why an unexpected tooth count or timing interval can matter.",
+          "evidence": [
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "ford",
+              "page": 101,
+              "section": "Crankshaft Position Sensor Monitor"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "image": "p0335-signal-dropout.svg",
+        "width": 360,
+        "height": 288,
+        "alt": "Two digital traces share the same time axis. Each has the expected longer low interval at the wheel reference. The second trace also has an unexpected interruption between ordinary pulses.",
+        "caption": {
+          "text": "Illustrative digital traces showing a short window of a revolution. Both have the designed reference interval. The dashed band marks an additional dropout in the lower trace. A real fault can have a different shape.",
+          "evidence": [
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "ford",
+              "page": 101,
+              "section": "Crankshaft Position Sensor Monitor"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "symptoms",
+      "heading": "Common symptoms",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "The starter turns the engine, but it does not start. The engine can also cut out or run unevenly when the signal is intermittent.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "gm-cooldown",
+              "page": 2,
+              "section": "Condition and vehicles involved"
+            }
+          ]
+        },
+        {
+          "text": "The check-engine light may come on. A brief interruption can also stop the engine before the monitor has time to register the fault, as Nissan documented in a recall.",
+          "evidence": [
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot-no-start",
+      "heading": "Why the engine may fail to start when hot",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "A warm engine can crank without starting if the needed crankshaft signal is missing at that moment. Nissan documented a temperature-sensitive signal interruption in certain 2003 U.S. Altima and Sentra models. GM separately documented affected 2001 trucks that could restart after cooling. These examples show why recording the signal while the symptom is present matters. A hot no-start by itself leaves the cause open.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            },
+            {
+              "source": "gm-cooldown",
+              "page": 2,
+              "section": "Condition and vehicles involved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible-causes",
+      "heading": "Possible causes",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "A damaged harness, loose or corroded connector, open circuit or short can interrupt or distort the signal. A failed pickup is another possibility.",
+          "evidence": [
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            },
+            {
+              "source": "hella",
+              "section": "Symptoms and causes of failure"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            }
+          ]
+        },
+        {
+          "text": "A powered digital sensor can lose its supply or ground connection. Verify the circuit design in the wiring diagram for the vehicle.",
+          "evidence": [
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "bosch-hall",
+              "page": 1,
+              "section": "Application, Electrical Data and connector signals"
+            },
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            }
+          ]
+        },
+        {
+          "text": "A damaged reluctor wheel, an excessive sensor-to-wheel gap or contamination around the sensing face or wheel can affect what the pickup reads.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "hella",
+              "section": "Symptoms and causes of failure"
+            }
+          ]
+        },
+        {
+          "text": "Slow or uneven cranking can make the signal harder to interpret. Low speed reduces the output of an inductive pickup. Toyota also documented low battery voltage contributing to P0335 on the vehicles in its U.S. tech tip.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "toyota-battery",
+              "page": 1,
+              "section": "Applicable vehicles, condition and recommendation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-data",
+      "heading": "What live diagnostic data can tell you",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "If the engine is physically turning and the scan tool still shows zero engine RPM, the ECU may not be receiving or recognizing a usable speed signal. Toyota documents this behavior in the 2004 Prius Engine Speed data item. The same service information lists the sensor, wiring and trigger plate as separate possibilities.",
+          "evidence": [
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 2,
+              "section": "Wiring diagram, freeze-frame advice and Engine Speed Data List hint"
+            }
+          ]
+        },
+        {
+          "text": "A nonzero RPM value tells you that the ECU calculated a speed. The number cannot show individual pulse shape, pulse height, unexpected gaps or intermittent dropouts. The Ford monitor documents faults where a signal is present but its timing or tooth pattern fails a check. A technician can compare an oscilloscope capture from the fault condition with the vehicle’s service information.",
+          "evidence": [
+            {
+              "source": "toyota-rpm",
+              "page": 2,
+              "section": "Wiring diagram, freeze-frame advice and Engine Speed Data List hint"
+            },
+            {
+              "source": "ford",
+              "page": 101,
+              "section": "Crankshaft Position Sensor Monitor"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-before-you-replace",
+      "heading": "Check before you replace",
+      "format": "steps",
+      "claims": [
+        {
+          "text": "Keep the stored codes and freeze-frame data. Note whether the engine was cold or warm, whether it cranked normally and whether the problem was a stall or a no-start. Those conditions help focus the checks.",
+          "evidence": [
+            {
+              "source": "toyota-rpm",
+              "page": 2,
+              "section": "Wiring diagram, freeze-frame advice and Engine Speed Data List hint"
+            },
+            {
+              "source": "toyota-battery",
+              "page": 1,
+              "section": "Applicable vehicles, condition and recommendation"
+            },
+            {
+              "source": "toyota-battery",
+              "page": 2,
+              "section": "P0335 freeze-frame example"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            }
+          ]
+        },
+        {
+          "text": "Check the battery and cranking behavior against vehicle specifications. Look for an applicable service bulletin and inspect accessible wiring and connectors for damage or poor connections.",
+          "evidence": [
+            {
+              "source": "toyota-battery",
+              "page": 1,
+              "section": "Applicable vehicles, condition and recommendation"
+            },
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            },
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            }
+          ]
+        },
+        {
+          "text": "Identify the sensor and circuit from service information. On a powered sensor, have the supply, ground and digital signal checked as specified. On an inductive design, a resistance check is useful only where the procedure calls for it. Never apply an ohmmeter to an unidentified sensor.",
+          "evidence": [
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            },
+            {
+              "source": "bosch-hall",
+              "page": 1,
+              "section": "Application, Electrical Data and connector signals"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            }
+          ]
+        },
+        {
+          "text": "If the fault comes and goes, ask for a signal capture while it is happening. Use the specified test points and check trigger-wheel condition and sensor mounting or gap when the service procedure calls for it. A static resistance check can miss a loss of pulses during rotation or a fault that appears only under some conditions.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            },
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            },
+            {
+              "source": "gm-cooldown",
+              "page": 2,
+              "section": "Condition and vehicles involved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replacement-costs",
+      "heading": "Why replacing parts can get expensive",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "A replacement adds parts and labor. If a driveshaft has rubbed through the wiring, a new sensor leaves the original fault in place. GM’s Cruze bulletin calls for a harness repair and lists no replacement parts for that repair. Ask which check points to the proposed part.",
+          "evidence": [
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturer-example",
+      "heading": "Documented manufacturer examples",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "GM bulletin 17-NA-175 covers 2016–2017 Chevrolet Cruze Gen II (VIN B) with the LE2 engine in North America, South America, Korea and Europe. On vehicles covered by the bulletin, slack in the crankshaft sensor harness could allow it to contact the passenger-side front driveshaft and set P0335 or P0336. GM calls for inspecting and repairing the harness and securing it at the engine bracket.",
+          "evidence": [
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            }
+          ]
+        },
+        {
+          "text": "Nissan recall bulletin NTB06-051 covers certain 2003 U.S. Altima (L31) and Sentra (B15) cars with the 2.5-litre QR25DE, subject to VIN and campaign eligibility. Nissan documented that temperature changes around the sensor could briefly interrupt its signal and stall the engine at low speed. The engine control module (ECM) might have too little time to detect the interruption or log a fault. The bulletin treats any stored trouble codes as separate from the recall.",
+          "evidence": [
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            },
+            {
+              "source": "nissan-heat",
+              "page": 4,
+              "section": "Repair overview and handling of stored trouble codes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code-comparison",
+      "heading": "P0335 vs. P0336 vs. P0340",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "P0335 concerns the crankshaft sensor A circuit. P0336 is the crankshaft sensor A range or performance code. In Ford’s Fiesta example, P0336 can cover implausible tooth timing, an unexpected tooth count or a missing crank signal when the camshaft signal shows the engine is turning.",
+          "evidence": [
+            {
+              "source": "audi",
+              "page": 265,
+              "section": "DTC Chart, P0335, P0336, P0340 and P0341 rows"
+            },
+            {
+              "source": "ford",
+              "page": 101,
+              "section": "Crankshaft Position Sensor Monitor"
+            }
+          ]
+        },
+        {
+          "text": "P0340 points to the camshaft sensor A circuit. P0341 concerns the range or performance of that camshaft signal. If a crankshaft code and a camshaft code appear together, check the manufacturer’s diagnostic order and the recorded conditions. Toyota, for example, documents low battery voltage contributing to P0335 or P0340 on the listed vehicles.",
+          "evidence": [
+            {
+              "source": "audi",
+              "page": 265,
+              "section": "DTC Chart, P0335, P0336, P0340 and P0341 rows"
+            },
+            {
+              "source": "ford",
+              "page": 100,
+              "section": "Camshaft Position Sensor Monitor"
+            },
+            {
+              "source": "toyota-battery",
+              "page": 1,
+              "section": "Applicable vehicles, condition and recommendation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Frequently asked questions",
+      "format": "faq",
+      "claims": [
+        {
+          "question": "Can a bad crankshaft sensor cause a no-start?",
+          "text": "Yes. If the ECU loses the signal it uses for engine speed and timing, the engine can turn without starting. A problem elsewhere in the signal circuit can cause the same symptom.",
+          "evidence": [
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            }
+          ]
+        },
+        {
+          "question": "Can a crankshaft sensor fail when hot?",
+          "text": "A crankshaft signal can drop out with changes in temperature. Nissan documented this on certain 2003 QR25DE-equipped vehicles. Reproduce the symptom and check the signal before attributing a hot no-start to the sensor.",
+          "evidence": [
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            }
+          ]
+        },
+        {
+          "question": "Can a faulty sensor work again after cooling down?",
+          "text": "Yes, an intermittent fault can allow a restart. GM documented this on certain 2001 8.1-litre trucks, including vehicles that restarted after a cool-down period. A successful restart leaves the intermittent fault to be diagnosed.",
+          "evidence": [
+            {
+              "source": "gm-cooldown",
+              "page": 2,
+              "section": "Condition and vehicles involved"
+            }
+          ]
+        },
+        {
+          "question": "Can wiring problems cause P0335?",
+          "text": "Yes. GM lists harness contact with the driveshaft as a possible cause of P0335 or P0336 on the Cruze vehicles covered by bulletin 17-NA-175. A damaged connection can interrupt the signal before it reaches the ECU.",
+          "evidence": [
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            },
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            }
+          ]
+        },
+        {
+          "question": "Can a weak battery contribute to P0335?",
+          "text": "Yes, low battery voltage can contribute. Toyota documented cases involving uneven crankshaft speed on the U.S. vehicles in its tech tip. Check battery condition and cranking according to the vehicle’s specifications.",
+          "evidence": [
+            {
+              "source": "toyota-battery",
+              "page": 1,
+              "section": "Applicable vehicles, condition and recommendation"
+            },
+            {
+              "source": "toyota-battery",
+              "page": 2,
+              "section": "P0335 freeze-frame example"
+            }
+          ]
+        },
+        {
+          "question": "Does zero RPM while cranking mean a bad sensor?",
+          "text": "Zero RPM is a clue that the ECU may not be seeing a usable speed signal while the engine turns. The sensor, wiring and trigger wheel all need to be considered.",
+          "evidence": [
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 2,
+              "section": "Wiring diagram, freeze-frame advice and Engine Speed Data List hint"
+            },
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            }
+          ]
+        },
+        {
+          "question": "Can a crankshaft sensor fail without a fault code?",
+          "text": "A very brief interruption can occur before a monitor has time to register a fault. Nissan documented this on the vehicles covered by recall 06V-242.",
+          "evidence": [
+            {
+              "source": "nissan-heat",
+              "page": 2,
+              "section": "Applied vehicles and VINs, and temperature-related signal interruption"
+            }
+          ]
+        },
+        {
+          "question": "Can a multimeter fully test a crankshaft sensor?",
+          "text": "A meter can check selected values when the service procedure calls for it. A static resistance reading cannot show the sequence of pulses or a brief dropout under load or during cranking. Use the specified test for the sensor type. A resistance test can damage a Hall sensor.",
+          "evidence": [
+            {
+              "source": "hella",
+              "section": "Checking the crankshaft sensor"
+            },
+            {
+              "source": "pico-inductive",
+              "section": "Further guidance"
+            },
+            {
+              "source": "pico-hall",
+              "section": "Further guidance"
+            }
+          ]
+        },
+        {
+          "question": "What is the difference between a crankshaft and a camshaft position sensor?",
+          "text": "The crankshaft sensor reports crankshaft speed and angle. The camshaft sensor reports camshaft position, which the ECU can use to identify the engine-cycle phase. They monitor different rotating parts.",
+          "evidence": [
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "bosch-wheel",
+              "page": 10,
+              "section": "3.4.1 Camshaft and Crankshaft Sensors, Figure 5 and tooth-count table"
+            },
+            {
+              "source": "ford",
+              "page": 100,
+              "section": "Camshaft Position Sensor Monitor"
+            }
+          ]
+        },
+        {
+          "question": "Can P0335 return after replacing the sensor?",
+          "text": "Yes. A damaged harness or trigger wheel can still cause the same fault after the sensor has been replaced. Check the original fault conditions and confirm that the repair addressed the cause.",
+          "evidence": [
+            {
+              "source": "gm-harness",
+              "page": 1,
+              "section": "Applicability, cause and correction"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 1,
+              "section": "Circuit description, possible causes and monitor strategy"
+            },
+            {
+              "source": "toyota-rpm",
+              "page": 2,
+              "section": "Wiring diagram, freeze-frame advice and Engine Speed Data List hint"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalRelatedRecordIds": [
+    "obd2-p0340",
+    "obd2-p0341"
+  ]
+}

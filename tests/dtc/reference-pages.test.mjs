@@ -13,7 +13,8 @@ const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
 const misfireSource = JSON.parse(read('data/dtc/reference-pages/p0300.json'));
 const leanSource = JSON.parse(read('data/dtc/reference-pages/p0171.json'));
 const coolantSource = JSON.parse(read('data/dtc/reference-pages/p0128.json'));
-const referenceSources = [pageSource, misfireSource, leanSource, coolantSource];
+const crankshaftSource = JSON.parse(read('data/dtc/reference-pages/p0335.json'));
+const referenceSources = [pageSource, misfireSource, leanSource, coolantSource, crankshaftSource];
 const catalog = loadCatalog();
 const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, ...referenceSources.slice(1)], diagnostics)[0];
 const path = 'dtc/p0420.html';
@@ -134,6 +135,38 @@ test('P0128 publishes two accessible figures, the coolant warning and cited diag
   assert.equal([...page.html.matchAll(/<figcaption>[^<]+<sup><a href="#source-\d+"/g)].length, 2);
   const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
   assert.equal([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length, 8);
+});
+
+test('P0335 publishes cited diagnostics, exact wheel geometry and accessible static figures', () => {
+  const page = buildReferencePages(catalog, referenceSources, diagnostics).at(-1);
+  assert.equal(page.path, 'dtc/p0335.html');
+  assert.equal(page.html, read(page.path));
+  assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === page.path));
+  const head = readHead(page.html);
+  assert.equal(head.canonical, 'https://d3orient.com/dtc/p0335.html');
+  assert.equal(JSON.parse(head.ld[0][1])['@graph'][0]['@type'], 'BreadcrumbList');
+  assert.equal(sitemapChildren.flatMap(file =>
+    [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0335\.html<\/loc>/g)]).length, 1);
+  assert.match(page.html, /<strong>P0335 does not prove that the crankshaft position sensor itself has failed\.<\/strong> <sup>/);
+  for (const code of ['P0336', 'P0340', 'P0341']) {
+    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+  }
+  for (const image of ['p0335-crankshaft-detection.svg', 'p0335-sensor-signals.svg', 'p0335-signal-dropout.svg']) {
+    assert.ok(page.html.includes('<img src="../assets/diagrams/' + image + '"'));
+    assert.match(read('assets/diagrams/' + image), /<title[^>]*>[^<]+<\/title>\s*<desc[^>]*>[^<]+<\/desc>/);
+  }
+  const wheel = read('assets/diagrams/p0335-crankshaft-detection.svg');
+  const slots = [...wheel.matchAll(/class="tooth"[^>]+rotate\((\d+) 180 190\)/g)]
+    .map(([, angle]) => Number(angle));
+  assert.deepEqual(slots, Array.from({ length: 60 }, (_, i) => i * 6).filter(angle => angle !== 48 && angle !== 54));
+  assert.equal([...page.html.matchAll(/<figcaption>[^<]+<sup><a href="#source-\d+"/g)].length, 3);
+  const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
+  assert.equal([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length, 10);
+  assert.match(page.html, /<a href="https:\/\/www\.hella\.com\/[^"#]+">Checking the crankshaft sensor<\/a>/);
+  assert.match(page.html, /MC-10137670-9999\.pdf#page=1/);
+  const missingPdfPage = structuredClone(crankshaftSource);
+  delete missingPdfPage.introClaims[0].evidence[0].page;
+  assert.throws(() => buildReferencePages(catalog, [missingPdfPage], diagnostics), /expected a page for PDF evidence/);
 });
 
 test('P0420 leads with the replacement question and practical checks and keeps five cited FAQ answers visible', () => {
