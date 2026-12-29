@@ -1,0 +1,804 @@
+{
+  "recordId": "obd2-p0128",
+  "heading": "Coolant Temperature Below Thermostat Regulating Temperature",
+  "description": "Learn what P0128 means, how to distinguish slow engine warm-up from a coolant temperature signal fault, and what to check before replacing a thermostat.",
+  "reviewedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "audi-reference",
+      "catalogId": "audi-a8s8-my2013",
+      "scope": "Audi’s March 2013 quick reference for the 2013 A8, A8L and S8. Used for the P0128 entry."
+    },
+    {
+      "id": "audi-ect",
+      "catalogId": "audi-a4s4-my2014",
+      "scope": "Audi’s September 2013 quick reference for the 2014 A4 and S4. Used for the P0116 entry."
+    },
+    {
+      "id": "ford-obd",
+      "publisher": "Ford Motor Company",
+      "title": "2013 MY OBD-II System Operation Summary",
+      "edition": "March 8, 2013 revision",
+      "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1300.pdf",
+      "scope": "Ford gasoline applications covered by the 2013 model-year summary. Monitor logic and sensor checks vary by application."
+    },
+    {
+      "id": "mahle-cooling",
+      "publisher": "MAHLE Aftermarket GmbH",
+      "title": "Thermal management control units",
+      "edition": "February 2024, English edition",
+      "url": "https://mpulse.mahle.com/assets/Artikelbilder/Thermostate/EN_48_1803_Thermostat_Broschuere_EN_2024_WEB_Doppelseiten.pdf",
+      "scope": "Conventional bypass-type cooling circuit shown in figures 1–4. Used for thermostat operation, radiator routing and bypass behavior."
+    },
+    {
+      "id": "gm-calibration",
+      "publisher": "General Motors",
+      "title": "Malfunction Indicator Lamp (MIL) Illuminated — DTC P0128 Set",
+      "edition": "20-NA-167, September 2020",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10180322-9999.pdf",
+      "scope": "North American 2019–2020 Chevrolet Silverado 1500 and GMC Sierra 1500 (new models) with the LV3 engine."
+    },
+    {
+      "id": "workhorse-service",
+      "publisher": "Workhorse Custom Chassis",
+      "title": "2007 W Series Chassis Service Manual — Engine Controls",
+      "edition": "2007, Section 6.1",
+      "url": "https://www.oemys-performance.com/media/section%206-engine%20controls.pdf",
+      "scope": "2007 W Series chassis and engine controls covered by Section 6.1. Manufacturer manual hosted by a third party."
+    },
+    {
+      "id": "subaru-coolant",
+      "publisher": "Subaru of America",
+      "title": "P0128 Coolant Thermostat",
+      "edition": "11-111-12R, revised December 6, 2012",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2012/SB-10093953-2280.pdf",
+      "scope": "2011–2012 Subaru Legacy, Outback and Tribeca with the H-6 engine."
+    },
+    {
+      "id": "mercedes-warmup",
+      "publisher": "Mercedes-Benz AG",
+      "title": "Engine diagnosis warning lamp activated — Fault code P012800",
+      "edition": "LI20.10-P-060902, version 7, August 3, 2020",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10179907-9999.pdf",
+      "scope": "Mercedes-Benz vehicles with engine 270 or 274, as listed in the bulletin."
+    },
+    {
+      "id": "ford-owner",
+      "publisher": "Ford Motor Company",
+      "title": "2015 Transit Connect Owner’s Manual",
+      "edition": "Canada and United States, first printing",
+      "url": "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2015-Transit-Connect-Owners-Manual-version-1_om_EN-US_08_2014.pdf",
+      "scope": "2015 Ford Transit Connect for Canada and the United States. Use the owner’s manual for your own vehicle."
+    },
+    {
+      "id": "honda-heater",
+      "publisher": "American Honda Motor Co.",
+      "title": "Low Heat From the Driver’s-Side Vent",
+      "edition": "14-063, revised November 20, 2014",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10118028-9999.pdf",
+      "scope": "2012 Honda CR-V with the listed VIN prefixes and 2013–2014 CR-V as specified."
+    },
+    {
+      "id": "ornl-economy",
+      "publisher": "Oak Ridge National Laboratory",
+      "title": "Fuel Economy Information Project",
+      "edition": "U.S. Department of Energy Vehicle Technologies Office Annual Merit Review, June 9, 2015",
+      "url": "https://www.energy.gov/sites/default/files/2015/06/f24/ti057_west_2015_o.pdf",
+      "scope": "Conventional gasoline vehicles in the cold-weather fuel economy discussion. This source does not quantify the impact of a P0128 fault."
+    }
+  ],
+  "introClaims": [
+    {
+      "text": "P0128 does not automatically mean your thermostat needs replacing.",
+      "evidence": [
+        {
+          "source": "gm-calibration",
+          "page": 1,
+          "section": "Applicability, Condition, Cause and Correction"
+        },
+        {
+          "source": "workhorse-service",
+          "page": 180,
+          "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+        },
+        {
+          "source": "workhorse-service",
+          "page": 181,
+          "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+        }
+      ],
+      "emphasis": "strong"
+    },
+    {
+      "text": "The code reports a result from the warm-up check. The coolant may be warming too slowly, the temperature signal may be misleading, or the monitor may have run at the wrong time.",
+      "evidence": [
+        {
+          "source": "ford-obd",
+          "page": 123,
+          "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+        },
+        {
+          "source": "workhorse-service",
+          "page": 180,
+          "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+        },
+        {
+          "source": "gm-calibration",
+          "page": 1,
+          "section": "Applicability, Condition, Cause and Correction"
+        }
+      ]
+    },
+    {
+      "text": "Safety warning. Never open a hot cooling system. Pressurized coolant and steam can cause severe burns. Let the engine cool and follow your vehicle’s owner’s manual.",
+      "evidence": [
+        {
+          "source": "ford-owner",
+          "page": 194,
+          "section": "Maintenance, Adding Engine Coolant, hot coolant and pressure warning"
+        }
+      ],
+      "emphasis": "strong"
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What does P0128 mean?",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The engine computer expected the coolant to be warmer by a particular point in its warm-up check. It received a reading below the level expected under those conditions. The code names the thermostat’s regulating temperature because that is what the check is based on. Finding the cause takes separate checks of the cooling system, sensor signal and applicable service information.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cooling-system",
+      "heading": "How the cooling system works",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "A pump moves coolant through passages in the engine, where it absorbs heat. The radiator transfers heat from the coolant to outside air. On engines that use hot coolant for cabin heating, a heater core also transfers some of that heat to the air entering the cabin.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-owner",
+              "page": 98,
+              "section": "Climate Control, Heating"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "image": "p0128-coolant-flow.svg",
+        "width": 360,
+        "height": 536,
+        "alt": "Two coolant loops. With the thermostat closed, the pump sends coolant through the engine and back through the bypass while radiator flow is blocked. With the thermostat open, coolant flows through the engine, thermostat and radiator, then returns to the pump. The bypass is restricted in this example.",
+        "caption": {
+          "text": "Simplified example of a bypass-type cooling system. The arrows show the direction of coolant flow. Thermostat position, plumbing and bypass behavior can differ by engine.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thermostat",
+      "heading": "How a thermostat works",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "During a cold start, a conventional thermostat limits flow through the radiator so the engine can retain heat. In the bypass layout shown above, coolant still circulates through the engine. As the coolant warms, the thermostat opens the radiator path. Some designs also reduce or close the bypass as the thermostat opens.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            }
+          ]
+        },
+        {
+          "text": "If the thermostat sticks open, coolant can pass through the radiator before the engine has warmed up. That extra heat loss can slow the rise in coolant temperature. The result depends on how much heat the engine makes and how quickly the cooling system loses it.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "image": "p0128-warmup.svg",
+        "width": 360,
+        "height": 365,
+        "alt": "Qualitative graph of coolant temperature over time. Both curves start at the same cold point. A solid curve for a normally regulating system rises more quickly and levels off higher. A dashed curve for a thermostat stuck open rises more slowly and stays lower over the interval shown.",
+        "caption": {
+          "text": "Illustrative warm-up curves under comparable conditions. The drawing shows a possible pattern without measured data, numerical scales or a diagnostic threshold.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "monitor",
+      "heading": "What the engine computer monitors",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The engine coolant temperature sensor (ECT) tells the computer how warm the coolant appears to be. In Ford’s 2013 example, the monitor builds an estimate of warm-up and compares it with the sensor reading once its test conditions are met. Engine speed and load affect the heat produced, and intake air temperature (IAT) at startup can help the monitor account for outside temperature.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 178,
+              "section": "DTC P0128, circuit description and conditions for running"
+            }
+          ]
+        },
+        {
+          "text": "Low-load running, extended idling and cold weather can slow warm-up. Cabin heating can take additional heat from the coolant. Ford describes conditions in which its monitor skips a decision to avoid treating cold or low-load operation as a thermostat fault. Test conditions and expected warm-up vary by vehicle.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "heading": "Common symptoms",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "The check-engine light may come on. Both GM and Mercedes-Benz report this with the code on the vehicles in their bulletins.",
+          "evidence": [
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            },
+            {
+              "source": "mercedes-warmup",
+              "page": 1,
+              "section": "Validity, Complaint, Cause, Remedy and Symptoms"
+            }
+          ]
+        },
+        {
+          "text": "The engine may take longer to warm up or stay cooler than usual. The cabin heater may also produce less heat on a coolant-heated system.",
+          "evidence": [
+            {
+              "source": "mercedes-warmup",
+              "page": 1,
+              "section": "Validity, Complaint, Cause, Remedy and Symptoms"
+            },
+            {
+              "source": "ford-owner",
+              "page": 98,
+              "section": "Climate Control, Heating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible-causes",
+      "heading": "Possible causes",
+      "format": "bullets",
+      "claims": [
+        {
+          "text": "A thermostat that stays open or lets coolant flow through the radiator too early can slow warm-up.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            }
+          ]
+        },
+        {
+          "text": "A biased ECT reading or a fault in its wiring or connector can make the computer see a lower temperature than the coolant actually has. The Workhorse procedure checks thermostat operation, the sensor and its circuit as separate possibilities.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            }
+          ]
+        },
+        {
+          "text": "Low coolant or trapped air deserves attention before judging the thermostat. Workhorse calls for a level check, and Subaru documents trapped air as a possible contributor on the H-6 vehicles in its bulletin.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "subaru-coolant",
+              "page": 1,
+              "section": "Applicability and Introduction, coolant flow and air pockets"
+            }
+          ]
+        },
+        {
+          "text": "A software calibration can affect when the monitor runs. GM documented a false P0128 result on a specific group of trucks when the check ran at the wrong time.",
+          "evidence": [
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "heading": "Thermostat vs. coolant temperature sensor",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "The thermostat controls where the coolant flows. The ECT sensor reports temperature to the engine computer. A thermostat fault can keep the coolant physically cool. A sensor or circuit fault can make normal coolant temperature look low on a scan tool.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            }
+          ]
+        },
+        {
+          "text": "After a long park with no engine heat remaining, compare ECT and IAT before the engine starts and consider the surrounding air temperature. A reading that is implausible for those conditions is a reason to check the signal before judging warm-up. Ford describes a cold-start comparison and accounts for factors such as sun exposure or block-heater use. Use the manufacturer’s criteria for your vehicle.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 183,
+              "section": "IAT Rationality Test, comparison at key-on after a long soak"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-before-you-replace",
+      "heading": "Check before you replace",
+      "format": "steps",
+      "claims": [
+        {
+          "text": "Save the codes and freeze-frame data before clearing anything. Note whether the fault occurred soon after a cold start, at idle or on the road. The saved conditions can help the technician reproduce the fault.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 179,
+              "section": "DTC P0128, enabling conditions and freeze-frame recording"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            }
+          ]
+        },
+        {
+          "text": "Check the coolant level only with the engine cold, following the owner’s manual. Report low coolant or recent cooling-system work. A technician can check for leaks or air in the system before evaluating warm-up.",
+          "evidence": [
+            {
+              "source": "ford-owner",
+              "page": 193,
+              "section": "Maintenance, Engine Coolant Check"
+            },
+            {
+              "source": "ford-owner",
+              "page": 194,
+              "section": "Maintenance, Adding Engine Coolant, hot coolant and pressure warning"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "subaru-coolant",
+              "page": 1,
+              "section": "Applicability and Introduction, coolant flow and air pockets"
+            }
+          ]
+        },
+        {
+          "text": "Review companion codes and check temperature plausibility. P0116 concerns the ECT signal’s range or performance. P0117 and P0118 concern low and high circuit input, respectively. They are electrical signal clues. The Workhorse example requires these codes to be absent before its warm-up monitor runs.",
+          "evidence": [
+            {
+              "source": "audi-ect",
+              "page": 188,
+              "section": "DTC Chart, P0116 row"
+            },
+            {
+              "source": "ford-obd",
+              "page": 177,
+              "section": "Engine Coolant Temperature Sensor Check, low and high signal inputs"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 178,
+              "section": "DTC P0128, circuit description and conditions for running"
+            },
+            {
+              "source": "ford-obd",
+              "page": 183,
+              "section": "IAT Rationality Test, comparison at key-on after a long soak"
+            }
+          ]
+        },
+        {
+          "text": "Ask how the technician confirmed slow warm-up. Comparing cold readings, observing the temperature trend under the applicable conditions and testing the thermostat or ECT circuit can separate a cooling problem from a reading problem. Check whether a bulletin or software update applies to the vehicle.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            },
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 183,
+              "section": "IAT Rationality Test, comparison at key-on after a long soak"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        },
+        {
+          "text": "Confirm the repair with the manufacturer’s verification procedure. GM calls for checking that the code stays away after its specified calibration update, and Mercedes-Benz documents a follow-up check after cool-down on the engines it covers.",
+          "evidence": [
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            },
+            {
+              "source": "mercedes-warmup",
+              "page": 1,
+              "section": "Validity, Complaint, Cause, Remedy and Symptoms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replacement-costs",
+      "heading": "Why replacing parts can get expensive",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "A thermostat replacement adds parts and labor. If the temperature signal is wrong or the monitor runs at the wrong time, that repair can leave the original fault in place and still require diagnosis. Ask which test supports the proposed repair and how it will be verified.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturer-example",
+      "heading": "A documented manufacturer example",
+      "format": "paragraphs",
+      "claims": [
+        {
+          "text": "GM bulletin 20-NA-167 covers North American 2019–2020 Chevrolet Silverado 1500 and GMC Sierra 1500 new-model trucks with the LV3 engine. GM says the P0128 check can run at the wrong time and flag a false failure. It calls for an updated engine computer calibration and a check for recurrence. Parts replacement is reserved for a component or circuit fault identified through service diagnostics.",
+          "evidence": [
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Frequently asked questions",
+      "format": "faq",
+      "claims": [
+        {
+          "question": "Does P0128 always mean a bad thermostat?",
+          "text": "No. A thermostat stuck open can slow warm-up, but the code describes the monitor’s result. GM’s LV3 truck bulletin documents a case where calibration could cause a false result.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        },
+        {
+          "question": "Can a faulty coolant temperature sensor cause P0128?",
+          "text": "Yes. A biased signal can make the engine computer see colder coolant than it actually has. Wiring and connectors can affect that signal too, so checking the circuit and comparing plausible readings is part of the diagnosis.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 181,
+              "section": "DTC P0128 diagnostic table, sensor and circuit verification"
+            },
+            {
+              "source": "ford-obd",
+              "page": 183,
+              "section": "IAT Rationality Test, comparison at key-on after a long soak"
+            }
+          ]
+        },
+        {
+          "question": "Can cold weather trigger P0128?",
+          "text": "Cold air can slow warm-up, especially when the engine is producing little heat and the cabin heater is drawing heat from the coolant. Ford’s example accounts for some cold and low-load conditions. A recurring code still deserves diagnosis under the conditions recorded for your vehicle.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 179,
+              "section": "DTC P0128, enabling conditions and freeze-frame recording"
+            }
+          ]
+        },
+        {
+          "question": "Can P0128 increase fuel consumption?",
+          "text": "If the engine really is staying cold longer, it can spend more time below its most fuel-efficient temperature. The code alone cannot establish that fuel consumption changed, especially if the signal or monitor is at fault.",
+          "evidence": [
+            {
+              "source": "ornl-economy",
+              "page": 9,
+              "section": "Cold Weather and Fuel Economy, engine warm-up"
+            },
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        },
+        {
+          "question": "Why does my heater blow lukewarm air?",
+          "text": "A heater core supplied with cooler engine coolant has less heat available. Weak heat can also have a cabin-heating cause. Honda documents reduced vent heat from a partially blocked heater core on specified CR-Vs.",
+          "evidence": [
+            {
+              "source": "ford-owner",
+              "page": 98,
+              "section": "Climate Control, Heating"
+            },
+            {
+              "source": "mercedes-warmup",
+              "page": 1,
+              "section": "Validity, Complaint, Cause, Remedy and Symptoms"
+            },
+            {
+              "source": "honda-heater",
+              "page": 1,
+              "section": "Affected Vehicles, Symptom and Possible Causes"
+            }
+          ]
+        },
+        {
+          "question": "Why does engine temperature drop on the highway?",
+          "text": "A thermostat that continues to send coolant through the radiator can allow extra cooling in cold air, especially when engine load is light. That is one possible explanation for a falling reading during a drive. Check the actual temperature trend and the sensor signal before identifying the cause.",
+          "evidence": [
+            {
+              "source": "ford-obd",
+              "page": 123,
+              "section": "Thermostat Monitor and Engine Cooling System, coolant paths and heat sources"
+            },
+            {
+              "source": "ford-obd",
+              "page": 124,
+              "section": "Thermostat Monitor, temperature curves, cold ambient and low-load conditions"
+            },
+            {
+              "source": "mahle-cooling",
+              "page": 3,
+              "section": "Thermostats: the managers of the cooling circuit, figures 1–4"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            }
+          ]
+        },
+        {
+          "question": "Can P0128 return after replacing the thermostat?",
+          "text": "Yes. If the original cause was a sensor circuit or a monitor calibration, changing the thermostat can leave that cause in place. If the code returns, use the new fault data and the vehicle’s service information to continue diagnosis.",
+          "evidence": [
+            {
+              "source": "workhorse-service",
+              "page": 179,
+              "section": "DTC P0128, enabling conditions and freeze-frame recording"
+            },
+            {
+              "source": "workhorse-service",
+              "page": 180,
+              "section": "DTC P0128 diagnostic table, coolant level, thermostat, connector and circuit checks"
+            },
+            {
+              "source": "gm-calibration",
+              "page": 1,
+              "section": "Applicability, Condition, Cause and Correction"
+            }
+          ]
+        },
+        {
+          "question": "Is it safe to drive with P0128?",
+          "text": "Use your owner’s manual and pay attention to current warnings. If there is a high-temperature warning, pull over as soon as it is safe, shut off the engine and follow the manual. Leave the coolant cap closed while the system is hot. Arrange diagnosis for the stored code.",
+          "evidence": [
+            {
+              "source": "ford-owner",
+              "page": 94,
+              "section": "Information Displays, high engine temperature warning"
+            },
+            {
+              "source": "ford-owner",
+              "page": 194,
+              "section": "Maintenance, Adding Engine Coolant, hot coolant and pressure warning"
+            },
+            {
+              "source": "mercedes-warmup",
+              "page": 1,
+              "section": "Validity, Complaint, Cause, Remedy and Symptoms"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "additionalRelatedRecordIds": []
+}
