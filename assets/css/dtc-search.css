@@ -58,6 +58,7 @@
 }
 .dtc-result {
   margin-top: .75rem;
+  scroll-margin-top: 1rem;
   padding: clamp(.85rem, 3vw, 1.25rem);
   border: 1px solid var(--line);
   border-radius: .75rem;
@@ -127,11 +128,137 @@
 .dtc-language-badge[hidden] {
   display: none;
 }
+.dtc-catalog-nav a,
+.dtc-catalog-table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dtc-catalog-nav a,
+.dtc-code-link,
+.dtc-view-link {
+  text-decoration: underline;
+}
+.dtc-catalog {
+  border-top: 1px solid var(--line);
+}
+.dtc-catalog summary {
+  padding: .65rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dtc-total {
+  display: inline-block;
+  margin-inline-start: .45rem;
+  color: var(--muted);
+  font-size: .82em;
+  font-weight: 500;
+}
+.dtc-catalog-filters select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: .35rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font: inherit;
+}
+.dtc-catalog-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: .4rem;
+}
+.dtc-catalog-table th,
+.dtc-catalog-table td {
+  padding: .28rem .5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+.dtc-catalog-table thead {
+  background: var(--bg);
+}
+.dtc-catalog-table thead th:first-child {
+  width: 6rem;
+}
+.dtc-catalog-table thead th:last-child {
+  width: 8rem;
+}
+.dtc-catalog-table button.dtc-sort {
+  padding-inline: 0;
+  border: 0;
+  color: var(--brand-dark);
+  background: transparent;
+}
+.dtc-code-link {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+}
+.dtc-guide-link {
+  flex-wrap: wrap;
+  align-content: center;
+  column-gap: .3em;
+  font-size: .9em;
+  font-weight: 650;
+  text-decoration: none;
+}
+.dtc-guide-badge {
+  padding: .18em .42em;
+  border: 1px solid #a9d2b2;
+  border-radius: .35rem;
+  background: #e6f4ea;
+  color: #155e32;
+  line-height: 1.24;
+}
+.dtc-guide-link:hover .dtc-guide-badge {
+  text-decoration: underline;
+}
+.dtc-guide-link .dtc-language-badge {
+  margin-inline-start: 0;
+}
+.dtc-pagination {
+  margin-top: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .3rem;
+}
+.dtc-pagination[hidden] {
+  display: none;
+}
+.dtc-pagination button:disabled {
+  opacity: .6;
+  cursor: default;
+}
 @media (max-width: 460px) {
   .dtc-controls input {
     flex-basis: 100%;
   }
+  #dtc-query {
+    padding-inline: .5rem;
+  }
+  #dtc-query::placeholder {
+    font-size: .875em;
+  }
   .dtc-controls button {
     flex: 1;
+  }
+  .dtc-catalog-table th,
+  .dtc-catalog-table td {
+    padding-inline: .25rem;
+    font-size: .92em;
+  }
+  .dtc-catalog-table thead th:first-child {
+    width: 4.1rem;
+  }
+  .dtc-catalog-table thead th:last-child {
+    width: 5.25rem;
+  }
+  .dtc-pagination button {
+    padding-inline: .45rem;
   }
 }
