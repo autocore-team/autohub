@@ -288,6 +288,20 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0111",
+        "pdfPage": 215,
+        "section": "DTC Chart, P0111 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0111"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -380,6 +394,384 @@
         ],
         "dtcKeys": [
           "obd2:P0118"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0011",
+        "pdfPage": 76,
+        "section": "VCT Monitor Operation, P0011 entry — over-advance condition",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0011"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0014",
+        "pdfPage": 76,
+        "section": "VCT Monitor Operation, P0014 entry — over-advance condition",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0014"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0021",
+        "pdfPage": 76,
+        "section": "VCT Monitor Operation, P0021 entry — over-advance condition",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0021"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0024",
+        "pdfPage": 76,
+        "section": "VCT Monitor Operation, P0024 entry — over-advance condition",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0024"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0071",
+        "pdfPage": 119,
+        "section": "Ambient Air Temperature Sensor Range/Performance Check Operation, P0071 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0071"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0072",
+        "pdfPage": 110,
+        "section": "Ambient Air Temperature Sensor Check Operation, P0072 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0072"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0073",
+        "pdfPage": 110,
+        "section": "Ambient Air Temperature Sensor Check Operation, P0073 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0073"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0087",
+        "pdfPage": 88,
+        "section": "Fuel Rail Pressure Control (Normal) Functional Check Operation, P0087 entry — fuel rail pressure monitor",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0087"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0088",
+        "pdfPage": 88,
+        "section": "Fuel Rail Pressure Control (Normal) Functional Check Operation, P0088 entry — fuel rail pressure monitor",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0088"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0100",
+        "pdfPage": 121,
+        "section": "MAF Sensor Check Operation, Digital MAF Sensor A, P0100 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0100"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0104",
+        "pdfPage": 121,
+        "section": "MAF Sensor Check Operation, Digital MAF Sensor A, P0104 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0104"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0111",
+        "pdfPage": 117,
+        "section": "Intake Air Temperature Sensor Range/Performance Check Operation, P0111 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0111"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0122",
+        "pdfPage": 99,
+        "section": "Throttle Position Sensor Check Operation, P0122 entry — throttle position channel A continuity, low-voltage failure type 16",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0122"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0123",
+        "pdfPage": 99,
+        "section": "Throttle Position Sensor Check Operation, P0123 entry — throttle position channel A continuity, high-voltage failure type 17",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0123"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0192",
+        "pdfPage": 88,
+        "section": "FRP Open/Short Check Operation, P0192 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0192"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0193",
+        "pdfPage": 88,
+        "section": "FRP Open/Short Check Operation, P0193 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0193"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0222",
+        "pdfPage": 99,
+        "section": "Throttle Position Sensor Check Operation, P0222 entry — throttle position channel B continuity, low-voltage failure type 16",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0222"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0223",
+        "pdfPage": 99,
+        "section": "Throttle Position Sensor Check Operation, P0223 entry — throttle position channel B continuity, high-voltage failure type 17",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0223"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0234",
+        "pdfPage": 86,
+        "section": "OverBoost Control Functional Check Operation, P0234 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0234"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0236",
+        "pdfPage": 81,
+        "section": "BP, TIP, MAP Sensor 3-Way Correlation Check, DTC table, P0236 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0236"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0237",
+        "pdfPage": 79,
+        "section": "Throttle Inlet Pressure Sensor Range Circuit Check, P0237 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0237"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0238",
+        "pdfPage": 79,
+        "section": "Throttle Inlet Pressure Sensor Range Circuit Check, P0238 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0238"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0299",
+        "pdfPage": 87,
+        "section": "UnderBoost Control Functional Check Operation, P0299 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0299"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0351",
+        "pdfPage": 131,
+        "section": "Coil Primary Ignition System Check Operation, DTC range for coils A–H, P0351 entry — primary-circuit monitoring only",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0351"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0352",
+        "pdfPage": 131,
+        "section": "Coil Primary Ignition System Check Operation, DTC range for coils A–H, P0352 entry — primary-circuit monitoring only",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0352"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0353",
+        "pdfPage": 131,
+        "section": "Coil Primary Ignition System Check Operation, DTC range for coils A–H, P0353 entry — primary-circuit monitoring only",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0353"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0354",
+        "pdfPage": 131,
+        "section": "Coil Primary Ignition System Check Operation, DTC range for coils A–H, P0354 entry — primary-circuit monitoring only",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0354"
         ],
         "scope": {
           "kind": "standard"
@@ -1018,6 +1410,678 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0010",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0010 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0010"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0011",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0011 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0011"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0013",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0013 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0013"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0014",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0014 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0014"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0016",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0016 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0016"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0017",
+        "pdfPage": 212,
+        "section": "DTC Chart, P0017 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0017"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0018",
+        "pdfPage": 213,
+        "section": "DTC Chart, P0018 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0018"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0020",
+        "pdfPage": 213,
+        "section": "DTC Chart, P0020 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0020"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0021",
+        "pdfPage": 213,
+        "section": "DTC Chart, P0021 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0021"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0024",
+        "pdfPage": 246,
+        "section": "DTC Chart, P0024 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0024"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0071",
+        "pdfPage": 336,
+        "section": "DTC Chart, P0071 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0071"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0072",
+        "pdfPage": 336,
+        "section": "DTC Chart, P0072 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0072"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0073",
+        "pdfPage": 337,
+        "section": "DTC Chart, P0073 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0073"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0087",
+        "pdfPage": 214,
+        "section": "DTC Chart, P0087 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0087"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0088",
+        "pdfPage": 215,
+        "section": "DTC Chart, P0088 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0088"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0100",
+        "pdfPage": 249,
+        "section": "DTC Chart, P0100 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0100"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0121",
+        "pdfPage": 217,
+        "section": "DTC Chart, P0121 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0121"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0122",
+        "pdfPage": 217,
+        "section": "DTC Chart, P0122 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0122"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0123",
+        "pdfPage": 217,
+        "section": "DTC Chart, P0123 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0123"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0181",
+        "pdfPage": 341,
+        "section": "DTC Chart, P0181 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0181"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0182",
+        "pdfPage": 341,
+        "section": "DTC Chart, P0182 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0182"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0191",
+        "pdfPage": 341,
+        "section": "DTC Chart, P0191 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0191"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0192",
+        "pdfPage": 341,
+        "section": "DTC Chart, P0192 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0192"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0193",
+        "pdfPage": 341,
+        "section": "DTC Chart, P0193 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0193"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0201",
+        "pdfPage": 221,
+        "section": "DTC Chart, P0201 row — injector circuit/open, cylinder 1",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0201"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0202",
+        "pdfPage": 221,
+        "section": "DTC Chart, P0202 row — injector circuit/open, cylinder 2",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0202"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0203",
+        "pdfPage": 221,
+        "section": "DTC Chart, P0203 row — injector circuit/open, cylinder 3",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0203"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0204",
+        "pdfPage": 221,
+        "section": "DTC Chart, P0204 row — injector circuit/open, cylinder 4",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0204"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0205",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0205 row — injector circuit/open, cylinder 5",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0205"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0206",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0206 row — injector circuit/open, cylinder 6",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0206"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0207",
+        "pdfPage": 258,
+        "section": "DTC Chart, P0207 row — injector circuit/open, cylinder 7",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0207"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0208",
+        "pdfPage": 258,
+        "section": "DTC Chart, P0208 row — injector circuit/open, cylinder 8",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0208"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0221",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0221 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0221"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0222",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0222 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0222"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0223",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0223 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0223"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0234",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0234 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0234"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0236",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0236 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0236"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0237",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0237 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0237"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0238",
+        "pdfPage": 222,
+        "section": "DTC Chart, P0238 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0238"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0261",
+        "pdfPage": 223,
+        "section": "DTC Chart, P0261 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0261"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0262",
+        "pdfPage": 223,
+        "section": "DTC Chart, P0262 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0262"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0264",
+        "pdfPage": 223,
+        "section": "DTC Chart, P0264 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0264"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0265",
+        "pdfPage": 223,
+        "section": "DTC Chart, P0265 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0265"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0299",
+        "pdfPage": 224,
+        "section": "DTC Chart, P0299 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0299"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0351",
+        "pdfPage": 227,
+        "section": "DTC Chart, P0351 row — primary or secondary circuit definition for coil A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0351"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0352",
+        "pdfPage": 227,
+        "section": "DTC Chart, P0352 row — primary or secondary circuit definition for coil B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0352"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0353",
+        "pdfPage": 228,
+        "section": "DTC Chart, P0353 row — primary or secondary circuit definition for coil C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0353"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0354",
+        "pdfPage": 228,
+        "section": "DTC Chart, P0354 row — primary or secondary circuit definition for coil D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0354"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -1190,6 +2254,414 @@
         ],
         "dtcKeys": [
           "obd2:P0456"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-fiesta-my2012",
+    "title": "2012 MY OBD System Operation Summary for Fiesta",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM1201_16",
+    "publishedOn": "2011-07-27",
+    "edition": "Revision dated July 27, 2011",
+    "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1201_16.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0013",
+        "pdfPage": 72,
+        "section": "VVT Target Error/Slow Response Monitor, DTC table, P0013 entry — exhaust camshaft actuator circuit",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0013"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-fiesta-my2011",
+    "title": "2011 MY OBD System Operation Summary for Fiesta",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM1103_16",
+    "publishedOn": "2010-09-17",
+    "edition": "Revision dated September 17, 2010",
+    "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1103_16.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0017",
+        "pdfPage": 76,
+        "section": "VVT Camshaft/Crankshaft Position Correlation Monitor, DTC table, P0017 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0017"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0016",
+        "pdfPage": 76,
+        "section": "VVT Camshaft/Crankshaft Position Correlation Monitor, P0016 row — bank 1, sensor A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0016"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-gasoline-my2011",
+    "title": "2011 MY OBD System Operation Summary for Gasoline Engines",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM1105",
+    "publishedOn": "2010-04-21",
+    "edition": "Revision dated April 21, 2010",
+    "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1105.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0121",
+        "pdfPage": 175,
+        "section": "Throttle Position Sensor Check Operation, DTC table, P0121 entry — throttle position channel A range/performance",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0121"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0221",
+        "pdfPage": 175,
+        "section": "Throttle Position Sensor Check Operation, DTC table, P0221 entry — throttle position channel B range/performance",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0221"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-diesel-my2023",
+    "title": "2023 MY OBD System Operation Summary for Diesel Engines",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "23.00.00.00",
+    "publishedOn": "2023-08-25",
+    "edition": "Revision dated August 25, 2023",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/obd-summary-diesel-2023.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0181",
+        "pdfPage": 11,
+        "section": "Fuel Temperature Sensor Circuit Check Operation, P0181 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0181"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0182",
+        "pdfPage": 11,
+        "section": "Fuel Temperature Sensor Circuit Check Operation, P0182 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0182"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0191",
+        "pdfPage": 9,
+        "section": "Fuel Rail Pressure Rationality Check Operation, DTC table, P0191 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0191"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0201",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0201 entry — open-circuit monitor, cylinder 1",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0201"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0202",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0202 entry — open-circuit monitor, cylinder 2",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0202"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0203",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0203 entry — open-circuit monitor, cylinder 3",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0203"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0204",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0204 entry — open-circuit monitor, cylinder 4",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0204"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0205",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0205 entry — open-circuit monitor, cylinder 5",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0205"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0206",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0206 entry — open-circuit monitor, cylinder 6",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0206"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0207",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0207 entry — open-circuit monitor, cylinder 7",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0207"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0208",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0208 entry — open-circuit monitor, cylinder 8",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0208"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0261",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0261 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0261"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0262",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0262 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0262"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0264",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0264 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0264"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0265",
+        "pdfPage": 16,
+        "section": "Injection Circuits Monitor Operation, P0265 entry",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0265"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "audi-q7-my2014",
+    "title": "2014 Q7 Quick Reference Specification Book",
+    "publisher": "Audi",
+    "documentNumber": "NHTSA archive MC-10073844-2280",
+    "publishedOn": "2013-09",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10073844-2280.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0104",
+        "pdfPage": 146,
+        "section": "DTC Chart, P0104 row — intermittent airflow sensor A circuit",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0104"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-pe13-003-engineering-review",
+    "title": "PE13-003 Appendix I, Subject Vehicles Engineering Review",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "NHTSA archive INRD-PE13003-57065P",
+    "publishedOn": "2013-05",
+    "edition": "Public engineering-review appendix to Ford’s May 2013 response",
+    "url": "https://static.nhtsa.gov/odi/inv/2013/INRD-PE13003-57065P.PDF",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0010",
+        "pdfPage": 71,
+        "section": "Appendix I, MY2011 Escape/Tribute/Mariner 2.5L P0010 row — intake actuator A, bank 1, circuit/open",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0010"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0018",
+        "pdfPage": 146,
+        "section": "Appendix I, MY2011 Ford Fusion 3.0L P0018 row — position correlation, bank 2, sensor A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0018"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0020",
+        "pdfPage": 144,
+        "section": "Appendix I, MY2011 Ford Fusion 3.0L P0020 row — intake actuator A, bank 2, circuit/open",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0020"
         ],
         "scope": {
           "kind": "standard"

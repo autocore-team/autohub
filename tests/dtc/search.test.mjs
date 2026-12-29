@@ -127,9 +127,9 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 50 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 100 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 50);
+  assert.equal(index.length, 100);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
@@ -357,13 +357,15 @@ test('localized row actions name their code and only guide links navigate to an 
     de: ['Ansehen', 'Leitfaden', 'z. B. P0420, 0335, Lambdasonde']
   };
   const page = open();
+  page.edit('P01');
   for (const [lang, [view, guide, placeholder]] of Object.entries(expected)) {
     page.language(lang);
     await page.ready();
     assert.equal(page.get('query').placeholder, placeholder);
     const rows = page.get('rows');
-    const [codeLink] = rows.children[0].children[0].children;
-    const [viewLink] = rows.children[0].children[2].children;
+    const airflowRow = rows.children.find(row => row.children[0].children[0].textContent === 'P0101');
+    const [codeLink] = airflowRow.children[0].children;
+    const [viewLink] = airflowRow.children[2].children;
     assert.equal(viewLink.textContent, view);
     assert.equal(viewLink.attributes.get('aria-label'), view + ' P0101');
     assert.equal(codeLink.attributes.get('aria-label'), view + ' P0101');
@@ -379,7 +381,7 @@ test('localized row actions name their code and only guide links navigate to an 
     assert.equal(guideLink.children[1]?.textContent, lang === 'en' ? undefined : 'EN');
   }
   const rows = page.get('rows');
-  rows.closest = () => rows.children[0].children[2].children[0];
+  rows.closest = () => rows.children.find(row => row.children[0].children[0].textContent === 'P0101').children[2].children[0];
   rows.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), { button: 0 }));
   await page.ready();
   assert.equal(page.get('code').textContent, 'P0101');
@@ -390,14 +392,14 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '50 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 50 results');
+  assert.equal(page.get('total').textContent, '100 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 100 results');
   assert.equal(shownCodes(page).length, 20);
   assert.equal(page.get('filters').hidden, true);
   assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 50 results');
+  assert.equal(page.get('count').textContent, '21–40 of 100 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
   assert.equal(shownCodes(page)[0], 'P0456');
@@ -441,7 +443,7 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 51 results');
+  assert.equal(page.get('count').textContent, '1–20 of 101 results');
 });
 
 test('slow and failed requests never show a previous card and can be retried', async () => {
