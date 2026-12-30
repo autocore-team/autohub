@@ -29,6 +29,13 @@ const batch5Codes = [
   'P0343', 'P0345', 'P0355', 'P0356', 'P0357', 'P0358', 'P0367', 'P0403', 'P0404', 'P0405',
   'P0406', 'P0444', 'P0451', 'P0452', 'P0453', 'P0506', 'P0507', 'P0562', 'P0563', 'P2181'
 ];
+const batch6Codes = [
+  'P0230', 'P0231', 'P0232', 'P0269', 'P0272', 'P0275', 'P0278', 'P0279', 'P0280', 'P0281',
+  'P0282', 'P0283', 'P0284', 'P0325', 'P0330', 'P0337', 'P0344', 'P0346', 'P0347', 'P0348',
+  'P0349', 'P0359', 'P0360', 'P0361', 'P0362', 'P0365', 'P0366', 'P0368', 'P040B', 'P040C',
+  'P040D', 'P0450', 'P0457', 'P0480', 'P0481', 'P0500', 'P0501', 'P0502', 'P0503', 'P0520',
+  'P0521', 'P0522', 'P0523', 'P0560', 'P0615', 'P0620', 'P2101', 'P2111', 'P2112', 'P2119'
+];
 const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
 const currentHonda = 'honda-21-007-v7';
@@ -73,13 +80,13 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('preserves the first 100 codes and adds the 50 verified Basic records from batch 5', () => {
+test('preserves the first 150 codes and adds the 50 verified Basic records from batch 6', () => {
   const batch2 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-2.json', import.meta.url), 'utf8'));
   const batch3 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-3.json', import.meta.url), 'utf8'));
   assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
   assert.deepEqual(batch2.map(record => record.code).sort(), batch2Codes);
   assert.deepEqual(batch3.map(record => record.code).sort(), batch3Codes);
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes, ...batch5Codes].sort());
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes, ...batch5Codes, ...batch6Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -87,6 +94,40 @@ test('preserves the first 100 codes and adds the 50 verified Basic records from 
     assert.deepEqual(record.checkBeforeYouReplace, []);
   }
   assert.deepEqual(validateCatalog(catalog), []);
+});
+
+test('batch 6 definitions resolve to code-specific PDF pages and reviewed translations', () => {
+  const batch = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-6.json', import.meta.url), 'utf8'));
+  assert.deepEqual(batch.map(record => record.code), batch6Codes);
+  const sources = new Map(catalog.sources.map(source => [source.id, source]));
+  for (const { code, definition, relatedRecordIds } of batch) {
+    assert.ok(relatedRecordIds.length > 0, code);
+    for (const lang of ['es', 'fr', 'de']) assert.ok(isTranslationReviewed(definition, lang), code + ' ' + lang);
+    assert.ok(definition.evidence.length > 0, code);
+    for (const reference of definition.evidence) {
+      const [sourceId, locatorId] = reference.split('#');
+      const locator = sources.get(sourceId).locators.find(item => item.id === locatorId);
+      assert.ok(Number.isInteger(locator.pdfPage) && locator.pdfPage > 0, reference);
+      assert.deepEqual(locator.dtcKeys, ['obd2:' + code], reference);
+      assert.deepEqual(locator.supports, ['definition'], reference);
+    }
+  }
+});
+
+test('P0522 and P0523 describe circuit voltage and require separate oil pressure confirmation', () => {
+  const phrasing = {
+    en: [/voltage was below/, /voltage was above/, /actual oil pressure separately/],
+    es: [/tensión .* por debajo/, /tensión .* superó/, /presión real .* comprobación independiente/],
+    fr: [/tension .* inférieure/, /tension .* supérieure/, /pression d’huile réelle .* séparément/],
+    de: [/Spannung .* unter/, /Spannung .* über/, /tatsächliche Öldruck .* gesondert/]
+  };
+  for (const [direction, code] of ['P0522', 'P0523'].entries()) {
+    const { definition } = catalog.records.find(record => record.code === code);
+    for (const [lang, patterns] of Object.entries(phrasing)) {
+      assert.match(definition.text[lang].explanation, patterns[direction], code + ' ' + lang);
+      assert.match(definition.text[lang].explanation, patterns[2], code + ' ' + lang);
+    }
+  }
 });
 
 test('batch 5 has reviewed translations, related codes, and exact primary source pages', () => {
