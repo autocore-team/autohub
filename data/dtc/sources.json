@@ -4798,6 +4798,510 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p2002",
+        "pdfPage": 34,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2002",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2002"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p244a",
+        "pdfPage": 50,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P244A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P244A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2452",
+        "pdfPage": 92,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2452",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2452"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2453",
+        "pdfPage": 92,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2453",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2453"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2454",
+        "pdfPage": 91,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2454",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2454"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2455",
+        "pdfPage": 91,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2455",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2455"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2459",
+        "pdfPage": 51,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2459",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2459"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20e8",
+        "pdfPage": 81,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P20E8",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20E8"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20e9",
+        "pdfPage": 81,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P20E9",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20E9"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203b",
+        "pdfPage": 88,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P203B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2047",
+        "pdfPage": 83,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2047",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2047"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2048",
+        "pdfPage": 83,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2048",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2048"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2049",
+        "pdfPage": 83,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2049",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2049"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205b",
+        "pdfPage": 85,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P205B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205c",
+        "pdfPage": 86,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P205C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205d",
+        "pdfPage": 86,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P205D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2201",
+        "pdfPage": 23,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2201",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2201"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p229f",
+        "pdfPage": 26,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P229F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P229F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0544",
+        "pdfPage": 90,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0544",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0544"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0545",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0545",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0545"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0546",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0546",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0546"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2031",
+        "pdfPage": 90,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2031",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2031"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2032",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2032",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2032"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2033",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P2033",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2033"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242a",
+        "pdfPage": 90,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P242A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242b",
+        "pdfPage": 90,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P242B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242c",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P242C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242d",
+        "pdfPage": 89,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P242D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0671",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0671",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0671"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0672",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0672",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0672"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0673",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0673",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0673"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0674",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0674",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0674"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0675",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0675",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0675"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0676",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0676",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0676"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0677",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0677",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0677"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0678",
+        "pdfPage": 114,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P0678",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0678"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -4820,6 +5324,160 @@
         ],
         "dtcKeys": [
           "obd2:P0104"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2452",
+        "pdfPage": 170,
+        "section": "Audi diesel DTC definition and monitor criteria — P2452",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2452"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2458",
+        "pdfPage": 171,
+        "section": "Audi diesel DTC definition and monitor criteria — P2458",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2458"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p207f",
+        "pdfPage": 157,
+        "section": "Audi diesel DTC definition and monitor criteria — P207F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P207F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2200",
+        "pdfPage": 168,
+        "section": "Audi diesel DTC definition and monitor criteria — P2200",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2200"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2201",
+        "pdfPage": 168,
+        "section": "Audi diesel DTC definition and monitor criteria — P2201",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2201"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2202",
+        "pdfPage": 168,
+        "section": "Audi diesel DTC definition and monitor criteria — P2202",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2202"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2203",
+        "pdfPage": 168,
+        "section": "Audi diesel DTC definition and monitor criteria — P2203",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2203"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p229f",
+        "pdfPage": 169,
+        "section": "Audi diesel DTC definition and monitor criteria — P229F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P229F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0544",
+        "pdfPage": 161,
+        "section": "Audi diesel DTC definition and monitor criteria — P0544",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0544"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2031",
+        "pdfPage": 156,
+        "section": "Audi diesel DTC definition and monitor criteria — P2031",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2031"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242a",
+        "pdfPage": 170,
+        "section": "Audi diesel DTC definition and monitor criteria — P242A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242A"
         ],
         "scope": {
           "kind": "standard"
@@ -5478,6 +6136,412 @@
         ],
         "dtcKeys": [
           "obd2:P0284"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2002",
+        "pdfPage": 166,
+        "section": "GM engine diagnostic criteria and thresholds — P2002",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2002"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2453",
+        "pdfPage": 220,
+        "section": "GM engine diagnostic criteria and thresholds — P2453",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2453"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2454",
+        "pdfPage": 220,
+        "section": "GM engine diagnostic criteria and thresholds — P2454",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2454"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2455",
+        "pdfPage": 221,
+        "section": "GM engine diagnostic criteria and thresholds — P2455",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2455"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2459",
+        "pdfPage": 222,
+        "section": "GM engine diagnostic criteria and thresholds — P2459",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2459"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2463",
+        "pdfPage": 223,
+        "section": "GM engine diagnostic criteria and thresholds — P2463",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2463"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20ee",
+        "pdfPage": 188,
+        "section": "GM engine diagnostic criteria and thresholds — P20EE",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20EE"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p204f",
+        "pdfPage": 172,
+        "section": "GM engine diagnostic criteria and thresholds — P204F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P204F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20e8",
+        "pdfPage": 187,
+        "section": "GM engine diagnostic criteria and thresholds — P20E8",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20E8"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203b",
+        "pdfPage": 167,
+        "section": "GM engine diagnostic criteria and thresholds — P203B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203c",
+        "pdfPage": 168,
+        "section": "GM engine diagnostic criteria and thresholds — P203C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203d",
+        "pdfPage": 168,
+        "section": "GM engine diagnostic criteria and thresholds — P203D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2047",
+        "pdfPage": 169,
+        "section": "GM engine diagnostic criteria and thresholds — P2047",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2047"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2048",
+        "pdfPage": 170,
+        "section": "GM engine diagnostic criteria and thresholds — P2048",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2048"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2049",
+        "pdfPage": 170,
+        "section": "GM engine diagnostic criteria and thresholds — P2049",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2049"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205b",
+        "pdfPage": 172,
+        "section": "GM engine diagnostic criteria and thresholds — P205B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205c",
+        "pdfPage": 173,
+        "section": "GM engine diagnostic criteria and thresholds — P205C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p205d",
+        "pdfPage": 174,
+        "section": "GM engine diagnostic criteria and thresholds — P205D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P205D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2200",
+        "pdfPage": 199,
+        "section": "GM engine diagnostic criteria and thresholds — P2200",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2200"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2202",
+        "pdfPage": 202,
+        "section": "GM engine diagnostic criteria and thresholds — P2202",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2202"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2203",
+        "pdfPage": 202,
+        "section": "GM engine diagnostic criteria and thresholds — P2203",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2203"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0545",
+        "pdfPage": 107,
+        "section": "GM engine diagnostic criteria and thresholds — P0545",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0545"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0546",
+        "pdfPage": 107,
+        "section": "GM engine diagnostic criteria and thresholds — P0546",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0546"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2032",
+        "pdfPage": 167,
+        "section": "GM engine diagnostic criteria and thresholds — P2032",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2032"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2033",
+        "pdfPage": 167,
+        "section": "GM engine diagnostic criteria and thresholds — P2033",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2033"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242b",
+        "pdfPage": 177,
+        "section": "GM engine diagnostic criteria and thresholds — P242B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242c",
+        "pdfPage": 219,
+        "section": "GM engine diagnostic criteria and thresholds — P242C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242d",
+        "pdfPage": 219,
+        "section": "GM engine diagnostic criteria and thresholds — P242D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0671",
+        "pdfPage": 355,
+        "section": "GM engine diagnostic criteria and thresholds — P0671",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0671"
         ],
         "scope": {
           "kind": "standard"
@@ -6328,6 +7392,76 @@
         ],
         "dtcKeys": [
           "obd2:P0840"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p242f",
+        "pdfPage": 79,
+        "section": "Ford DTC reference chart — P242F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p244a",
+        "pdfPage": 79,
+        "section": "Ford DTC reference chart — P244A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P244A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2456",
+        "pdfPage": 79,
+        "section": "Ford DTC reference chart — P2456",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2456"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2458",
+        "pdfPage": 79,
+        "section": "Ford DTC reference chart — P2458",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2458"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p207f",
+        "pdfPage": 71,
+        "section": "Ford DTC reference chart — P207F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P207F"
         ],
         "scope": {
           "kind": "standard"
@@ -7440,6 +8574,372 @@
         ],
         "dtcKeys": [
           "obd2:P0757"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-diesel-my2019",
+    "title": "2019 MY OBD System Operation Summary for Diesel Engines",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "19.00.00.00",
+    "publishedOn": "2018-12-03",
+    "edition": "December 3, 2018 revision",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/DOBDSM1900.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p204f",
+        "pdfPage": 22,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P204F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P204F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203a",
+        "pdfPage": 147,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P203A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203c",
+        "pdfPage": 147,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P203C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203d",
+        "pdfPage": 147,
+        "section": "Ford diesel OBD monitor and diagnostic threshold — P203D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-15-obdg09-diesel",
+    "title": "15 OBDG09 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "15 OBDG09",
+    "publishedOn": "2015-07-28",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2015/15OBDG09%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0672",
+        "pdfPage": 347,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0672",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0672"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0673",
+        "pdfPage": 348,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0673",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0673"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0674",
+        "pdfPage": 348,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0674",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0674"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0675",
+        "pdfPage": 349,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0675",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0675"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0676",
+        "pdfPage": 349,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0676",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0676"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0677",
+        "pdfPage": 350,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0677",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0677"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0678",
+        "pdfPage": 351,
+        "section": "GM diesel engine diagnostic criteria and thresholds — P0678",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0678"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-09-obdg01-duramax",
+    "title": "09 OBDG01 Duramax Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "09 OBDG01 DURAMAX",
+    "publishedOn": "2009-05-05",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2009/09OBDG01%20DURAMAX%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p244b",
+        "pdfPage": 22,
+        "section": "GM Duramax particulate filter pressure monitor — P244B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P244B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vw-passat-my2013-quick-reference",
+    "title": "2013 Passat Quick Reference Specification Book",
+    "publisher": "Volkswagen",
+    "documentNumber": "NHTSA archive MC-10073698-2280",
+    "publishedOn": "2012-09",
+    "edition": "September 2012 edition",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2012/MC-10073698-2280.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p2456",
+        "pdfPage": 165,
+        "section": "Volkswagen diesel DTC table and monitor criteria — P2456",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2456"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20ee",
+        "pdfPage": 160,
+        "section": "Volkswagen diesel DTC table and monitor criteria — P20EE",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20EE"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20e9",
+        "pdfPage": 160,
+        "section": "Volkswagen diesel DTC table and monitor criteria — P20E9",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20E9"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p203a",
+        "pdfPage": 161,
+        "section": "Volkswagen diesel DTC table and monitor criteria — P203A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P203A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ram-18-093-22",
+    "title": "Flash: Powertrain Control Module (PCM) Updates",
+    "publisher": "FCA US LLC",
+    "documentNumber": "18-093-22",
+    "publishedOn": "2022-05-10",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214598-9999.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p242f",
+        "pdfPage": 1,
+        "section": "Ram 6.7L Cummins DTC listing, symptom and condition section — P242F",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P242F"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p244a",
+        "pdfPage": 1,
+        "section": "Ram 6.7L Cummins DTC listing, symptom and condition section — P244A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P244A"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2463",
+        "pdfPage": 1,
+        "section": "Ram 6.7L Cummins DTC listing, symptom and condition section — P2463",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2463"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p20ee",
+        "pdfPage": 1,
+        "section": "Ram 6.7L Cummins DTC listing, symptom and condition section — P20EE",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P20EE"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hino-sb-11-004",
+    "title": "HDOBD Specification Table — Service Information Bulletin SB 11-004",
+    "publisher": "Hino Trucks",
+    "documentNumber": "SB 11-004",
+    "publishedOn": "2011-11-05",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2011/MC-10118086-9999.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p244b",
+        "pdfPage": 25,
+        "section": "Section 2-7, PM filter system — P244B. Supplemental evidence for differential-pressure monitoring after active regeneration on the Hino application.",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P244B"
         ],
         "scope": {
           "kind": "standard"

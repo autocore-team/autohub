@@ -1,0 +1,2983 @@
+[
+  {
+    "id": "obd2-p0544",
+    "namespace": "obd2",
+    "code": "P0544",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 1 circuit fault, bank 1",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor 1 de temperatura de los gases de escape, bancada 1",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur 1 de température des gaz d’échappement, banc 1",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Abgastemperatursensor 1, Bank 1",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0544",
+        "audi-q7-my2014#p0544"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bbc4b65cb06cca112798fd9c58dd7f1823b572832a577926eb9f50740423c9e2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0ee29ceb52d7bafeb75e28438294922d11914fc30bf61f4e6238afeeca5cca9f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a425bc29aa01db10bc08626bb312185164d6c097b8e01793cd035a8b5fda7485"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0545",
+      "obd2-p0546",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p0545",
+    "namespace": "obd2",
+    "code": "P0545",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 1 circuit signal low, bank 1",
+          "explanation": "The monitored signal was below the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor 1 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur 1 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Abgastemperatursensor 1, Bank 1",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0545",
+        "gm-16-obdg08#p0545"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "af0da79382190feaf1c6808e707106c55e72c7821c53752c1921b835b637ec8f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3bb0f12d96d6be4c655b299191d650f9d4c4eecb43d04c3106473a7aed5b98c4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cfb92f0f46818f398490059de994b83275d5c4855bb00994ee8f228bc6b7f091"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0544",
+      "obd2-p0546",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p0546",
+    "namespace": "obd2",
+    "code": "P0546",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 1 circuit signal high, bank 1",
+          "explanation": "The monitored signal was above the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor 1 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada superó el umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur 1 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Abgastemperatursensor 1, Bank 1",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0546",
+        "gm-16-obdg08#p0546"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0727770bf6239ede74aeb769a10da5d66e1a945d53d8eed29821af9e24380163"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1fe53ecd305b373d80fdeb48708c63d549f8c806400b901273338056ac8d5b90"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0470b0e4e652cd25795d55becdaee83c2c45275056709891b18520c62b1ef3d3"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0544",
+      "obd2-p0545",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p0671",
+    "namespace": "obd2",
+    "code": "P0671",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 1 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 1 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 1",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 1 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 1",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 1 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 1",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 1 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0671",
+        "gm-16-obdg08#p0671"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "dd4d42343cfc48cd8928a1be1270fe17056fb05c0f1ccf4c708770cf0f7c9c96"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7b0a212cbc5ba6d37f798f8b889b18d38e9cae90095126d2a3e7541ce3838080"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "987684059a7fc3c85a6038f6aa77289ff22ce95f9867f592f3a549c820bdc7a7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0672",
+      "obd2-p0678"
+    ]
+  },
+  {
+    "id": "obd2-p0672",
+    "namespace": "obd2",
+    "code": "P0672",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 2 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 2 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 2",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 2 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 2",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 2 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 2",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 2 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0672",
+        "gm-15-obdg09-diesel#p0672"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "fc0c83cb156712a359379e9bb7c3febb61cdb331585ea70670afce6e6c654dcf"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "842a23ba0f105495c7bbf8e118c4b7e3b39ebd368782b35450668e2fedd84a93"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "69616af8b9e51f43e9bf184433aff80b6e22117db04a78c4835ca3feae2510e2"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0673",
+      "obd2-p0671"
+    ]
+  },
+  {
+    "id": "obd2-p0673",
+    "namespace": "obd2",
+    "code": "P0673",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 3 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 3 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 3",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 3 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 3",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 3 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 3",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 3 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0673",
+        "gm-15-obdg09-diesel#p0673"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bcc0848a0e076c80b68df4ba24e16a2c848bf59f8a1cc626f733681edd7ebc16"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5d0552362299e940a0df32d7686d0eca10131a827e3ee35e0a4cfe752ed5f2c1"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b655cb50a18cbb7d904e6c2e13528b58d5d1cec973d1ac06fc181d95c37a4627"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0674",
+      "obd2-p0672"
+    ]
+  },
+  {
+    "id": "obd2-p0674",
+    "namespace": "obd2",
+    "code": "P0674",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 4 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 4 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 4",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 4 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 4",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 4 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 4",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 4 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0674",
+        "gm-15-obdg09-diesel#p0674"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6eb65af27a34c65df633d4c719e46ab286262a3579ce927d0978235c2a1f3c7e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "264282e8a1e9ab109106f8a0bf0053f5b423f86e0a4d06fe4be77e02442175fa"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f5309f7c23ed5ef8fb3190429b3326d3e4b5ceac770181b2bca03aee16dc743a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0675",
+      "obd2-p0673"
+    ]
+  },
+  {
+    "id": "obd2-p0675",
+    "namespace": "obd2",
+    "code": "P0675",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 5 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 5 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 5",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 5 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 5",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 5 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 5",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 5 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0675",
+        "gm-15-obdg09-diesel#p0675"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "113de6b0756f3904cfc23f35e196bde0db3f5235e3d40103bb12df566049cde9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "acd89be40c26a31a6ec7c71933803d2a8d771d02bb93209f3055f68e97bc6271"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1586ac9417787b7219a78eb73b06ab643aa62ff0a038f01d289f05dc0a868ae9"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0676",
+      "obd2-p0674"
+    ]
+  },
+  {
+    "id": "obd2-p0676",
+    "namespace": "obd2",
+    "code": "P0676",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 6 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 6 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 6",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 6 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 6",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 6 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 6",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 6 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0676",
+        "gm-15-obdg09-diesel#p0676"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "82d0a8d826fe595436ca48b907619c9ffb8eb6fa226cec91398f3bb98c66fbcc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3dbed1ad2146c6237bf6d49d64af3c9c8ad5cf8ebd1366e531992bdc98b9ae9a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c010e538bbd35adc31ef61dc845b735cf29b0c47929e47018b0d7bccfab343d2"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0677",
+      "obd2-p0675"
+    ]
+  },
+  {
+    "id": "obd2-p0677",
+    "namespace": "obd2",
+    "code": "P0677",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 7 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 7 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 7",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 7 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 7",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 7 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 7",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 7 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0677",
+        "gm-15-obdg09-diesel#p0677"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3bbe0a53662d3e34437ff101f1bba5f3a150d1c6e0b33597effeb75ad177b844"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "04c1693466dad380c59d28b3fe84e7ee8bf84502d3f655220ad0682112683d31"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6295be68a65cabdd376c3415c66b0005e407f18fe00e2076e7c6daa121694cbc"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0678",
+      "obd2-p0676"
+    ]
+  },
+  {
+    "id": "obd2-p0678",
+    "namespace": "obd2",
+    "code": "P0678",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Cylinder 8 glow plug circuit fault / open circuit",
+          "explanation": "The monitored glow plug circuit for cylinder 8 failed an electrical check. A separate check is needed to determine whether the glow plug itself has failed."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto de la bujía de precalentamiento del cilindro 8",
+          "explanation": "El circuito supervisado de la bujía de precalentamiento del cilindro 8 no superó una comprobación eléctrica. Hace falta una comprobación aparte para determinar si ha fallado la propia bujía."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de la bougie de préchauffage du cylindre 8",
+          "explanation": "Le circuit surveillé de la bougie de préchauffage du cylindre 8 a échoué à un contrôle électrique. Il faut un contrôle distinct pour déterminer si la bougie elle-même est défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis an der Glühkerze von Zylinder 8",
+          "explanation": "Der überwachte Glühkerzenstromkreis von Zylinder 8 hat eine elektrische Prüfung nicht bestanden. Ob die Glühkerze selbst defekt ist, muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p0678",
+        "gm-15-obdg09-diesel#p0678"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "148ef4a4b7a59ec596c790384187a7dcf78cfa850fc71a74affb3aeb71dc5e23"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "13d12767ab4ea6ab9ed2645ccde24b99f2d8a3ddf5b0beeadaded0fa7168b394"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8efa801c1650bc0eedf14e4fa475c35f0cfbdaea2b2901a62938facfabd414fc"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0671",
+      "obd2-p0677"
+    ]
+  },
+  {
+    "id": "obd2-p2002",
+    "namespace": "obd2",
+    "code": "P2002",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF efficiency below threshold, bank 1",
+          "explanation": "The particulate filter monitor indicated less filtration effectiveness than expected for this exhaust bank. The result requires diagnosis of the filter system."
+        },
+        "es": {
+          "title": "Eficiencia del filtro de partículas diésel (DPF) por debajo del umbral, bancada 1",
+          "explanation": "La monitorización indicó que la eficacia de filtrado de partículas de esta bancada era inferior a la esperada. El resultado requiere un diagnóstico del sistema de filtrado."
+        },
+        "fr": {
+          "title": "Efficacité du filtre à particules diesel (DPF) sous le seuil, banc 1",
+          "explanation": "Le contrôle a indiqué une efficacité de filtration des particules inférieure à celle attendue sur ce banc. Le résultat nécessite un diagnostic du système de filtration."
+        },
+        "de": {
+          "title": "Wirkungsgrad des Dieselpartikelfilters (DPF) unter dem Grenzwert, Bank 1",
+          "explanation": "Die Überwachung meldete für diese Abgasbank eine geringere Partikelfilterwirkung als erwartet. Der Befund erfordert eine Diagnose des Filtersystems."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2002",
+        "gm-16-obdg08#p2002"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "33208818b5819958163170447462fc20d6da8285ef9f3e6682251f10474e277d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "112a5e9e36424965e1b3292981e475fa2d569860a44df03f8ed5e70a03d41bf4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "787b28c372550cbec57a5d46762b04d9a8f20fa75acac22e195859fd0d4dd62f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2453",
+      "obd2-p244a",
+      "obd2-p2463"
+    ]
+  },
+  {
+    "id": "obd2-p2031",
+    "namespace": "obd2",
+    "code": "P2031",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 2 circuit fault, bank 1",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor 2 de temperatura de los gases de escape, bancada 1",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur 2 de température des gaz d’échappement, banc 1",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Abgastemperatursensor 2, Bank 1",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2031",
+        "audi-q7-my2014#p2031"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b624e9231bc9c4969374cde6e513c6a22256c516f0b6783247df731cf9e440e7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d4b830876d10843f2a68231c5661a7881a03d8a0820ab006b93cba1503d1d9f2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f278e47a96715050ba67cdb46973ec636cda2db87f2cf9eb6e0813170440efd8"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2032",
+      "obd2-p2033",
+      "obd2-p0544",
+      "obd2-p242a",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p2032",
+    "namespace": "obd2",
+    "code": "P2032",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 2 circuit signal low, bank 1",
+          "explanation": "The monitored signal was below the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor 2 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur 2 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Abgastemperatursensor 2, Bank 1",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2032",
+        "gm-16-obdg08#p2032"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a00a847ccea49a1079203a248b6b3d7375aef0593e9cd76a08237d7ea16230ef"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a4bc2d0ccd03c132f743a6daa2a616f07b6d196f2bd006579e49be0b24c3ca5b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "628a37fd4ae392bf027e52cce1048454e80a733b27bbf59859ba443f9b4f8faa"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2031",
+      "obd2-p2033",
+      "obd2-p0544",
+      "obd2-p242a",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p2033",
+    "namespace": "obd2",
+    "code": "P2033",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 2 circuit signal high, bank 1",
+          "explanation": "The monitored signal was above the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor 2 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada superó el umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur 2 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Abgastemperatursensor 2, Bank 1",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2033",
+        "gm-16-obdg08#p2033"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a29cc525a78d02ae0c943e3f01fa2982ee1b358b9b11f0a1e8f87b02e7798b10"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f821ce25a9555a3f859483b80cc0c67e83575d0556b49d6c175e85a5ffe9aa6c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f9190777c6e3343303d1a1fd27a6825f4e16367f689d0f128f55b982ccbc1abe"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2031",
+      "obd2-p2032",
+      "obd2-p0544",
+      "obd2-p242a",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p203a",
+    "namespace": "obd2",
+    "code": "P203A",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant level sensor A circuit fault",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de nivel del aditivo SCR",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de niveau du réducteur SCR",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am SCR-Füllstandssensor A",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2019#p203a",
+        "vw-passat-my2013-quick-reference#p203a"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8a43c6bd400549c57e62a630dfec5bfe868157443c9d4d89130181e23d88cbfa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "716416d72a7d8ca190f358c0e3a231d23f6da6f10fec4cfc7b15b49227d20693"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f5f9aff6b915f49ecc3e3c50403a43ad2086fa1c28c84c5e2b8a01110a6b7343"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p203b",
+      "obd2-p203c",
+      "obd2-p203d"
+    ]
+  },
+  {
+    "id": "obd2-p203b",
+    "namespace": "obd2",
+    "code": "P203B",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant level sensor A circuit range / performance",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de nivel del aditivo SCR",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de niveau du réducteur SCR",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am SCR-Füllstandssensor A",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p203b",
+        "gm-16-obdg08#p203b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bc32108708ebd5ed86970fa4f844b76ae2fc3ad7fd77fd1e3ef809f13f05432b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0719a75b61014dc472b0a07539a523b2d2f3d43145e75a83036dddb3285ceb08"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7741762d2b09322f66ca6dff5dbdcd4fc99cec4312a4f63465cdc6bbf90452f3"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p203a",
+      "obd2-p203c",
+      "obd2-p203d"
+    ]
+  },
+  {
+    "id": "obd2-p203c",
+    "namespace": "obd2",
+    "code": "P203C",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant level sensor A circuit signal low",
+          "explanation": "The monitored signal was below the applicable limit. Actual fluid level requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor A de nivel del aditivo SCR",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. El nivel real del líquido requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur A de niveau du réducteur SCR",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. Le niveau réel du liquide doit être vérifié séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am SCR-Füllstandssensor A",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Der tatsächliche Flüssigkeitsstand muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2019#p203c",
+        "gm-16-obdg08#p203c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "127dcf4cc72ff92ec3afd6809c0c8fa667e730dbd7b8b6c59288bbba03085185"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6902e94512851166d2ce8f6f0dc93b98a2489adac7151112e1cbb9045d9a6099"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "251335b61ec6b464f14b29a658128552d261fb7e6cd10d13c5a33c1355b2e9af"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p203a",
+      "obd2-p203b",
+      "obd2-p203d"
+    ]
+  },
+  {
+    "id": "obd2-p203d",
+    "namespace": "obd2",
+    "code": "P203D",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant level sensor A circuit signal high",
+          "explanation": "The monitored signal was above the applicable limit. Actual fluid level requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor A de nivel del aditivo SCR",
+          "explanation": "La señal supervisada superó el umbral aplicable. El nivel real del líquido requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur A de niveau du réducteur SCR",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. Le niveau réel du liquide doit être vérifié séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am SCR-Füllstandssensor A",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Der tatsächliche Flüssigkeitsstand muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2019#p203d",
+        "gm-16-obdg08#p203d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "96950cae32ef75b86e8bff212e6f915ebeb79b4d852ebae9aad7c41cdaf86637"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0bc259fe7c3f0746118568c5f2e03c2905de353645e0c67e3393d3a627338d2a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "59874ed4958edcfb458021e9c06f8bdccaa3547059056aaa8b5cae45d8861686"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p203a",
+      "obd2-p203b",
+      "obd2-p203c"
+    ]
+  },
+  {
+    "id": "obd2-p2047",
+    "namespace": "obd2",
+    "code": "P2047",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant injector 1 circuit fault / open circuit, bank 1",
+          "explanation": "The monitor detected an electrical fault in the injector control circuit. An open circuit is one condition it can identify."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto del inyector 1 del aditivo SCR, bancada 1",
+          "explanation": "La monitorización detectó un fallo eléctrico en el circuito de mando del inyector. Un circuito abierto es una de las anomalías que puede identificar."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de l’injecteur 1 de réducteur SCR, banc 1",
+          "explanation": "Le contrôle a détecté un défaut électrique dans le circuit de commande de l’injecteur. Un circuit ouvert fait partie des anomalies que le contrôle peut identifier."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis am SCR-Dosierventil 1, Bank 1",
+          "explanation": "Die Überwachung erkannte einen elektrischen Fehler im Ansteuerstromkreis des Dosierventils. Ein offener Stromkreis ist eine der erkennbaren Fehlerbedingungen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2047",
+        "gm-16-obdg08#p2047"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "686df9a0ff7c89056c6ba81346a112a317c35fd7e2b262e511a62ea051356c5f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4ffe0d3bb0309fa44feb8ffc6a8f9c27f0a995b72f8f4f059c478935d54d8437"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f819d1f7f0f2feaeeaaa66ae31766eb2afdfac0f55307cb024cbdbdf9e21fa0e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2048",
+      "obd2-p2049",
+      "obd2-p204f",
+      "obd2-p20e8"
+    ]
+  },
+  {
+    "id": "obd2-p2048",
+    "namespace": "obd2",
+    "code": "P2048",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant injector 1 circuit signal low, bank 1",
+          "explanation": "The electrical signal in the dosing injector control circuit was below its monitor limit. Delivered fluid quantity requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del inyector 1 del aditivo SCR, bancada 1",
+          "explanation": "La señal eléctrica del circuito de mando del inyector de dosificación quedó por debajo de su umbral. La cantidad de líquido dosificada requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit de l’injecteur 1 de réducteur SCR, banc 1",
+          "explanation": "Le signal électrique du circuit de commande de l’injecteur de dosage était inférieur à son seuil. La quantité de liquide dosée doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am SCR-Dosierventil 1, Bank 1",
+          "explanation": "Das elektrische Signal im Ansteuerstromkreis des Dosierventils lag unter seinem Diagnosegrenzwert. Die dosierte Flüssigkeitsmenge muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2048",
+        "gm-16-obdg08#p2048"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d92445af7d475ff486d615dcf75274cf1e99c60e317217db6a8b69d3e210ba40"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6b65653db81d9c8fd033c6eec9e45646786799e3976a2f48265a521c0391d65b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c165be3cb5727c7865c78abe91a3b181427c3217f8d7d6fc06d3ef0bed4fd03c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2047",
+      "obd2-p2049",
+      "obd2-p204f",
+      "obd2-p20e8"
+    ]
+  },
+  {
+    "id": "obd2-p2049",
+    "namespace": "obd2",
+    "code": "P2049",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant injector 1 circuit signal high, bank 1",
+          "explanation": "The electrical signal in the dosing injector control circuit was above its monitor limit. Delivered fluid quantity requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del inyector 1 del aditivo SCR, bancada 1",
+          "explanation": "La señal eléctrica del circuito de mando del inyector de dosificación quedó por encima de su umbral. La cantidad de líquido dosificada requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit de l’injecteur 1 de réducteur SCR, banc 1",
+          "explanation": "Le signal électrique du circuit de commande de l’injecteur de dosage était supérieur à son seuil. La quantité de liquide dosée doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am SCR-Dosierventil 1, Bank 1",
+          "explanation": "Das elektrische Signal im Ansteuerstromkreis des Dosierventils lag über seinem Diagnosegrenzwert. Die dosierte Flüssigkeitsmenge muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2049",
+        "gm-16-obdg08#p2049"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3a59717ee10ef6b700790850b556eedcd92f888de7307c082a780bf8e2db1cd7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1ff4674c8b9f8e940497a826f2ec4d3598349f4ac6379392baf2b80ae93d06f9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "db72cb19eb681f254862196c3c2dc9ab5b01ab6845ddffb4a1ba428eee64d36f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2047",
+      "obd2-p2048",
+      "obd2-p204f",
+      "obd2-p20e8"
+    ]
+  },
+  {
+    "id": "obd2-p204f",
+    "namespace": "obd2",
+    "code": "P204F",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant system performance fault, bank 1",
+          "explanation": "The system that supplies or doses exhaust fluid (DEF / AdBlue) did not meet an overall performance check. Additional diagnostic information is needed to narrow the cause."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo del sistema de aditivo SCR, bancada 1",
+          "explanation": "El sistema que suministra o dosifica el líquido de escape diésel (DEF / AdBlue) no superó una comprobación general de funcionamiento. Hacen falta más datos de diagnóstico para acotar la causa."
+        },
+        "fr": {
+          "title": "Performance anormale du système de réducteur SCR, banc 1",
+          "explanation": "Le système d’alimentation ou de dosage du liquide d’échappement diesel (DEF / AdBlue) a échoué à un contrôle global de fonctionnement. Des données de diagnostic supplémentaires sont nécessaires pour cerner la cause."
+        },
+        "de": {
+          "title": "Funktionsabweichung im SCR-Reduktionsmittelsystem, Bank 1",
+          "explanation": "Das System zur Versorgung oder Dosierung der Dieselabgasflüssigkeit (DEF / AdBlue) bestand eine übergreifende Funktionsprüfung nicht. Weitere Diagnosedaten sind nötig, um die Ursache einzugrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2019#p204f",
+        "gm-16-obdg08#p204f"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "208ff48e131c265abc1f5ce018bd9f6fd63fee6f6fcaed3b42b4c42f56b0496e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a768c0d772ad8b2fd10af06906857c87fb814284e9d92f1b5fa2417ea2966efe"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "050ea98ec7579fc3d7fee59637fd484af3344cc47ce8b80ab19d8616af608373"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p20ee",
+      "obd2-p207f",
+      "obd2-p20e8",
+      "obd2-p2047"
+    ]
+  },
+  {
+    "id": "obd2-p205b",
+    "namespace": "obd2",
+    "code": "P205B",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant tank temperature sensor A circuit range / performance",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de temperatura del depósito de aditivo SCR",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de température du réservoir de réducteur SCR",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Temperatursensor A des SCR-Reduktionsmitteltanks",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p205b",
+        "gm-16-obdg08#p205b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e8c14cd7051c8fa221bb49f6120d794bd7750f408efd7abbb766d1be87e78383"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cc3b09af68cbea22194373b50447bb0a873f180e77ca8f530d598f24f207458b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5156ae6f477dee818d75b5faa6c1c5d7ec7b3857d1c015d06f29ccb1dedb3ac8"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p205c",
+      "obd2-p205d",
+      "obd2-p203b"
+    ]
+  },
+  {
+    "id": "obd2-p205c",
+    "namespace": "obd2",
+    "code": "P205C",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant tank temperature sensor A circuit signal low",
+          "explanation": "The monitored signal was below the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor A de temperatura del depósito de aditivo SCR",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur A de température du réservoir de réducteur SCR",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Temperatursensor A des SCR-Reduktionsmitteltanks",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p205c",
+        "gm-16-obdg08#p205c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "85a5b1a3d3f82f6e607d9dae8b5dc76447273d02c8cd03cf14b0b68750a02c9a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f649bec604f27518ba61497475ef1ff20183dff59d99ef4cb68a127aea69cd3d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8d16dfd9566b2c69a14a3ca1d40b1a7d0aad1b4c967c5a4f133cfa5d506a19d7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p205b",
+      "obd2-p205d",
+      "obd2-p203b"
+    ]
+  },
+  {
+    "id": "obd2-p205d",
+    "namespace": "obd2",
+    "code": "P205D",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant tank temperature sensor A circuit signal high",
+          "explanation": "The monitored signal was above the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor A de temperatura del depósito de aditivo SCR",
+          "explanation": "La señal supervisada superó el umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur A de température du réservoir de réducteur SCR",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Temperatursensor A des SCR-Reduktionsmitteltanks",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p205d",
+        "gm-16-obdg08#p205d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "80113e98d527d72d92097c2901d356d4819e75290908a4219aeededea5240770"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d7c1878a008c0129dc07cd8c2d5f71fe78459953904339a18147cc70d6e58fe5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ea485cf483b7e51be78135db29b5c0091a86a13d161fbf327cce393e2f0adfd3"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p205b",
+      "obd2-p205c",
+      "obd2-p203b"
+    ]
+  },
+  {
+    "id": "obd2-p207f",
+    "namespace": "obd2",
+    "code": "P207F",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant quality or performance outside expectations",
+          "explanation": "The monitor found reductant quality or effectiveness outside its criteria. Fluid composition needs separate confirmation."
+        },
+        "es": {
+          "title": "Calidad o rendimiento del aditivo SCR fuera de lo esperado",
+          "explanation": "La monitorización indicó que la calidad o la eficacia del aditivo no cumplía sus criterios. La composición del líquido requiere confirmación aparte."
+        },
+        "fr": {
+          "title": "Qualité ou performance du réducteur SCR hors des valeurs attendues",
+          "explanation": "Le contrôle a indiqué une qualité ou une efficacité du réducteur hors de ses critères. La composition du liquide doit être confirmée séparément."
+        },
+        "de": {
+          "title": "Qualität oder Wirksamkeit des SCR-Reduktionsmittels außerhalb der Erwartungen",
+          "explanation": "Die Überwachung meldete eine Qualität oder Wirksamkeit des Reduktionsmittels außerhalb ihrer Vorgaben. Die Zusammensetzung der Flüssigkeit muss gesondert bestätigt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p207f",
+        "audi-q7-my2014#p207f"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f0ab8861a202048db2ada4aca7c106498139a4214940d940570bd51b7301b86f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e6c4d12b7e1118cf05553e3cafb6d200078a4d6bde704ed41debc4ddcf7b0aef"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d9c57f6363fe7fdc1b44df1e63e1a521146e3e35c173349f499e6a4da5320b08"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p204f",
+      "obd2-p20ee",
+      "obd2-p20e8"
+    ]
+  },
+  {
+    "id": "obd2-p20e8",
+    "namespace": "obd2",
+    "code": "P20E8",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant (DEF / AdBlue) pressure too low",
+          "explanation": "During the check, the measured fluid pressure in the dosing system was below the expected limit. The fault code records the pressure condition."
+        },
+        "es": {
+          "title": "Presión del aditivo SCR (DEF / AdBlue) demasiado baja",
+          "explanation": "Durante la prueba, la presión medida en el sistema de dosificación fue inferior al límite esperado. El código registra esa condición de presión."
+        },
+        "fr": {
+          "title": "Pression du réducteur SCR (DEF / AdBlue) trop basse",
+          "explanation": "Pendant le test, la pression mesurée dans le circuit de dosage était inférieure à la limite attendue. Le code consigne cette condition de pression."
+        },
+        "de": {
+          "title": "Druck des SCR-Reduktionsmittels (DEF / AdBlue) zu niedrig",
+          "explanation": "Bei der Prüfung lag der gemessene Flüssigkeitsdruck im Dosiersystem unter dem erwarteten Grenzwert. Der Code erfasst den Druckzustand."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p20e8",
+        "gm-16-obdg08#p20e8"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "545250da2ffb2934f4b0befba79b9d72cc0c732d67eea3b12c07af7c94d2f9bd"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d33c5ae9dacc66e0e2a4dd7f33186e1a7dc35cdab6857aad30c36e32fc986f9b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "16c941a06cbad231e17451f83dddf41f26cb955c652679ce30e867e24b0bd5bb"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p20e9",
+      "obd2-p204f",
+      "obd2-p2047"
+    ]
+  },
+  {
+    "id": "obd2-p20e9",
+    "namespace": "obd2",
+    "code": "P20E9",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR reductant (DEF / AdBlue) pressure too high",
+          "explanation": "During the check, the measured fluid pressure in the dosing system was above the expected limit. The fault code records the pressure condition."
+        },
+        "es": {
+          "title": "Presión del aditivo SCR (DEF / AdBlue) demasiado alta",
+          "explanation": "Durante la prueba, la presión medida en el sistema de dosificación fue superior al límite esperado. El código registra esa condición de presión."
+        },
+        "fr": {
+          "title": "Pression du réducteur SCR (DEF / AdBlue) trop élevée",
+          "explanation": "Pendant le test, la pression mesurée dans le circuit de dosage était supérieure à la limite attendue. Le code consigne cette condition de pression."
+        },
+        "de": {
+          "title": "Druck des SCR-Reduktionsmittels (DEF / AdBlue) zu hoch",
+          "explanation": "Bei der Prüfung lag der gemessene Flüssigkeitsdruck im Dosiersystem über dem erwarteten Grenzwert. Der Code erfasst den Druckzustand."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p20e9",
+        "vw-passat-my2013-quick-reference#p20e9"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "dad617488583efada002d502caac5ee847eaae7c4c8d07c537f4f5dd30273df7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "142f3b3433c39c72a65452121b79e58d75fde2255f227179624edebc208a88d0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ff7ceea8f0b84f0db30eac82af69db1f84f1c390a4f5689f93e58c58a4cde1a2"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p20e8",
+      "obd2-p204f",
+      "obd2-p2047"
+    ]
+  },
+  {
+    "id": "obd2-p20ee",
+    "namespace": "obd2",
+    "code": "P20EE",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "SCR NOx conversion efficiency below threshold, bank 1",
+          "explanation": "Selective catalytic reduction (SCR) removed less NOx than the monitor expected under the test conditions. Its efficiency estimate is a result for the whole monitored system."
+        },
+        "es": {
+          "title": "Eficiencia de conversión de NOx del SCR por debajo del umbral, bancada 1",
+          "explanation": "La reducción catalítica selectiva (SCR) eliminó menos NOx de lo esperado en las condiciones de la prueba. La estimación de eficacia corresponde a todo el sistema supervisado."
+        },
+        "fr": {
+          "title": "Efficacité de conversion des NOx du SCR sous le seuil, banc 1",
+          "explanation": "La réduction catalytique sélective (SCR) a éliminé moins de NOx que prévu dans les conditions du test. L’estimation de l’efficacité concerne l’ensemble du système surveillé."
+        },
+        "de": {
+          "title": "NOx-Umwandlungswirkungsgrad des SCR-Systems unter dem Grenzwert, Bank 1",
+          "explanation": "Die selektive katalytische Reduktion (SCR) entfernte unter den Prüfbedingungen weniger NOx als erwartet. Der geschätzte Wirkungsgrad bezieht sich auf das gesamte überwachte System."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-16-obdg08#p20ee",
+        "vw-passat-my2013-quick-reference#p20ee",
+        "ram-18-093-22#p20ee"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a7cde9e4811fe98979858267dd40abf51781b45b5819468fa742ab5be70e36c6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cfb92aee8af15f0ddad9dda6d27f36416a7bdf432d9a4b1536b85ece9d6d7889"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "74e6302f7e1d361b40e9c4e67aeb781b2e106a299332cd5cd1dde0af8fa35f59"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p204f",
+      "obd2-p207f",
+      "obd2-p2201",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-p2200",
+    "namespace": "obd2",
+    "code": "P2200",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "NOx sensor 1 circuit fault, bank 1",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor 1 de NOx, bancada 1",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur de NOx 1, banc 1",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am NOx-Sensor 1, Bank 1",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-16-obdg08#p2200",
+        "audi-q7-my2014#p2200"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "97cf60ed10a4526f8002d0533d043d95ff03f3f7d97194430f34d4038b6f7d86"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "193c96e96a5873cad170ab48874a60e4340c614b4240a87b784b0069c9fa0ba6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "82774e50ab4da30e15f769663205f225165cd1946c5f860d62fdfb0173e6f6f9"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2201",
+      "obd2-p2202",
+      "obd2-p2203",
+      "obd2-p20ee",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-p2201",
+    "namespace": "obd2",
+    "code": "P2201",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "NOx sensor 1 circuit range / performance, bank 1",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor 1 de NOx, bancada 1",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur de NOx 1, banc 1",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am NOx-Sensor 1, Bank 1",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2201",
+        "audi-q7-my2014#p2201"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "037394152e13a8facdaab0b4bb6e7fd379652bc42dbc5a63b650fd9b69861366"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "301e1c007c6353d057f08f45b017ddccf343cb90f04afc7728e04ec3dc09cf81"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ec22cab297c5a5f87838d493b599dade10375b8abe79288fc0c44794b0197b9a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2200",
+      "obd2-p2202",
+      "obd2-p2203",
+      "obd2-p20ee",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-p2202",
+    "namespace": "obd2",
+    "code": "P2202",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "NOx sensor 1 circuit signal low, bank 1",
+          "explanation": "The monitored signal was below the applicable limit. This is a check of the sensor signal, separate from a measurement of actual NOx emissions."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor 1 de NOx, bancada 1",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La comprobación se refiere a la señal del sensor. La medición de las emisiones reales de NOx se realiza por separado."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur de NOx 1, banc 1",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. Ce contrôle porte sur le signal du capteur. La mesure des émissions réelles de NOx est distincte."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am NOx-Sensor 1, Bank 1",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Diese Prüfung bewertet das Sensorsignal. Die tatsächlichen NOx-Emissionen werden gesondert gemessen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-16-obdg08#p2202",
+        "audi-q7-my2014#p2202"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cc6a2df6bbe608ea34083cd36e7b60cb618869256bf36f5fe376b32049a7c0ae"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e080954d9b8b44fb001c19a7629b82a5f86bdd47aa922678ded2b01e201bfd72"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4ac76a0a7dc1cfbe9790619f734e1d4e4693d1771aa99f03e2eba8ff1d4dba1e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2200",
+      "obd2-p2201",
+      "obd2-p2203",
+      "obd2-p20ee",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-p2203",
+    "namespace": "obd2",
+    "code": "P2203",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "NOx sensor 1 circuit signal high, bank 1",
+          "explanation": "The monitored signal was above the applicable limit. This is a check of the sensor signal, separate from a measurement of actual NOx emissions."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor 1 de NOx, bancada 1",
+          "explanation": "La señal supervisada superó el umbral aplicable. La comprobación se refiere a la señal del sensor. La medición de las emisiones reales de NOx se realiza por separado."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur de NOx 1, banc 1",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. Ce contrôle porte sur le signal du capteur. La mesure des émissions réelles de NOx est distincte."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am NOx-Sensor 1, Bank 1",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Diese Prüfung bewertet das Sensorsignal. Die tatsächlichen NOx-Emissionen werden gesondert gemessen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-16-obdg08#p2203",
+        "audi-q7-my2014#p2203"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d447be8427ded071139e1552190522e42d65544b39cc67df5c091156306ce0c4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6b1db9b9aa9a549737204972b5e5cd9a4dfd9ec4b50a75641ebf5630a900ce73"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9310a1b93da171ce9e7b3ec77558789c50723e83d3c66ff6f6f033bd30c4a410"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2200",
+      "obd2-p2201",
+      "obd2-p2202",
+      "obd2-p20ee",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-p229f",
+    "namespace": "obd2",
+    "code": "P229F",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "NOx sensor 2 circuit range / performance, bank 1",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor 2 de NOx, bancada 1",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur de NOx 2, banc 1",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am NOx-Sensor 2, Bank 1",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p229f",
+        "audi-q7-my2014#p229f"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5340ee6644777b8c7930377efe1d8398f7d353574027aea9bcc6d3ae06b40a01"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f9eb9a4f340fbb6aba74a3dbe32ccbe6394895d2a23b6e74f8e740544fc4c853"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a968a99fa385d9de7cda330d9a162381ffa709b41ec01d261c19bfa83f950a88"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p20ee",
+      "obd2-p2201"
+    ]
+  },
+  {
+    "id": "obd2-p242a",
+    "namespace": "obd2",
+    "code": "P242A",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 3 circuit fault, bank 1",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor 3 de temperatura de los gases de escape, bancada 1",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur 3 de température des gaz d’échappement, banc 1",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Abgastemperatursensor 3, Bank 1",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p242a",
+        "audi-q7-my2014#p242a"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3cd2e97f657d33a0bfb5e2f1db3f992ea7d590819c042f95c161c0c0d4265014"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f1f67ad061adc3e832da98e517a33cb1864a72004adea72d678cadf9940aa614"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2efe97c5e7f6d8152ea80c4f975b27c86d48d31aa87fc98b591970c82c32edff"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p242b",
+      "obd2-p242c",
+      "obd2-p242d",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p242b",
+    "namespace": "obd2",
+    "code": "P242B",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 3 circuit range / performance, bank 1",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor 3 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur 3 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Abgastemperatursensor 3, Bank 1",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p242b",
+        "gm-16-obdg08#p242b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "70683325fa12f6e821feccbda3b81064a5456031c8cb62308f7b21110cc3aba6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "61938abe840397ab4d9875b82cba0a0446c5914fa560a3b7aa1ddc81b9ba30d9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a6fb30b5c2cf0bb051d9d959deb0dde36d52688a02732b5516435fa64d4ab9e5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p242a",
+      "obd2-p242c",
+      "obd2-p242d",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p242c",
+    "namespace": "obd2",
+    "code": "P242C",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 3 circuit signal low, bank 1",
+          "explanation": "The monitored signal was below the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor 3 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur 3 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Abgastemperatursensor 3, Bank 1",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p242c",
+        "gm-16-obdg08#p242c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "150b948d9425d13811a60dcba8f82ce6c0f81ee4b1e74b62fcbdcb5dd40951ff"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4970e8a395fae4afb861a4ab4ebd98b0ffcca70dcb265201f2452aec9b34675f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c40f03e95ed5019d977abd9286004bfe320dcb8ddd1d241dc75f791c9a70fd91"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p242a",
+      "obd2-p242b",
+      "obd2-p242d",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p242d",
+    "namespace": "obd2",
+    "code": "P242D",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Exhaust gas temperature sensor 3 circuit signal high, bank 1",
+          "explanation": "The monitored signal was above the applicable limit. Actual temperature requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor 3 de temperatura de los gases de escape, bancada 1",
+          "explanation": "La señal supervisada superó el umbral aplicable. La temperatura real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur 3 de température des gaz d’échappement, banc 1",
+          "explanation": "Le signal surveillé dépassait le seuil applicable. La température réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Abgastemperatursensor 3, Bank 1",
+          "explanation": "Das überwachte Signal lag über dem maßgeblichen Grenzwert. Die tatsächliche Temperatur muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p242d",
+        "gm-16-obdg08#p242d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9164bfcb818c106cea6779319c802e47b7b25a76a2eef5435535b8468315c3f6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b764a0c615af9a3c7d7e07031e517f0910fb0123cd1b99108be6ad590ddc4d31"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3d1fa01dc4f6fe64ac36a8235e19cfc50a3baece032c70d002f89dafa5bd5d8f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p242a",
+      "obd2-p242b",
+      "obd2-p242c",
+      "obd2-p2031",
+      "obd2-p2458"
+    ]
+  },
+  {
+    "id": "obd2-p242f",
+    "namespace": "obd2",
+    "code": "P242F",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF restriction associated with ash accumulation",
+          "explanation": "The monitor identified a restriction associated with ash accumulation. Ash is the non-combustible residue that remains after soot is burned off."
+        },
+        "es": {
+          "title": "Restricción del DPF asociada a acumulación de cenizas",
+          "explanation": "La monitorización detectó una restricción asociada a la acumulación de cenizas. Las cenizas son el residuo incombustible que queda tras quemarse el hollín."
+        },
+        "fr": {
+          "title": "Restriction du DPF associée à une accumulation de cendres",
+          "explanation": "Le contrôle a détecté une restriction associée à l’accumulation de cendres. Les cendres sont les résidus incombustibles qui subsistent après la combustion de la suie."
+        },
+        "de": {
+          "title": "DPF-Durchfluss eingeschränkt, Ascheansammlung erkannt",
+          "explanation": "Die Überwachung erkannte eine Durchflussbeschränkung im Zusammenhang mit einer Ascheansammlung. Asche ist der nicht brennbare Rückstand, der nach dem Rußabbrand verbleibt."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ram-18-093-22#p242f",
+        "ford-2014-boss-dtc-chart#p242f"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9e67294a3764ca3beb866545aaac210b9c017d9c9c31860416e69e7c36f961d2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3af07f9f7ea5cbdfa4b8c8c7c20794f05c08ff7599d6d17d12f11e6cb18f1c07"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "008aa134d33d970fe09355b84c3bafb9f54db6dbd51641acb38365e9849eb3dc"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p244b",
+      "obd2-p2453",
+      "obd2-p2463"
+    ]
+  },
+  {
+    "id": "obd2-p244a",
+    "namespace": "obd2",
+    "code": "P244A",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF differential pressure too low, bank 1",
+          "explanation": "The monitor reported a pressure difference across the filter below the expected limit for the test conditions. The pressure reading and the system require separate checks."
+        },
+        "es": {
+          "title": "Presión diferencial del DPF demasiado baja, bancada 1",
+          "explanation": "La monitorización registró una diferencia de presión inferior al límite esperado en las condiciones de la prueba. La lectura y el sistema requieren comprobaciones por separado."
+        },
+        "fr": {
+          "title": "Pression différentielle du DPF trop basse, banc 1",
+          "explanation": "Le contrôle a relevé une différence de pression inférieure à la limite attendue dans les conditions du test. La mesure et le système doivent être vérifiés séparément."
+        },
+        "de": {
+          "title": "DPF-Differenzdruck zu niedrig, Bank 1",
+          "explanation": "Die Überwachung meldete einen Druckunterschied über dem Filter unterhalb des erwarteten Grenzwerts für die Prüfbedingungen. Messwert und System sind gesondert zu prüfen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p244a",
+        "ford-2014-boss-dtc-chart#p244a",
+        "ram-18-093-22#p244a"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "08695fd446465e15f941b9639c86ddfa703d0489b90285bbf5257238e75e1e47"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2579bbf0d50ed48a2bcc74d7ea66f8ec871c2d45bf0587eff7f56c6e571e1f15"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "81b8b4ba7a3fd54b15797b8c9978de3feb931d2fc4b6f42d22794d9d318825a6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p244b",
+      "obd2-p2002",
+      "obd2-p2453"
+    ]
+  },
+  {
+    "id": "obd2-p244b",
+    "namespace": "obd2",
+    "code": "P244B",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF differential pressure too high",
+          "explanation": "The monitor reported a pressure difference across the filter above the expected limit for the test conditions. The pressure reading and the system require separate checks."
+        },
+        "es": {
+          "title": "Presión diferencial del DPF demasiado alta",
+          "explanation": "La monitorización registró una diferencia de presión superior al límite esperado en las condiciones de la prueba. La lectura y el sistema requieren comprobaciones por separado."
+        },
+        "fr": {
+          "title": "Pression différentielle du DPF trop élevée",
+          "explanation": "Le contrôle a relevé une différence de pression supérieure à la limite attendue dans les conditions du test. La mesure et le système doivent être vérifiés séparément."
+        },
+        "de": {
+          "title": "DPF-Differenzdruck zu hoch",
+          "explanation": "Die Überwachung meldete einen Druckunterschied über dem Filter oberhalb des erwarteten Grenzwerts für die Prüfbedingungen. Messwert und System sind gesondert zu prüfen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-09-obdg01-duramax#p244b",
+        "hino-sb-11-004#p244b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0fe8552b963785dc3eb276565ec3f7fd8e22a69a6e5edab25317872e400be056"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ce2e4558e4adc82e1b5bae231e6f3a30cfdfe1c0ddc67af34a6624d371f31b48"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6e747c4a34c0f2270b65acc6b2ef3480f03001372b156e3385fb085ade74eab1"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p244a",
+      "obd2-p242f",
+      "obd2-p2463",
+      "obd2-p2453"
+    ]
+  },
+  {
+    "id": "obd2-p2452",
+    "namespace": "obd2",
+    "code": "P2452",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF pressure sensor A circuit fault",
+          "explanation": "The monitored circuit failed its electrical check. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de presión del DPF",
+          "explanation": "El circuito supervisado no superó la comprobación eléctrica. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de pression du DPF",
+          "explanation": "Le circuit surveillé a échoué au contrôle électrique. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Stromkreisfehler am DPF-Drucksensor A",
+          "explanation": "Der überwachte Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2452",
+        "audi-q7-my2014#p2452"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9947eebb3bcb4db33d3c38deabf3aba3b43d71045732eab03b18a8d0883a3818"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5a68639bbe9eb87d894b21502133e7c2d72df0481a2ac4c9337dfb706f2c719c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6ffdfaa55dee59221b593fde7ef7e272cc05bd7e0a8bb2b101eccc0d02b6f7ab"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2453",
+      "obd2-p2454",
+      "obd2-p2455",
+      "obd2-p2456"
+    ]
+  },
+  {
+    "id": "obd2-p2453",
+    "namespace": "obd2",
+    "code": "P2453",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF pressure sensor A circuit range / performance",
+          "explanation": "The monitored signal fell outside its expected range or did not behave as expected under the test conditions. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de presión del DPF",
+          "explanation": "La señal supervisada se salió del rango esperado o no se comportó como se esperaba durante la prueba. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de pression du DPF",
+          "explanation": "Le signal surveillé était hors plage ou son comportement différait de celui attendu pendant le test. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am DPF-Drucksensor A",
+          "explanation": "Das überwachte Signal lag außerhalb des erwarteten Bereichs oder verhielt sich unter den Prüfbedingungen anders als erwartet. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2453",
+        "gm-16-obdg08#p2453"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "befcb9aac41b262e2229df66b1fe9c6b46bf94f08fdf15e218a76b3a22db1702"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3648d4e68d1e43677c2f3f25a1d447c0830b7764591b37dad6d33e93bf48e877"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1cfa5a8b4a77a4a50d63f1ebf1208a47419ffa355b4e102fd78eb3e1e7569606"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2452",
+      "obd2-p2454",
+      "obd2-p2455",
+      "obd2-p2456",
+      "obd2-p244a",
+      "obd2-p244b"
+    ]
+  },
+  {
+    "id": "obd2-p2454",
+    "namespace": "obd2",
+    "code": "P2454",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF pressure sensor A circuit signal low",
+          "explanation": "The monitored signal was below the applicable limit. Actual pressure requires a separate check."
+        },
+        "es": {
+          "title": "Señal baja en el circuito del sensor A de presión del DPF",
+          "explanation": "La señal supervisada quedó por debajo del umbral aplicable. La presión real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal bas dans le circuit du capteur A de pression du DPF",
+          "explanation": "Le signal surveillé était inférieur au seuil applicable. La pression réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am DPF-Drucksensor A",
+          "explanation": "Das überwachte Signal lag unter dem maßgeblichen Grenzwert. Der tatsächliche Druck muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2454",
+        "gm-16-obdg08#p2454"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ef53ee61684a30a6ce8723335b61df8c67ca2c5a21a22ef657db593227f1e5b5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2c0ee16e435fcec83e3dc062f581254e982ba858e9e342aec57bb2cc464da9da"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e12ae90cd7f6b3c8d7ecb92c697fbd1e307f36b2f56e45eea8870c02cbf4a22b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2452",
+      "obd2-p2453",
+      "obd2-p2455",
+      "obd2-p2456"
+    ]
+  },
+  {
+    "id": "obd2-p2455",
+    "namespace": "obd2",
+    "code": "P2455",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF pressure sensor A circuit signal high",
+          "explanation": "The electrical signal in the pressure sensor circuit was above its diagnostic limit. Actual pressure requires a separate check."
+        },
+        "es": {
+          "title": "Señal alta en el circuito del sensor A de presión del DPF",
+          "explanation": "La señal eléctrica del circuito del sensor de presión superó el límite de diagnóstico. La presión real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Signal haut dans le circuit du capteur A de pression du DPF",
+          "explanation": "Le signal électrique du circuit du capteur de pression dépassait le seuil de diagnostic. La pression réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am DPF-Drucksensor A",
+          "explanation": "Das elektrische Signal im Stromkreis des Drucksensors lag über seinem Diagnosegrenzwert. Der tatsächliche Druck muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2455",
+        "gm-16-obdg08#p2455"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "159c12c4665fcd7d491af5f8f2513c59b295fa66052df32384a2957b7e87c867"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c147b3a1f3c946a13d268828b72794c8a3b6e3fc1ab293e044b113f60dc1a9d2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "896c63acf82140eff93a837940420e73f32c20e800e527836f2da69b4fe95626"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2452",
+      "obd2-p2453",
+      "obd2-p2454",
+      "obd2-p2456"
+    ]
+  },
+  {
+    "id": "obd2-p2456",
+    "namespace": "obd2",
+    "code": "P2456",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF pressure sensor A intermittent circuit signal",
+          "explanation": "The controller detected an intermittent or erratic signal in the monitored circuit. The code alone leaves the cause open."
+        },
+        "es": {
+          "title": "Señal intermitente en el circuito del sensor A de presión del DPF",
+          "explanation": "La unidad de control detectó una señal intermitente o irregular en el circuito supervisado. El código por sí solo deja abierta la causa."
+        },
+        "fr": {
+          "title": "Signal intermittent dans le circuit du capteur A de pression du DPF",
+          "explanation": "Le calculateur a détecté un signal intermittent ou irrégulier dans le circuit surveillé. Le code seul laisse la cause indéterminée."
+        },
+        "de": {
+          "title": "Sporadisches Signal im Stromkreis am DPF-Drucksensor A",
+          "explanation": "Das Steuergerät erkannte ein zeitweise aussetzendes oder unregelmäßiges Signal im überwachten Stromkreis. Der Code allein lässt die Ursache offen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p2456",
+        "vw-passat-my2013-quick-reference#p2456"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "94e7a1358229abc1312c96602194d7fda54602053945d74563f4048369027d04"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "45a705354c503e09ed8ce7c6a104d970d81ebdaa7ccfbec2ec7e6a26734c1511"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8f50118b05cc9268e8887fc03e8a293bc5a978711b3cf1bfb97476bc6170b4ce"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2452",
+      "obd2-p2453",
+      "obd2-p2454",
+      "obd2-p2455"
+    ]
+  },
+  {
+    "id": "obd2-p2458",
+    "namespace": "obd2",
+    "code": "P2458",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF regeneration duration outside expected limits",
+          "explanation": "The controller recorded a regeneration that took longer than expected or did not complete within its calibrated time. The conditions of the event need to be checked."
+        },
+        "es": {
+          "title": "Duración de la regeneración del DPF fuera de los límites previstos",
+          "explanation": "La unidad de control registró una regeneración que duró más de lo previsto o no terminó en el tiempo calibrado. Hay que comprobar las condiciones del evento."
+        },
+        "fr": {
+          "title": "Durée de régénération du DPF hors des limites attendues",
+          "explanation": "Le calculateur a enregistré une régénération plus longue que prévu ou non terminée dans le délai calibré. Les conditions de cet événement doivent être vérifiées."
+        },
+        "de": {
+          "title": "Dauer der DPF-Regeneration außerhalb der erwarteten Grenzen",
+          "explanation": "Das Steuergerät erfasste eine Regeneration, die länger als erwartet dauerte oder innerhalb der vorgesehenen Zeit nicht abgeschlossen wurde. Die Bedingungen des Vorgangs sind zu prüfen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p2458",
+        "audi-q7-my2014#p2458"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9f3b0c39a803b06bf3470032117dbfd28cd90934a4504026e6743ded8d3748d8"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7e078452d12f822350e741c8253bf9c90a0c7a5d33b3b9f0216b09e293edf4ef"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6059e568b4811a30a6adeb3941c113fc5efa7f3699ec0f73d42c568fbab4b705"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2459",
+      "obd2-p2463",
+      "obd2-p244b"
+    ]
+  },
+  {
+    "id": "obd2-p2459",
+    "namespace": "obd2",
+    "code": "P2459",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF regeneration frequency outside expected limits",
+          "explanation": "The controller found that regeneration events occurred more often than expected under the monitor’s criteria. This concerns the interval between events."
+        },
+        "es": {
+          "title": "Frecuencia de regeneración del DPF fuera de los límites previstos",
+          "explanation": "La unidad de control determinó que las regeneraciones se producían con mayor frecuencia de la esperada según sus criterios. El código se refiere al intervalo entre eventos."
+        },
+        "fr": {
+          "title": "Fréquence de régénération du DPF hors des limites attendues",
+          "explanation": "Le calculateur a constaté que les régénérations étaient plus rapprochées que prévu par ses critères. Le code concerne l’intervalle entre les événements."
+        },
+        "de": {
+          "title": "Häufigkeit der DPF-Regeneration außerhalb der erwarteten Grenzen",
+          "explanation": "Das Steuergerät erkannte anhand seiner Prüfkriterien Regenerationen in kürzeren Abständen als erwartet. Der Code betrifft den Abstand zwischen den Vorgängen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#p2459",
+        "gm-16-obdg08#p2459"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5532ebc33ea4e8d75deb2fb3a1ec8bd7547408c69a66ad3777d4f416a85871a4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "33d4a3ed1cc2a4092efb78d83945761573651abdc293dabcba89a83eef50bc4e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "efd46df02412c731b3c401fc196c38cf839a35bb4371819f5190d250a5a202a4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p2458",
+      "obd2-p2463",
+      "obd2-p244b"
+    ]
+  },
+  {
+    "id": "obd2-p2463",
+    "namespace": "obd2",
+    "code": "P2463",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "DPF restriction associated with soot loading",
+          "explanation": "The controller estimated a soot load high enough to meet its restriction criterion. Soot is the combustible material trapped by the filter. The cause of the accumulation needs diagnosis."
+        },
+        "es": {
+          "title": "Restricción del DPF asociada a carga de hollín",
+          "explanation": "La unidad de control estimó una carga de hollín suficiente para alcanzar su criterio de restricción. El hollín es el material combustible que retiene el filtro. Hay que diagnosticar la causa de la acumulación."
+        },
+        "fr": {
+          "title": "Restriction du DPF associée à la charge de suie",
+          "explanation": "Le calculateur a estimé une charge de suie suffisante pour atteindre son critère de restriction. La suie est la matière combustible retenue par le filtre. La cause de l’accumulation doit être recherchée."
+        },
+        "de": {
+          "title": "DPF-Durchfluss eingeschränkt, Rußbeladung erkannt",
+          "explanation": "Die geschätzte Rußbeladung erreichte das Kriterium des Steuergeräts für eine Durchflussbeschränkung. Ruß ist das brennbare Material, das der Filter auffängt. Die Ursache der Ansammlung ist zu ermitteln."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-16-obdg08#p2463",
+        "ram-18-093-22#p2463"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cc1c99168e92a56e0cf0b8f4da7afcffe2cf0183705e451055a728e3cf7c65ee"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f736437dbe338e867b331b7d0c60e9e9e0e9b9e9b3d15f7d7e401d533125a636"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b1805847a9297009251211fd792d3addc193a0a2f03e9aa98ae7e0dec88bf19e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p242f",
+      "obd2-p244b",
+      "obd2-p2458"
+    ]
+  }
+]

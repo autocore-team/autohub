@@ -280,11 +280,15 @@
     }
     get('filters').hidden = data.availableCategories.size < 2;
     get('guide-links').hidden = true;
-    const terms = normalizeText(input.value.trim()).split(/\s+/).filter(Boolean);
+    // Match the DEF acronym as a word. Keep accented French queries such as « déf » partial.
+    const terms = input.value.trim().split(/\s+/).filter(Boolean).map(term => ({
+      text: normalizeText(term), isDef: /^def$/i.test(term)
+    }));
     const rows = data.rows.filter(({ code, name }) => {
       const prefix = code.toLowerCase();
       return (!category.value || code.startsWith(category.value)) &&
-        terms.every(term => prefix.startsWith(term) || prefix.slice(1).startsWith(term) || name.includes(term));
+        terms.every(({ text, isDef }) => prefix.startsWith(text) || prefix.slice(1).startsWith(text) ||
+          (isDef ? /\bdef\b/.test(name) : name.includes(text)));
     });
     if (!ascending) rows.reverse();
     const pages = Math.ceil(rows.length / pageSize);

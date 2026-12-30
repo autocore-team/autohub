@@ -127,9 +127,9 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 250 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 300 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 250);
+  assert.equal(index.length, 300);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
@@ -392,21 +392,21 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '250 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 250 results');
+  assert.equal(page.get('total').textContent, '300 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 300 results');
   assert.equal(shownCodes(page).length, 20);
   assert.equal(page.get('filters').hidden, true);
   assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 250 results');
+  assert.equal(page.get('count').textContent, '21–40 of 300 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(shownCodes(page)[0], 'P2181');
+  assert.equal(shownCodes(page)[0], 'P2463');
   assert.equal(page.get('code-sort').attributes.get('aria-sort'), 'descending');
 
-  for (const [query, expected] of [['P03', 'P0368'], ['OXygen', 'P0161'], ['temperature', 'P0117'],
-    ['misfire', 'P0300'], ['crankshaft', 'P0335'], ['0335', 'P0335']]) {
+  for (const [query, expected] of [['P03', 'P0368'], ['OXygen', 'P0161'], ['temperature', 'P242D'], ['coolant temperature', 'P0117'],
+    ['misfire', 'P0300'], ['crankshaft', 'P0335'], ['DPF', 'P2002'], ['SCR', 'P20EE'], ['AdBlue', 'P20E8'], ['NOx', 'P229F'], ['0335', 'P0335']]) {
     page.edit(query);
     await page.ready();
     assert.ok(shownCodes(page).includes(expected), query);
@@ -421,6 +421,24 @@ test('one input filters, pages and sorts the catalog without fetching cards', as
   page.submit('P0101');
   await page.ready();
   assert.deepEqual(page.requests, ['dtc/list-en.json', 'dtc/cards-en-1.json', 'dtc/cards-en-0.json']);
+});
+
+test('DEF and AdBlue find the SCR pressure codes in every catalog language', async () => {
+  for (const lang of languages) {
+    const page = open('', lang);
+    for (const query of ['DEF', 'def', 'AdBlue']) {
+      page.edit(query);
+      await page.ready();
+      assert.ok(shownCodes(page).includes('P20E8'), lang + ' ' + query);
+      assert.ok(shownCodes(page).includes('P20E9'), lang + ' ' + query);
+    }
+    if (lang === 'fr') {
+      page.edit('déf');
+      await page.ready();
+      assert.ok(shownCodes(page).includes('P0100'));
+    }
+    assert.deepEqual(page.requests, ['dtc/list-' + lang + '.json']);
+  }
 });
 
 test('category choices follow the catalog and Clear resets the filter and query', async () => {
@@ -443,7 +461,7 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 251 results');
+  assert.equal(page.get('count').textContent, '1–20 of 301 results');
 });
 
 test('slow and failed requests never show a previous card and can be retried', async () => {
