@@ -50,6 +50,13 @@ const batch8Codes = [
   'P2200', 'P2201', 'P2202', 'P2203', 'P229F', 'P242A', 'P242B', 'P242C', 'P242D', 'P242F',
   'P244A', 'P244B', 'P2452', 'P2453', 'P2454', 'P2455', 'P2456', 'P2458', 'P2459', 'P2463'
 ];
+const batch9Codes = [
+  'U0001', 'U0002', 'U0028', 'U0029', 'U0037', 'U0038', 'U0073', 'U0074', 'U0100', 'U0101',
+  'U0102', 'U0103', 'U0104', 'U0105', 'U0106', 'U0109', 'U0110', 'U0111', 'U0112', 'U0114',
+  'U0115', 'U0121', 'U0122', 'U0126', 'U0129', 'U0131', 'U0140', 'U0146', 'U0151', 'U0155',
+  'U0164', 'U0167', 'U0184', 'U0198', 'U0212', 'U0284', 'U0293', 'U029D', 'U029E', 'U0401',
+  'U0402', 'U0405', 'U0412', 'U0415', 'U0416', 'U0418', 'U0422', 'U0423', 'U0424', 'U0428'
+];
 const pilot = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain.json', import.meta.url), 'utf8'));
 const catalog = loadCatalog();
 const currentHonda = 'honda-21-007-v7';
@@ -94,13 +101,13 @@ function addProcedure(data, record) {
   return claim;
 }
 
-test('preserves the first 250 codes and adds 50 verified Basic diesel records', () => {
+test('preserves the first 300 codes and adds 50 verified Basic network records', () => {
   const batch2 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-2.json', import.meta.url), 'utf8'));
   const batch3 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-3.json', import.meta.url), 'utf8'));
   assert.deepEqual(pilot.map(record => record.code).sort(), pilotCodes);
   assert.deepEqual(batch2.map(record => record.code).sort(), batch2Codes);
   assert.deepEqual(batch3.map(record => record.code).sort(), batch3Codes);
-  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes, ...batch5Codes, ...batch6Codes, ...batch7Codes, ...batch8Codes].sort());
+  assert.deepEqual(catalog.records.map(record => record.code).sort(), [...pilotCodes, ...batch2Codes, ...batch3Codes, ...batch4Codes, ...batch5Codes, ...batch6Codes, ...batch7Codes, ...batch8Codes, ...batch9Codes].sort());
   for (const record of catalog.records) {
     assert.equal(record.definition.verification.status, 'verified');
     assert.equal(record.contentLevel, 'basic');
@@ -110,15 +117,17 @@ test('preserves the first 250 codes and adds 50 verified Basic diesel records', 
   assert.deepEqual(validateCatalog(catalog), []);
 });
 
-test('batch 6 through 8 definitions resolve to code-specific PDF pages and reviewed translations', () => {
+test('batch 6 through 9 definitions resolve to code-specific PDF pages and reviewed translations', () => {
   const batch6 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-6.json', import.meta.url), 'utf8'));
   const batch7 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-7-transmission.json', import.meta.url), 'utf8'));
   const batch8 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-powertrain-batch-8-diesel.json', import.meta.url), 'utf8'));
+  const batch9 = JSON.parse(readFileSync(new URL('../../data/dtc/records/obd2-network-batch-9.json', import.meta.url), 'utf8'));
+  assert.deepEqual(batch9.map(record => record.code), batch9Codes);
   assert.deepEqual(batch8.map(record => record.code), batch8Codes);
   assert.deepEqual(batch6.map(record => record.code), batch6Codes);
   assert.deepEqual(batch7.map(record => record.code), batch7Codes);
   const sources = new Map(catalog.sources.map(source => [source.id, source]));
-  for (const { code, definition, relatedRecordIds } of [...batch6, ...batch7, ...batch8]) {
+  for (const { code, definition, relatedRecordIds } of [...batch6, ...batch7, ...batch8, ...batch9]) {
     assert.ok(relatedRecordIds.length > 0, code);
     for (const lang of ['es', 'fr', 'de']) assert.ok(isTranslationReviewed(definition, lang), code + ' ' + lang);
     assert.ok(definition.evidence.length > 0, code);
