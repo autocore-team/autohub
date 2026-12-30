@@ -442,6 +442,34 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0450",
+        "pdfPage": 198,
+        "section": "DTC chart, P0450 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0450"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2101",
+        "pdfPage": 206,
+        "section": "DTC chart, P2101 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2101"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -1262,6 +1290,146 @@
         ],
         "dtcKeys": [
           "obd2:P0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0325",
+        "pdfPage": 132,
+        "section": "Knock Sensor Monitor — sensor number and circuit, without bank labeling, P0325 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0325"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0330",
+        "pdfPage": 132,
+        "section": "Knock Sensor Monitor — sensor number and circuit, without bank labeling, P0330 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0330"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0349",
+        "pdfPage": 130,
+        "section": "Camshaft position circuit check, intake bank 2, P0349 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0349"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0457",
+        "pdfPage": 11,
+        "section": "EVAP leak monitor, fuel cap leak designation, P0457 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0457"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0230",
+        "pdfPage": 139,
+        "section": "Fuel Pump Control Check, P0230 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0230"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0231",
+        "pdfPage": 139,
+        "section": "Fuel Pump Control Check, P0231 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0231"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0232",
+        "pdfPage": 139,
+        "section": "Fuel Pump Control Check, P0232 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0232"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2111",
+        "pdfPage": 72,
+        "section": "Electronic throttle actuator position monitor, P2111 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2111"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2112",
+        "pdfPage": 73,
+        "section": "Electronic throttle actuator position monitor, P2112 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2112"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2119",
+        "pdfPage": 101,
+        "section": "Electronic throttle control, throttle body range/performance, P2119 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2119"
         ],
         "scope": {
           "kind": "standard"
@@ -3076,6 +3244,370 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0269",
+        "pdfPage": 345,
+        "section": "DTC chart, P0269 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0269"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0272",
+        "pdfPage": 345,
+        "section": "DTC chart, P0272 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0272"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0275",
+        "pdfPage": 345,
+        "section": "DTC chart, P0275 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0275"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0278",
+        "pdfPage": 346,
+        "section": "DTC chart, P0278 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0278"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0279",
+        "pdfPage": 260,
+        "section": "DTC chart — Audi confirms the cylinder and electrical level, P0279 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0279"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0280",
+        "pdfPage": 260,
+        "section": "DTC chart — Audi confirms the cylinder and electrical level, P0280 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0280"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0282",
+        "pdfPage": 260,
+        "section": "DTC chart — Audi confirms the cylinder and electrical level, P0282 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0282"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0283",
+        "pdfPage": 260,
+        "section": "DTC chart — Audi confirms the cylinder and electrical level, P0283 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0283"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0346",
+        "pdfPage": 227,
+        "section": "DTC chart, P0346 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0346"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0347",
+        "pdfPage": 265,
+        "section": "DTC chart, P0347 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0347"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0348",
+        "pdfPage": 265,
+        "section": "DTC chart, P0348 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0348"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0366",
+        "pdfPage": 313,
+        "section": "DTC chart — The bank 1 exhaust row identifies sensor B, P0366 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0366"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0368",
+        "pdfPage": 313,
+        "section": "DTC chart, P0368 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0368"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0359",
+        "pdfPage": 312,
+        "section": "DTC chart — Audi’s DTC label covers the primary or secondary circuit, P0359 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0359"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0360",
+        "pdfPage": 312,
+        "section": "DTC chart — Audi’s DTC label covers the primary or secondary circuit, P0360 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0360"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0361",
+        "pdfPage": 313,
+        "section": "DTC chart — Audi’s DTC label covers the primary or secondary circuit, P0361 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0361"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0362",
+        "pdfPage": 313,
+        "section": "DTC chart — Audi’s DTC label covers the primary or secondary circuit, P0362 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0362"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p040b",
+        "pdfPage": 353,
+        "section": "DTC chart, P040B row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p040c",
+        "pdfPage": 353,
+        "section": "DTC chart, P040C row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p040d",
+        "pdfPage": 353,
+        "section": "DTC chart, P040D row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0501",
+        "pdfPage": 231,
+        "section": "DTC chart, P0501 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0502",
+        "pdfPage": 271,
+        "section": "DTC chart, P0502 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0502"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0503",
+        "pdfPage": 231,
+        "section": "DTC chart, P0503 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0503"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2111",
+        "pdfPage": 362,
+        "section": "DTC chart, P2111 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2111"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2112",
+        "pdfPage": 362,
+        "section": "DTC chart, P2112 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2112"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2119",
+        "pdfPage": 281,
+        "section": "DTC chart, P2119 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2119"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -3748,6 +4280,244 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0269",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0269 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0269"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0272",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0272 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0272"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0275",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0275 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0275"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0278",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0278 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0278"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0281",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0281 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0281"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0284",
+        "pdfPage": 59,
+        "section": "Cylinder Contribution/Balance Monitor, P0284 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0284"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0279",
+        "pdfPage": 16,
+        "section": "Fuel Injector Circuit Check, injector A, P0279 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0279"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0280",
+        "pdfPage": 16,
+        "section": "Fuel Injector Circuit Check, injector A, P0280 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0280"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0282",
+        "pdfPage": 16,
+        "section": "Fuel Injector Circuit Check, injector A, P0282 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0282"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0283",
+        "pdfPage": 16,
+        "section": "Fuel Injector Circuit Check, injector A, P0283 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0283"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p040b",
+        "pdfPage": 66,
+        "section": "EGR Cooler Outlet Temperature Sensor Monitor, P040B row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p040c",
+        "pdfPage": 66,
+        "section": "EGR Cooler Outlet Temperature Sensor Monitor, P040C row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0500",
+        "pdfPage": 108,
+        "section": "Vehicle Speed Sensor A Monitor, P0500 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0520",
+        "pdfPage": 94,
+        "section": "Engine Oil Pressure Sensor or Switch A Monitor, P0520 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0520"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0521",
+        "pdfPage": 79,
+        "section": "Engine Oil Pressure Sensor or Switch A Monitor, P0521 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0521"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0522",
+        "pdfPage": 79,
+        "section": "Engine Oil Pressure Sensor or Switch A Monitor, P0522 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0522"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0523",
+        "pdfPage": 79,
+        "section": "Engine Oil Pressure Sensor or Switch A Monitor, P0523 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0523"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -3898,6 +4668,48 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0337",
+        "pdfPage": 156,
+        "section": "Fusion MY2012 diagnostic description table, P0337 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0337"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0346",
+        "pdfPage": 156,
+        "section": "Fusion MY2012 diagnostic description table, P0346 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0346"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p2101",
+        "pdfPage": 47,
+        "section": "Escape/Tribute/Mariner MY2010 diagnostic description table, throttle actuator A motor circuit, P2101 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P2101"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -3920,6 +4732,48 @@
         ],
         "dtcKeys": [
           "obd2:P0339"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0344",
+        "pdfPage": 2,
+        "section": "DTC trip criteria list, bank 1 sensor 1, P0344 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0344"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0349",
+        "pdfPage": 2,
+        "section": "DTC trip criteria list, bank 2 sensor 1, P0349 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0349"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0365",
+        "pdfPage": 2,
+        "section": "DTC trip criteria list, bank 1 sensor 2, P0365 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0365"
         ],
         "scope": {
           "kind": "standard"
@@ -3986,6 +4840,20 @@
         ],
         "dtcKeys": [
           "obd2:P0563"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0560",
+        "pdfPage": 171,
+        "section": "General System Voltage Check Operation, separate from P0562 and P0563, P0560 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0560"
         ],
         "scope": {
           "kind": "standard"
@@ -4198,6 +5066,62 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0347",
+        "pdfPage": 16,
+        "section": "Camshaft position monitor, bank 2 intake, P0347 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0347"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0348",
+        "pdfPage": 16,
+        "section": "Camshaft position monitor, bank 2 intake, P0348 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0348"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0366",
+        "pdfPage": 16,
+        "section": "Camshaft position monitor, bank 1 exhaust, P0366 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0366"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0368",
+        "pdfPage": 16,
+        "section": "Camshaft position monitor, bank 1 exhaust, P0368 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0368"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -4220,6 +5144,634 @@
         ],
         "dtcKeys": [
           "obd2:P0154"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-16-obdg08",
+    "title": "16 OBDG08 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "16 OBDG08",
+    "publishedOn": "2016-11-09",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2016/16OBDG08%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0281",
+        "pdfPage": 58,
+        "section": "Cylinder fuel-balance correction monitor, P0281 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0281"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0284",
+        "pdfPage": 58,
+        "section": "Cylinder fuel-balance correction monitor, P0284 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0284"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-23-obdg06b",
+    "title": "23 OBDG06B ECM Summary Tables",
+    "publisher": "General Motors",
+    "documentNumber": "23 OBDG06B",
+    "publishedOn": "2023-03-14",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2023/23OBDG06B.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0325",
+        "pdfPage": 186,
+        "section": "Knock sensor circuit monitor with bank and sensor designation, P0325 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0325"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0330",
+        "pdfPage": 192,
+        "section": "Knock sensor circuit monitor with bank and sensor designation, P0330 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0330"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-13-obdg03",
+    "title": "13 OBDG03 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "13 OBDG03",
+    "publishedOn": "2013-09-05",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2013/13OBDG03%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0480",
+        "pdfPage": 66,
+        "section": "Cooling fan relay electrical monitor, P0480 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0480"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0481",
+        "pdfPage": 66,
+        "section": "Cooling fan relay electrical monitor, P0481 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0481"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-12-obdg07",
+    "title": "12 OBDG07 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "12 OBDG07",
+    "publishedOn": "2012-08-06",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2012/12OBDG07%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0521",
+        "pdfPage": 116,
+        "section": "Engine oil pressure sensor monitor, without channel letter, P0521 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0521"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0522",
+        "pdfPage": 116,
+        "section": "Engine oil pressure sensor monitor, without channel letter, P0522 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0522"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0523",
+        "pdfPage": 116,
+        "section": "Engine oil pressure sensor monitor, without channel letter, P0523 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0523"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0230",
+        "pdfPage": 67,
+        "section": "Fuel pump primary control circuit monitor, P0230 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0230"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-11-obdgs1",
+    "title": "11 OBDGS1 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "11 OBDGS1",
+    "publishedOn": "2011-12-15",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2011/11OBDGS1%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0501",
+        "pdfPage": 27,
+        "section": "Vehicle speed signal rationality monitor, P0501 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0231",
+        "pdfPage": 48,
+        "section": "Fuel pump output control circuit low monitor, P0231 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0231"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0232",
+        "pdfPage": 48,
+        "section": "Fuel pump output control circuit high monitor, P0232 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0232"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-11-obdgs2",
+    "title": "11 OBDGS2 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "11 OBDGS2",
+    "publishedOn": "2011-12-15",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2011/11OBDGS2%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0337",
+        "pdfPage": 18,
+        "section": "Crankshaft position sensor monitor — identifies low circuit input, P0337 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0337"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-13-obdg02a",
+    "title": "13 OBDG02A Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "13 OBDG02A",
+    "publishedOn": "2013-09-03",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2013/13OBDG02A%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0615",
+        "pdfPage": 168,
+        "section": "Starter relay control monitor, open-circuit version of the check, P0615 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0615"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-08-grp07",
+    "title": "2008 Group 7 OBD Parameters",
+    "publisher": "General Motors",
+    "documentNumber": "08 GRP07",
+    "publishedOn": "2008-01-25",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2008/08%20GRP07%20All%20Engines.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0502",
+        "pdfPage": 41,
+        "section": "Vehicle speed sensor circuit low monitor, P0502 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0502"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-2006-system-voltage",
+    "title": "2006 Group 3 Engine Diagnostic Parameters",
+    "publisher": "General Motors",
+    "documentNumber": "2006file3_b",
+    "publishedOn": "2007-09-24",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2006/2006file3_b.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0560",
+        "pdfPage": 12,
+        "section": "System voltage monitor, supply relay feedback plausibility, P0560 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0560"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-2014-boss-dtc-chart",
+    "title": "2014 BOSS 302S OBD-II 5 Digit Code Interpretation",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "2014 BOSS 302S OBDII Codes",
+    "publishedOn": "2014-03-14",
+    "edition": "PDF date from document metadata",
+    "url": "https://www.performanceparts.ford.com/download/boss302spdfs/2014/2014%20BOSS%20302S%20OBDII%20Codes.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0344",
+        "pdfPage": 13,
+        "section": "Ford OBD-II code chart, sensor A, bank 1 or single sensor, P0344 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0344"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0365",
+        "pdfPage": 13,
+        "section": "Ford OBD-II code chart, sensor B, bank 1, P0365 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0365"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0359",
+        "pdfPage": 13,
+        "section": "Ignition coil circuit entry — Ford documents the primary circuit only, P0359 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0359"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0360",
+        "pdfPage": 13,
+        "section": "Ignition coil circuit entry — Ford documents the primary circuit only, P0360 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0360"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0450",
+        "pdfPage": 15,
+        "section": "Ford OBD-II code chart, EVAP pressure sensor or switch, P0450 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0450"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0480",
+        "pdfPage": 15,
+        "section": "Ford OBD-II code chart, numbered fan control circuit, P0480 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0480"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0481",
+        "pdfPage": 15,
+        "section": "Ford OBD-II code chart, numbered fan control circuit, P0481 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0481"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0503",
+        "pdfPage": 17,
+        "section": "Ford OBD-II code chart, intermittent/erratic/high designation, P0503 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0503"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0615",
+        "pdfPage": 20,
+        "section": "Ford OBD-II code chart, starter relay A circuit, P0615 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0615"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0620",
+        "pdfPage": 21,
+        "section": "Ford OBD-II code chart, generator control circuit, P0620 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0620"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vw-23x1-2018",
+    "title": "23X1 UPDATE – ECM Software Update (FED_EMS)",
+    "publisher": "Volkswagen Group of America, Inc.",
+    "documentNumber": "23X1",
+    "publishedOn": "2018-07-19",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10150784-9999.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0457",
+        "pdfPage": 2,
+        "section": "Condition, DTC table, fuel cap loose or off, P0457 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0457"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chrysler-18-034-14",
+    "title": "P0520 – Engine Oil Pressure Sensor Circuit",
+    "publisher": "Chrysler Group LLC",
+    "documentNumber": "18-034-14 Rev. A",
+    "publishedOn": "2014-07-15",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10217709-9999.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0520",
+        "pdfPage": 2,
+        "section": "Symptom/condition, engine oil pressure sensor circuit, P0520 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0520"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nissan-ntb14-019",
+    "title": "2014 Rogue: MIL On With DTC P2765, P0500, P1574, P1715 or P0720",
+    "publisher": "Nissan North America, Inc.",
+    "documentNumber": "NTB14-019",
+    "publishedOn": "2014-03-21",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10192336-9999.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0500",
+        "pdfPage": 1,
+        "section": "Diagnostic trouble code list, vehicle speed sensor circuit, P0500 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jlr-ssm72087",
+    "title": "XF/XJ Eco Stop/Start Additional Diagnostics Information",
+    "publisher": "Jaguar Land Rover",
+    "documentNumber": "SSM72087",
+    "publishedOn": "2014-12-04",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2014/SB-10096504-1020.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p0620",
+        "pdfPage": 3,
+        "section": "Eco Stop/Start diagnostic table, generator control circuit, P0620 row",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0620"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-diesel-my2018",
+    "title": "2018 MY OBD System Operation Summary for Diesel Engines",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "DOBDSM1801",
+    "publishedOn": "2018-02-08",
+    "edition": "February 8, 2018 revision",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/DOBDSM1801.pdf",
+    "checkedOn": "2026-12-29",
+    "locators": [
+      {
+        "id": "p040d",
+        "pdfPage": 142,
+        "section": "EGR Temperature Check, 3.0L and 3.2L, P040D row — specifies temperature sensor A circuit high and a high-voltage trigger.",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P040D"
         ],
         "scope": {
           "kind": "standard"
