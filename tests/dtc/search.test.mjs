@@ -127,9 +127,9 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 300 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 350 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 300);
+  assert.equal(index.length, 350);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
@@ -392,17 +392,17 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '300 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 300 results');
+  assert.equal(page.get('total').textContent, '350 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 350 results');
   assert.equal(shownCodes(page).length, 20);
-  assert.equal(page.get('filters').hidden, true);
-  assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
+  assert.equal(page.get('filters').hidden, false);
+  assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P', 'U']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 300 results');
+  assert.equal(page.get('count').textContent, '21–40 of 350 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(shownCodes(page)[0], 'P2463');
+  assert.equal(shownCodes(page)[0], 'U0428');
   assert.equal(page.get('code-sort').attributes.get('aria-sort'), 'descending');
 
   for (const [query, expected] of [['P03', 'P0368'], ['OXygen', 'P0161'], ['temperature', 'P242D'], ['coolant temperature', 'P0117'],
@@ -442,8 +442,7 @@ test('DEF and AdBlue find the SCR pressure codes in every catalog language', asy
 });
 
 test('category choices follow the catalog and Clear resets the filter and query', async () => {
-  const extra = { ...index[0], code: 'U0100', category: 'network' };
-  const page = open('', 'en', [...index, extra]);
+  const page = open();
   await page.ready();
   const filter = page.get('filter-category');
   assert.equal(page.get('filters').hidden, false);
@@ -451,7 +450,7 @@ test('category choices follow the catalog and Clear resets the filter and query'
   filter.value = 'U';
   filter.dispatchEvent(new Event('change'));
   await page.ready();
-  assert.deepEqual(shownCodes(page), ['U0100']);
+  assert.deepEqual(shownCodes(page), index.filter(row => row.category === 'network').slice(0, 20).map(row => row.code));
   page.edit('oxygen');
   await page.ready();
   assert.equal(page.get('filters').hidden, false);
@@ -461,7 +460,47 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 301 results');
+  assert.equal(page.get('count').textContent, '1–20 of 350 results');
+});
+
+test('shared numeric codes respect category filters without automatically opening a card', async () => {
+  const names = {
+    en: ['All categories', 'P · Powertrain', 'U · Network'],
+    es: ['Todas las categorías', 'P · Tren motriz', 'U · Red'],
+    fr: ['Toutes les catégories', 'P · Groupe motopropulseur', 'U · Réseau'],
+    de: ['Alle Kategorien', 'P · Antriebsstrang', 'U · Netzwerk']
+  };
+  const codes = new Set(index.map(record => record.code));
+  const sharedNumbers = [...codes]
+    .filter(code => code.startsWith('U') && codes.has('P' + code.slice(1)))
+    .map(code => code.slice(1));
+  assert.ok(sharedNumbers.includes('0100'));
+
+  for (const lang of languages) {
+    const page = open('', lang);
+    await page.ready();
+    const category = page.get('filter-category');
+    assert.deepEqual(category.children.map(option => option.textContent), names[lang]);
+    for (const number of sharedNumbers) {
+      for (const filter of ['', 'P', 'U']) {
+        category.value = filter;
+        category.dispatchEvent(new Event('change'));
+        page.edit(number);
+        await page.ready();
+        const expected = (filter ? [filter] : ['P', 'U']).map(prefix => prefix + number);
+        assert.deepEqual(shownCodes(page), expected, lang + ' ' + number + ' ' + filter);
+        page.submit(number);
+        await page.ready();
+        assert.equal(page.get('result').hidden, true);
+        assert.equal(page.url().searchParams.has('dtc'), false);
+      }
+    }
+    assert.deepEqual(page.requests, ['dtc/list-' + lang + '.json']);
+    page.submit('U0100');
+    await page.ready();
+    assert.equal(page.get('code').textContent, 'U0100');
+    assert.deepEqual(page.requests, ['dtc/list-' + lang + '.json', 'dtc/cards-' + lang + '-3.json']);
+  }
 });
 
 test('slow and failed requests never show a previous card and can be retried', async () => {
@@ -497,8 +536,7 @@ test('slow and failed requests never show a previous card and can be retried', a
 test('switching back before a locale loads restores the cached category filter and rows', async () => {
   let release;
   const pending = new Promise(resolve => { release = resolve; });
-  const extra = { ...index[0], code: 'U0100', category: 'network' };
-  const page = open('', 'en', [...index, extra], true, path => {
+  const page = open('', 'en', index, true, path => {
     if (path === 'dtc/list-fr.json') return pending;
   });
   await page.ready();
@@ -514,8 +552,9 @@ test('switching back before a locale loads restores the cached category filter a
 });
 
 test('catalog assets shard 5000+ cards without putting explanations or sources in list indexes', () => {
+  const example = index.find(row => row.category === 'powertrain' && row.sources.length === 1);
   const records = Array.from({ length: 5001 }, (_, i) => ({
-    ...index[0], code: 'P' + i.toString(16).toUpperCase().padStart(4, '0')
+    ...example, code: 'P' + i.toString(16).toUpperCase().padStart(4, '0')
   }));
   const files = buildCatalogAssets(records);
   const context = { window: {} };
@@ -526,7 +565,7 @@ test('catalog assets shard 5000+ cards without putting explanations or sources i
   assert.equal(manifest.lastCodes.length, 51);
   const { list, cards } = manifest.languages.en;
   assert.equal(load(list).length, 5001);
-  assert.deepEqual(load(list)[0], ['P0000', index[0].text.en.title]);
+  assert.deepEqual(load(list)[0], ['P0000', example.text.en.title]);
   assert.equal(load(cards[0]).cards.length, 100);
   assert.equal(load(cards.at(-1)).cards.length, 1);
   assert.equal(load(cards[0]).sources.length, 1);

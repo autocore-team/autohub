@@ -1,0 +1,2949 @@
+[
+  {
+    "id": "obd2-u0001",
+    "namespace": "obd2",
+    "code": "U0001",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "High-speed CAN communication bus fault",
+          "explanation": "A control unit recorded a communication fault on the monitored high-speed CAN bus. This code identifies the bus involved. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Fallo del bus de comunicación CAN de alta velocidad",
+          "explanation": "Una unidad de control registró un fallo de comunicación en el bus CAN de alta velocidad supervisado. El código identifica el bus afectado. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Défaut du bus de communication CAN à haut débit",
+          "explanation": "Un calculateur a enregistré un défaut de communication sur le bus CAN à haut débit surveillé. Le code identifie le bus concerné. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Fehler am High-Speed-CAN-Kommunikationsbus",
+          "explanation": "Ein Steuergerät hat einen Kommunikationsfehler am überwachten High-Speed-CAN-Bus erfasst. Der Code benennt den betroffenen Bus. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0001",
+        "vw-golf-quick-ref-2014#u0001"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8e5d9c4000cededee592c342384f0d976c0c3750723d6f524f4829493ebe0b09"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "819fc4abf301ff6da4f0345be658a413dd3dbad395fece068a83f2d4af8544d2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7e09de81974f3d64949ca47f8feb6f877c519f1f9423f2c1362c93d177ad7484"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0002",
+      "obd2-u0073",
+      "obd2-u0100"
+    ]
+  },
+  {
+    "id": "obd2-u0002",
+    "namespace": "obd2",
+    "code": "U0002",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "High-speed CAN bus performance fault",
+          "explanation": "The high-speed CAN bus did not meet the conditions of its communication monitor. The result concerns the bus as monitored by the reporting control unit."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo del bus CAN de alta velocidad",
+          "explanation": "El bus CAN de alta velocidad no cumplió los criterios de su monitor de comunicación. El resultado corresponde al bus tal como lo supervisa la unidad que registró el código."
+        },
+        "fr": {
+          "title": "Anomalie de fonctionnement du bus CAN à haut débit",
+          "explanation": "Le bus CAN à haut débit n’a pas satisfait aux critères de surveillance de la communication. Le résultat concerne le bus tel qu’il est surveillé par le calculateur qui a enregistré le code."
+        },
+        "de": {
+          "title": "Funktionsabweichung am High-Speed-CAN-Bus",
+          "explanation": "Der High-Speed-CAN-Bus erfüllte die Kriterien der Kommunikationsüberwachung nicht. Der Befund betrifft den vom meldenden Steuergerät überwachten Bus."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0002",
+        "vw-golf-quick-ref-2014#u0002"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "efa4922e3f59251cb7269cfb5e92bc811d426cf6a1659d97142528b0d3e28617"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "78778e1ca6d63a0c52af25b648139e71fa5b9a9699329cd6fe5e9ad825bfa7ed"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "10b4b6695e3bffc5496181267556f57ab48b20d92fca3a9271500252ee9436af"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0001",
+      "obd2-u0029",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0028",
+    "namespace": "obd2",
+    "code": "U0028",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle communication bus A fault",
+          "explanation": "The reporting control unit detected a problem with communication on the vehicle network marked bus A. The identification of the physical network depends on the vehicle."
+        },
+        "es": {
+          "title": "Fallo del bus A de comunicación del vehículo",
+          "explanation": "La unidad que registró el código detectó un problema de comunicación en la red del vehículo identificada como bus A. La identificación de la red física depende del vehículo."
+        },
+        "fr": {
+          "title": "Défaut du bus A de communication du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un problème de communication sur le réseau du véhicule désigné bus A. L’identification du réseau physique dépend du véhicule."
+        },
+        "de": {
+          "title": "Fehler am Fahrzeug-Kommunikationsbus A",
+          "explanation": "Das meldende Steuergerät hat ein Kommunikationsproblem im Fahrzeugnetz mit der Bezeichnung Bus A erkannt. Die Zuordnung zum physischen Netz hängt vom Fahrzeug ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0028",
+        "vw-touareg-quick-ref-2014#u0028"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "98b0c52e0342fb1283911119040e8e5e716d234383c23d8c68768f3678e3f609"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0227bf0ae6ae13f85f0232f953a665b73c5af8466bec0549a682c3f1d3328b36"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "fa7af78548f31a1fa6ddb091e653f71efea62dcd6d953aa597ac410bc16b3353"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0029",
+      "obd2-u0037",
+      "obd2-u0038",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0029",
+    "namespace": "obd2",
+    "code": "U0029",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle communication bus A performance fault",
+          "explanation": "The reporting control unit detected a problem with communication on the vehicle network marked bus A. The identification of the physical network depends on the vehicle."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo del bus A de comunicación del vehículo",
+          "explanation": "La unidad que registró el código detectó un problema de comunicación en la red del vehículo identificada como bus A. La identificación de la red física depende del vehículo."
+        },
+        "fr": {
+          "title": "Anomalie de fonctionnement du bus A de communication du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un problème de communication sur le réseau du véhicule désigné bus A. L’identification du réseau physique dépend du véhicule."
+        },
+        "de": {
+          "title": "Funktionsabweichung am Fahrzeug-Kommunikationsbus A",
+          "explanation": "Das meldende Steuergerät hat ein Kommunikationsproblem im Fahrzeugnetz mit der Bezeichnung Bus A erkannt. Die Zuordnung zum physischen Netz hängt vom Fahrzeug ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0029",
+        "vw-touareg-quick-ref-2014#u0029"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9ecc6e061df1d31686c4c760c903ae69e246d907a0d4ff8734cffa4b8d112f2b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e3d7b90828b290b2b3c1372d2006f6a9d1ae972f4f92ba31153b5707ca429b0b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "26581f3755f55ff427cd01ed4f12de703ad5a66aac131000584131ac72bc4117"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0028",
+      "obd2-u0037",
+      "obd2-u0038",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0037",
+    "namespace": "obd2",
+    "code": "U0037",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle communication bus B fault",
+          "explanation": "The reporting control unit detected a problem with communication on the vehicle network marked bus B. The identification of the physical network depends on the vehicle."
+        },
+        "es": {
+          "title": "Fallo del bus B de comunicación del vehículo",
+          "explanation": "La unidad que registró el código detectó un problema de comunicación en la red del vehículo identificada como bus B. La identificación de la red física depende del vehículo."
+        },
+        "fr": {
+          "title": "Défaut du bus B de communication du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un problème de communication sur le réseau du véhicule désigné bus B. L’identification du réseau physique dépend du véhicule."
+        },
+        "de": {
+          "title": "Fehler am Fahrzeug-Kommunikationsbus B",
+          "explanation": "Das meldende Steuergerät hat ein Kommunikationsproblem im Fahrzeugnetz mit der Bezeichnung Bus B erkannt. Die Zuordnung zum physischen Netz hängt vom Fahrzeug ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0037",
+        "vw-touareg-quick-ref-2014#u0037"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8f0b6248b211ff68e48447ff3e779843044e20f700016db6240dcb0f011df39e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5c6217d1771f101c542488d55f05f8fdd043f2105a343c9ac7e050f189ac6c0c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "19212e6c7d1c970ff821f3274856df842418af111e8a7a67092a921cc82740b9"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0028",
+      "obd2-u0029",
+      "obd2-u0038",
+      "obd2-u0074"
+    ]
+  },
+  {
+    "id": "obd2-u0038",
+    "namespace": "obd2",
+    "code": "U0038",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Vehicle communication bus B performance fault",
+          "explanation": "The reporting control unit detected a problem with communication on the vehicle network marked bus B. The identification of the physical network depends on the vehicle."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo del bus B de comunicación del vehículo",
+          "explanation": "La unidad que registró el código detectó un problema de comunicación en la red del vehículo identificada como bus B. La identificación de la red física depende del vehículo."
+        },
+        "fr": {
+          "title": "Anomalie de fonctionnement du bus B de communication du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un problème de communication sur le réseau du véhicule désigné bus B. L’identification du réseau physique dépend du véhicule."
+        },
+        "de": {
+          "title": "Funktionsabweichung am Fahrzeug-Kommunikationsbus B",
+          "explanation": "Das meldende Steuergerät hat ein Kommunikationsproblem im Fahrzeugnetz mit der Bezeichnung Bus B erkannt. Die Zuordnung zum physischen Netz hängt vom Fahrzeug ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "vw-touareg-quick-ref-2014#u0038"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5a9e444f4cc35ac96458ae3a840529dc89121910b78f334ffad14545fef53e9f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e717507c75e8224c347841555a7eeb3b38c1f9f4c09e852104e8e4c1d5b7bc54"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "12a16369ccbf90f7af0a5963a66c2baf4f8a1feb9bac2f883a42a02fddacb62e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0028",
+      "obd2-u0029",
+      "obd2-u0037",
+      "obd2-u0074"
+    ]
+  },
+  {
+    "id": "obd2-u0073",
+    "namespace": "obd2",
+    "code": "U0073",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Control module communication bus A off",
+          "explanation": "The reporting control unit recorded a bus-off condition on the network designated bus A. The network layout and the cause of the interruption require diagnosis."
+        },
+        "es": {
+          "title": "Bus A de comunicación entre unidades de control fuera de servicio",
+          "explanation": "La unidad que registró el código detectó un estado de bus fuera de servicio en la red identificada como bus A. Hay que comprobar la topología de la red y diagnosticar la causa de la interrupción."
+        },
+        "fr": {
+          "title": "Bus A de communication entre calculateurs hors service",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un état de mise hors service sur le réseau désigné bus A. La topologie du réseau et la cause de l’interruption doivent être vérifiées."
+        },
+        "de": {
+          "title": "Steuergeräte-Kommunikationsbus A im Bus-off-Zustand",
+          "explanation": "Das meldende Steuergerät hat einen Bus-off-Zustand im Netz mit der Bezeichnung Bus A erfasst. Die Netzstruktur und die Ursache der Unterbrechung müssen geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0073",
+        "gm-24-obdg04b#u0073"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1b38ff9cd696b4f33bede3933a17a799293ef7717379d583172383a762a8733f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "60b4c3b8f15118bbd90bc5114ca764a549d4b127207aeb1667b4c7beedf6619a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4db83368029127930f06202ff51df95d8e84c5225cd344a0e26ce1a83fddb4c1"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0074",
+      "obd2-u0001",
+      "obd2-u0100",
+      "obd2-u0101"
+    ]
+  },
+  {
+    "id": "obd2-u0074",
+    "namespace": "obd2",
+    "code": "U0074",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Control module communication bus B off",
+          "explanation": "The reporting control unit recorded a bus-off condition on the network designated bus B. The network layout and the cause of the interruption require diagnosis."
+        },
+        "es": {
+          "title": "Bus B de comunicación entre unidades de control fuera de servicio",
+          "explanation": "La unidad que registró el código detectó un estado de bus fuera de servicio en la red identificada como bus B. Hay que comprobar la topología de la red y diagnosticar la causa de la interrupción."
+        },
+        "fr": {
+          "title": "Bus B de communication entre calculateurs hors service",
+          "explanation": "Le calculateur qui a enregistré le code a détecté un état de mise hors service sur le réseau désigné bus B. La topologie du réseau et la cause de l’interruption doivent être vérifiées."
+        },
+        "de": {
+          "title": "Steuergeräte-Kommunikationsbus B im Bus-off-Zustand",
+          "explanation": "Das meldende Steuergerät hat einen Bus-off-Zustand im Netz mit der Bezeichnung Bus B erfasst. Die Netzstruktur und die Ursache der Unterbrechung müssen geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0074",
+        "gm-pic4740d#u0074"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "68ecefd7227da19c668f96b0105e7bf7a678347b76ea7459e1696bcb860d0502"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3ef458db5945f69306377c101106da8b9c19d38f0ce7622f04b80f780a51fd02"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "75fe798c0e28eba3880d9aa6dca2082bc66ef4d26b5ed07d3197c98f4e0fdab4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0073",
+      "obd2-u0001",
+      "obd2-u0100",
+      "obd2-u0101"
+    ]
+  },
+  {
+    "id": "obd2-u0100",
+    "namespace": "obd2",
+    "code": "U0100",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the engine or powertrain control module A (ECM/PCM)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control del motor o del tren motriz (ECM/PCM)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A du moteur ou du groupe motopropulseur (ECM/PCM)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Motor- oder Antriebssteuergerät A (ECM/PCM)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0100",
+        "gm-08-07-30-021h#u0100",
+        "vw-golf-quick-ref-2014#u0100"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "73734f8c2eceec47160745dcece9111e01ef8de52a6859e4fee28b8734cbdeb7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c271ebd8e8c937daa908cf4f1be2d32169d39a02e1bf82087286b90c7ec0e2d0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "88f34683bd2ffe2b4f7646827afbfbccde7b0e926ead0f8b9515aa9e40774e01"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0401",
+      "obd2-u0101",
+      "obd2-u0115",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0101",
+    "namespace": "obd2",
+    "code": "U0101",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the transmission control module (TCM)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la transmisión (TCM)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de transmission (TCM)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Getriebesteuergerät (TCM)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0101",
+        "gm-08-07-30-021h#u0101"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "57d3784864f2045f0d3e48f9081c75db120224367d555ddb06a67504b710f0cd"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3788d9415be3c88f2f3a8316b7c96358b3701fdf344bb7fdef9d7095a151184e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "061cd675fd62ea39ad329738ed2d26d709efd4f1518e3d2c29856b2a990292ba"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0402",
+      "obd2-u0100",
+      "obd2-u0103",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0102",
+    "namespace": "obd2",
+    "code": "U0102",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the transfer case control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la caja de transferencia",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de boîte de transfert",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Verteilergetriebesteuergerät",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0102",
+        "gm-08-07-30-021h#u0102"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3c8d94b5dec61d2421a7806e45ca8dfea62927f04f08e9a746c1bb9a1e3e6c0f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "545c735e5bc202fb7f4600afdbb998f524866d896abba8d5b47005cc326ef3b3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "51c3fbe577c04dcade4eb9f5fb7ca00ac89bfa9efc42a85c72c03bc2820652db"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0101",
+      "obd2-u0114"
+    ]
+  },
+  {
+    "id": "obd2-u0103",
+    "namespace": "obd2",
+    "code": "U0103",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the gear shift control module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control del selector de marchas",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A de commande du sélecteur de vitesses",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät A für die Gangwahl",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0103",
+        "fca-08-084-23#u0103"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f0015ee71acae57ae730e8473946d58c85e43eb7e5113670fde25dd9300a80ef"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "755aca1ef6ae26264e156fe710f11a50e213baa4fa2cd52b5434142ba736b745"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c144fc583127a10440420214b58005f3b65f2e9de9e7f41f5dad2e3320766f63"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0101",
+      "obd2-u0402"
+    ]
+  },
+  {
+    "id": "obd2-u0104",
+    "namespace": "obd2",
+    "code": "U0104",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the cruise control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo del regulador de velocidad",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur du régulateur de vitesse",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät der Geschwindigkeitsregelung",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0104",
+        "ram-18-071-24-b#u0104"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f8fbea10f2cd31a0786d78d4ee9345641c94d6e8e2387f20cceface4def6371e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b098f4cf2c6367ab997e98ad687a5f8a82af41a75c523fc4cc74a247f86e690e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "40572c63d8404be2348f2a08846ae3287e23ab4ebcb27100ab546e48fe419dd5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0405",
+      "obd2-u0100",
+      "obd2-u0401"
+    ]
+  },
+  {
+    "id": "obd2-u0105",
+    "namespace": "obd2",
+    "code": "U0105",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the fuel injector control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de los inyectores de combustible",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de commande des injecteurs de carburant",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät der Kraftstoffinjektoren",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0105",
+        "hyundai-16-01-006#u0105"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b25538ed15c51354781de59d191c3cc064e00e47331b724aa10753b04176cecf"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "af64642edef4c4f74fc10b9ea17af9b87ccc9cf9416f40f40b81c781f3dff08f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b0e5edef7b2635ab568da106206e90a5d487c943209e5b586815f79e31550343"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100",
+      "obd2-u0109"
+    ]
+  },
+  {
+    "id": "obd2-u0106",
+    "namespace": "obd2",
+    "code": "U0106",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the glow plug control module 1",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo 1 de control de las bujías de precalentamiento",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur 1 des bougies de préchauffage",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Glühkerzensteuergerät 1",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0106",
+        "isuzu-sb18-n-001a#u0106"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "794db25f7820d5d27eb4fca26a4c38795f5ae09947729adb1880614a8a5fbc9b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1f8aa4e13070789825735d98ced67d0d3f05820204a32d584af2b1aee7b99685"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "906b05238c6fbaec0e8642773fbe1b69be01ec57e3162c4f834e9dfc3ce33def"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100",
+      "obd2-p0671",
+      "obd2-p0672"
+    ]
+  },
+  {
+    "id": "obd2-u0109",
+    "namespace": "obd2",
+    "code": "U0109",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the fuel pump control module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control de la bomba de combustible",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A de pompe à carburant",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Kraftstoffpumpensteuergerät A",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0109",
+        "gm-pic4740d#u0109"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b502d2e87431cee2875d645feada8995269be1534e772a15d45bead4dae00658"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f8cb97d9386caa32797833fab7332c94a5f7a49e16be4b9a90dae5e2c3f8de26"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d7f79c76cd4aa298681e0bfa22f360811c1ebdeacd4915b230fbd9b810acefce"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100",
+      "obd2-u0105",
+      "obd2-p0230"
+    ]
+  },
+  {
+    "id": "obd2-u0110",
+    "namespace": "obd2",
+    "code": "U0110",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the drive motor control module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control del motor de tracción",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A du moteur de traction",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät A des elektrischen Fahrmotors",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "vw-jetta-hybrid-2014#u0110",
+        "subaru-11-142-14#u0110"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4f0720de5fbfd13e0d430f8957c06080994fe0d254a563e0648d31b053628ed7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8a8a7cde1926faf18ed240b1a2615e952958b2a804e865067ebd76219b2ade05"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "785b6384d82b56f0ff61ad280418e93953e84c4536ae63e05067bcabc83d8829"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0111",
+      "obd2-u0293"
+    ]
+  },
+  {
+    "id": "obd2-u0111",
+    "namespace": "obd2",
+    "code": "U0111",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the battery energy control module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control de energía de la batería",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A de gestion de l’énergie de la batterie",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Batterie-Energiesteuergerät A",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0111",
+        "jlr-mhev-u0111-2022#u0111"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "105fbe01a775d193f719513fdd1d31dc530945358871b6b863980f5f97c41b40"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "103c6916437e42f34a41e84db01a377832ddd7c8971dacb4eeac0d4a4e109e9f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c3633f1b07a9d41ff4f23612570f0b632d358b120a9d702272d273fe0faaaa6b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0412",
+      "obd2-u0110",
+      "obd2-u0112",
+      "obd2-u0293"
+    ]
+  },
+  {
+    "id": "obd2-u0112",
+    "namespace": "obd2",
+    "code": "U0112",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the battery energy control module B",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo B de control de energía de la batería",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur B de gestion de l’énergie de la batterie",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Batterie-Energiesteuergerät B",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "vw-jetta-hybrid-2014#u0112"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b65ae408d7e7068ab3542d12f4133779219553124f9d22e665d8f38efa3f8386"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a6300ebcbecdbc39ccb97825c8cbe5486e9b0a74626120f7dbd28d119ce127fe"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "311c9b5aace6dc10526e9209f222df4a369f666f488bb375294b77293a11fa39"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0111",
+      "obd2-u0293",
+      "obd2-u0412"
+    ]
+  },
+  {
+    "id": "obd2-u0114",
+    "namespace": "obd2",
+    "code": "U0114",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the four-wheel-drive clutch control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del embrague de la tracción a las cuatro ruedas",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de l’embrayage de transmission intégrale",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät der Allradkupplung",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0114"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2ead252cc07e8c79716aef60b3e58757d096bc94bdbd5fcdc8175467e455bf86"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9236903e6a313049333cae55466094effca3250ab34f06fe0165a5b3bb9d8b19"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9907fb4399b90ba634a7f25e0ed56db5a471dcad7120862fa34b74b6705f06a3"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0102",
+      "obd2-u0101"
+    ]
+  },
+  {
+    "id": "obd2-u0115",
+    "namespace": "obd2",
+    "code": "U0115",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the engine or powertrain control module B (ECM/PCM)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo B de control del motor o del tren motriz (ECM/PCM)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur B du moteur ou du groupe motopropulseur (ECM/PCM)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Motor- oder Antriebssteuergerät B (ECM/PCM)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0115",
+        "audi-a8s8-my2014#u0115"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0ad7010acfac3563b82373631e15eda9c73fc995abea1c56c39f585d064cad42"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "18edfaeef93c76395ff384a1f88831a0305bb492e3e7325df448d04514e9ff69"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e51baa5b07daaab04960ec87c45ae33eb1c632bebd8974c3907bc81967deb4ac"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100",
+      "obd2-u0401",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0121",
+    "namespace": "obd2",
+    "code": "U0121",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the anti-lock braking control module (ABS)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del sistema antibloqueo de frenos (ABS)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur du système antiblocage des roues (ABS)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät des Antiblockiersystems (ABS)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0121",
+        "gm-08-07-30-021h#u0121",
+        "vw-jetta-hybrid-2014#u0121"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ca0857493e984e3dea4971022da44cc42f885174c1f0a23806f5def01207ce55"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "00759e727c77480c0c1af2bd246bf8eb8d257ac1008977934b21c24ceb81ada4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1004e47524411b4d64cfe804b9572f74aeb74f8d9da85724c8fb01ea9011d3c3"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0415",
+      "obd2-u0122",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0122",
+    "namespace": "obd2",
+    "code": "U0122",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the vehicle dynamics control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la dinámica del vehículo",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de contrôle de la dynamique du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät für Fahrdynamikregelung",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0122",
+        "subaru-module-926#u0122"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7eae508a65f0db195123adb0b2742d04be26f360fb3c1eddb6e08feeaf714e57"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c965328aa9c38be25be14e718ba52b8bcc61eaafa2d97ec5150012ef23a0b6c4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "73606842d8073be815391cf9e1161ab45b4df75c2c7aa4b63fb65784ee541e98"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0416",
+      "obd2-u0121",
+      "obd2-u0126"
+    ]
+  },
+  {
+    "id": "obd2-u0126",
+    "namespace": "obd2",
+    "code": "U0126",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the steering angle sensor module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo del sensor de ángulo de dirección",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le module du capteur d’angle de braquage",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Lenkwinkelsensormodul",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0126",
+        "subaru-module-926#u0126"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0cbc1777a824e23e0b4f50747df70825821e44ce902695b94796b537fddcce42"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e9988df106071b335120dc3b3ca103b2231b1a53e7434582136e5e7f9123fce6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "704bed1a393d0e7dbcf31ac15c0d8a1c8aa7260c88614a30f5879f03471e7634"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0428",
+      "obd2-u0131",
+      "obd2-u0122"
+    ]
+  },
+  {
+    "id": "obd2-u0129",
+    "namespace": "obd2",
+    "code": "U0129",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the brake system control module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de control del sistema de frenos",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur A du système de freinage",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Bremsensteuergerät A",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0129",
+        "gm-08-07-30-021h#u0129"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a79845b22e19683f8344c2d6bb2f2a8827a0aad55c42f87fe86e807a5d5183fb"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f58541787ba61ffedd155210acb3da19a25915335c431b985a71c49970621878"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "182a21c996ad15806a99edbcbc29fc0ed5d13880f69210980c525bdb4d09692f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0121",
+      "obd2-u0415"
+    ]
+  },
+  {
+    "id": "obd2-u0131",
+    "namespace": "obd2",
+    "code": "U0131",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the power steering control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la dirección asistida",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de direction assistée",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Servolenkungssteuergerät",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0131",
+        "gm-24-obdg04b#u0131"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "244368b1ea923923f890025fc22c3181d8e36956f6d2384fd24c9288c808e9c7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bc097e9125c77cc33ccc06309470a9d28bf0c656cc32089d0ea2827d84e9bcd3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "96d5d6d22110a6572df769b7f1120c04d3924dac519d3926d266c21775d2b4aa"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0126",
+      "obd2-u0428",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0140",
+    "namespace": "obd2",
+    "code": "U0140",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the body control module (BCM)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la carrocería (BCM)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de carrosserie (BCM)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Karosseriesteuergerät (BCM)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0140",
+        "gm-08-07-30-021h#u0140"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f783190bec748da41626dbe37d446f909c30a681dfab6afa26bed0202694c7b4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7879863a161f687960fd7251ec59231049bb458dab83f67e549037573e959d40"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "78391440c228c188f6ecfce6d65b41a3746c1420199b640f0d9370cef42cb323"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0422",
+      "obd2-u0155",
+      "obd2-u0164",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0146",
+    "namespace": "obd2",
+    "code": "U0146",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the network gateway A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con la pasarela A de red",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec la passerelle A du réseau",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Netzwerk-Gateway A",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0146",
+        "vw-jetta-hybrid-2014#u0146"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4627302aa6b55df00788f4ca07648317707cfc21ab8b7c040814cea6281c079b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e0f8f2a86a23c19cede01dbce42e8d01e8dd91efeeb888b425cdb8fa97cbeea8"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0eb9c2b383cb5b7a472af0f955c99d2f8079fd988f5c298bde627350363b8273"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0073",
+      "obd2-u0140"
+    ]
+  },
+  {
+    "id": "obd2-u0151",
+    "namespace": "obd2",
+    "code": "U0151",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the restraints control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del sistema de retención",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur des systèmes de retenue",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät für Rückhaltesysteme",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0151",
+        "gm-24-obdg04b#u0151"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ccb71b5143ec4ea1fdb974f71acfdb15ed46841c979172e318e53c9f6b42dec3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "89f4129f9c7ac152bc23aeddeb15355f1897809404b0661913f208a7dfebb57c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "961d8766d7f354a7ea71fb74a2f2266c366d1f9f93429a02d5a0bf6e7af8908e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0140",
+      "obd2-u0155"
+    ]
+  },
+  {
+    "id": "obd2-u0155",
+    "namespace": "obd2",
+    "code": "U0155",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the instrument cluster control module (IPC)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del cuadro de instrumentos (IPC)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur du combiné d’instruments (IPC)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät des Kombiinstruments (IPC)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0155",
+        "subaru-module-926#u0155"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "59d5e8843138fe74e8e34217396c6cea7f6a4c90ce3feb0c335866c0ad119fc9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bd196420acd514519e7d9f51279199f15bb8ded0766db4e4d29df6baa8109991"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9b4ae1118fa76009f0a383fb5968382a753a5b186d08e6fdf24aadf643e6dbe7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0423",
+      "obd2-u0140",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0164",
+    "namespace": "obd2",
+    "code": "U0164",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the heating, ventilation and air conditioning control module (HVAC)",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la calefacción, ventilación y aire acondicionado (HVAC)",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de chauffage, de ventilation et de climatisation (HVAC)",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Heizungs-, Lüftungs- und Klimasteuergerät (HVAC)",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0164",
+        "gm-24-obdg04b#u0164"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6041578c1bbe4de62ef406de9fcd0ef00b1171cd19c6b0e6a37b3b51107cc271"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "aba9213b1a06a767e82c3e977ffec33fbabaf5556b9e9e6c043c1d3583e97546"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b008cecbdb51883d6dca7bb22a09c5064d231c3590a948a0f4eb830056350d2f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0424",
+      "obd2-u0140",
+      "obd2-u0155"
+    ]
+  },
+  {
+    "id": "obd2-u0167",
+    "namespace": "obd2",
+    "code": "U0167",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the vehicle immobilizer control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del inmovilizador del vehículo",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur d’antidémarrage du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät der Wegfahrsperre",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0167",
+        "triumph-tol-27642#u0167"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1805b47fa19987869fa949f3580bffadd35f2bad0e1e51bce6256844bd607c2f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "32f92c3ae0293fb30621319aad9d842e784f46d12536c9228cea06f7d35be419"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "cf23fc4672dd5234b7d56f33fd67ba4ad6e32e8df396c7dedc1084c6dc1fe3ff"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0140",
+      "obd2-u0100"
+    ]
+  },
+  {
+    "id": "obd2-u0184",
+    "namespace": "obd2",
+    "code": "U0184",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the radio",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con la radio",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec la radio",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Radio",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-20-na-135#u0184",
+        "fca-s2208000124#u0184"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d252832cd7a8199b16310be1ae21002975977cead8fd669f9a087ed0ce9b350e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c6785b1e902156096bd4a27a29529421f190ae09e784c99b5fe183e550288b19"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b62b444e0d168384f0723de0b188762257167a4c568795103701e079000b9890"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0140",
+      "obd2-u0198"
+    ]
+  },
+  {
+    "id": "obd2-u0198",
+    "namespace": "obd2",
+    "code": "U0198",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the telematics control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control telemático",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de télématique",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Telematiksteuergerät",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0198",
+        "gm-20-na-135#u0198"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "97c027698d01f2e05729d608b0c7aa8ba8e020de70f0fdf91f73dc6b3d7a8008"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7c50bb11de18a61ca772994e7b184ed9ec71e8189da78de4a259947ad840eb22"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "28c6ce3280060876a51322ca150cf42b23829a104332457f38194e6517da13be"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0184",
+      "obd2-u0140"
+    ]
+  },
+  {
+    "id": "obd2-u0212",
+    "namespace": "obd2",
+    "code": "U0212",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the steering column control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control de la columna de dirección",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de la colonne de direction",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Lenksäulensteuergerät",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#u0212",
+        "vw-91-18-18tt#u0212"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "17dfccb3bd5bcc10b9af017bf3d0a2bff4f5749b5589a6ab4931b5a12c67ff3f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1a041fffa08af08b736baac2db9ca7c280e2ea146ac789592c649f1589e4c7ea"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6839cb5f1d39444ae9f5df058eb2f1ae0b4a0d707854ca6dc33b2b8b81f797f6"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0126",
+      "obd2-u0131"
+    ]
+  },
+  {
+    "id": "obd2-u0284",
+    "namespace": "obd2",
+    "code": "U0284",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the active grille shutter module A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo A de las persianas activas de la parrilla",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le module A des volets actifs de calandre",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät A der aktiven Kühlerjalousie",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#u0284",
+        "gm-22-na-252#u0284"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b8bdcdfe216c2f0195f5d8a70594c8e82bed12b9b90ed073b3b4ede0052ed6aa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "65e3625d22eea6dca2f7385e36b216480fbd5914cf928fbb278892c7073b3827"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "54cafd65cc5100092db6d2b568dfc72e96ebc4d743395b2371635cd3ee3d0744"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100"
+    ]
+  },
+  {
+    "id": "obd2-u0293",
+    "namespace": "obd2",
+    "code": "U0293",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the hybrid or electric powertrain control module",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el módulo de control del tren motriz híbrido o eléctrico",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le calculateur de propulsion hybride ou électrique",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem Steuergerät des Hybrid- oder Elektroantriebs",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0293",
+        "gm-08-07-30-021h#u0293"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bbf054848f3c699da4cc666b0f5c3b87c511cd5a20070b2f727a31e5d3f5a180"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1de1f0391c0d01e3c8a4dbcd495270e7773b55ba7dbb85bf47cc7258d8b04c11"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6c8151be95316ea66a9a855f5c3a4f7dc09c40db6e4d0f6a205c6348bd9b28b7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0110",
+      "obd2-u0111",
+      "obd2-u0100"
+    ]
+  },
+  {
+    "id": "obd2-u029d",
+    "namespace": "obd2",
+    "code": "U029D",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the NOx sensor A",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el sensor A de NOx",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le capteur A de NOx",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem NOx-Sensor A",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#u029d",
+        "isuzu-sb14-l-002a#u029d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "718dcbf28aa41da6b859070fcc5c126145cae9912636814afb57f148efe3e12e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b7ae2443cb737d07bef756133ea57c79e4840d0d57882bee0a06748ebc6d74ce"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "37a292f7aebd58d52ceecd55c3a1b66da919911c25b4e2533a7ee297ad60daf0"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u029e",
+      "obd2-p2200",
+      "obd2-p2201"
+    ]
+  },
+  {
+    "id": "obd2-u029e",
+    "namespace": "obd2",
+    "code": "U029E",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Communication lost with the NOx sensor B",
+          "explanation": "The reporting control unit did not receive expected messages from this source. The code identifies which communication was missing. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Pérdida de comunicación con el sensor B de NOx",
+          "explanation": "La unidad que registró el código no recibió los mensajes esperados de este origen. El código identifica la comunicación que faltó. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Perte de communication avec le capteur B de NOx",
+          "explanation": "Le calculateur qui a enregistré le code n’a pas reçu les messages attendus de cette source. Le code identifie la communication manquante. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Kommunikationsverlust mit dem NOx-Sensor B",
+          "explanation": "Das meldende Steuergerät hat die erwarteten Nachrichten von dieser Quelle nicht empfangen. Der Code benennt die ausgebliebene Kommunikation. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-diesel-my2023#u029e",
+        "isuzu-sb14-l-002a#u029e"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "09ac87b00c02562dee174be7178fa95e89cc35aee93d3282f4e6b4777c096d33"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d49bfa770481fe7bec246faf9d312cecb1a3f7d1b11c9e20fa962bdfed33668b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bdc6fed200352b6399b9ebcde8922898c54ab6675c0985d39a589e8f70215f8b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u029d",
+      "obd2-p229f"
+    ]
+  },
+  {
+    "id": "obd2-u0401",
+    "namespace": "obd2",
+    "code": "U0401",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the engine or powertrain control module A (ECM/PCM)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo A de control del motor o del tren motriz (ECM/PCM)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur A du moteur ou du groupe motopropulseur (ECM/PCM)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Motor- oder Antriebssteuergerät A (ECM/PCM)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0401",
+        "subaru-module-926#u0401",
+        "gm-24-obdg04b#u0401"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d1b019dbd07c34a1d82ff205dc23bccef714c2bc3638c1241b768a729c955c5d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b0249e3f4b3d9390a09c862d015ac8e0166c15eec9f9f678eb9c91596df2ba1c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a594f2f28f3e051a4c5fd8b23acb5bf40abea0b5dcfc2f5226b7fc227fc65d7d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0100",
+      "obd2-u0101",
+      "obd2-u0115",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0402",
+    "namespace": "obd2",
+    "code": "U0402",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the transmission control module (TCM)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control de la transmisión (TCM)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur de transmission (TCM)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Getriebesteuergerät (TCM)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0402",
+        "gm-24-obdg04b#u0402"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b9010dd02fbefe224cd3523e95d844b18fed28e6f328158f85c59655f2add511"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ddc9edb7ab351e5a99aac997e7fb3817ff6ddcf70ceca6ab08a6083488292fa2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1b12bc39b65ccba95f432b43585401abb8b49f28957a2d4cd2fc8dddee0f1cab"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0101",
+      "obd2-u0100",
+      "obd2-u0103",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0405",
+    "namespace": "obd2",
+    "code": "U0405",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the cruise control module",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo del regulador de velocidad",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur du régulateur de vitesse",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Steuergerät der Geschwindigkeitsregelung",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ram-18-071-24-b#u0405"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f5f1351f8c556b83213d47b3cbbe4056706e58c8c05849df8cbed3cc9987093a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f3d2058980b0a27d58f9e463427ae075a4bd5c98348a02495950b61f287169b6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5a9891a52c9d7d250dd8f049a81c786aff13b8f2258daa5bf736cecf328de452"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0104",
+      "obd2-u0100",
+      "obd2-u0401"
+    ]
+  },
+  {
+    "id": "obd2-u0412",
+    "namespace": "obd2",
+    "code": "U0412",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the battery energy control module A",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo A de control de energía de la batería",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur A de gestion de l’énergie de la batterie",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Batterie-Energiesteuergerät A",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0412",
+        "vw-jetta-hybrid-2014#u0412"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0ec41b806d4c65f5724524557f9809e76c18b330774dbd0841d2d02dc2e6e843"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "569bde8be807c17b71c101ede85dfe4aefc8bedc82a42664c7f0792eedf787c4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "38b2b98d14e6072ff4816d5760975621bbb9eef66207ca885914bfc4727637ec"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0111",
+      "obd2-u0110",
+      "obd2-u0112",
+      "obd2-u0293"
+    ]
+  },
+  {
+    "id": "obd2-u0415",
+    "namespace": "obd2",
+    "code": "U0415",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the anti-lock braking control module (ABS)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control del sistema antibloqueo de frenos (ABS)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur du système antiblocage des roues (ABS)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Steuergerät des Antiblockiersystems (ABS)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0415",
+        "vw-jetta-hybrid-2014#u0415"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "71fe83d6cbd2754a846dd5f2b8c6342dd3b8e549942729ea117b6ee5e8812ca7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "90952b28fa972e1fd3eb5d310aefa64a18036391effe12ed3b642d7d24c5f39d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "47ca4f7578acd8c5c6309e3c7d8fd5375aa8355826464c29ae1c96ba9e2feaf0"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0121",
+      "obd2-u0122",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0416",
+    "namespace": "obd2",
+    "code": "U0416",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the vehicle dynamics control module",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control de la dinámica del vehículo",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur de contrôle de la dynamique du véhicule",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Steuergerät für Fahrdynamikregelung",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0416",
+        "subaru-module-926#u0416"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "14358b39467d170de5f70449ccbbe187909011ca5518cb482fbe7a088db1cf64"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "29c40b01d2f05f42d94c738ba69b35969c4bc70b8c666f9ff953b8c361e6e539"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1f8b40fb5e0905795a8f37c80d8f8d1e3b0912a54d2a47c51c5c74bdd10531d5"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0122",
+      "obd2-u0121",
+      "obd2-u0126"
+    ]
+  },
+  {
+    "id": "obd2-u0418",
+    "namespace": "obd2",
+    "code": "U0418",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the brake system control module",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control del sistema de frenos",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur du système de freinage",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Bremsensteuergerät",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0418",
+        "gm-24-obdg04b#u0418"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "508b26f071aae848b1223f4173f900c0a5bcc72040ca3cda6cd52c5cbcd35cae"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b01263685d53c74406769396549108220961f771e25f9fd0d32a288bf575c799"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "64b0cdfcf57b1881da5c09a693bcfb883290e05f6f151343c102585f02279d88"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0129",
+      "obd2-u0415"
+    ]
+  },
+  {
+    "id": "obd2-u0422",
+    "namespace": "obd2",
+    "code": "U0422",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the body control module (BCM)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control de la carrocería (BCM)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur de carrosserie (BCM)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Karosseriesteuergerät (BCM)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0422",
+        "gm-24-obdg04b#u0422"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "fd80a7c15934ef399a7fa903a2bc29e3c07a2d84457a23b8f8b786dd3c431550"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "009b35752005173b6e459437abd275a744529204ca79758c2256b8950feed5e3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "037f1ceec8230c7520fd3c477733559dec9c6b684022c3a9586fb2aa2f59ee12"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0140",
+      "obd2-u0155",
+      "obd2-u0164",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0423",
+    "namespace": "obd2",
+    "code": "U0423",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the instrument cluster control module (IPC)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control del cuadro de instrumentos (IPC)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur du combiné d’instruments (IPC)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Steuergerät des Kombiinstruments (IPC)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0423",
+        "gm-24-obdg04b#u0423"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "60790ee388c2916e9c63b7d899b0baf5f5b571f283dc8b24591a03c936ed7e8a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "db124d1cca4ee1f877495aa26bb0fae4c5b789001bfb154fb15ce7527fbc3d16"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c949b9432c493dce2b7499554d99956397bf26562cc59a536e253f95f277f906"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0155",
+      "obd2-u0140",
+      "obd2-u0073"
+    ]
+  },
+  {
+    "id": "obd2-u0424",
+    "namespace": "obd2",
+    "code": "U0424",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the heating, ventilation and air conditioning control module (HVAC)",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo de control de la calefacción, ventilación y aire acondicionado (HVAC)",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du calculateur de chauffage, de ventilation et de climatisation (HVAC)",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Heizungs-, Lüftungs- und Klimasteuergerät (HVAC)",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0424",
+        "gm-24-obdg04b#u0424"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b7e1d6961407775b57fac2c33531fa928eebc4e84a038f0bc0fbcad4c2eee02e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bcd4d401cfcb674936a4b01c784be79f0ada073ab7ded9d1030fecfd3a3275b6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e38f77a91fdb036c084156b73a5e6924610c6a30529ac490b33331dc4f0ae055"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0164",
+      "obd2-u0140",
+      "obd2-u0155"
+    ]
+  },
+  {
+    "id": "obd2-u0428",
+    "namespace": "obd2",
+    "code": "U0428",
+    "category": "network",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Invalid data from the steering angle sensor module",
+          "explanation": "The reporting control unit received data attributed to this source and judged it invalid or implausible. The code identifies the source of the data. The cause requires diagnosis."
+        },
+        "es": {
+          "title": "Datos no válidos del módulo del sensor de ángulo de dirección",
+          "explanation": "La unidad que registró el código recibió datos atribuidos a este origen y los consideró no válidos o incoherentes. El código identifica el origen de los datos. Hay que diagnosticar la causa."
+        },
+        "fr": {
+          "title": "Données non valides provenant du module du capteur d’angle de braquage",
+          "explanation": "Le calculateur qui a enregistré le code a reçu des données attribuées à cette source et les a jugées non valides ou incohérentes. Le code identifie la source des données. La cause doit être recherchée."
+        },
+        "de": {
+          "title": "Ungültige Daten von dem Lenkwinkelsensormodul",
+          "explanation": "Das meldende Steuergerät hat dieser Quelle zugeordnete Daten empfangen und als ungültig oder unplausibel bewertet. Der Code benennt die Datenquelle. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#u0428",
+        "polaris-sas-5432100#u0428"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "28dde7f89884fb635c5301a24e1501cddb525d9f510f64daac0d37666f3d89ce"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c492dc1673b267f516a6b9531982691bcfe33f33dd0bc64886b9317ebbe9e79a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e2105f276c197f6b842f3dc55e6dec8cba385e94f2ef4469a15fd1e30e191c4b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-u0126",
+      "obd2-u0131",
+      "obd2-u0122"
+    ]
+  }
+]
