@@ -1,0 +1,3019 @@
+[
+  {
+    "id": "obd2-p0700",
+    "namespace": "obd2",
+    "code": "P0700",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission control module requested the check engine light",
+          "explanation": "The powertrain controller recorded the transmission controller’s request to turn on the malfunction indicator lamp. The transmission controller’s own codes are needed to identify the monitored fault."
+        },
+        "es": {
+          "title": "El módulo de control de la transmisión solicitó encender el testigo de avería",
+          "explanation": "La unidad del tren motriz registró la solicitud del módulo de la transmisión para encender el testigo de avería. Los códigos propios del módulo de la transmisión identifican el fallo supervisado."
+        },
+        "fr": {
+          "title": "Demande d’allumage du voyant moteur par le calculateur de transmission",
+          "explanation": "Le calculateur du groupe motopropulseur a enregistré la demande du calculateur de transmission d’allumer le voyant de défaut. Les codes du calculateur de transmission sont nécessaires pour identifier le défaut surveillé."
+        },
+        "de": {
+          "title": "Getriebesteuergerät hat die Motorkontrollleuchte angefordert",
+          "explanation": "Das Antriebssteuergerät hat die Anforderung des Getriebesteuergeräts zum Einschalten der Motorkontrollleuchte gespeichert. Die Fehlercodes des Getriebesteuergeräts sind nötig, um den überwachten Fehler einzugrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "gm-18-obdg04-engine#p0700",
+        "honda-ats231201#p0700",
+        "ford-2014-boss-dtc-chart#p0700"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4a3bf0488781776a214fbd57078b1e77cb90f2964dee876125fd0b2ae39cbfa6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "97f7651a4f3124e193321326a33b9cfae540b71d0dac8be43d9733a526c0210e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "17c506c11ad20b4b923455dbc2abfc240c5bc6b2031fd5ce37e956ae3f72f91a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0705",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0705",
+    "namespace": "obd2",
+    "code": "P0705",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission range sensor A circuit fault",
+          "explanation": "The controller found an invalid electrical input from the gear selector range sensor. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de posición del selector de la transmisión",
+          "explanation": "La unidad de control detectó una entrada eléctrica no válida del sensor de posición del selector de marchas. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de position du sélecteur de transmission",
+          "explanation": "Le calculateur a détecté une entrée électrique invalide du capteur de position du sélecteur. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Fahrstufensensor A des Getriebes",
+          "explanation": "Das Steuergerät erkannte ein ungültiges elektrisches Eingangssignal vom Fahrstufensensor. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0705",
+        "gm-14-obdg06b-transmission#p0705"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0717b40e2518b5c71bd58dad1825736c068d1299bcd0411b651955e90997f13d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6642ba752a97aa5a965957a660caeab6c32ed373cd9a417c01368b799731a290"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "777391ceedd91274d8967333d4000bb7447e9fc8beec9b618f7cc4be6df6eb1a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0706",
+      "obd2-p0707",
+      "obd2-p0708",
+      "obd2-p0709"
+    ]
+  },
+  {
+    "id": "obd2-p0706",
+    "namespace": "obd2",
+    "code": "P0706",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission range sensor A circuit range / performance",
+          "explanation": "The range sensor signal did not agree with an expected selector position or signal pattern. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de posición del selector de la transmisión",
+          "explanation": "La señal del sensor no coincidió con una posición esperada del selector o con el patrón previsto. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de position du sélecteur de transmission",
+          "explanation": "Le signal du capteur ne correspondait pas à une position attendue du sélecteur ou à la forme de signal prévue. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Fahrstufensensor A des Getriebes",
+          "explanation": "Das Signal des Fahrstufensensors passte nicht zu einer erwarteten Wählhebelstellung oder zum vorgesehenen Signalmuster. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0706",
+        "gm-14-obdg06b-transmission#p0706"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4492d6323fc026047d26f37e81b4018c667a3344958fe46314a539efd2fefa57"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5e2c3856e164c081c6f38acf6248931c83aa59250ffef02a5d11fb08ad8301cd"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e1d1070bc4b432a6ad17e6c85e9951ed910da7ba623e36bc53f6eaf661f359e7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0705",
+      "obd2-p0707",
+      "obd2-p0708",
+      "obd2-p0709"
+    ]
+  },
+  {
+    "id": "obd2-p0707",
+    "namespace": "obd2",
+    "code": "P0707",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission range sensor A circuit input low",
+          "explanation": "The monitored input was below its electrical limit. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor A de posición del selector de la transmisión",
+          "explanation": "La entrada supervisada quedó por debajo del umbral eléctrico. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur A de position du sélecteur de transmission",
+          "explanation": "L’entrée surveillée était inférieure au seuil électrique. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Fahrstufensensor A des Getriebes",
+          "explanation": "Das überwachte Eingangssignal lag unter dem elektrischen Grenzwert. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2019#p0707",
+        "gm-15-obdg04-transmission#p0707"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "80b25fb8013ea00104f2d7c64db45dee7f73c4c049f30144eee9431bcb0d9d26"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "437e9b977a9d432a946d0cb1cd766c014987532ca711d4d20c1a8562facddaaa"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "43f8091e7952a4f128501affcdf065bf63d68c36f255d568e0a9844e2e044a8f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0705",
+      "obd2-p0706",
+      "obd2-p0708",
+      "obd2-p0709"
+    ]
+  },
+  {
+    "id": "obd2-p0708",
+    "namespace": "obd2",
+    "code": "P0708",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission range sensor A circuit input high",
+          "explanation": "The monitored input was above its electrical limit. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor A de posición del selector de la transmisión",
+          "explanation": "La entrada supervisada superó el umbral eléctrico. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur A de position du sélecteur de transmission",
+          "explanation": "L’entrée surveillée était supérieure au seuil électrique. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Fahrstufensensor A des Getriebes",
+          "explanation": "Das überwachte Eingangssignal lag über dem elektrischen Grenzwert. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2019#p0708",
+        "gm-15-obdg04-transmission#p0708"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a86cac16135d23cf87264a68fd0896d165c79cdd2c56e05008d4a075f710f3c4"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a81173d89af612ff8d4ee5538615540ddb588cb6a1089a7f51b536e7350b3976"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7a0a3df27694d3de73693e80fedbf702254379d935dc3040a3581c6a1227fe94"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0705",
+      "obd2-p0706",
+      "obd2-p0707",
+      "obd2-p0709"
+    ]
+  },
+  {
+    "id": "obd2-p0709",
+    "namespace": "obd2",
+    "code": "P0709",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission range sensor A circuit intermittent",
+          "explanation": "The module detected an intermittent or erratic circuit signal during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Señal intermitente en el circuito del sensor A de posición del selector de la transmisión",
+          "explanation": "Durante la prueba, la unidad detectó una señal intermitente o irregular en el circuito. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Signal intermittent dans le circuit du capteur A de position du sélecteur de transmission",
+          "explanation": "Pendant le test, le calculateur a détecté un signal intermittent ou irrégulier dans le circuit. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Signalausfall im Stromkreis am Fahrstufensensor A des Getriebes",
+          "explanation": "Das Steuergerät erkannte bei der Prüfung ein aussetzendes oder unregelmäßiges Signal im Stromkreis. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0709",
+        "ford-pe13-003-engineering-review#p0709"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "45aa56c633997c5b23f246535feaa8e326e70cd2d3842a792f79c20a05caf084"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5890121e0281dfc8006a102008b8c2aebb6932af0534c7c8ddb9ddcede18c21a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "dad53fbebf1558fd63763db61cbec0b0e0dd4ec3c830fb705c9add1166349c3b"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0705",
+      "obd2-p0706",
+      "obd2-p0707",
+      "obd2-p0708"
+    ]
+  },
+  {
+    "id": "obd2-p0710",
+    "namespace": "obd2",
+    "code": "P0710",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid temperature sensor A circuit fault",
+          "explanation": "The transmission fluid temperature channel failed its circuit or signal check."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de temperatura del fluido de la transmisión",
+          "explanation": "El canal de temperatura del fluido de la transmisión no superó la comprobación del circuito o de la señal."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de température du fluide de transmission",
+          "explanation": "Le canal de température du fluide de transmission a échoué au contrôle du circuit ou du signal."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Getriebeöltemperatursensor A",
+          "explanation": "Der Signalkanal für die Getriebeöltemperatur hat die Stromkreis- oder Signalprüfung nicht bestanden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0710",
+        "audi-a8s8-my2013#p0710"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9dcacecda46f19fca5c95ecf45cdeb766df20941437e699b5e643b4247a5f299"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8c22d8672a3cf6e01b0a282741e37c8255fa3c8c1b5936e523187bb6cf1522c7"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d39a3d93af5b0fe046fefc84b5f59127c340c696aa0736d22aba2d1dbff798f8"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0711",
+      "obd2-p0712",
+      "obd2-p0713",
+      "obd2-p0714"
+    ]
+  },
+  {
+    "id": "obd2-p0711",
+    "namespace": "obd2",
+    "code": "P0711",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid temperature sensor A circuit range / performance",
+          "explanation": "The fluid temperature signal fell outside the expected range or did not change as expected during the test."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de temperatura del fluido de la transmisión",
+          "explanation": "La señal de temperatura del fluido se salió del rango previsto o no cambió como se esperaba durante la prueba."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de température du fluide de transmission",
+          "explanation": "Le signal de température du fluide était hors plage ou n’a pas évolué comme prévu pendant le test."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Getriebeöltemperatursensor A",
+          "explanation": "Das Getriebeöltemperatursignal lag außerhalb des erwarteten Bereichs oder änderte sich bei der Prüfung nicht wie erwartet."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0711",
+        "gm-14-obdg06b-transmission#p0711",
+        "audi-a8s8-my2013#p0711"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d8c7f67c181ac1f49610be6b37500ad0393381a5b413147a171db9655d1d0a46"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "948fdb6c03eaa8012d7d246b8cd00065bb003edbb5d5b57441a31a44bc50d51c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "21fdf3a4204fcc0daf793c242d27f61c58d111459796fba5e3719917d815ad4f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0710",
+      "obd2-p0712",
+      "obd2-p0713",
+      "obd2-p0714"
+    ]
+  },
+  {
+    "id": "obd2-p0712",
+    "namespace": "obd2",
+    "code": "P0712",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid temperature sensor A circuit input low",
+          "explanation": "The temperature sensor input was below its electrical limit. Fluid temperature requires its own assessment."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor A de temperatura del fluido de la transmisión",
+          "explanation": "La entrada del sensor de temperatura quedó por debajo del umbral eléctrico. La temperatura del fluido requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur A de température du fluide de transmission",
+          "explanation": "L’entrée du capteur de température était inférieure au seuil électrique. La température du fluide doit être évaluée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Getriebeöltemperatursensor A",
+          "explanation": "Das Eingangssignal des Temperatursensors lag unter dem elektrischen Grenzwert. Die Getriebeöltemperatur muss gesondert beurteilt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0712",
+        "gm-14-obdg06b-transmission#p0712",
+        "audi-a8s8-my2013#p0712"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3ad4b37fac10a4cda0aef74c7bb84dec002d1b1cb06dd1000774ce5e8ad90a2a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "784c468208b5ee93dc31d98fdf7fa448038c78605610720a5b16176314155952"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3b8cec34a533ff2f7aafd1255ce848840398f20ca631aaa2a6d249c50622381c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0710",
+      "obd2-p0711",
+      "obd2-p0713",
+      "obd2-p0714"
+    ]
+  },
+  {
+    "id": "obd2-p0713",
+    "namespace": "obd2",
+    "code": "P0713",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid temperature sensor A circuit input high",
+          "explanation": "The temperature sensor input was above its electrical limit. Fluid temperature requires its own assessment."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor A de temperatura del fluido de la transmisión",
+          "explanation": "La entrada del sensor de temperatura superó el umbral eléctrico. La temperatura del fluido requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur A de température du fluide de transmission",
+          "explanation": "L’entrée du capteur de température était supérieure au seuil électrique. La température du fluide doit être évaluée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Getriebeöltemperatursensor A",
+          "explanation": "Das Eingangssignal des Temperatursensors lag über dem elektrischen Grenzwert. Die Getriebeöltemperatur muss gesondert beurteilt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0713",
+        "gm-14-obdg06b-transmission#p0713",
+        "audi-a8s8-my2013#p0713"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3ccbc445db3c3539ae51ac781497b987eb286794348c9bf6af8d2b5ec58622bc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b50b7aed5df906390a42810f23063466770da6187d2ee5e807c6d88370acbe67"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9b7e3b07cbfb40fc0a46bdfaea527d8d652d09fee074df81f9fe0b815691be20"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0710",
+      "obd2-p0711",
+      "obd2-p0712",
+      "obd2-p0714"
+    ]
+  },
+  {
+    "id": "obd2-p0714",
+    "namespace": "obd2",
+    "code": "P0714",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid temperature sensor A circuit intermittent",
+          "explanation": "The module detected an intermittent or erratic circuit signal during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Señal intermitente en el circuito del sensor A de temperatura del fluido de la transmisión",
+          "explanation": "Durante la prueba, la unidad detectó una señal intermitente o irregular en el circuito. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Signal intermittent dans le circuit du capteur A de température du fluide de transmission",
+          "explanation": "Pendant le test, le calculateur a détecté un signal intermittent ou irrégulier dans le circuit. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Signalausfall im Stromkreis am Getriebeöltemperatursensor A",
+          "explanation": "Das Steuergerät erkannte bei der Prüfung ein aussetzendes oder unregelmäßiges Signal im Stromkreis. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2011#p0714",
+        "audi-a8s8-my2013#p0714"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c286ff9333ecb36873a8879b1c07f5779dfef8d92a1f266fbf58e96d7813b99f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1cc160b4053ba5014dbaf55b0a4341985ea15786b43a5ff998a31d437bdfae4c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f8870fd7ac775cd0556a1ca9e87302ef91859aacb0f6aa6e55a04c6b59fa6334"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0710",
+      "obd2-p0711",
+      "obd2-p0712",
+      "obd2-p0713"
+    ]
+  },
+  {
+    "id": "obd2-p0715",
+    "namespace": "obd2",
+    "code": "P0715",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Input / turbine speed sensor A circuit fault",
+          "explanation": "The monitored speed circuit failed its electrical check. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor A de velocidad de entrada o de turbina",
+          "explanation": "El circuito de velocidad supervisado no superó la comprobación eléctrica. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur A de vitesse d’entrée ou de turbine",
+          "explanation": "Le circuit de vitesse surveillé a échoué au contrôle électrique. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Eingangs- oder Turbinendrehzahlsensor A",
+          "explanation": "Der überwachte Drehzahlsensor-Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0715",
+        "gm-15-obdg04-transmission#p0715"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "84dd16b3db868e2afc4c32545ecb8214f15e5cc4d248a4d2afa7cb09f78874b0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4ae4307cd7117844259771137f2893e55f60abc59d121b522484083d013f1d21"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b70adbefdbc31831024912731d8372cd4ae091aacfa30a8bb36ad25e83e2cd97"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0716",
+      "obd2-p0717",
+      "obd2-p0718",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0716",
+    "namespace": "obd2",
+    "code": "P0716",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Input / turbine speed sensor A circuit range / performance",
+          "explanation": "The measured speed signal did not agree with the value or signal behavior expected during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor A de velocidad de entrada o de turbina",
+          "explanation": "La señal de velocidad no coincidió con el valor o el comportamiento previstos durante la prueba. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur A de vitesse d’entrée ou de turbine",
+          "explanation": "Le signal de vitesse mesuré ne correspondait pas à la valeur ou au comportement attendu pendant le test. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Eingangs- oder Turbinendrehzahlsensor A",
+          "explanation": "Das gemessene Drehzahlsignal wich bei der Prüfung vom erwarteten Wert oder Signalverhalten ab. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0716",
+        "gm-14-obdg06b-transmission#p0716",
+        "audi-a8s8-my2013#p0716"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bfe289155dc4e5bb1b2e706305e7d00bc5c3f474a586566765e3cc86d8c79bf7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "75d72907caddca95b62737b21b98fc25b00b796011263cb4ffebcdd42142139c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "afd021e49bae1b8b2faf6c5714fbef4dfd8a3923bd5959de3b7d9aa017ef556a"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0715",
+      "obd2-p0717",
+      "obd2-p0718",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0717",
+    "namespace": "obd2",
+    "code": "P0717",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Input / turbine speed sensor A circuit no signal",
+          "explanation": "The controller received no usable speed signal when the transmission monitor expected one. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Sin señal en el circuito del sensor A de velocidad de entrada o de turbina",
+          "explanation": "La unidad de control no recibió una señal de velocidad utilizable cuando la esperaba el monitor de la transmisión. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Absence de signal dans le circuit du capteur A de vitesse d’entrée ou de turbine",
+          "explanation": "Le calculateur n’a reçu aucun signal de vitesse exploitable lorsque le moniteur de transmission en attendait un. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Kein Signal im Stromkreis am Eingangs- oder Turbinendrehzahlsensor A",
+          "explanation": "Die Getriebesteuerung empfing kein verwertbares Drehzahlsignal, obwohl die Diagnose eines erwartete. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0717",
+        "gm-15-obdg04-transmission#p0717",
+        "audi-a8s8-my2013#p0717"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "871b500eb17fbf038e2090aa68cb4d64b8fb5d900b86e24b09fbf5e9cc5bca86"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4a8ff4f1c3abe86e2c167b63125a35a9bc8f37163e661924d7e3fd0650bfa3da"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "688f1f2754f22c59477faa5326bacb1f11ffd1966336d75daaabedb1c6dfcc8c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0715",
+      "obd2-p0716",
+      "obd2-p0718",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0718",
+    "namespace": "obd2",
+    "code": "P0718",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Input / turbine speed sensor A circuit intermittent",
+          "explanation": "The module detected an intermittent or erratic circuit signal during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Señal intermitente en el circuito del sensor A de velocidad de entrada o de turbina",
+          "explanation": "Durante la prueba, la unidad detectó una señal intermitente o irregular en el circuito. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Signal intermittent dans le circuit du capteur A de vitesse d’entrée ou de turbine",
+          "explanation": "Pendant le test, le calculateur a détecté un signal intermittent ou irrégulier dans le circuit. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Signalausfall im Stromkreis am Eingangs- oder Turbinendrehzahlsensor A",
+          "explanation": "Das Steuergerät erkannte bei der Prüfung ein aussetzendes oder unregelmäßiges Signal im Stromkreis. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0718",
+        "ford-obd-gasoline-my2020-2023#p0718"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "efec320b2b36bb816213d3c43059c2ddb7077be7a58e6801a013ff5f8fe69486"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "54ec6eef3c41a7928ffb13bf1eac30dd29406b1dfd025f18f779b9c926328b75"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d0c71449a647221192e51ee5dd24c51f215867582881f44ac122dd95b400a267"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0715",
+      "obd2-p0716",
+      "obd2-p0717",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0720",
+    "namespace": "obd2",
+    "code": "P0720",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission output speed sensor circuit fault",
+          "explanation": "The monitored speed circuit failed its electrical check. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor de velocidad de salida de la transmisión",
+          "explanation": "El circuito de velocidad supervisado no superó la comprobación eléctrica. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur de vitesse de sortie de transmission",
+          "explanation": "Le circuit de vitesse surveillé a échoué au contrôle électrique. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Getriebeausgangsdrehzahlsensor",
+          "explanation": "Der überwachte Drehzahlsensor-Stromkreis hat die elektrische Prüfung nicht bestanden. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0720",
+        "gm-15-obdg04-transmission#p0720"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a25c8926c9008373434b61d1ff6ae99fcfd81ca872e6ce42a2b546f096892336"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e0dd3dcd585c099ff163b5ac576e610c6d283d63d4069963f40c698e2c1b879c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e92280a8d4b6682414a9cb46301677a60cb6da76d81d569872f3d1d1f26f8793"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0721",
+      "obd2-p0722",
+      "obd2-p0723",
+      "obd2-p0715"
+    ]
+  },
+  {
+    "id": "obd2-p0721",
+    "namespace": "obd2",
+    "code": "P0721",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission output speed sensor circuit range / performance",
+          "explanation": "The measured speed signal did not agree with the value or signal behavior expected during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor de velocidad de salida de la transmisión",
+          "explanation": "La señal de velocidad no coincidió con el valor o el comportamiento previstos durante la prueba. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur de vitesse de sortie de transmission",
+          "explanation": "Le signal de vitesse mesuré ne correspondait pas à la valeur ou au comportement attendu pendant le test. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Getriebeausgangsdrehzahlsensor",
+          "explanation": "Das gemessene Drehzahlsignal wich bei der Prüfung vom erwarteten Wert oder Signalverhalten ab. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0721",
+        "audi-a8s8-my2013#p0721"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "88497e09547f8fa31804c580d5b416f5d467e476da175a7f5d4196b72dd797d6"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "96259ba7ecb0d0378d431bc58c2d034ba7d2ae9d311e395061b1f087dde453b0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "241d21b0f18a907b4987b87f4193331ce268b2198eb7e36a6b0b9f6facf1d9ff"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0720",
+      "obd2-p0722",
+      "obd2-p0723",
+      "obd2-p0715"
+    ]
+  },
+  {
+    "id": "obd2-p0722",
+    "namespace": "obd2",
+    "code": "P0722",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission output speed sensor circuit no signal",
+          "explanation": "The controller received no usable speed signal when the transmission monitor expected one. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Sin señal en el circuito del sensor de velocidad de salida de la transmisión",
+          "explanation": "La unidad de control no recibió una señal de velocidad utilizable cuando la esperaba el monitor de la transmisión. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Absence de signal dans le circuit du capteur de vitesse de sortie de transmission",
+          "explanation": "Le calculateur n’a reçu aucun signal de vitesse exploitable lorsque le moniteur de transmission en attendait un. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Kein Signal im Stromkreis am Getriebeausgangsdrehzahlsensor",
+          "explanation": "Die Getriebesteuerung empfing kein verwertbares Drehzahlsignal, obwohl die Diagnose eines erwartete. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0722",
+        "audi-a8s8-my2013#p0722"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5b516c4d181d207c12e902d734b2933817c7b9115232bf53452496362a64618f"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "25be716bf973d5ecc1d7e74bced762e79b46f2e4e6f4121b18496ce5762f0588"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "00004da7e608cd3318b648fe522f1e5c9a275ca7c4494505b5a1540f059c72e2"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0720",
+      "obd2-p0721",
+      "obd2-p0723",
+      "obd2-p0715"
+    ]
+  },
+  {
+    "id": "obd2-p0723",
+    "namespace": "obd2",
+    "code": "P0723",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission output speed sensor circuit intermittent",
+          "explanation": "The module detected an intermittent or erratic circuit signal during the test. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Señal intermitente en el circuito del sensor de velocidad de salida de la transmisión",
+          "explanation": "Durante la prueba, la unidad detectó una señal intermitente o irregular en el circuito. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Signal intermittent dans le circuit du capteur de vitesse de sortie de transmission",
+          "explanation": "Pendant le test, le calculateur a détecté un signal intermittent ou irrégulier dans le circuit. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Signalausfall im Stromkreis am Getriebeausgangsdrehzahlsensor",
+          "explanation": "Das Steuergerät erkannte bei der Prüfung ein aussetzendes oder unregelmäßiges Signal im Stromkreis. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0723",
+        "ford-obd-gasoline-my2020-2023#p0723"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "69d9942d6a665567abea3e20421858f839bf5264f76e13fbe3bcc1b0fe88a1dc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b83ac7b8dc303e708bcbfd8072c89edd2c5dda4a60755621bc0bf6278600ae49"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3e682b0bab841b40c3119c899ffaed5c3632b5f2ecd078d4956e6b6b4c5b3b46"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0720",
+      "obd2-p0721",
+      "obd2-p0722",
+      "obd2-p0715"
+    ]
+  },
+  {
+    "id": "obd2-p0730",
+    "namespace": "obd2",
+    "code": "P0730",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect transmission gear ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio during the ratio check. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación de transmisión incorrecta",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada durante la comprobación de la relación. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport de transmission incorrect",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu lors du contrôle du rapport. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis des Getriebes",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei der Übersetzungsprüfung vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0730",
+        "kia-ele200-sa424#p0730"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1a6197d575c1274c0d29577fa101842ac510f6a136ebe0f80d80dcf5a40286c2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "58c03b011012cc25f94241404677086a64d7ac5b30bd4969a8ddce23e8250301"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b1433c4a7982b504e28c85110870563de59e6dff499fdec2d6293fd83a25cc03"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0731",
+      "obd2-p0732",
+      "obd2-p0736",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0731",
+    "namespace": "obd2",
+    "code": "P0731",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect gear 1 ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with gear 1 commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha 1",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha 1 solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport incorrect pour la vitesse 1",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que le rapport 1 était commandé. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis in Gang 1",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Gang 1 vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0731",
+        "hyundai-19-at-012h#p0731"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2d58e49efe0927cb7b32f55daf53a82430879c377ce9df2b989e625be87274a7"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b821dbed005a4b6e007d6082cd3bf062f738d7cfd038151d0cdb479ec8ea1df3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c703f8cb9d206a3f536d4233f058b2961aa6031f952fe714166f7736ebad698f"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0732",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0732",
+    "namespace": "obd2",
+    "code": "P0732",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect gear 2 ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with gear 2 commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha 2",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha 2 solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport incorrect pour la vitesse 2",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que le rapport 2 était commandé. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis in Gang 2",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Gang 2 vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0732",
+        "hyundai-19-at-012h#p0732"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2774db36861da82588366b4f74da937423c922e3082702ce698540a4af4715b2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b291e8fa6989622d02561e4879bf700094defb2c8bc7c896a5bbf8382916f98d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ddcfb521c32a061823a4559406eac0f4e54d487ebe08fcedcf0e2f0afebeea77"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0733",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0733",
+    "namespace": "obd2",
+    "code": "P0733",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect gear 3 ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with gear 3 commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha 3",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha 3 solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport incorrect pour la vitesse 3",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que le rapport 3 était commandé. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis in Gang 3",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Gang 3 vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0733",
+        "hyundai-19-at-012h#p0733"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7f643aaaa5e4346236503569dcf1d433dd97ec0d6f0051b0d806609504a71727"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b52493df0244701b8e2dbfe40f45b6e14f3b60559fd65ad7663bb8b7842950a6"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d9a032dee5850dc4fbe14069153a0a7d5bff1ce8a378425121bf8cf2707a3776"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0734",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0734",
+    "namespace": "obd2",
+    "code": "P0734",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect gear 4 ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with gear 4 commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha 4",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha 4 solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport incorrect pour la vitesse 4",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que le rapport 4 était commandé. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis in Gang 4",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Gang 4 vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0734",
+        "hyundai-19-at-012h#p0734"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "023d1f70c6c6d672984e345e1e6657a036d5154fbd28b40f905e1224f66a9d94"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f4bb5f1338b6102940d166496053424f2bcfea35f913d4fefbd0e659da2324e2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e34ff435678af8cc0fd7266b0d87b08cee4e55d3085765a6c431bb48593734f0"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0735",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0735",
+    "namespace": "obd2",
+    "code": "P0735",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect gear 5 ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with gear 5 commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha 5",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha 5 solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport incorrect pour la vitesse 5",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que le rapport 5 était commandé. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis in Gang 5",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Gang 5 vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0735",
+        "hyundai-19-at-012h#p0735"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7f293775c754dc4084f4477ca00e961b7f9bf07e34cc758fd12373e8cc6db714"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b06c98a40eee560034d71c2b642c582e95eeb0654ee16eea125e4f031f7a6b5c"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c31b4ff83023e4c1fe6cdc757dfe4e8efbf5912cd9d290ac8ff15eb222f69aa4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0736",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0736",
+    "namespace": "obd2",
+    "code": "P0736",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Incorrect reverse gear ratio",
+          "explanation": "The ratio calculated from the speed signals differed from the expected ratio with reverse commanded. The code records that mismatch. Further diagnosis is needed to determine its cause."
+        },
+        "es": {
+          "title": "Relación incorrecta de la marcha atrás",
+          "explanation": "La relación calculada a partir de las señales de velocidad difirió de la esperada con la marcha atrás solicitada. El código registra esa diferencia. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Rapport de marche arrière incorrect",
+          "explanation": "Le rapport calculé à partir des signaux de vitesse différait du rapport attendu alors que la marche arrière était commandée. Le code enregistre cet écart. Sa cause nécessite un diagnostic complémentaire."
+        },
+        "de": {
+          "title": "Falsches Übersetzungsverhältnis im Rückwärtsgang",
+          "explanation": "Die aus den Drehzahlsignalen berechnete Übersetzung wich bei angefordertem Rückwärtsgang vom erwarteten Wert ab. Der Code erfasst diese Abweichung. Ihre Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0736",
+        "hyundai-19-at-012h#p0736"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "aefc599492bc2f091cf87158a1121444fb21ffa0737e5563eb1fcecddd3d33c3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "fe7db548717c81fcf6e64eb11d5dcfbc37a7dc6a0548c0114d9981561e419957"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0cde55f1021cd1cb8e1369bdc7ac6afe1019f4f53f9adbbecc40bb59f3d0d09d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0730",
+      "obd2-p0731",
+      "obd2-p0715",
+      "obd2-p0720"
+    ]
+  },
+  {
+    "id": "obd2-p0740",
+    "namespace": "obd2",
+    "code": "P0740",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Torque converter clutch circuit fault / open circuit",
+          "explanation": "The lockup control circuit failed its electrical check. An open circuit is one condition the monitor can detect. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo o circuito abierto del embrague del convertidor de par",
+          "explanation": "El circuito de mando del bloqueo no superó la comprobación eléctrica. Un circuito abierto es una de las anomalías que puede detectar el monitor. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut ou circuit ouvert de l’embrayage du convertisseur de couple",
+          "explanation": "Le circuit de commande du verrouillage a échoué au contrôle électrique. Un circuit ouvert fait partie des anomalies que le moniteur peut détecter. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Stromkreisfehler oder offener Stromkreis der Wandlerüberbrückungskupplung",
+          "explanation": "Der Ansteuerstromkreis der Wandlerüberbrückung hat die elektrische Prüfung nicht bestanden. Die Diagnose kann unter anderem einen offenen Stromkreis erkennen. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0740",
+        "ford-obd-gasoline-my2020-2023#p0740"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d4b63bb63e899c705d10d75514f965ab500669989ecc4eb6594b72c026480422"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "64c6ad59bd535a3be88c85539da29e917a62c15905f649cf03c26dfab58edb7f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e30bfb190cbd6693bca8eca851ceae490505d992d1c159b8fd80e7fb984cf089"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0741",
+      "obd2-p0742",
+      "obd2-p0743",
+      "obd2-p0744"
+    ]
+  },
+  {
+    "id": "obd2-p0741",
+    "namespace": "obd2",
+    "code": "P0741",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Torque converter clutch performance / stuck off",
+          "explanation": "The lockup clutch did not reduce slip as expected when engagement was commanded. Further diagnosis is needed to determine why."
+        },
+        "es": {
+          "title": "Funcionamiento anómalo o falta de acoplamiento del embrague del convertidor de par",
+          "explanation": "El embrague de bloqueo no redujo el deslizamiento como se esperaba al ordenarse el acoplamiento. La causa requiere un diagnóstico adicional."
+        },
+        "fr": {
+          "title": "Performance anormale ou absence d’engagement de l’embrayage du convertisseur de couple",
+          "explanation": "L’embrayage de verrouillage n’a pas réduit le glissement comme prévu à la demande d’engagement. Un diagnostic complémentaire est nécessaire pour en déterminer la cause."
+        },
+        "de": {
+          "title": "Funktionsabweichung oder fehlendes Schließen der Wandlerüberbrückungskupplung",
+          "explanation": "Die Wandlerüberbrückungskupplung verringerte den Schlupf bei angefordertem Schließen nicht wie erwartet. Die Ursache muss gesondert ermittelt werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0741",
+        "gm-14-obdg06b-transmission#p0741",
+        "audi-a8s8-my2013#p0741"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7c50959fa636b0a89b06582a9c1b53ed40a5ded779828e4c5d28f98421e1abfb"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1ac746301e86a03d359c0877b629b8695536b073f78238af94a2654e30fecd11"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "c30c7592d778c8ee3b4e871d275c9a55536e38196ac38c0394cd47e27cda3b6c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0740",
+      "obd2-p0742",
+      "obd2-p0743",
+      "obd2-p0744"
+    ]
+  },
+  {
+    "id": "obd2-p0742",
+    "namespace": "obd2",
+    "code": "P0742",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Torque converter clutch stuck on",
+          "explanation": "The observed response indicated that the lockup clutch remained engaged after release was commanded. The monitor records the response of the system."
+        },
+        "es": {
+          "title": "Embrague del convertidor de par que permanece acoplado",
+          "explanation": "La respuesta observada indicó que el embrague de bloqueo seguía acoplado después de la orden de desacoplamiento. El monitor registra la respuesta del sistema."
+        },
+        "fr": {
+          "title": "Embrayage du convertisseur de couple qui reste engagé",
+          "explanation": "La réponse observée indiquait que l’embrayage de verrouillage restait engagé après la demande de désengagement. Le moniteur enregistre la réponse du système."
+        },
+        "de": {
+          "title": "Wandlerüberbrückungskupplung bleibt geschlossen",
+          "explanation": "Die beobachtete Reaktion deutete darauf hin, dass die Wandlerüberbrückungskupplung nach dem Öffnungsbefehl geschlossen blieb. Die Diagnose erfasst das Verhalten des Systems."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0742",
+        "gm-14-obdg06b-transmission#p0742"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1503f29b977a78c1d476b33e21040b437f0ed98ce16e653b3a2c3950c4c7eeaa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "dace542b5bd0c7233dda863b0ee9aa19ed5cb93f63dd4fe5179ebeac36391f38"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "85f5349c6dda7297af3ea37a1b48c5862d7ac438339d70bf9fe099c5ff9db62c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0740",
+      "obd2-p0741",
+      "obd2-p0743",
+      "obd2-p0744"
+    ]
+  },
+  {
+    "id": "obd2-p0743",
+    "namespace": "obd2",
+    "code": "P0743",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Torque converter clutch solenoid electrical fault",
+          "explanation": "The controller detected an electrical fault in the lockup solenoid driver or circuit. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo eléctrico del solenoide del embrague del convertidor de par",
+          "explanation": "La unidad detectó un fallo eléctrico en la etapa de mando o el circuito del solenoide de bloqueo. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut électrique de l’électrovanne de l’embrayage du convertisseur de couple",
+          "explanation": "Le calculateur a détecté un défaut électrique dans l’étage de commande ou le circuit de l’électrovanne de verrouillage. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Elektrischer Fehler am Magnetventil der Wandlerüberbrückungskupplung",
+          "explanation": "Das Steuergerät erkannte einen elektrischen Fehler in der Endstufe oder im Stromkreis des Wandlerüberbrückungs-Magnetventils. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0743",
+        "genesis-17-at-001-g#p0743"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ba8cfa0c945c72685cf30ddb1981c287512cf3e2d0007dc41ef8291a9d50638d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0635d205dd82b6ec1608ff140bf28c1ed02063e105cd01a11c10a19d22bee83a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "350e8f85b5608a7a7e283328c62928b55f6ff30fd9c715b128a6b414fa21529d"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0740",
+      "obd2-p0741",
+      "obd2-p0742",
+      "obd2-p0744"
+    ]
+  },
+  {
+    "id": "obd2-p0744",
+    "namespace": "obd2",
+    "code": "P0744",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Intermittent torque converter clutch circuit fault",
+          "explanation": "The monitor detected an intermittent electrical condition in the lockup control circuit. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo intermitente en el circuito del embrague del convertidor de par",
+          "explanation": "El monitor detectó un fallo eléctrico intermitente en el circuito de mando del bloqueo. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut intermittent du circuit de l’embrayage du convertisseur de couple",
+          "explanation": "Le moniteur a détecté un défaut électrique intermittent dans le circuit de commande du verrouillage. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Stromkreisfehler der Wandlerüberbrückungskupplung",
+          "explanation": "Die Diagnose erkannte einen sporadischen elektrischen Fehler im Ansteuerstromkreis der Wandlerüberbrückung. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0744",
+        "ford-obd-gasoline-my2011#p0744"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "347a28129a4aa9f2363237597ceec73d237ea896b3f1f4c71eb9262c523696dc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d48e081e247333ccb5968bbfb8fca2bbb55d9a0e7700433c7f8ad868c8c3b7ae"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "023af52fc96ff41380306d04135173cf7db82efdd0b1eb8c7638835ced76a255"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0740",
+      "obd2-p0741",
+      "obd2-p0742",
+      "obd2-p0743"
+    ]
+  },
+  {
+    "id": "obd2-p0745",
+    "namespace": "obd2",
+    "code": "P0745",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Pressure control solenoid A fault",
+          "explanation": "The transmission controller detected a fault associated with solenoid A. The monitored condition and circuit details depend on the transmission."
+        },
+        "es": {
+          "title": "Fallo del solenoide A de control de presión",
+          "explanation": "La unidad de control de la transmisión detectó un fallo asociado al solenoide A. La condición supervisada y los detalles del circuito dependen de la transmisión."
+        },
+        "fr": {
+          "title": "Défaut de l’électrovanne A de régulation de pression",
+          "explanation": "Le calculateur de transmission a détecté un défaut associé à l’électrovanne A. Les conditions surveillées et les détails du circuit dépendent de la transmission."
+        },
+        "de": {
+          "title": "Fehler am Druckregel-Magnetventil A",
+          "explanation": "Das Getriebesteuergerät erkannte einen Fehler im Zusammenhang mit Magnetventil A. Prüfbedingung und Stromkreis hängen vom Getriebetyp ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0745"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "598ff658af35c00244945cd89b5fd98a4ba5817f13d8d600f47bff16e6c6901c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d229c4282fe4d82b7b4a8f3f498bc9449ae83050ad9fd386a5e7db35d6ad21af"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9d20e591548e7615c38f6a2788dccb2069a465ab7b21fa9cfd05d62473ab674c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0746",
+      "obd2-p0747",
+      "obd2-p0748",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0746",
+    "namespace": "obd2",
+    "code": "P0746",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Pressure control solenoid A performance / stuck off",
+          "explanation": "The monitored system did not respond as expected when solenoid A was commanded on. This can look like a solenoid that remains off, and the fault can have more than one cause."
+        },
+        "es": {
+          "title": "Rendimiento anómalo o estado inactivo persistente del solenoide A de control de presión",
+          "explanation": "El sistema supervisado no respondió como se esperaba al ordenar la activación del solenoide A. El resultado es compatible con un solenoide que permanece inactivo y puede tener varias causas."
+        },
+        "fr": {
+          "title": "Performance anormale ou état inactif persistant de l’électrovanne A de régulation de pression",
+          "explanation": "Le système surveillé n’a pas réagi comme prévu à la demande d’activation de l’électrovanne A. Ce résultat correspond à un état qui reste inactif et peut avoir plusieurs causes."
+        },
+        "de": {
+          "title": "Druckregel-Magnetventil A Funktionsabweichung oder dauerhaft inaktiv",
+          "explanation": "Das überwachte System reagierte bei angeforderter Aktivierung von Magnetventil A nicht wie erwartet. Der Befund passt zu einem dauerhaft inaktiven Zustand und kann mehrere Ursachen haben."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0746",
+        "audi-a8s8-my2013#p0746",
+        "maserati-mas004558#p0746"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "5fb52a2272d2b80dc45e5afa539c39d5e7cc107c7a65cb1b563136eed71bf1ca"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "27bc5654e93d8c6ac19525ca5e7dfed95bdc357f35e558771e83f585bdae5545"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7beca71b369c911529d79f163b0d85ac7a2028252bbd14e13f579852009c7663"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0745",
+      "obd2-p0747",
+      "obd2-p0748",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0747",
+    "namespace": "obd2",
+    "code": "P0747",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Pressure control solenoid A stuck on",
+          "explanation": "The monitored response indicated that the function controlled by solenoid A stayed active after an off command. The code identifies the response to the command."
+        },
+        "es": {
+          "title": "Estado activo persistente del solenoide A de control de presión",
+          "explanation": "La respuesta supervisada indicó que la función controlada por el solenoide A seguía activa después de la orden de desactivación. El código describe la respuesta a esa orden."
+        },
+        "fr": {
+          "title": "État actif persistant de l’électrovanne A de régulation de pression",
+          "explanation": "La réponse surveillée indiquait que la fonction commandée par l’électrovanne A restait active après la demande de désactivation. Le code décrit la réponse à cette demande."
+        },
+        "de": {
+          "title": "Druckregel-Magnetventil A dauerhaft aktiv",
+          "explanation": "Die beobachtete Reaktion deutete darauf hin, dass die von Magnetventil A gesteuerte Funktion nach einem Abschaltbefehl aktiv blieb. Der Code beschreibt die Reaktion auf diesen Befehl."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0747",
+        "audi-a8s8-my2013#p0747",
+        "maserati-mas004558#p0747"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7d7ec34a5e3c4163ba74b4e4d388fb65a14025a40b16c2f8c2a5256663d01834"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "13b8e46772f0b446a5c02c49b550697f7318ce308694cb88e9982c8c6d2265cd"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "26555d422f82eecfc46538e1f69aecea84c6b61943be0f03d167c1b49db6ccb7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0745",
+      "obd2-p0746",
+      "obd2-p0748",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0748",
+    "namespace": "obd2",
+    "code": "P0748",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Pressure control solenoid A electrical fault",
+          "explanation": "The controller detected an electrical fault in the control circuit for solenoid A. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo eléctrico del solenoide A de control de presión",
+          "explanation": "La unidad de control detectó un fallo eléctrico en el circuito de mando del solenoide A. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut électrique de l’électrovanne A de régulation de pression",
+          "explanation": "Le calculateur a détecté un défaut électrique dans le circuit de commande de l’électrovanne A. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Elektrischer Fehler am Druckregel-Magnetventil A",
+          "explanation": "Das Steuergerät erkannte einen elektrischen Fehler im Ansteuerstromkreis von Magnetventil A. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0748",
+        "audi-a8s8-my2013#p0748"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6aa6f9b6f959fea715d28631fc31fc2d495002ac87660ff46eea1d705d3db6ab"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7668396dc55583c0f55e624d75a1bcb97d983c7185b7bc28016d0ae5c308fa0e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "638e8e5a3aac1e92d5cd9e2575aa98f40a16aee2c418c75688278b7d4d3d7d75"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0745",
+      "obd2-p0746",
+      "obd2-p0747",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0750",
+    "namespace": "obd2",
+    "code": "P0750",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid A fault",
+          "explanation": "The transmission controller detected a fault associated with shift solenoid A. Ford documents an open-circuit check for this code on some transmissions. The monitored condition depends on the transmission."
+        },
+        "es": {
+          "title": "Fallo del solenoide A de cambio",
+          "explanation": "La unidad de control de la transmisión detectó un fallo asociado al solenoide A de cambio. Ford documenta una comprobación de circuito abierto para este código en algunas transmisiones. La condición supervisada depende de la transmisión."
+        },
+        "fr": {
+          "title": "Défaut de l’électrovanne A de changement de rapport",
+          "explanation": "Le calculateur de transmission a détecté un défaut associé à l’électrovanne A de changement de rapport. Pour ce code, Ford documente un contrôle de circuit ouvert sur certaines transmissions. La condition surveillée dépend de la transmission."
+        },
+        "de": {
+          "title": "Fehler am Schaltmagnetventil A",
+          "explanation": "Das Getriebesteuergerät erkannte einen Fehler im Zusammenhang mit Schaltmagnetventil A. Ford dokumentiert für diesen Code bei einigen Getrieben eine Prüfung auf einen offenen Stromkreis. Die Prüfbedingung hängt vom Getriebetyp ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0750",
+        "ford-obd-gasoline-my2020-2023#p0750"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e64b60eef9e0179f355bda1cdc1b9a75d8d6dc728ef63e87fc4cddc0c3d5b1a2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "1914ff163b64dec2a43557d88242f5d826efe8c98ade8850bd73d44d9bf37e97"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a5823eb5bfcde6f8c0aebed76fffc32fd3355fddb28f0947384fa71fa82a58a4"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0751",
+      "obd2-p0752",
+      "obd2-p0753",
+      "obd2-p0754",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0751",
+    "namespace": "obd2",
+    "code": "P0751",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid A performance / stuck off",
+          "explanation": "The monitored system did not respond as expected when solenoid A was commanded on. This can look like a solenoid that remains off, and the fault can have more than one cause."
+        },
+        "es": {
+          "title": "Rendimiento anómalo o estado inactivo persistente del solenoide A de cambio",
+          "explanation": "El sistema supervisado no respondió como se esperaba al ordenar la activación del solenoide A. El resultado es compatible con un solenoide que permanece inactivo y puede tener varias causas."
+        },
+        "fr": {
+          "title": "Performance anormale ou état inactif persistant de l’électrovanne A de changement de rapport",
+          "explanation": "Le système surveillé n’a pas réagi comme prévu à la demande d’activation de l’électrovanne A. Ce résultat correspond à un état qui reste inactif et peut avoir plusieurs causes."
+        },
+        "de": {
+          "title": "Schaltmagnetventil A Funktionsabweichung oder dauerhaft inaktiv",
+          "explanation": "Das überwachte System reagierte bei angeforderter Aktivierung von Magnetventil A nicht wie erwartet. Der Befund passt zu einem dauerhaft inaktiven Zustand und kann mehrere Ursachen haben."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0751",
+        "gm-14-obdg06b-transmission#p0751"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f5b71c32abbc453218846fd93dbdd7f6f8dd55722fad89b70056683aa4a27da0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a05fef07f288ef4a9eaa2e5d35b8ff9fd544c296e534e48895208ec6d9cc0679"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7b74be6066a578bea85ecd003c6cbafa64fd9e7a22d18919845e6839845e4089"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0750",
+      "obd2-p0752",
+      "obd2-p0753",
+      "obd2-p0754",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0752",
+    "namespace": "obd2",
+    "code": "P0752",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid A stuck on",
+          "explanation": "The monitored response indicated that the function controlled by solenoid A stayed active after an off command. The code identifies the response to the command."
+        },
+        "es": {
+          "title": "Estado activo persistente del solenoide A de cambio",
+          "explanation": "La respuesta supervisada indicó que la función controlada por el solenoide A seguía activa después de la orden de desactivación. El código describe la respuesta a esa orden."
+        },
+        "fr": {
+          "title": "État actif persistant de l’électrovanne A de changement de rapport",
+          "explanation": "La réponse surveillée indiquait que la fonction commandée par l’électrovanne A restait active après la demande de désactivation. Le code décrit la réponse à cette demande."
+        },
+        "de": {
+          "title": "Schaltmagnetventil A dauerhaft aktiv",
+          "explanation": "Die beobachtete Reaktion deutete darauf hin, dass die von Magnetventil A gesteuerte Funktion nach einem Abschaltbefehl aktiv blieb. Der Code beschreibt die Reaktion auf diesen Befehl."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0752",
+        "gm-14-obdg06b-transmission#p0752"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b8046864de62100f24665098ba93b1a4ced5019cd630c2a5fe91f176d58ea82d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6002786a7f745ac88742ebc18cfd90ec66642e4f4f80f91c7a0b8efb601d2348"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "7427924b4fc69acaf1268cdd5b85f9e641a4c1ccd7c9ed5553200dcca61cf81e"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0750",
+      "obd2-p0751",
+      "obd2-p0753",
+      "obd2-p0754",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0753",
+    "namespace": "obd2",
+    "code": "P0753",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid A electrical fault",
+          "explanation": "The controller detected an electrical fault in the control circuit for solenoid A. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo eléctrico del solenoide A de cambio",
+          "explanation": "La unidad de control detectó un fallo eléctrico en el circuito de mando del solenoide A. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut électrique de l’électrovanne A de changement de rapport",
+          "explanation": "Le calculateur a détecté un défaut électrique dans le circuit de commande de l’électrovanne A. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Elektrischer Fehler am Schaltmagnetventil A",
+          "explanation": "Das Steuergerät erkannte einen elektrischen Fehler im Ansteuerstromkreis von Magnetventil A. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0753",
+        "genesis-17-at-001-g#p0753"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "6b77b4a07c09b5e36b5483d03a78ee7bcae29413435e10f91933a930faf96dd3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "da893e36753447483960b738aadce47d74ff09e82791a8e247c9f69e630b2b9b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d5fc5b9a6e53d0f6f5cded27d484abc493da1fe9ff6f277d034223f1453609e0"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0750",
+      "obd2-p0751",
+      "obd2-p0752",
+      "obd2-p0754",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0754",
+    "namespace": "obd2",
+    "code": "P0754",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid A intermittent fault",
+          "explanation": "The controller detected a fault that came and went in the monitored circuit for solenoid A. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo intermitente del solenoide A de cambio",
+          "explanation": "La unidad de control detectó un fallo que aparecía y desaparecía en el circuito supervisado del solenoide A. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut intermittent de l’électrovanne A de changement de rapport",
+          "explanation": "Le calculateur a détecté un défaut qui apparaissait par intermittence dans le circuit surveillé de l’électrovanne A. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Fehler am Schaltmagnetventil A",
+          "explanation": "Das Steuergerät erkannte einen zeitweise auftretenden Fehler im überwachten Stromkreis von Magnetventil A. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0754",
+        "audi-a8s8-my2013#p0754"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8a7fdf852d01f37297b256cb5d5686ca41c59a06d06bba0821622cd9245359b5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4bfe5e56821decb029ef241a947a3c7127bc8ee687ea6fad069048813ac366a5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b26f83e4ef81bbb0883a2b6e88b26f43964ecaa0fe03b436ce2138bb7e40c416"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0750",
+      "obd2-p0751",
+      "obd2-p0752",
+      "obd2-p0753",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0755",
+    "namespace": "obd2",
+    "code": "P0755",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid B fault",
+          "explanation": "The transmission controller detected a fault associated with shift solenoid B. Ford documents an open-circuit check for this code on some transmissions. The monitored condition depends on the transmission."
+        },
+        "es": {
+          "title": "Fallo del solenoide B de cambio",
+          "explanation": "La unidad de control de la transmisión detectó un fallo asociado al solenoide B de cambio. Ford documenta una comprobación de circuito abierto para este código en algunas transmisiones. La condición supervisada depende de la transmisión."
+        },
+        "fr": {
+          "title": "Défaut de l’électrovanne B de changement de rapport",
+          "explanation": "Le calculateur de transmission a détecté un défaut associé à l’électrovanne B de changement de rapport. Pour ce code, Ford documente un contrôle de circuit ouvert sur certaines transmissions. La condition surveillée dépend de la transmission."
+        },
+        "de": {
+          "title": "Fehler am Schaltmagnetventil B",
+          "explanation": "Das Getriebesteuergerät erkannte einen Fehler im Zusammenhang mit Schaltmagnetventil B. Ford dokumentiert für diesen Code bei einigen Getrieben eine Prüfung auf einen offenen Stromkreis. Die Prüfbedingung hängt vom Getriebetyp ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0755",
+        "ford-obd-gasoline-my2020-2023#p0755"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3628a29c7bcd396fb59860bc4ccc835bafa8254ff643e168b01dd9b3942009bc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ab2854e7b96a1fcebbf527d24434b19c6b4c835320f4029ff7674e8dbc427d45"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "51e659f4d0f0b4dcaa8e6f973124eba912105e92c875c4ac89c8d2c1fe16517c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0756",
+      "obd2-p0757",
+      "obd2-p0758",
+      "obd2-p0759",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0756",
+    "namespace": "obd2",
+    "code": "P0756",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid B performance / stuck off",
+          "explanation": "The monitored system did not respond as expected when solenoid B was commanded on. This can look like a solenoid that remains off, and the fault can have more than one cause."
+        },
+        "es": {
+          "title": "Rendimiento anómalo o estado inactivo persistente del solenoide B de cambio",
+          "explanation": "El sistema supervisado no respondió como se esperaba al ordenar la activación del solenoide B. El resultado es compatible con un solenoide que permanece inactivo y puede tener varias causas."
+        },
+        "fr": {
+          "title": "Performance anormale ou état inactif persistant de l’électrovanne B de changement de rapport",
+          "explanation": "Le système surveillé n’a pas réagi comme prévu à la demande d’activation de l’électrovanne B. Ce résultat correspond à un état qui reste inactif et peut avoir plusieurs causes."
+        },
+        "de": {
+          "title": "Schaltmagnetventil B Funktionsabweichung oder dauerhaft inaktiv",
+          "explanation": "Das überwachte System reagierte bei angeforderter Aktivierung von Magnetventil B nicht wie erwartet. Der Befund passt zu einem dauerhaft inaktiven Zustand und kann mehrere Ursachen haben."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-gasoline-my2020-2023#p0756",
+        "gm-14-obdg06b-transmission#p0756"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d63b83c5481253c5f625055c0929d91986e5dcdcd5a1db85913063ecfee2ed55"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "29206aefe699144f6edc1ef0b01d77929069ca70e4e536b2a654490cb9aa83bd"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9c9d8ffb29d437658fb3c3fd5123e8fc86ebc7b184b30b5aafca58a01e27e420"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0755",
+      "obd2-p0757",
+      "obd2-p0758",
+      "obd2-p0759",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0757",
+    "namespace": "obd2",
+    "code": "P0757",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid B stuck on",
+          "explanation": "The monitored response indicated that the function controlled by solenoid B stayed active after an off command. The code identifies the response to the command."
+        },
+        "es": {
+          "title": "Estado activo persistente del solenoide B de cambio",
+          "explanation": "La respuesta supervisada indicó que la función controlada por el solenoide B seguía activa después de la orden de desactivación. El código describe la respuesta a esa orden."
+        },
+        "fr": {
+          "title": "État actif persistant de l’électrovanne B de changement de rapport",
+          "explanation": "La réponse surveillée indiquait que la fonction commandée par l’électrovanne B restait active après la demande de désactivation. Le code décrit la réponse à cette demande."
+        },
+        "de": {
+          "title": "Schaltmagnetventil B dauerhaft aktiv",
+          "explanation": "Die beobachtete Reaktion deutete darauf hin, dass die von Magnetventil B gesteuerte Funktion nach einem Abschaltbefehl aktiv blieb. Der Code beschreibt die Reaktion auf diesen Befehl."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0757",
+        "ford-obd-gasoline-my2020-2023#p0757",
+        "gm-07-grp06-transmission#p0757"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "f11db7984f96372de69220bcf74d0576df7011064ae3581deb974cc7abefbb9b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "69758230305c0a8d35c7717d241cbafc693dcc2e004105470ca21514aeff4f31"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a2a059b8d629aa25f037bae8e649eccd55a9f5aa9452e541004242f941ad4d54"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0755",
+      "obd2-p0756",
+      "obd2-p0758",
+      "obd2-p0759",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0758",
+    "namespace": "obd2",
+    "code": "P0758",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid B electrical fault",
+          "explanation": "The controller detected an electrical fault in the control circuit for solenoid B. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo eléctrico del solenoide B de cambio",
+          "explanation": "La unidad de control detectó un fallo eléctrico en el circuito de mando del solenoide B. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut électrique de l’électrovanne B de changement de rapport",
+          "explanation": "Le calculateur a détecté un défaut électrique dans le circuit de commande de l’électrovanne B. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Elektrischer Fehler am Schaltmagnetventil B",
+          "explanation": "Das Steuergerät erkannte einen elektrischen Fehler im Ansteuerstromkreis von Magnetventil B. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0758",
+        "genesis-17-at-001-g#p0758"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "bfbf240982498dc11ef12036339fba33c73fed7585d9be4faeb619c91b228694"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "873f541888a84b1ff91b3326fa06d089f75957a1d21d45a1efde6597fa39d99e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "4901c0a1449b9cbbd4f1934260cf14394289a33ea6308aeb1c26b0321809d3f8"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0755",
+      "obd2-p0756",
+      "obd2-p0757",
+      "obd2-p0759",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0759",
+    "namespace": "obd2",
+    "code": "P0759",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Shift solenoid B intermittent fault",
+          "explanation": "The controller detected a fault that came and went in the monitored circuit for solenoid B. The code concerns the monitored circuit and does not identify a failed part by itself."
+        },
+        "es": {
+          "title": "Fallo intermitente del solenoide B de cambio",
+          "explanation": "La unidad de control detectó un fallo que aparecía y desaparecía en el circuito supervisado del solenoide B. El código se refiere al circuito supervisado y por sí solo no identifica una pieza averiada."
+        },
+        "fr": {
+          "title": "Défaut intermittent de l’électrovanne B de changement de rapport",
+          "explanation": "Le calculateur a détecté un défaut qui apparaissait par intermittence dans le circuit surveillé de l’électrovanne B. Le code concerne le circuit surveillé et ne permet pas à lui seul d’identifier une pièce défectueuse."
+        },
+        "de": {
+          "title": "Sporadischer Fehler am Schaltmagnetventil B",
+          "explanation": "Das Steuergerät erkannte einen zeitweise auftretenden Fehler im überwachten Stromkreis von Magnetventil B. Der Code betrifft den überwachten Stromkreis und weist für sich allein kein defektes Bauteil nach."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0759",
+        "ford-obd-my2024-2025#p0759"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "416e8726f83ee31afa11a97fccbb11d56892ed657e19210906631611a04db537"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "8729b54d4c6f7c202dc7a07aeeec17ff9d9fb0dca43f169b95ef9c4df50a38bf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a4ba5896829bd3d64ae3b8108faf88a152b78cdbce0bfa74d3c0db93e149858c"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0755",
+      "obd2-p0756",
+      "obd2-p0757",
+      "obd2-p0758",
+      "obd2-p0730"
+    ]
+  },
+  {
+    "id": "obd2-p0840",
+    "namespace": "obd2",
+    "code": "P0840",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid pressure sensor or switch A circuit fault",
+          "explanation": "The transmission controller detected a circuit or signal fault in pressure input A."
+        },
+        "es": {
+          "title": "Fallo del circuito del sensor o interruptor A de presión del fluido de la transmisión",
+          "explanation": "La unidad de control de la transmisión detectó un fallo de circuito o de señal en la entrada A de presión."
+        },
+        "fr": {
+          "title": "Défaut du circuit du capteur ou contacteur A de pression du fluide de transmission",
+          "explanation": "Le calculateur de transmission a détecté un défaut de circuit ou de signal sur l’entrée de pression A."
+        },
+        "de": {
+          "title": "Stromkreisfehler am Getriebeöldrucksensor oder -schalter A",
+          "explanation": "Das Getriebesteuergerät erkannte einen Stromkreis- oder Signalfehler am Druckeingang A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-2014-boss-dtc-chart#p0840"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b7bc3ad42af9b35baf55297913f3f4aab0a2a67f0f7da9d3e1cc7eecba548967"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "9f0c15511866b104ea1c42828e6f043054d9fff2004b527386b60b8ac4ab06d2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "d23f96f865c5ea36220f9d48bebbfbe341ef5c9c05af5d524ee8fef5503c88cf"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0841",
+      "obd2-p0842",
+      "obd2-p0843",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0841",
+    "namespace": "obd2",
+    "code": "P0841",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid pressure sensor or switch A circuit range / performance",
+          "explanation": "The transmission pressure input did not match the value or signal behavior expected during the plausibility check."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del circuito del sensor o interruptor A de presión del fluido de la transmisión",
+          "explanation": "La entrada de presión de la transmisión no coincidió con el valor o el comportamiento previstos durante la comprobación de plausibilidad."
+        },
+        "fr": {
+          "title": "Plage ou performance du circuit du capteur ou contacteur A de pression du fluide de transmission",
+          "explanation": "L’entrée de pression de la transmission ne correspondait pas à la valeur ou au comportement attendu pendant le contrôle de plausibilité."
+        },
+        "de": {
+          "title": "Bereichs- oder Funktionsabweichung im Stromkreis am Getriebeöldrucksensor oder -schalter A",
+          "explanation": "Der Druckeingang des Getriebes wich bei der Plausibilitätsprüfung vom erwarteten Wert oder Signalverhalten ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0841",
+        "subaru-16-157-26#p0841"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ea4ea134a06b8e519523cdcb30b9f55d1a383db887338732e6902fd0941f7edb"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "63f2d9d235f10bf2d6e2fb861741dc9df37422881f4286fa1ca0a026b85c98ec"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "3d4272fe10a5a9d0647970217ecb7b5710adf8ff7f50b48ae15c729456981567"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0840",
+      "obd2-p0842",
+      "obd2-p0843",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0842",
+    "namespace": "obd2",
+    "code": "P0842",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid pressure sensor or switch A circuit input low",
+          "explanation": "The monitored electrical pressure signal was below its diagnostic limit. Actual hydraulic pressure requires a separate check."
+        },
+        "es": {
+          "title": "Nivel bajo en el circuito del sensor o interruptor A de presión del fluido de la transmisión",
+          "explanation": "La señal eléctrica de presión quedó por debajo del umbral de diagnóstico. La presión hidráulica real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Niveau bas dans le circuit du capteur ou contacteur A de pression du fluide de transmission",
+          "explanation": "Le signal électrique de pression était inférieur au seuil de diagnostic. La pression hydraulique réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Niedriger Signalpegel im Stromkreis am Getriebeöldrucksensor oder -schalter A",
+          "explanation": "Das elektrische Drucksignal lag unter dem Diagnosegrenzwert. Der tatsächliche Hydraulikdruck muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "subaru-16-157-26#p0842",
+        "gm-14-obdg06b-transmission#p0842"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "060103c6d14a5e05726344a7ea2a304164c3ea66200860230575f22cccd15fe5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "0efd45731589624b10f80d4d40f0118515568f6c3f93e1d01585b7287a06e335"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "2a3a6a834e083754ccc26d6abeb5d6c06a16d174bf83faaea4f463cce07e5499"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0840",
+      "obd2-p0841",
+      "obd2-p0843",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0843",
+    "namespace": "obd2",
+    "code": "P0843",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid pressure sensor or switch A circuit input high",
+          "explanation": "The monitored electrical pressure signal was above its diagnostic limit. Actual hydraulic pressure requires a separate check."
+        },
+        "es": {
+          "title": "Nivel alto en el circuito del sensor o interruptor A de presión del fluido de la transmisión",
+          "explanation": "La señal eléctrica de presión superó el umbral de diagnóstico. La presión hidráulica real requiere una comprobación aparte."
+        },
+        "fr": {
+          "title": "Niveau haut dans le circuit du capteur ou contacteur A de pression du fluide de transmission",
+          "explanation": "Le signal électrique de pression était supérieur au seuil de diagnostic. La pression hydraulique réelle doit être vérifiée séparément."
+        },
+        "de": {
+          "title": "Hoher Signalpegel im Stromkreis am Getriebeöldrucksensor oder -schalter A",
+          "explanation": "Das elektrische Drucksignal lag über dem Diagnosegrenzwert. Der tatsächliche Hydraulikdruck muss gesondert geprüft werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "ford-obd-my2024-2025#p0843",
+        "gm-14-obdg06b-transmission#p0843"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "a3db2ad245fd6dfb6d12c6edb3a5738a4a51e21724010d5ee00ab6a29e634d30"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "88a7d1d8dd9ac4bb99123e1cca6093676f306c8a6926747f31682b4f3e5f6ca7"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e9e8418078868915c6e83aaf641c6746fe755fac45eb9ee584cb63c6c4a79abd"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0840",
+      "obd2-p0841",
+      "obd2-p0842",
+      "obd2-p0868"
+    ]
+  },
+  {
+    "id": "obd2-p0868",
+    "namespace": "obd2",
+    "code": "P0868",
+    "category": "powertrain",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Transmission fluid pressure too low",
+          "explanation": "The controller reported transmission fluid pressure below the level expected for the conditions of its test. The fault code leaves the cause open."
+        },
+        "es": {
+          "title": "Presión del fluido de transmisión demasiado baja",
+          "explanation": "La unidad de control registró una presión del fluido inferior a la esperada para las condiciones de la prueba. El código deja abierta la causa."
+        },
+        "fr": {
+          "title": "Pression du fluide de transmission trop basse",
+          "explanation": "Le calculateur a signalé une pression du fluide inférieure au niveau attendu dans les conditions du test. La cause reste à déterminer."
+        },
+        "de": {
+          "title": "Getriebeöldruck zu niedrig",
+          "explanation": "Das Steuergerät meldete für die Prüfbedingungen einen zu niedrigen Getriebeöldruck. Die Ursache bleibt zu klären."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-30"
+      },
+      "evidence": [
+        "nissan-ntb19-068#p0868",
+        "maserati-mas004558#p0868"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "b4df89ff46999f6f5ca1e1684bab24045e8d4b10485c44b9dd20037bd123a5fa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "ff0c8eb0c312755d963fb2d5e3380cdf0f5d6add3f6dcc5d18056a957648be44"
+        },
+        "de": {
+          "reviewedOn": "2026-12-30",
+          "fingerprint": "e854d0707ee1349f2d5bec9422a8916a6e8213d4d94505b1ce7974fe3ebdb1f7"
+        }
+      }
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-p0841",
+      "obd2-p0842",
+      "obd2-p0746"
+    ]
+  }
+]
