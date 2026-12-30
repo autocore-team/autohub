@@ -127,9 +127,9 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 200 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 250 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 200);
+  assert.equal(index.length, 250);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
@@ -392,14 +392,14 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '200 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 200 results');
+  assert.equal(page.get('total').textContent, '250 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 250 results');
   assert.equal(shownCodes(page).length, 20);
   assert.equal(page.get('filters').hidden, true);
   assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 200 results');
+  assert.equal(page.get('count').textContent, '21–40 of 250 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
   assert.equal(shownCodes(page)[0], 'P2181');
@@ -443,7 +443,7 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 201 results');
+  assert.equal(page.get('count').textContent, '1–20 of 251 results');
 });
 
 test('slow and failed requests never show a previous card and can be retried', async () => {

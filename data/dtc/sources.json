@@ -1434,6 +1434,62 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0754",
+        "pdfPage": 150,
+        "section": "Gasoline OBD transmission monitor — P0754",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0754"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0759",
+        "pdfPage": 150,
+        "section": "Gasoline OBD transmission monitor — P0759",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0759"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0841",
+        "pdfPage": 162,
+        "section": "Gasoline OBD transmission monitor — P0841",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0841"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0843",
+        "pdfPage": 162,
+        "section": "Gasoline OBD transmission monitor — P0843",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0843"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -3608,6 +3664,202 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0710",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0710",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0710"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0711",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0711",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0711"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0712",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0712",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0712"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0713",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0713",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0713"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0714",
+        "pdfPage": 236,
+        "section": "Audi DTC table, code description only — P0714",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0714"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0716",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0716",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0716"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0717",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0717",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0717"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0721",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0721",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0721"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0722",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0722",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0722"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0741",
+        "pdfPage": 236,
+        "section": "Audi DTC table and monitor criteria — P0741",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0741"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0746",
+        "pdfPage": 237,
+        "section": "Audi DTC table and monitor criteria — P0746",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0746"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0747",
+        "pdfPage": 237,
+        "section": "Audi DTC table and monitor criteria — P0747",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0747"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0748",
+        "pdfPage": 237,
+        "section": "Audi DTC table and monitor criteria — P0748",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0748"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0754",
+        "pdfPage": 237,
+        "section": "Audi DTC table and monitor criteria — P0754",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0754"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -3886,6 +4138,34 @@
         ],
         "dtcKeys": [
           "obd2:P0221"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0714",
+        "pdfPage": 204,
+        "section": "Gasoline OBD transmission monitor — P0714",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0714"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0744",
+        "pdfPage": 210,
+        "section": "Gasoline OBD transmission monitor — P0744",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0744"
         ],
         "scope": {
           "kind": "standard"
@@ -4706,6 +4986,20 @@
         ],
         "dtcKeys": [
           "obd2:P2101"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0709",
+        "pdfPage": 69,
+        "section": "Ford engineering response, Ford transmission DTC table — P0709",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0709"
         ],
         "scope": {
           "kind": "standard"
@@ -5646,6 +5940,398 @@
         "scope": {
           "kind": "standard"
         }
+      },
+      {
+        "id": "p0700",
+        "pdfPage": 24,
+        "section": "Ford DTC reference chart — P0700",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0700"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0705",
+        "pdfPage": 24,
+        "section": "Ford DTC reference chart — P0705",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0705"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0706",
+        "pdfPage": 24,
+        "section": "Ford DTC reference chart — P0706",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0706"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0709",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0709",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0709"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0710",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0710",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0710"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0711",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0711",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0711"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0715",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0715",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0715"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0716",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0716",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0716"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0717",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0717",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0717"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0718",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0718",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0718"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0720",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0720",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0720"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0723",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0723",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0723"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0730",
+        "pdfPage": 25,
+        "section": "Ford DTC reference chart — P0730",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0730"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0740",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0740",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0740"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0742",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0742",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0742"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0743",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0743",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0743"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0744",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0744",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0744"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0745",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0745",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0745"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0746",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0746",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0746"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0747",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0747",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0747"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0748",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0748",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0748"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0750",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0750",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0750"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0753",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0753",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0753"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0755",
+        "pdfPage": 26,
+        "section": "Ford DTC reference chart — P0755",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0755"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0757",
+        "pdfPage": 27,
+        "section": "Ford DTC reference chart — P0757",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0757"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0758",
+        "pdfPage": 27,
+        "section": "Ford DTC reference chart — P0758",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0758"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0759",
+        "pdfPage": 27,
+        "section": "Ford DTC reference chart — P0759",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0759"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0840",
+        "pdfPage": 29,
+        "section": "Ford DTC reference chart — P0840",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0840"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
       }
     ]
   },
@@ -5772,6 +6458,988 @@
         ],
         "dtcKeys": [
           "obd2:P040D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-gasoline-my2020-2023",
+    "title": "2020–2023 MY Gasoline OBD System Operation Summary",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM2300",
+    "publishedOn": "2023-01-26",
+    "edition": "Revision printed on cited monitor pages",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD-Operations-Summary-Gasoline-2020-2023.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0712",
+        "pdfPage": 166,
+        "section": "Gasoline OBD transmission monitor — P0712",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0712"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0713",
+        "pdfPage": 166,
+        "section": "Gasoline OBD transmission monitor — P0713",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0713"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0718",
+        "pdfPage": 165,
+        "section": "Gasoline OBD transmission monitor — P0718",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0718"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0721",
+        "pdfPage": 163,
+        "section": "Gasoline OBD transmission monitor — P0721",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0721"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0722",
+        "pdfPage": 163,
+        "section": "Gasoline OBD transmission monitor — P0722",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0722"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0723",
+        "pdfPage": 163,
+        "section": "Gasoline OBD transmission monitor — P0723",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0723"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0731",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0731",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0731"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0732",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0732",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0732"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0733",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0733",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0733"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0734",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0734",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0734"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0735",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0735",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0735"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0736",
+        "pdfPage": 169,
+        "section": "Gasoline OBD transmission monitor — P0736",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0736"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0740",
+        "pdfPage": 170,
+        "section": "Gasoline OBD transmission monitor — P0740",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0740"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0741",
+        "pdfPage": 170,
+        "section": "Gasoline OBD transmission monitor — P0741",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0741"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0750",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0750",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0750"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0751",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0751",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0751"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0752",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0752",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0752"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0755",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0755",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0755"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0756",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0756",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0756"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0757",
+        "pdfPage": 167,
+        "section": "Gasoline OBD transmission monitor — P0757",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0757"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-obd-gasoline-my2019",
+    "title": "2019 MY Gasoline OBD System Operation Summary",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM1900",
+    "publishedOn": "2019-01-30",
+    "edition": "PDF date from document metadata",
+    "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1900.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0707",
+        "pdfPage": 317,
+        "section": "DPS6 transmission monitor — P0707",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0707"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0708",
+        "pdfPage": 317,
+        "section": "DPS6 transmission monitor — P0708",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0708"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-15-obdg04-transmission",
+    "title": "2015 OBDG04 Transmission Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "15OBDG04",
+    "publishedOn": "2015-06-09",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2015/15OBDG04%20Transmission%20Diagnostics.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0707",
+        "pdfPage": 6,
+        "section": "TCM diagnostic criteria and thresholds — P0707",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0707"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0708",
+        "pdfPage": 6,
+        "section": "TCM diagnostic criteria and thresholds — P0708",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0708"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0715",
+        "pdfPage": 26,
+        "section": "TCM diagnostic criteria and thresholds — P0715",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0715"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0717",
+        "pdfPage": 5,
+        "section": "TCM diagnostic criteria and thresholds — P0717",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0717"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0720",
+        "pdfPage": 24,
+        "section": "TCM diagnostic criteria and thresholds — P0720",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0720"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-14-obdg06b-transmission",
+    "title": "2014 OBDG06B Transmission Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "14OBDG06B",
+    "publishedOn": "2014-07-16",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2014/14OBDG06B%20Transmission%20Diagnostics.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0705",
+        "pdfPage": 72,
+        "section": "TCM component and system diagnostic criteria — P0705",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0705"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0706",
+        "pdfPage": 72,
+        "section": "TCM component and system diagnostic criteria — P0706",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0706"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0711",
+        "pdfPage": 9,
+        "section": "TCM component and system diagnostic criteria — P0711",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0711"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0712",
+        "pdfPage": 11,
+        "section": "TCM component and system diagnostic criteria — P0712",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0712"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0713",
+        "pdfPage": 11,
+        "section": "TCM component and system diagnostic criteria — P0713",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0713"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0716",
+        "pdfPage": 12,
+        "section": "TCM component and system diagnostic criteria — P0716",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0716"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0741",
+        "pdfPage": 17,
+        "section": "TCM component and system diagnostic criteria — P0741",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0741"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0742",
+        "pdfPage": 19,
+        "section": "TCM component and system diagnostic criteria — P0742",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0742"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0751",
+        "pdfPage": 20,
+        "section": "TCM component and system diagnostic criteria — P0751",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0751"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0752",
+        "pdfPage": 21,
+        "section": "TCM component and system diagnostic criteria — P0752",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0752"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0756",
+        "pdfPage": 22,
+        "section": "TCM component and system diagnostic criteria — P0756",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0756"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0842",
+        "pdfPage": 103,
+        "section": "TCM component and system diagnostic criteria — P0842",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0842"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0843",
+        "pdfPage": 105,
+        "section": "TCM component and system diagnostic criteria — P0843",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0843"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-18-obdg04-engine",
+    "title": "2018 OBDG04 Engine Diagnostics",
+    "publisher": "General Motors",
+    "documentNumber": "18OBDG04",
+    "publishedOn": "2017-11-03",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2018/18OBDG04%20Engine%20Diagnostics.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0700",
+        "pdfPage": 162,
+        "section": "TCM request for MIL illumination — P0700",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0700"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "honda-ats231201",
+    "title": "MIL on with DTC P0700 and vibration after a cold start",
+    "publisher": "American Honda Motor Co., Inc.",
+    "documentNumber": "ATS231201",
+    "publishedOn": "2023-12",
+    "edition": "Version 1",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10247625-0001.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0700",
+        "pdfPage": 1,
+        "section": "Transmission Control System MIL Request — P0700",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0700"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kia-ele200-sa424",
+    "title": "IVT software logic improvement on 2019–2021 models",
+    "publisher": "Kia Motors America",
+    "documentNumber": "ELE 200 (SA424)",
+    "publishedOn": "2020-06",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10176919-0001.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0730",
+        "pdfPage": 1,
+        "section": "IVT DTC table — P0730",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0730"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hyundai-19-at-012h",
+    "title": "Automatic transmission incorrect ratio DTCs",
+    "publisher": "Hyundai Motor America",
+    "documentNumber": "19-AT-012H",
+    "publishedOn": "2019-06",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163279-9999.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0731",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0731",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0731"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0732",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0732",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0732"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0733",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0733",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0733"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0734",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0734",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0734"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0735",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0735",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0735"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0736",
+        "pdfPage": 1,
+        "section": "Incorrect gear ratio DTC table — P0736",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0736"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "genesis-17-at-001-g",
+    "title": "Automatic transmission solenoid DTCs on Genesis G80 and G90",
+    "publisher": "Genesis Motor America",
+    "documentNumber": "17-AT-001-G",
+    "publishedOn": "2017-11",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2017/MC-10125169-9999.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0743",
+        "pdfPage": 1,
+        "section": "Genesis automatic transmission solenoid DTC table — P0743",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0743"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0753",
+        "pdfPage": 1,
+        "section": "Genesis automatic transmission solenoid DTC table — P0753",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0753"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0758",
+        "pdfPage": 1,
+        "section": "Genesis automatic transmission solenoid DTC table — P0758",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0758"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "subaru-16-157-26",
+    "title": "Service Manual Update: TR690 CVT diagnostics for P0841 and P0842",
+    "publisher": "Subaru of America, Inc.",
+    "documentNumber": "16-157-26",
+    "publishedOn": "2026-05-12",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033061-0001.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0841",
+        "pdfPage": 1,
+        "section": "TR690 CVT code descriptions — P0841",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0841"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0842",
+        "pdfPage": 1,
+        "section": "TR690 CVT code descriptions — P0842",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0842"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "maserati-mas004558",
+    "title": "Transmission diagnostic trouble codes in technical service operations",
+    "publisher": "Maserati North America",
+    "documentNumber": "MAS004558",
+    "publishedOn": "2025-02-03",
+    "edition": "PDF date from document metadata",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11014333-0001.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0746",
+        "pdfPage": 1,
+        "section": "Transmission DTC table with SAE J2012 names — P0746",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0746"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0747",
+        "pdfPage": 1,
+        "section": "Transmission DTC table with SAE J2012 names — P0747",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0747"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "p0868",
+        "pdfPage": 1,
+        "section": "Transmission DTC table with SAE J2012 names — P0868",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0868"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nissan-ntb19-068",
+    "title": "CVT judder and transmission DTCs",
+    "publisher": "Nissan North America, Inc.",
+    "documentNumber": "NTB19-068",
+    "publishedOn": "2019-09-06",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10165781-0001.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0868",
+        "pdfPage": 1,
+        "section": "CVT bulletin DTC table — P0868",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0868"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-07-grp06-transmission",
+    "title": "2007 Group 06 All Transmissions Diagnostic Criteria",
+    "publisher": "General Motors",
+    "documentNumber": "07 GRP06",
+    "publishedOn": "2007-12-07",
+    "edition": "PDF date from document metadata",
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2007/07%20GRP06_All%20Transmissions.pdf",
+    "checkedOn": "2026-12-30",
+    "locators": [
+      {
+        "id": "p0757",
+        "pdfPage": 10,
+        "section": "Shift solenoid B stuck-on monitor — P0757",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:P0757"
         ],
         "scope": {
           "kind": "standard"
