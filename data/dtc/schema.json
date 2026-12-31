@@ -304,6 +304,9 @@
             "evidence": {
               "$ref": "#/$defs/evidence"
             },
+            "saeReference": {
+              "$ref": "#/$defs/text"
+            },
             "translationReviews": {
               "type": "object",
               "additionalProperties": false,
@@ -362,6 +365,9 @@
         "pdfPage": {
           "type": "integer",
           "minimum": 1
+        },
+        "confirmation": {
+          "enum": ["full", "partial"]
         },
         "supports": {
           "type": "array",
@@ -423,7 +429,7 @@
           "$ref": "#/$defs/text"
         },
         "publishedOn": {
-          "type": "string",
+          "type": ["string", "null"],
           "pattern": "^[0-9]{4}-[0-9]{2}(?:-[0-9]{2})?$"
         },
         "edition": {
@@ -444,6 +450,9 @@
           "$ref": "#/$defs/id"
         },
         "revisionNotes": {
+          "$ref": "#/$defs/text"
+        },
+        "copyHost": {
           "$ref": "#/$defs/text"
         },
         "locators": {

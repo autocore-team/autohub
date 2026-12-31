@@ -8,6 +8,10 @@
       found: 'Result for', unavailable: 'The fault code database could not be loaded.',
       category: 'Category', powertrain: 'Powertrain', body: 'Body', chassis: 'Chassis', network: 'Network',
       sources: 'Source', checked: 'Checked', related: 'Related codes', page: 'p.',
+      saeDefinition: 'SAE definition', copyHost: 'Copy hosted by {host}',
+      full: 'Full confirmation', partial: 'Partial confirmation',
+      interpretationTitle: 'Vehicle-specific interpretation',
+      interpretation: 'Some manufacturers use different definitions for this code. Check the vehicle model, model year, reporting control module and complete fault code before diagnosis.',
       reminderTitle: 'Check before you replace',
       reminder: 'A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.',
       copy: 'Copy link', copied: 'Link copied.', copyManual: 'Select and copy this link.',
@@ -27,6 +31,10 @@
       found: 'Resultado para', unavailable: 'No se pudo cargar la base de datos de códigos de avería.',
       category: 'Categoría', powertrain: 'Tren motriz', body: 'Carrocería', chassis: 'Chasis', network: 'Red',
       sources: 'Fuente', checked: 'Fecha de verificación', related: 'Códigos relacionados', page: 'pág.',
+      saeDefinition: 'Definición SAE', copyHost: 'Copia alojada en {host}',
+      full: 'Confirmación completa', partial: 'Confirmación parcial',
+      interpretationTitle: 'Interpretación según el vehículo',
+      interpretation: 'Algunos fabricantes usan otras definiciones para este código. Antes de diagnosticar, comprueba el modelo, el año del modelo, la unidad de control que registró el fallo y el código de avería completo.',
       reminderTitle: 'Comprueba antes de sustituir',
       reminder: 'Un código de avería indica una condición detectada. No significa necesariamente que haya que sustituir un componente concreto.',
       copy: 'Copiar enlace', copied: 'Enlace copiado.', copyManual: 'Selecciona y copia este enlace.',
@@ -46,6 +54,10 @@
       found: 'Résultat pour', unavailable: 'Impossible de charger la base de données des codes défauts.',
       category: 'Catégorie', powertrain: 'Groupe motopropulseur', body: 'Carrosserie', chassis: 'Châssis', network: 'Réseau',
       sources: 'Source', checked: 'Vérifié le', related: 'Codes associés', page: 'p.',
+      saeDefinition: 'Définition SAE', copyHost: 'Copie hébergée par {host}',
+      full: 'Confirmation complète', partial: 'Confirmation partielle',
+      interpretationTitle: 'Interprétation propre au véhicule',
+      interpretation: 'Certains constructeurs emploient des définitions différentes pour ce code. Avant tout diagnostic, vérifiez le modèle, l’année-modèle, le calculateur qui a signalé le défaut et le code défaut complet.',
       reminderTitle: 'Vérifiez avant de remplacer',
       reminder: 'Un code défaut indique une anomalie détectée. Il ne signifie pas nécessairement qu’un composant précis doit être remplacé.',
       copy: 'Copier le lien', copied: 'Lien copié.', copyManual: 'Sélectionnez et copiez ce lien.',
@@ -65,6 +77,10 @@
       found: 'Ergebnis für', unavailable: 'Die Fehlercode-Datenbank konnte nicht geladen werden.',
       category: 'Kategorie', powertrain: 'Antriebsstrang', body: 'Karosserie', chassis: 'Fahrwerk', network: 'Netzwerk',
       sources: 'Quelle', checked: 'Geprüft am', related: 'Verwandte Codes', page: 'S.',
+      saeDefinition: 'SAE-Definition', copyHost: 'Kopie bereitgestellt von {host}',
+      full: 'Vollständig bestätigt', partial: 'Teilweise bestätigt',
+      interpretationTitle: 'Fahrzeugspezifische Auslegung',
+      interpretation: 'Einige Hersteller verwenden für diesen Code andere Definitionen. Prüfen Sie vor der Diagnose das Fahrzeugmodell, das Modelljahr, das meldende Steuergerät und den vollständigen Fehlercode.',
       reminderTitle: 'Vor dem Austausch prüfen',
       reminder: 'Ein Fehlercode weist auf einen erkannten Zustand hin. Er bedeutet nicht zwangsläufig, dass ein bestimmtes Bauteil ausgetauscht werden muss.',
       copy: 'Link kopieren', copied: 'Link kopiert.', copyManual: 'Markieren und kopieren Sie diesen Link.',
@@ -320,6 +336,8 @@
     copyField.hidden = true;
     copyField.value = '';
     get('result-reference').hidden = true;
+    get('sae-definition').hidden = true;
+    get('vehicle-interpretation').hidden = true;
     resultReferenceLink.removeAttribute('href');
     get('result-reference-label').textContent = '';
     for (const id of ['code', 'name', 'category', 'explanation', 'checked']) get(id).textContent = '';
@@ -369,12 +387,15 @@
       }
       const shard = await loadCards(lang, code);
       if (started !== cardRevision) return;
-      const [, explanation, checkedOn, relatedCodes, references] = shard.byCode.get(code);
-      const links = references.map(([id, locator]) => {
-        const [label, href] = shard.sources[id];
+      const [, explanation, checkedOn, relatedCodes, references, saeDefinition] = shard.byCode.get(code);
+      const links = references.map(([id, locator, confirmation]) => {
+        const [label, href, copyHost] = shard.sources[id];
         const url = new URL(href);
         if (typeof locator === 'number') url.hash = 'page=' + locator;
-        return [label + ' · ' + (typeof locator === 'number' ? t.page + ' ' + locator : locator), url.href];
+        const citation = [label, typeof locator === 'number' ? t.page + ' ' + locator : locator];
+        if (confirmation) citation.push(t[confirmation]);
+        if (copyHost) citation.push(format(t.copyHost, { host: copyHost }));
+        return [citation.join(' · '), url.href];
       });
       const date = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' })
         .format(new Date(checkedOn));
@@ -383,6 +404,8 @@
       get('name').textContent = row.title;
       get('name').lang = row.textLang;
       get('category').textContent = t.category + ' · ' + t[categories[code[0]]];
+      get('sae-definition').hidden = !saeDefinition;
+      get('vehicle-interpretation').hidden = code[0] !== 'C';
       get('explanation').textContent = explanation;
       get('explanation').lang = row.textLang;
       get('checked').dateTime = checkedOn;

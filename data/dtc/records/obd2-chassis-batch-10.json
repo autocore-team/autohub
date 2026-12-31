@@ -1,0 +1,2991 @@
+[
+  {
+    "id": "obd2-c0001",
+    "namespace": "obd2",
+    "code": "C0001",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Traction control (TCS) channel A, valve 1",
+          "explanation": "The stability and traction system flagged the designated valve control. The channel and valve number identify the monitored function. The vehicle documentation identifies its implementation."
+        },
+        "es": {
+          "title": "Control de tracción (TCS), canal A, válvula 1",
+          "explanation": "El sistema de estabilidad y tracción detectó una anomalía en el mando de la válvula indicada. El canal y el número identifican la función supervisada. La documentación del vehículo identifica su implementación."
+        },
+        "fr": {
+          "title": "Antipatinage (TCS), canal A, vanne 1",
+          "explanation": "Le système de stabilité et d’antipatinage a relevé une anomalie dans la commande de la vanne indiquée. Le canal et le numéro désignent la fonction surveillée. La documentation du véhicule précise sa réalisation."
+        },
+        "de": {
+          "title": "Antriebsschlupfregelung (TCS), Kanal A, Ventil 1",
+          "explanation": "Die Stabilitäts- und Antriebsschlupfregelung hat eine Auffälligkeit bei der Ansteuerung des genannten Ventils erkannt. Kanal und Nummer kennzeichnen die überwachte Funktion. Die Fahrzeugdokumentation beschreibt deren Umsetzung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0001",
+        "ford-2017-hev-obd-chassis#c0001"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "a4c74ae89f83e8cfc87dd365cda8ee96e0eb0a95fda160552c083566cb28dfbc"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5e45b23030034adcfe0c658f3b675c14f33ada0802dad8c368d47fed7a607964"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "2c4fd93f1c7a50e389e7c3362cf68977e162d1c1ce8e375ca0b59bcf65d5d9f6"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0001"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0002",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c0002",
+    "namespace": "obd2",
+    "code": "C0002",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Traction control (TCS) channel A, valve 2",
+          "explanation": "The stability and traction system flagged the designated valve control. The channel and valve number identify the monitored function. The vehicle documentation identifies its implementation."
+        },
+        "es": {
+          "title": "Control de tracción (TCS), canal A, válvula 2",
+          "explanation": "El sistema de estabilidad y tracción detectó una anomalía en el mando de la válvula indicada. El canal y el número identifican la función supervisada. La documentación del vehículo identifica su implementación."
+        },
+        "fr": {
+          "title": "Antipatinage (TCS), canal A, vanne 2",
+          "explanation": "Le système de stabilité et d’antipatinage a relevé une anomalie dans la commande de la vanne indiquée. Le canal et le numéro désignent la fonction surveillée. La documentation du véhicule précise sa réalisation."
+        },
+        "de": {
+          "title": "Antriebsschlupfregelung (TCS), Kanal A, Ventil 2",
+          "explanation": "Die Stabilitäts- und Antriebsschlupfregelung hat eine Auffälligkeit bei der Ansteuerung des genannten Ventils erkannt. Kanal und Nummer kennzeichnen die überwachte Funktion. Die Fahrzeugdokumentation beschreibt deren Umsetzung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0002",
+        "ford-2017-hev-obd-chassis#c0002"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6f03280a9f114101f7a50b3ce84c68eaab08f7954f712eded19c055680fdbe65"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "29024d6b50e1d207eef62f8b5b718c7d5a51734e53ef22aeb5415de66eed018b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5cedc93354641cab7b920b2b4b7b988a8902a8bce3a45fd8e008adf6a43c9890"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0002"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0001",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c0003",
+    "namespace": "obd2",
+    "code": "C0003",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Traction control (TCS) channel B, valve 1",
+          "explanation": "The stability and traction system flagged the designated valve control. The channel and valve number identify the monitored function. The vehicle documentation identifies its implementation."
+        },
+        "es": {
+          "title": "Control de tracción (TCS), canal B, válvula 1",
+          "explanation": "El sistema de estabilidad y tracción detectó una anomalía en el mando de la válvula indicada. El canal y el número identifican la función supervisada. La documentación del vehículo identifica su implementación."
+        },
+        "fr": {
+          "title": "Antipatinage (TCS), canal B, vanne 1",
+          "explanation": "Le système de stabilité et d’antipatinage a relevé une anomalie dans la commande de la vanne indiquée. Le canal et le numéro désignent la fonction surveillée. La documentation du véhicule précise sa réalisation."
+        },
+        "de": {
+          "title": "Antriebsschlupfregelung (TCS), Kanal B, Ventil 1",
+          "explanation": "Die Stabilitäts- und Antriebsschlupfregelung hat eine Auffälligkeit bei der Ansteuerung des genannten Ventils erkannt. Kanal und Nummer kennzeichnen die überwachte Funktion. Die Fahrzeugdokumentation beschreibt deren Umsetzung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0003",
+        "ford-2017-hev-obd-chassis#c0003"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "8701641478e2d1fb83432febfb81682ac2d22fe2e637bfb7d080049508aadd95"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "704f99f27078b66cd017bd5c8f385fe5c37e654bdb51b11fa55c4ae15fd88b5a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "88ae059f5a203a882b65102b6d7e7e30195407635ccf3f3b789fc7895eefda80"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0003"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0004",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c0004",
+    "namespace": "obd2",
+    "code": "C0004",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Traction control (TCS) channel B, valve 2",
+          "explanation": "The stability and traction system flagged the designated valve control. The channel and valve number identify the monitored function. The vehicle documentation identifies its implementation."
+        },
+        "es": {
+          "title": "Control de tracción (TCS), canal B, válvula 2",
+          "explanation": "El sistema de estabilidad y tracción detectó una anomalía en el mando de la válvula indicada. El canal y el número identifican la función supervisada. La documentación del vehículo identifica su implementación."
+        },
+        "fr": {
+          "title": "Antipatinage (TCS), canal B, vanne 2",
+          "explanation": "Le système de stabilité et d’antipatinage a relevé une anomalie dans la commande de la vanne indiquée. Le canal et le numéro désignent la fonction surveillée. La documentation du véhicule précise sa réalisation."
+        },
+        "de": {
+          "title": "Antriebsschlupfregelung (TCS), Kanal B, Ventil 2",
+          "explanation": "Die Stabilitäts- und Antriebsschlupfregelung hat eine Auffälligkeit bei der Ansteuerung des genannten Ventils erkannt. Kanal und Nummer kennzeichnen die überwachte Funktion. Die Fahrzeugdokumentation beschreibt deren Umsetzung."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0004",
+        "ford-2017-hev-obd-chassis#c0004"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b838245a20f8c3caa43285e6777e170ee6181d8d4821ffc715596dc33d94179b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "e97080ee38681dc3d3cb831042097fbbea81dda9eed9da7b19db4a85506171bf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d92fd5663b97734de6057ace63ff27474ef1a35e51897e4ce1bb0b04b988f730"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0004"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0003",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c0010",
+    "namespace": "obd2",
+    "code": "C0010",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS inlet valve control, left front wheel",
+          "explanation": "The ABS monitor flagged the hydraulic inlet valve control for this wheel. The valve controls pressure admission. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de entrada del ABS, rueda delantera izquierda",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de entrada de esta rueda. La válvula regula la entrada de presión. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne d’admission ABS, roue avant gauche",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique d’admission de cette roue. La vanne régule l’admission de la pression. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Einlassventilansteuerung, Rad vorn links",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Einlassventilansteuerung für dieses Rad erkannt. Das Ventil steuert den Druckaufbau. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0010",
+        "mitsubishi-tsb-23-35-002#c0010"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "da9c6d13d05f0159366f70c6541d81c4a43b5faabaf88ff06cd7db13c1765704"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "07b42601f947e66180fe4fb95a37d271e04dc6c56a96d6f4fdf3fb9ceba57bd4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "19ebc62b591da9ffbf282c28e2e79261b697e44755b869fcd19203254171b2b8"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0010"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0011",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0011",
+    "namespace": "obd2",
+    "code": "C0011",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS outlet valve control, left front wheel",
+          "explanation": "The ABS monitor flagged the hydraulic outlet valve control for this wheel. The valve is used to lower brake pressure. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de salida del ABS, rueda delantera izquierda",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de salida de esta rueda. La válvula permite reducir la presión de frenado. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne de sortie ABS, roue avant gauche",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique de sortie de cette roue. Cette vanne permet de réduire la pression de freinage. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Auslassventilansteuerung, Rad vorn links",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Auslassventilansteuerung für dieses Rad erkannt. Das Ventil dient zum Abbau des Bremsdrucks. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0011",
+        "mitsubishi-tsb-23-35-002#c0011"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1412bc191ef4a3df74a20d31b7a703f3be3c09a089f8eb813ff052d50e9ed4b3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0c32d4e7583867777dcdc145fe6693d62151e7556f5916833eecbc1e1e7a3517"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "469d63a8b37fe1f49434cd6eb550d0925daa44f757a2f0367536d57663392130"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0011"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0010",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0014",
+    "namespace": "obd2",
+    "code": "C0014",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS inlet valve control, right front wheel",
+          "explanation": "The ABS monitor flagged the hydraulic inlet valve control for this wheel. The valve controls pressure admission. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de entrada del ABS, rueda delantera derecha",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de entrada de esta rueda. La válvula regula la entrada de presión. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne d’admission ABS, roue avant droite",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique d’admission de cette roue. La vanne régule l’admission de la pression. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Einlassventilansteuerung, Rad vorn rechts",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Einlassventilansteuerung für dieses Rad erkannt. Das Ventil steuert den Druckaufbau. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0014",
+        "mitsubishi-tsb-23-35-002#c0014"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6be9744fa07ec74792c0292c90455a37b6af959c52fbeb43bdcc20702372124c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "182b36ba5d12c7f259709c67ed53e4076d9511c6ad3db2779c2ad397d269dfbd"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b7f1b8705633417f155a2a23c15413b20e94695b4d19db69ce84b0639841d8b5"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0014"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0015",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0015",
+    "namespace": "obd2",
+    "code": "C0015",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS outlet valve control, right front wheel",
+          "explanation": "The ABS monitor flagged the hydraulic outlet valve control for this wheel. The valve is used to lower brake pressure. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de salida del ABS, rueda delantera derecha",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de salida de esta rueda. La válvula permite reducir la presión de frenado. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne de sortie ABS, roue avant droite",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique de sortie de cette roue. Cette vanne permet de réduire la pression de freinage. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Auslassventilansteuerung, Rad vorn rechts",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Auslassventilansteuerung für dieses Rad erkannt. Das Ventil dient zum Abbau des Bremsdrucks. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0015",
+        "mitsubishi-tsb-23-35-002#c0015"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5e6d4e5ebea9f5b1da9ae8d4c39e4bcf33b2090c3cd3066bd5146c9729950612"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "e457d16ac805fd4454463c3adf689ef9027f47998631808f5200d72fd9fa5224"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0886ca8b793f93d02105de6753645b7e4ba2b4cfeda15b748af90f6185b6e470"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0015"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0014",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0018",
+    "namespace": "obd2",
+    "code": "C0018",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS inlet valve control, left rear wheel",
+          "explanation": "The ABS monitor flagged the hydraulic inlet valve control for this wheel. The valve controls pressure admission. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de entrada del ABS, rueda trasera izquierda",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de entrada de esta rueda. La válvula regula la entrada de presión. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne d’admission ABS, roue arrière gauche",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique d’admission de cette roue. La vanne régule l’admission de la pression. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Einlassventilansteuerung, Rad hinten links",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Einlassventilansteuerung für dieses Rad erkannt. Das Ventil steuert den Druckaufbau. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0018",
+        "mitsubishi-tsb-23-35-002#c0018"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "aa550f43725f84831e13605960fbd268c1edd2c632d75eae97a3e512bf14acc0"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "878934dd272ac993aff3c2c0a5fde57567a7ceb50ba7ec297f199eddf294695a"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6b1d0bf5280cb6e4f5c72806d0c58a35faf990530febafe6e0e4b31f5375f160"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0018"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0019",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0019",
+    "namespace": "obd2",
+    "code": "C0019",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS outlet valve control, left rear wheel",
+          "explanation": "The ABS monitor flagged the hydraulic outlet valve control for this wheel. The valve is used to lower brake pressure. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de salida del ABS, rueda trasera izquierda",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de salida de esta rueda. La válvula permite reducir la presión de frenado. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne de sortie ABS, roue arrière gauche",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique de sortie de cette roue. Cette vanne permet de réduire la pression de freinage. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Auslassventilansteuerung, Rad hinten links",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Auslassventilansteuerung für dieses Rad erkannt. Das Ventil dient zum Abbau des Bremsdrucks. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0019",
+        "mitsubishi-tsb-23-35-002#c0019"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c9a0864385c0852e0169030ab8322a062c4ecc256df4c910d2a3f40e6fcf32b5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d98654883b8dc8fe43ecd43066380a76903b276c1fbb0e6900e5019d914809cf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "3f9a2fea83ed6b99114d3f1aca23bc1bec272f248d0021f82775d3f4b9f76f90"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0019"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0018",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c001c",
+    "namespace": "obd2",
+    "code": "C001C",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS inlet valve control, right rear wheel",
+          "explanation": "The ABS monitor flagged the hydraulic inlet valve control for this wheel. The valve controls pressure admission. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de entrada del ABS, rueda trasera derecha",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de entrada de esta rueda. La válvula regula la entrada de presión. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne d’admission ABS, roue arrière droite",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique d’admission de cette roue. La vanne régule l’admission de la pression. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Einlassventilansteuerung, Rad hinten rechts",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Einlassventilansteuerung für dieses Rad erkannt. Das Ventil steuert den Druckaufbau. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c001c",
+        "mitsubishi-tsb-23-35-002#c001c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0e55108ce75fa29adc0f1faf871ddf719bbd25448e3aeb0290a04f60b7593da3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d2c00498b4713439edee373487ac393b0e7ff0c8bf9cb2a4ded6744cf525873d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c9b94f8d81ae2f95e43ffac6110e1c993f0e6f5f0cfa40bdd786757e554f3dc3"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c001c"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c001d",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c001d",
+    "namespace": "obd2",
+    "code": "C001D",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS outlet valve control, right rear wheel",
+          "explanation": "The ABS monitor flagged the hydraulic outlet valve control for this wheel. The valve is used to lower brake pressure. The complete scan code can identify the type of fault."
+        },
+        "es": {
+          "title": "Mando de la válvula de salida del ABS, rueda trasera derecha",
+          "explanation": "El ABS registró una anomalía en el mando de la válvula hidráulica de salida de esta rueda. La válvula permite reducir la presión de frenado. El código completo puede precisar el tipo de anomalía."
+        },
+        "fr": {
+          "title": "Commande de la vanne de sortie ABS, roue arrière droite",
+          "explanation": "L’ABS a relevé une anomalie de commande de la vanne hydraulique de sortie de cette roue. Cette vanne permet de réduire la pression de freinage. Le code complet peut préciser le type de défaut."
+        },
+        "de": {
+          "title": "ABS-Auslassventilansteuerung, Rad hinten rechts",
+          "explanation": "Das ABS hat eine Auffälligkeit der hydraulischen Auslassventilansteuerung für dieses Rad erkannt. Das Ventil dient zum Abbau des Bremsdrucks. Der vollständige Diagnosecode kann die Fehlerart genauer eingrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c001d",
+        "mitsubishi-tsb-23-35-002#c001d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1bf5752bc3982c466ff7068abf28758f03b93f1404d1766d08acc118e9ad17ea"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "556344535e5f53655374d98a59ebc45fb2c5f798ba72e50d6de937ec82f82bee"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ed090422eb50ccb4d9741fd5c4d99cc760804faefb68bea6a6e66087e7cd0d81"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c001d"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c001c",
+      "obd2-c0020"
+    ]
+  },
+  {
+    "id": "obd2-c0020",
+    "namespace": "obd2",
+    "code": "C0020",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS pump motor control fault",
+          "explanation": "The ABS detected an abnormality in the pump motor control function. The subtype and further diagnosis identify the nature of the fault."
+        },
+        "es": {
+          "title": "Anomalía en el mando del motor de la bomba ABS",
+          "explanation": "El ABS registró una anomalía en el mando del motor de la bomba. El subtipo y el diagnóstico permiten precisar el tipo de fallo."
+        },
+        "fr": {
+          "title": "Défaut de commande du moteur de pompe ABS",
+          "explanation": "L’ABS a détecté une anomalie dans la commande du moteur de pompe. Le sous-type et le diagnostic permettent de préciser le défaut."
+        },
+        "de": {
+          "title": "Fehler der ABS-Pumpenmotoransteuerung",
+          "explanation": "Das ABS hat eine Auffälligkeit bei der Ansteuerung des Pumpenmotors erkannt. Untercode und Diagnose grenzen die Fehlerart ein."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0020",
+        "fca-s200500004-c#c0020"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d8d8fcdad9c09b60ceef119e22bf31e38f40f113f5d5a7aff1f105c107b3e1e9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "202aef213e5423799a7b9ea0e549c557b564d00864e64f3f52e3d2142cbdbfe3"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "2601840d823822858213c2eb2469fa50ec18782a9211ff73dbed25ffa589e72b"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0020"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0010",
+      "obd2-c0011",
+      "obd2-u0121",
+      "obd2-c052b",
+      "obd2-c052c"
+    ]
+  },
+  {
+    "id": "obd2-c0021",
+    "namespace": "obd2",
+    "code": "C0021",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Brake booster performance fault",
+          "explanation": "The monitored brake assist response fell outside the expected operating behavior. The diagnostic criteria depend on the vehicle’s assist design."
+        },
+        "es": {
+          "title": "Anomalía de funcionamiento del servofreno",
+          "explanation": "La respuesta de la asistencia de frenado quedó fuera del comportamiento esperado. Los criterios dependen del diseño del sistema del vehículo."
+        },
+        "fr": {
+          "title": "Anomalie de fonctionnement de l’assistance au freinage",
+          "explanation": "La réponse de l’assistance de freinage s’écarte du fonctionnement attendu. Les critères dépendent de la conception du système du véhicule."
+        },
+        "de": {
+          "title": "Funktionsabweichung des Bremskraftverstärkers",
+          "explanation": "Die überwachte Bremskraftunterstützung weicht vom erwarteten Verhalten ab. Die Kriterien hängen von der Bauart des Fahrzeugsystems ab."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0021",
+        "gm-20-na-182#c0021"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "64a4c253bf976d512f48423d20cafb6fff5b8aaabadfe4e30c89511fabdc6266"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "7ddb4313250b918b9153ed1bcf8fabbe593058590edc49743393d3cd0c8a0e64"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "123209f2ef27ee98339d1ecb90f5c056902b55a4336064a038f71c2776ab0d92"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0021"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0022",
+      "obd2-c0044"
+    ]
+  },
+  {
+    "id": "obd2-c0022",
+    "namespace": "obd2",
+    "code": "C0022",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Brake booster solenoid fault",
+          "explanation": "The code identifies the actuator monitored by the brake booster system. The complete scan data are needed to identify the failure mode."
+        },
+        "es": {
+          "title": "Anomalía de la electroválvula del servofreno",
+          "explanation": "El código identifica el actuador supervisado por el servofreno. Se necesitan los datos completos para identificar el tipo de fallo."
+        },
+        "fr": {
+          "title": "Anomalie de l’électrovanne d’assistance au freinage",
+          "explanation": "Le code désigne l’actionneur surveillé par le système d’assistance au freinage. Le relevé complet permet de préciser le type de défaut."
+        },
+        "de": {
+          "title": "Fehler am Magnetventil des Bremskraftverstärkers",
+          "explanation": "Der Code bezeichnet das vom Bremskraftverstärker überwachte Stellglied. Der vollständige Diagnosebefund grenzt die Fehlerart ein."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0022",
+        "ford-2017-hev-obd-chassis#c0022"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5922bfe5d586d2cd46929512c304f65394ef783713d20be481d0d8d46fe8c081"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "e7db77817370262fd2704f2788d9b95e1303d0da5b778fdacc2fdf590cb4a3b2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b23298123eb682d61f2ac760d271faf3c50438ce334042c3aa77dc2560b918f2"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0022"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0021",
+      "obd2-c0044"
+    ]
+  },
+  {
+    "id": "obd2-c0030",
+    "namespace": "obd2",
+    "code": "C0030",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed encoder ring, left front",
+          "explanation": "The ABS uses the rotating encoder to obtain wheel speed. The code identifies the encoder at this wheel. The cause of any abnormal signal requires separate diagnosis."
+        },
+        "es": {
+          "title": "Anillo codificador de velocidad de la rueda delantera izquierda",
+          "explanation": "El ABS utiliza el codificador giratorio para obtener la velocidad de la rueda. El código señala el codificador de esta rueda. La causa de una señal anómala requiere un diagnóstico aparte."
+        },
+        "fr": {
+          "title": "Couronne codeuse de vitesse de roue, avant gauche",
+          "explanation": "L’ABS utilise le codeur tournant pour mesurer la vitesse de roue. Le code désigne le codeur à cette roue. La cause d’un signal anormal demande un diagnostic distinct."
+        },
+        "de": {
+          "title": "Geberring für Raddrehzahl, vorn links",
+          "explanation": "Das ABS erfasst die Raddrehzahl über den mitlaufenden Geberring. Der Code benennt den Geberring an diesem Rad. Die Ursache eines auffälligen Signals muss separat untersucht werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0030",
+        "jlr-ssm71883#c0030",
+        "fca-gpop-68253916#c0030"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "34b840c59539ea535ff05abb75e85415f82bdd7345e4001648b95a82a6984a40"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "42f40f6e0b897b7fdd5d14c931238c7668c6a3c4c1c0cc3b95b7ae8150fb0fc5"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ca5b97b3ccbc3f88aea46eedf8a960e1eb400042229c67a10919173bd8389b6b"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0030"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0031",
+      "obd2-c0501"
+    ]
+  },
+  {
+    "id": "obd2-c0031",
+    "namespace": "obd2",
+    "code": "C0031",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor monitor, left front",
+          "explanation": "The monitor flagged wheel speed sensing at this corner. A complete scan result can distinguish an electrical fault, missing pulses and a signal the controller judged implausible. The base code alone does not establish a failed sensor."
+        },
+        "es": {
+          "title": "Supervisión del sensor de velocidad de la rueda delantera izquierda",
+          "explanation": "El monitor registró una anomalía en la medición de velocidad de esta rueda. El resultado completo puede distinguir un fallo eléctrico, la falta de impulsos y una señal considerada incoherente. El código base por sí solo no confirma que el sensor esté averiado."
+        },
+        "fr": {
+          "title": "Surveillance du capteur de vitesse de roue, avant gauche",
+          "explanation": "La surveillance a relevé une anomalie dans la mesure de vitesse de cette roue. Le relevé complet peut distinguer un défaut électrique, une absence d’impulsions et un signal jugé incohérent. Le code de base seul ne confirme pas une défaillance du capteur."
+        },
+        "de": {
+          "title": "Überwachung des Raddrehzahlsensors, vorn links",
+          "explanation": "Die Überwachung hat eine Auffälligkeit bei der Drehzahlerfassung an diesem Rad erkannt. Der vollständige Diagnosebefund kann einen elektrischen Fehler, fehlende Impulse und ein unplausibles Signal unterscheiden. Der Basiscode allein belegt keinen defekten Sensor."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0031",
+        "fca-05-003-21#c0031"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "8a4a3d4c1673b2d6768fdafe27ba11d0c24a7c4a2a07223fdfd966330565d4d2"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1eb53fa820a0e4e74095e980d861beecbd8505ee4ad3de61d867124ec8f9400b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f5cbdfd07ad6d97543c3e41636a961f15d326cf0b9e54c9eaaf4c01c890ed319"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0031"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0030",
+      "obd2-c0032",
+      "obd2-c0500",
+      "obd2-c0501"
+    ]
+  },
+  {
+    "id": "obd2-c0032",
+    "namespace": "obd2",
+    "code": "C0032",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor power supply, left front",
+          "explanation": "This code concerns the electrical supply to the wheel speed sensor at this corner. The full fault details are needed to identify the supply fault and its cause."
+        },
+        "es": {
+          "title": "Alimentación del sensor de velocidad de la rueda delantera izquierda",
+          "explanation": "El código se refiere a la alimentación eléctrica del sensor de velocidad de esta rueda. Los detalles completos permiten identificar el fallo de alimentación y su causa."
+        },
+        "fr": {
+          "title": "Alimentation du capteur de vitesse de roue, avant gauche",
+          "explanation": "Le code concerne l’alimentation électrique du capteur de vitesse de cette roue. Les détails complets permettent de déterminer le défaut d’alimentation et sa cause."
+        },
+        "de": {
+          "title": "Versorgung des Raddrehzahlsensors, vorn links",
+          "explanation": "Der Code betrifft die elektrische Versorgung des Raddrehzahlsensors an diesem Rad. Zur Bestimmung der Fehlerart und Ursache ist der vollständige Diagnosebefund erforderlich."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0032",
+        "ford-ranger-px-mkii-abs#c0032"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "37156e7a31500a4431f50db638d0014fb8d3a1b542766f321d5c0671e23f5393"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "9a3d210825c900c7bc10a42562ebfc6f894d56e819db04bcebaef47ca8ecbac0"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "7cc33b7e90d0c52526a7221e22f87e94336218077c23f18e29f44baa6ed75de2"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0032"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0031",
+      "obd2-c0500"
+    ]
+  },
+  {
+    "id": "obd2-c0033",
+    "namespace": "obd2",
+    "code": "C0033",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed encoder ring, right front",
+          "explanation": "The ABS uses the rotating encoder to obtain wheel speed. The code identifies the encoder at this wheel. The cause of any abnormal signal requires separate diagnosis."
+        },
+        "es": {
+          "title": "Anillo codificador de velocidad de la rueda delantera derecha",
+          "explanation": "El ABS utiliza el codificador giratorio para obtener la velocidad de la rueda. El código señala el codificador de esta rueda. La causa de una señal anómala requiere un diagnóstico aparte."
+        },
+        "fr": {
+          "title": "Couronne codeuse de vitesse de roue, avant droite",
+          "explanation": "L’ABS utilise le codeur tournant pour mesurer la vitesse de roue. Le code désigne le codeur à cette roue. La cause d’un signal anormal demande un diagnostic distinct."
+        },
+        "de": {
+          "title": "Geberring für Raddrehzahl, vorn rechts",
+          "explanation": "Das ABS erfasst die Raddrehzahl über den mitlaufenden Geberring. Der Code benennt den Geberring an diesem Rad. Die Ursache eines auffälligen Signals muss separat untersucht werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0033",
+        "jlr-ssm71883#c0033"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "cfa966df586d0483acc09810dfcae49ef5be55a0be1cbc6c601fcf43f7b549e1"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "60030cd213ad9f5668d435dc59ea117c35b7f35777e2e46daf485af4b043d098"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6ebc02bfb699210c914cee0eaa5f04a99821e61d7a1a941fcd3d02a6921944a8"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0033"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0034",
+      "obd2-c0507"
+    ]
+  },
+  {
+    "id": "obd2-c0034",
+    "namespace": "obd2",
+    "code": "C0034",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor monitor, right front",
+          "explanation": "The monitor flagged wheel speed sensing at this corner. A complete scan result can distinguish an electrical fault, missing pulses and a signal the controller judged implausible. The base code alone does not establish a failed sensor."
+        },
+        "es": {
+          "title": "Supervisión del sensor de velocidad de la rueda delantera derecha",
+          "explanation": "El monitor registró una anomalía en la medición de velocidad de esta rueda. El resultado completo puede distinguir un fallo eléctrico, la falta de impulsos y una señal considerada incoherente. El código base por sí solo no confirma que el sensor esté averiado."
+        },
+        "fr": {
+          "title": "Surveillance du capteur de vitesse de roue, avant droite",
+          "explanation": "La surveillance a relevé une anomalie dans la mesure de vitesse de cette roue. Le relevé complet peut distinguer un défaut électrique, une absence d’impulsions et un signal jugé incohérent. Le code de base seul ne confirme pas une défaillance du capteur."
+        },
+        "de": {
+          "title": "Überwachung des Raddrehzahlsensors, vorn rechts",
+          "explanation": "Die Überwachung hat eine Auffälligkeit bei der Drehzahlerfassung an diesem Rad erkannt. Der vollständige Diagnosebefund kann einen elektrischen Fehler, fehlende Impulse und ein unplausibles Signal unterscheiden. Der Basiscode allein belegt keinen defekten Sensor."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0034",
+        "fca-05-003-21#c0034"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "3d357bf6698512ff838ef283ba2291957868dcbe7edc0d791f524d2db05960c9"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "66a12ba376a2ef2ba7ff2a3535c2a6c94d10a5ed54f96d316cb029e1fb2556ba"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "88ddd975b8aa50478347af625121b99565e47c3a8f1c11ccc7fc3eb3482a2832"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0034"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0033",
+      "obd2-c0506",
+      "obd2-c0507"
+    ]
+  },
+  {
+    "id": "obd2-c0036",
+    "namespace": "obd2",
+    "code": "C0036",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed encoder ring, left rear",
+          "explanation": "The ABS uses the rotating encoder to obtain wheel speed. The code identifies the encoder at this wheel. The cause of any abnormal signal requires separate diagnosis."
+        },
+        "es": {
+          "title": "Anillo codificador de velocidad de la rueda trasera izquierda",
+          "explanation": "El ABS utiliza el codificador giratorio para obtener la velocidad de la rueda. El código señala el codificador de esta rueda. La causa de una señal anómala requiere un diagnóstico aparte."
+        },
+        "fr": {
+          "title": "Couronne codeuse de vitesse de roue, arrière gauche",
+          "explanation": "L’ABS utilise le codeur tournant pour mesurer la vitesse de roue. Le code désigne le codeur à cette roue. La cause d’un signal anormal demande un diagnostic distinct."
+        },
+        "de": {
+          "title": "Geberring für Raddrehzahl, hinten links",
+          "explanation": "Das ABS erfasst die Raddrehzahl über den mitlaufenden Geberring. Der Code benennt den Geberring an diesem Rad. Die Ursache eines auffälligen Signals muss separat untersucht werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0036",
+        "jlr-ssm71883#c0036"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "2e17e1f235583789fe6f7715b342f6f3f2cbf9572d32a1b73a339404121a022b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "30d53ce900fb236eea0422e53ce3be961b218f632a612a89b756629d82dcfacf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0dd4dfc158381844933c6ab833450e8ab2c2d33648315752c1c3d0515ca5238e"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0036"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0037",
+      "obd2-c050d"
+    ]
+  },
+  {
+    "id": "obd2-c0037",
+    "namespace": "obd2",
+    "code": "C0037",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor monitor, left rear",
+          "explanation": "The monitor flagged wheel speed sensing at this corner. A complete scan result can distinguish an electrical fault, missing pulses and a signal the controller judged implausible. The base code alone does not establish a failed sensor."
+        },
+        "es": {
+          "title": "Supervisión del sensor de velocidad de la rueda trasera izquierda",
+          "explanation": "El monitor registró una anomalía en la medición de velocidad de esta rueda. El resultado completo puede distinguir un fallo eléctrico, la falta de impulsos y una señal considerada incoherente. El código base por sí solo no confirma que el sensor esté averiado."
+        },
+        "fr": {
+          "title": "Surveillance du capteur de vitesse de roue, arrière gauche",
+          "explanation": "La surveillance a relevé une anomalie dans la mesure de vitesse de cette roue. Le relevé complet peut distinguer un défaut électrique, une absence d’impulsions et un signal jugé incohérent. Le code de base seul ne confirme pas une défaillance du capteur."
+        },
+        "de": {
+          "title": "Überwachung des Raddrehzahlsensors, hinten links",
+          "explanation": "Die Überwachung hat eine Auffälligkeit bei der Drehzahlerfassung an diesem Rad erkannt. Der vollständige Diagnosebefund kann einen elektrischen Fehler, fehlende Impulse und ein unplausibles Signal unterscheiden. Der Basiscode allein belegt keinen defekten Sensor."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0037",
+        "fca-05-003-21#c0037"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ec58731beec93c245eaeb2122962fb7883484d75ef48202ba8fe0ce26968f739"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "437d1466d6d25d61cf64de8ef5e6456cd2141debda6ec907c7a0efd7d7352f53"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "8765156890818e593c56c74c01eda698969a91bcd521f3f9608c7bf610483bf7"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0037"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0036",
+      "obd2-c0038",
+      "obd2-c050c",
+      "obd2-c050d"
+    ]
+  },
+  {
+    "id": "obd2-c0038",
+    "namespace": "obd2",
+    "code": "C0038",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor power supply, left rear",
+          "explanation": "This code concerns the electrical supply to the wheel speed sensor at this corner. The full fault details are needed to identify the supply fault and its cause."
+        },
+        "es": {
+          "title": "Alimentación del sensor de velocidad de la rueda trasera izquierda",
+          "explanation": "El código se refiere a la alimentación eléctrica del sensor de velocidad de esta rueda. Los detalles completos permiten identificar el fallo de alimentación y su causa."
+        },
+        "fr": {
+          "title": "Alimentation du capteur de vitesse de roue, arrière gauche",
+          "explanation": "Le code concerne l’alimentation électrique du capteur de vitesse de cette roue. Les détails complets permettent de déterminer le défaut d’alimentation et sa cause."
+        },
+        "de": {
+          "title": "Versorgung des Raddrehzahlsensors, hinten links",
+          "explanation": "Der Code betrifft die elektrische Versorgung des Raddrehzahlsensors an diesem Rad. Zur Bestimmung der Fehlerart und Ursache ist der vollständige Diagnosebefund erforderlich."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0038",
+        "ford-ranger-px-mkii-abs#c0038"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ae0cffc66b74c1626d26c42321ae7b4c485f02cc32b492e1c997b52f2727189c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "07f664441551ec2a20c7642313f0c098472e87c4ffbb560f660262b1e62e9c8b"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d52e39dbbcf72f77fa617ac4f31560c65e86e6ee32c0612628fb86100525912a"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0038"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0037",
+      "obd2-c050c"
+    ]
+  },
+  {
+    "id": "obd2-c0039",
+    "namespace": "obd2",
+    "code": "C0039",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed encoder ring, right rear",
+          "explanation": "The ABS uses the rotating encoder to obtain wheel speed. The code identifies the encoder at this wheel. The cause of any abnormal signal requires separate diagnosis."
+        },
+        "es": {
+          "title": "Anillo codificador de velocidad de la rueda trasera derecha",
+          "explanation": "El ABS utiliza el codificador giratorio para obtener la velocidad de la rueda. El código señala el codificador de esta rueda. La causa de una señal anómala requiere un diagnóstico aparte."
+        },
+        "fr": {
+          "title": "Couronne codeuse de vitesse de roue, arrière droite",
+          "explanation": "L’ABS utilise le codeur tournant pour mesurer la vitesse de roue. Le code désigne le codeur à cette roue. La cause d’un signal anormal demande un diagnostic distinct."
+        },
+        "de": {
+          "title": "Geberring für Raddrehzahl, hinten rechts",
+          "explanation": "Das ABS erfasst die Raddrehzahl über den mitlaufenden Geberring. Der Code benennt den Geberring an diesem Rad. Die Ursache eines auffälligen Signals muss separat untersucht werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0039",
+        "jlr-ssm71883#c0039"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "901e7c549e64f48fdf403d29564e5ed68f90530e91733874619729d677bac69e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "523f3ac6dbc917df1a0d1e3fcbeeaa6ff1a26c8e37a3b5f826716f52e8cc43bf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "82e951e65678dd7ac1408bccc61f8074e324491106a0e9bf74b391ff43d4d4b0"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0039"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c003a",
+      "obd2-c0513"
+    ]
+  },
+  {
+    "id": "obd2-c003a",
+    "namespace": "obd2",
+    "code": "C003A",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor monitor, right rear",
+          "explanation": "The monitor flagged wheel speed sensing at this corner. A complete scan result can distinguish an electrical fault, missing pulses and a signal the controller judged implausible. The base code alone does not establish a failed sensor."
+        },
+        "es": {
+          "title": "Supervisión del sensor de velocidad de la rueda trasera derecha",
+          "explanation": "El monitor registró una anomalía en la medición de velocidad de esta rueda. El resultado completo puede distinguir un fallo eléctrico, la falta de impulsos y una señal considerada incoherente. El código base por sí solo no confirma que el sensor esté averiado."
+        },
+        "fr": {
+          "title": "Surveillance du capteur de vitesse de roue, arrière droite",
+          "explanation": "La surveillance a relevé une anomalie dans la mesure de vitesse de cette roue. Le relevé complet peut distinguer un défaut électrique, une absence d’impulsions et un signal jugé incohérent. Le code de base seul ne confirme pas une défaillance du capteur."
+        },
+        "de": {
+          "title": "Überwachung des Raddrehzahlsensors, hinten rechts",
+          "explanation": "Die Überwachung hat eine Auffälligkeit bei der Drehzahlerfassung an diesem Rad erkannt. Der vollständige Diagnosebefund kann einen elektrischen Fehler, fehlende Impulse und ein unplausibles Signal unterscheiden. Der Basiscode allein belegt keinen defekten Sensor."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c003a",
+        "fca-05-003-21#c003a"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "72ee2874daa3d859220c84d7cceb5adaabbc8ee07d64475f35a37fb566d5726b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "3ce7d3e622c6449984ef97acdad78d3d2b6a427123005944bcd8ed65c8eac24d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "7da04ff139d090e5973ced92dd19096ab940fe5bec4a466ff419a6f51e8fbee2"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c003a"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0039",
+      "obd2-c003b",
+      "obd2-c0512",
+      "obd2-c0513"
+    ]
+  },
+  {
+    "id": "obd2-c003b",
+    "namespace": "obd2",
+    "code": "C003B",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor power supply, right rear",
+          "explanation": "This code concerns the electrical supply to the wheel speed sensor at this corner. The full fault details are needed to identify the supply fault and its cause."
+        },
+        "es": {
+          "title": "Alimentación del sensor de velocidad de la rueda trasera derecha",
+          "explanation": "El código se refiere a la alimentación eléctrica del sensor de velocidad de esta rueda. Los detalles completos permiten identificar el fallo de alimentación y su causa."
+        },
+        "fr": {
+          "title": "Alimentation du capteur de vitesse de roue, arrière droite",
+          "explanation": "Le code concerne l’alimentation électrique du capteur de vitesse de cette roue. Les détails complets permettent de déterminer le défaut d’alimentation et sa cause."
+        },
+        "de": {
+          "title": "Versorgung des Raddrehzahlsensors, hinten rechts",
+          "explanation": "Der Code betrifft die elektrische Versorgung des Raddrehzahlsensors an diesem Rad. Zur Bestimmung der Fehlerart und Ursache ist der vollständige Diagnosebefund erforderlich."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c003b",
+        "ford-ranger-px-mkii-abs#c003b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "8e3167700f7ee37662f542e30051d24843e7d204ccd35c291d4680bd2306dc7c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ce94ed4c83862bef9643a166e06bad170d971f2fb88e7adf152e0333bf20e693"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "15e81e5d6d16378cda6f112602f039bc93ae436d899d3f94f7af16a4e8bef5d4"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c003b"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c003a",
+      "obd2-c0512"
+    ]
+  },
+  {
+    "id": "obd2-c0044",
+    "namespace": "obd2",
+    "code": "C0044",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Brake pressure sensor A monitor",
+          "explanation": "The brake system monitor flagged this pressure-sensing input. The code identifies the sensing channel. The full fault details are needed to distinguish a signal issue from an actual hydraulic pressure problem."
+        },
+        "es": {
+          "title": "Supervisión del sensor A de presión de frenado",
+          "explanation": "El sistema de frenos registró una anomalía en esta entrada de medición de presión. El código identifica el canal. Se necesitan los detalles completos para distinguir un problema de señal de un problema real de presión hidráulica."
+        },
+        "fr": {
+          "title": "Surveillance du capteur A de pression de freinage",
+          "explanation": "Le système de freinage a relevé une anomalie sur cette entrée de mesure de pression. Le code identifie la voie. Le relevé complet permet de distinguer un problème de signal d’un problème réel de pression hydraulique."
+        },
+        "de": {
+          "title": "Überwachung des Bremsdrucksensors A",
+          "explanation": "Das Bremssystem hat eine Auffälligkeit an diesem Druckmesseingang erkannt. Der Code kennzeichnet den Messkanal. Der vollständige Befund hilft, einen Signalfehler von einem tatsächlichen Hydraulikdruckproblem zu unterscheiden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0044",
+        "ford-2017-hev-obd-chassis#c0044"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "87f153512b23aec1a51ceb60374ac773d906216cbbad606d7f0f5185db46ae72"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "55682c0b1719a5dc522e20fddab96b4a9371ceb1062e2346435105fd61c07988"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "a8eaafdc5d3207a9539ab167cd52508170be5a81409958ab416e58438d5fe22d"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0044"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0046"
+    ]
+  },
+  {
+    "id": "obd2-c0046",
+    "namespace": "obd2",
+    "code": "C0046",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Brake pressure sensor A/B monitor",
+          "explanation": "The code concerns brake pressure sensing designated A/B. The base code does not isolate a channel or fault type."
+        },
+        "es": {
+          "title": "Supervisión de los sensores A/B de presión de frenado",
+          "explanation": "El código se refiere a la medición de presión de frenado identificada como A/B. El código base por sí solo no aísla un canal ni un tipo de fallo."
+        },
+        "fr": {
+          "title": "Surveillance des capteurs A/B de pression de freinage",
+          "explanation": "Le code concerne la mesure de pression de freinage désignée A/B. Le code de base seul ne permet pas d’isoler une voie ni un type de défaut."
+        },
+        "de": {
+          "title": "Überwachung der Bremsdrucksensoren A/B",
+          "explanation": "Der Code betrifft die als A/B bezeichnete Bremsdruckmessung. Der Basiscode allein grenzt weder einen einzelnen Kanal noch die Fehlerart ein."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0046",
+        "jlr-evoque-l538-2014-abs#c0046"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c4b8d7e546bd71e4af6fc3925c83de2ce60d1d8947e418feada4e02a09b35f73"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "4808f76eb4f650fb7470a4f2bee2a8469f4a14b3512f0cfdfeb5554e796a4298"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "886ebaa89732dc79e058bc9afea7a118882c38e88ec650691c5b2e0a0ded9c55"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0046"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0044"
+    ]
+  },
+  {
+    "id": "obd2-c0051",
+    "namespace": "obd2",
+    "code": "C0051",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Steering angle sensor monitor",
+          "explanation": "This monitor concerns the steering wheel angle signal. The complete code can identify the particular check that failed. A sensor fault, a signal comparison error and a missing calibration are different findings."
+        },
+        "es": {
+          "title": "Supervisión del sensor de ángulo del volante",
+          "explanation": "El monitor supervisa la señal de ángulo del volante. El código completo puede precisar qué comprobación falló. Un fallo del sensor, una incoherencia entre señales y una calibración ausente son hallazgos distintos."
+        },
+        "fr": {
+          "title": "Surveillance du capteur d’angle du volant",
+          "explanation": "La surveillance porte sur le signal d’angle du volant. Le code complet peut préciser le contrôle en échec. Un défaut de capteur, une incohérence entre signaux et l’absence d’étalonnage sont des constats distincts."
+        },
+        "de": {
+          "title": "Überwachung des Lenkwinkelsensors",
+          "explanation": "Die Überwachung betrifft das Lenkwinkelsignal. Der vollständige Code kann die fehlgeschlagene Prüfung benennen. Sensorfehler, Signalabweichung und fehlende Kalibrierung sind unterschiedliche Befunde."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0051",
+        "gm-21-na-177#c0051",
+        "mazda-04-c0051-cx5#c0051"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "a44df8e620848630987fa382c54a8e9eb88a7e5e92bdac827248383bae867ddb"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c83cdff1c620bd4f5b45cc64c760a088cd66f75a4ae92a826e721da052828dbf"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b629aef2bb32b0b72eac7f8c0ebcb7d2288577597cafba6fa70493a6009f146f"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0051"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0529",
+      "obd2-u0126",
+      "obd2-u0428"
+    ]
+  },
+  {
+    "id": "obd2-c0061",
+    "namespace": "obd2",
+    "code": "C0061",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Lateral acceleration sensor monitor",
+          "explanation": "The code identifies an input used to evaluate vehicle motion. The complete fault details are needed to distinguish signal, circuit and calibration findings for the application."
+        },
+        "es": {
+          "title": "Supervisión del sensor de aceleración lateral",
+          "explanation": "El código identifica una entrada usada para evaluar el movimiento del vehículo. Los detalles completos permiten distinguir problemas de señal, circuito y calibración en esa aplicación."
+        },
+        "fr": {
+          "title": "Surveillance du capteur d’accélération latérale",
+          "explanation": "Le code identifie une entrée servant à évaluer le mouvement du véhicule. Les détails du défaut permettent de distinguer les problèmes de signal, de circuit et d’étalonnage sur le véhicule concerné."
+        },
+        "de": {
+          "title": "Überwachung des Querbeschleunigungssensors",
+          "explanation": "Der Code bezeichnet einen Eingang zur Erfassung der Fahrzeugbewegung. Der vollständige Befund hilft, Signal-, Stromkreis- und Kalibrierungsabweichungen am jeweiligen Fahrzeug zu unterscheiden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0061",
+        "mazda-08-001-15#c0061"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "2acdccc9b5fe4632004501d7ce953afb96ffb7d837f41c919963707263650f7b"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "84471d99dfc8f3f5d6f385807005ae8cc6a6810a89a67686e249e7628c16a90d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "23dc1e4aaf5b2af41c1a503340dc477c15b3a771ff3adc08c383706d14dc3c1b"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0061"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0062",
+      "obd2-c0063",
+      "obd2-c006a"
+    ]
+  },
+  {
+    "id": "obd2-c0062",
+    "namespace": "obd2",
+    "code": "C0062",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Longitudinal acceleration sensor monitor",
+          "explanation": "The code identifies an input used to evaluate vehicle motion. The complete fault details are needed to distinguish signal, circuit and calibration findings for the application."
+        },
+        "es": {
+          "title": "Supervisión del sensor de aceleración longitudinal",
+          "explanation": "El código identifica una entrada usada para evaluar el movimiento del vehículo. Los detalles completos permiten distinguir problemas de señal, circuito y calibración en esa aplicación."
+        },
+        "fr": {
+          "title": "Surveillance du capteur d’accélération longitudinale",
+          "explanation": "Le code identifie une entrée servant à évaluer le mouvement du véhicule. Les détails du défaut permettent de distinguer les problèmes de signal, de circuit et d’étalonnage sur le véhicule concerné."
+        },
+        "de": {
+          "title": "Überwachung des Längsbeschleunigungssensors",
+          "explanation": "Der Code bezeichnet einen Eingang zur Erfassung der Fahrzeugbewegung. Der vollständige Befund hilft, Signal-, Stromkreis- und Kalibrierungsabweichungen am jeweiligen Fahrzeug zu unterscheiden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0062",
+        "mazda-08-001-15#c0062",
+        "fca-18-009-19-b#c0062"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5afaee6711d8a96025e682e1834ae22a4c1fa1508941321e173688cd1847f617"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "4b1842c20108fa766ffacb48613fe88d7d0ded7ddc9b930ebce2549e9dc5b994"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "a9c2750a4e549a38ed81bcf25f61b558a9ee442533f6a748e46a9ba35ee28c6f"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0062"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0061",
+      "obd2-c0063",
+      "obd2-c006a"
+    ]
+  },
+  {
+    "id": "obd2-c0063",
+    "namespace": "obd2",
+    "code": "C0063",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Yaw rate sensor monitor",
+          "explanation": "The monitored signal describes rotation about the vehicle’s vertical axis. The complete scan result is needed to identify the fault type for the vehicle."
+        },
+        "es": {
+          "title": "Supervisión del sensor de velocidad de guiñada",
+          "explanation": "La señal supervisada describe el giro alrededor del eje vertical del vehículo. El resultado completo permite determinar el tipo de fallo en el vehículo."
+        },
+        "fr": {
+          "title": "Surveillance du capteur de vitesse de lacet",
+          "explanation": "Le signal surveillé décrit la rotation du véhicule autour de son axe vertical. Le relevé complet permet de préciser le type de défaut sur le véhicule."
+        },
+        "de": {
+          "title": "Überwachung des Gierratensensors",
+          "explanation": "Das überwachte Signal beschreibt die Drehung des Fahrzeugs um seine Hochachse. Der vollständige Befund hilft, die Fehlerart am Fahrzeug einzugrenzen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0063",
+        "mazda-08-001-15#c0063"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1388d640f8857155f81b2115ff5e119727908232bf8c929c63c68e0d95607c86"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "68c8fe691f1e7e99fee82d15f8e65dedaf3e98804240a3829a4e075c38043e2d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "3b6c0192a9500e3a768d41fc1ea40942d12ddd77670e69c8de8dc5463062ed91"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0063"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0061",
+      "obd2-c0062",
+      "obd2-c006a"
+    ]
+  },
+  {
+    "id": "obd2-c006a",
+    "namespace": "obd2",
+    "code": "C006A",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Multi-axis acceleration sensor monitor",
+          "explanation": "The code identifies an input used to evaluate vehicle motion. The complete fault details are needed to distinguish signal, circuit and calibration findings for the application."
+        },
+        "es": {
+          "title": "Supervisión del sensor de aceleración multieje",
+          "explanation": "El código identifica una entrada usada para evaluar el movimiento del vehículo. Los detalles completos permiten distinguir problemas de señal, circuito y calibración en esa aplicación."
+        },
+        "fr": {
+          "title": "Surveillance du capteur d’accélération multiaxe",
+          "explanation": "Le code identifie une entrée servant à évaluer le mouvement du véhicule. Les détails du défaut permettent de distinguer les problèmes de signal, de circuit et d’étalonnage sur le véhicule concerné."
+        },
+        "de": {
+          "title": "Überwachung des Mehrachsen-Beschleunigungssensors",
+          "explanation": "Der Code bezeichnet einen Eingang zur Erfassung der Fahrzeugbewegung. Der vollständige Befund hilft, Signal-, Stromkreis- und Kalibrierungsabweichungen am jeweiligen Fahrzeug zu unterscheiden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c006a",
+        "stellantis-s2405000001-a#c006a"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "733ebb5e1db1bdcb0d5b4ea8644ef166fc107bab9f26a38e90666d2c44e15a3c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "27e2e530088208a346cc1bd41bd89d5efcf564392f0a46ab42625c21d647e3e2"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0d1f4019672759b710b0d4f43625f09b018ff9dc9ba54a39482e89141fd11115"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c006a"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0061",
+      "obd2-c0062",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c006b",
+    "namespace": "obd2",
+    "code": "C006B",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Stability control (ESC/ESP) active too long",
+          "explanation": "The monitor detected a stability-control intervention lasting beyond the expected duration. The vehicle’s diagnostics specify the conditions for that finding."
+        },
+        "es": {
+          "title": "Control de estabilidad (ESC/ESP) activo durante demasiado tiempo",
+          "explanation": "El monitor detectó una intervención del control de estabilidad que superó la duración esperada. El diagnóstico del vehículo especifica las condiciones de ese hallazgo."
+        },
+        "fr": {
+          "title": "Contrôle de stabilité (ESC/ESP) actif trop longtemps",
+          "explanation": "La surveillance a détecté une intervention de stabilité plus longue que prévu. Le diagnostic du véhicule précise les conditions de ce constat."
+        },
+        "de": {
+          "title": "Stabilitätsregelung (ESC/ESP) zu lange aktiv",
+          "explanation": "Die Überwachung hat einen länger als erwartet andauernden Eingriff der Stabilitätsregelung erkannt. Die Fahrzeugdiagnose beschreibt die Bedingungen für diesen Befund."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c006b",
+        "chery-x55-dct-brakes#c006b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "48fb49fa2cf626b371d7e25412f690678269af554a9c448dddced772242963af"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "bffe5369c9aa3d86e29c5e822500baa6681a27f24fbf3eb2ca4a6214b4f8cebe"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "7669c7d3d237415148cc37ad24cc9c2132d80817d2d05a69e178166b4fe121a5"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c006b"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c006c",
+      "obd2-u0122"
+    ]
+  },
+  {
+    "id": "obd2-c006c",
+    "namespace": "obd2",
+    "code": "C006C",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Stability control system (ESC/ESP) fault",
+          "explanation": "The stability-control monitor detected a fault condition. The base code identifies the system. The complete scan provides the information needed to narrow the failure mode."
+        },
+        "es": {
+          "title": "Anomalía del sistema de control de estabilidad (ESC/ESP)",
+          "explanation": "El control de estabilidad detectó una anomalía. El código base identifica el sistema. El resultado completo permite acotar el tipo de fallo."
+        },
+        "fr": {
+          "title": "Anomalie du système de contrôle de stabilité (ESC/ESP)",
+          "explanation": "Le contrôle de stabilité a détecté une anomalie. Le code de base identifie le système. Le relevé complet permet de préciser le type de défaut."
+        },
+        "de": {
+          "title": "Fehler der Stabilitätsregelung (ESC/ESP)",
+          "explanation": "Die Stabilitätsregelung hat einen Fehlerzustand erkannt. Der Basiscode bezeichnet das System. Der vollständige Diagnosebefund grenzt die Fehlerart ein."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c006c",
+        "stellantis-s2405000001-a#c006c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "e999bcbf31bab3bf7e156321cd5b2d54b896baa30c605f492100540ddc7e01fd"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "de0eeeacdfa56b00819688efb9df378f1e274e0f66a02300b31af9e04d43dc39"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "cbddb03d4e20df100c53ab8dcc1d400ff34ad925a347d830ac2de92a79b828d1"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c006c"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c006b",
+      "obd2-c006a",
+      "obd2-u0416"
+    ]
+  },
+  {
+    "id": "obd2-c0073",
+    "namespace": "obd2",
+    "code": "C0073",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Delivered drive torque monitor",
+          "explanation": "This code refers to the delivered drive torque value monitored by the chassis system. The vehicle-specific diagnostic details can identify the check that failed."
+        },
+        "es": {
+          "title": "Supervisión del par motriz entregado",
+          "explanation": "El código se refiere al valor de par motriz entregado que supervisa el sistema del chasis. El diagnóstico específico del vehículo permite precisar qué comprobación falló."
+        },
+        "fr": {
+          "title": "Surveillance du couple moteur fourni",
+          "explanation": "Le code concerne la valeur de couple moteur fourni surveillée par le système de châssis. Le diagnostic propre au véhicule peut préciser le contrôle en échec."
+        },
+        "de": {
+          "title": "Überwachung des abgegebenen Antriebsmoments",
+          "explanation": "Der Code betrifft den vom Fahrwerksystem überwachten Wert für das abgegebene Antriebsmoment. Die fahrzeugspezifische Diagnose kann die fehlgeschlagene Prüfung benennen."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0073",
+        "sae-j2012-dec2007#c0073"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "01c587194ce34e3c2897b2687c129d9f8b0599bef820145a14adb32e1cd320fd"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "43f5bc344f1657da770c9fbe5380ec3feb4df93404968e0322ba6667ef50583d"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "787e859315918e68950ba2211559662bc82fff47fd0ebb805389527362f4c5d5"
+        }
+      },
+      "saeReference": "sae-j2012-dec2007#c0073"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0001",
+      "obd2-c006c"
+    ]
+  },
+  {
+    "id": "obd2-c0077",
+    "namespace": "obd2",
+    "code": "C0077",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Low tire pressure detected (TPMS)",
+          "explanation": "The tire-pressure monitoring system reported low inflation pressure. The base code does not identify a specific wheel, threshold or failed component."
+        },
+        "es": {
+          "title": "Presión baja en neumáticos detectada (TPMS)",
+          "explanation": "El sistema de control de presión registró una presión de inflado baja. El código base no identifica una rueda, un umbral ni un componente averiado."
+        },
+        "fr": {
+          "title": "Pression de gonflage basse détectée (TPMS)",
+          "explanation": "Le système de surveillance de pression a signalé un sous-gonflage. Le code de base ne désigne ni une roue ni un seuil ni un composant défectueux."
+        },
+        "de": {
+          "title": "Niedriger Reifendruck erkannt (TPMS)",
+          "explanation": "Die Reifendrucküberwachung meldet einen zu niedrigen Fülldruck. Der Basiscode benennt weder ein bestimmtes Rad noch den Grenzwert oder ein defektes Bauteil."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0077",
+        "daimlerchrysler-pe14017-scan#c0077"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "a4be0e119db87e6c093e3270a9388fd56b350874a8ea2500379305fa9efe68c5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b99f01a2a130f84fa816067af09f5caad38261cfe0dad516b3fcbc24f9458683"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d7ec3d59d5d7ab5bee9fa7ec9db2393395d58ea70f944598328f4b178838d4c4"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0077"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0083"
+    ]
+  },
+  {
+    "id": "obd2-c0079",
+    "namespace": "obd2",
+    "code": "C0079",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Variable steering assist fault",
+          "explanation": "This monitor concerns the function that varies steering assistance. The base code does not define the assist technology or underlying fault."
+        },
+        "es": {
+          "title": "Anomalía de la asistencia variable de dirección",
+          "explanation": "El monitor se refiere a la función que varía la asistencia de dirección. El código base no determina la tecnología de asistencia ni la causa de la anomalía."
+        },
+        "fr": {
+          "title": "Anomalie de l’assistance variable de direction",
+          "explanation": "La surveillance concerne la fonction qui fait varier l’assistance de direction. Le code de base ne précise ni la technologie d’assistance ni l’origine du défaut."
+        },
+        "de": {
+          "title": "Fehler der variablen Lenkunterstützung",
+          "explanation": "Die Überwachung betrifft die Funktion zur Anpassung der Lenkunterstützung. Der Basiscode legt weder die Unterstützungstechnik noch die Fehlerursache fest."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0079",
+        "jlr-topix-2014-variable-effort#c0079"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "9fe1568b1cf0de17dcf97ec8d6a2fee3efa0052e19042951c610f5e62b3766af"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "aa07c66b3c69d36e6207e18638e9707bb6b9f7f0a54343a26ce63126ca9e7e1e"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1c5fec2133fb42d066e9c83f1abfedfd67537b4ab1af6a333b5ed374c600c955"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0079"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0051",
+      "obd2-u0131"
+    ]
+  },
+  {
+    "id": "obd2-c0083",
+    "namespace": "obd2",
+    "code": "C0083",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Tire pressure monitor malfunction indicator (TPMS)",
+          "explanation": "The code concerns the malfunction indicator for tire pressure monitoring. A separate code covers the detection of low inflation pressure."
+        },
+        "es": {
+          "title": "Indicador de fallo del control de presión de neumáticos (TPMS)",
+          "explanation": "El código se refiere al indicador de avería del sistema de control de presión. La detección de presión baja tiene un código distinto."
+        },
+        "fr": {
+          "title": "Témoin de défaut de surveillance de pression des pneus (TPMS)",
+          "explanation": "Le code concerne le témoin de dysfonctionnement de la surveillance de pression des pneus. La détection d’un sous-gonflage relève d’un code distinct."
+        },
+        "de": {
+          "title": "Störungsanzeige der Reifendrucküberwachung (TPMS)",
+          "explanation": "Der Code betrifft die Störungsanzeige der Reifendrucküberwachung. Für die Erkennung von zu niedrigem Fülldruck gibt es einen eigenen Code."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0083",
+        "sae-j2012-dec2007#c0083"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f833e1b39340aa3bbc1724b7256c0673310b341bf13e29075fc8258d3b62c8e5"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "b1de55121d44b6c741ce3f0c3a7e86a286dfdb8fa53230a3c0334fc2856d36fa"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "64568e00e00f8d11f3c0edfe9ab445d62d88f3020cec4cf168e5229b930016d3"
+        }
+      },
+      "saeReference": "sae-j2012-dec2007#c0083"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0077"
+    ]
+  },
+  {
+    "id": "obd2-c0500",
+    "namespace": "obd2",
+    "code": "C0500",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor circuit/open, left front",
+          "explanation": "The monitor flagged the electrical circuit for this wheel speed sensor under a circuit/open code. Whether the circuit is physically open and where the fault lies require diagnosis. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Circuito o posible circuito abierto del sensor de velocidad de la rueda delantera izquierda",
+          "explanation": "El monitor registró un código de circuito o posible circuito abierto del sensor de velocidad de esta rueda. Hay que diagnosticar si existe una apertura física y dónde se encuentra el fallo. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Circuit du capteur de vitesse de roue ou ouverture possible, avant gauche",
+          "explanation": "La surveillance a relevé un défaut de circuit ou une ouverture possible du circuit du capteur de vitesse de cette roue. Il faut établir par diagnostic si le circuit est réellement ouvert et localiser le défaut. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Stromkreis oder mögliche Unterbrechung, vorn links",
+          "explanation": "Die Überwachung meldet einen Stromkreisfehler oder eine mögliche Unterbrechung am Raddrehzahlsensor dieses Rades. Ob eine tatsächliche Unterbrechung vorliegt und wo der Fehler liegt, muss geprüft werden. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0500",
+        "gm-25-na-019#c0500",
+        "gm-23-obdg04a#c0500",
+        "ford-lincoln-corsair-wheel-speed#c0500"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "62e641bd51313757623ae39544989f295c025d4079d7c0d9ec2cf5f03246e7fa"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "e4be1750c6b51b8d481c016ce89192ad6bb790150dd4475db748197a01b69b58"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f0b0607c94d0228b6291d80618d86824731568590d5607731c58907bf117d3ef"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0500"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0031",
+      "obd2-c0032",
+      "obd2-c0501"
+    ]
+  },
+  {
+    "id": "obd2-c0501",
+    "namespace": "obd2",
+    "code": "C0501",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor range/performance, left front",
+          "explanation": "The wheel speed signal at this corner failed an expected range or performance check. The code does not establish an open circuit or a failed sensor. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del sensor de velocidad de la rueda delantera izquierda",
+          "explanation": "La señal de velocidad de esta rueda no superó una comprobación de rango o funcionamiento. El código no confirma un circuito abierto ni un sensor averiado. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du capteur de vitesse de roue, avant gauche",
+          "explanation": "Le signal de vitesse de cette roue a échoué à un contrôle de plage ou de fonctionnement. Le code ne confirme ni un circuit ouvert ni un capteur défaillant. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Bereich oder Funktion, vorn links",
+          "explanation": "Das Drehzahlsignal dieses Rades hat eine Bereichs- oder Funktionsprüfung nicht bestanden. Der Code belegt weder eine Leitungsunterbrechung noch einen defekten Sensor. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0501",
+        "gm-25-na-019#c0501",
+        "fca-08-010-16-b#c0501",
+        "stellantis-pe24018-21483p1#c0501",
+        "ford-lincoln-corsair-wheel-speed#c0501"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5aabc6e7d37ad4ea6694b3fa2adfc82a5b02bfbdb720dcddbee025d1a0cd9bf3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "973bd66c9ebdfc4108be0afe4843483aa11690e7fd55380cbc603b08f7e78c27"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c79261e426f349365fb3173e77753bf6f402cd1319e6d1f934caf4f633396692"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0501"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0031",
+      "obd2-c0030",
+      "obd2-c0500"
+    ]
+  },
+  {
+    "id": "obd2-c0506",
+    "namespace": "obd2",
+    "code": "C0506",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor circuit/open, right front",
+          "explanation": "The monitor flagged the electrical circuit for this wheel speed sensor under a circuit/open code. Whether the circuit is physically open and where the fault lies require diagnosis. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Circuito o posible circuito abierto del sensor de velocidad de la rueda delantera derecha",
+          "explanation": "El monitor registró un código de circuito o posible circuito abierto del sensor de velocidad de esta rueda. Hay que diagnosticar si existe una apertura física y dónde se encuentra el fallo. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Circuit du capteur de vitesse de roue ou ouverture possible, avant droite",
+          "explanation": "La surveillance a relevé un défaut de circuit ou une ouverture possible du circuit du capteur de vitesse de cette roue. Il faut établir par diagnostic si le circuit est réellement ouvert et localiser le défaut. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Stromkreis oder mögliche Unterbrechung, vorn rechts",
+          "explanation": "Die Überwachung meldet einen Stromkreisfehler oder eine mögliche Unterbrechung am Raddrehzahlsensor dieses Rades. Ob eine tatsächliche Unterbrechung vorliegt und wo der Fehler liegt, muss geprüft werden. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0506",
+        "gm-25-na-019#c0506",
+        "ford-lincoln-corsair-wheel-speed#c0506"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6d852c6cf193cb4527b5515c240c2d86a4d698aeed22be796d4f369911dd85da"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0c2d7d66c5bf3ed33d226394b7d4eaea380063ddac71ecbdd4b14e294effd239"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "56cbbb7f05569c4181ed670fb88d774722546b5e482f0a0d54f55a8c1e81d6e4"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0506"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0034",
+      "obd2-c0507"
+    ]
+  },
+  {
+    "id": "obd2-c0507",
+    "namespace": "obd2",
+    "code": "C0507",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor range/performance, right front",
+          "explanation": "The wheel speed signal at this corner failed an expected range or performance check. The code does not establish an open circuit or a failed sensor. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del sensor de velocidad de la rueda delantera derecha",
+          "explanation": "La señal de velocidad de esta rueda no superó una comprobación de rango o funcionamiento. El código no confirma un circuito abierto ni un sensor averiado. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du capteur de vitesse de roue, avant droite",
+          "explanation": "Le signal de vitesse de cette roue a échoué à un contrôle de plage ou de fonctionnement. Le code ne confirme ni un circuit ouvert ni un capteur défaillant. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Bereich oder Funktion, vorn rechts",
+          "explanation": "Das Drehzahlsignal dieses Rades hat eine Bereichs- oder Funktionsprüfung nicht bestanden. Der Code belegt weder eine Leitungsunterbrechung noch einen defekten Sensor. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0507",
+        "gm-25-na-019#c0507",
+        "fca-08-010-16-b#c0507",
+        "stellantis-pe24018-21483p1#c0507",
+        "ford-lincoln-corsair-wheel-speed#c0507"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "07b523ce0e7959d99f36106b8a1ec828de550db4de0c74eac37831a3c638c109"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ef05625f5dbe9ecc8f1b9261674f83ea95bc0cca637cdc0c31102d68641eec62"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6e4c143cb508bc6460f9ee6c95b8b8dadc8568d8dd66ee3e9c1a3fd0704ad62f"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0507"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0034",
+      "obd2-c0033",
+      "obd2-c0506"
+    ]
+  },
+  {
+    "id": "obd2-c050c",
+    "namespace": "obd2",
+    "code": "C050C",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor circuit/open, left rear",
+          "explanation": "The monitor flagged the electrical circuit for this wheel speed sensor under a circuit/open code. Whether the circuit is physically open and where the fault lies require diagnosis. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Circuito o posible circuito abierto del sensor de velocidad de la rueda trasera izquierda",
+          "explanation": "El monitor registró un código de circuito o posible circuito abierto del sensor de velocidad de esta rueda. Hay que diagnosticar si existe una apertura física y dónde se encuentra el fallo. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Circuit du capteur de vitesse de roue ou ouverture possible, arrière gauche",
+          "explanation": "La surveillance a relevé un défaut de circuit ou une ouverture possible du circuit du capteur de vitesse de cette roue. Il faut établir par diagnostic si le circuit est réellement ouvert et localiser le défaut. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Stromkreis oder mögliche Unterbrechung, hinten links",
+          "explanation": "Die Überwachung meldet einen Stromkreisfehler oder eine mögliche Unterbrechung am Raddrehzahlsensor dieses Rades. Ob eine tatsächliche Unterbrechung vorliegt und wo der Fehler liegt, muss geprüft werden. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c050c",
+        "gm-25-na-019#c050c",
+        "ford-lincoln-corsair-wheel-speed#c050c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d96ea11caa96c114d147d403e70351b581eeb13af66f809ed1fcf9f873760150"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "d5889f5ac023c2c157481dc819ef1a08265c9ab5885d4e763dd37a5aeda40238"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "3ed0a34254de0a9aa20f88db6656ca715426b59eee8d38fc7a71957aa26a172c"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c050c"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0037",
+      "obd2-c0038",
+      "obd2-c050d"
+    ]
+  },
+  {
+    "id": "obd2-c050d",
+    "namespace": "obd2",
+    "code": "C050D",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor range/performance, left rear",
+          "explanation": "The wheel speed signal at this corner failed an expected range or performance check. The code does not establish an open circuit or a failed sensor. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del sensor de velocidad de la rueda trasera izquierda",
+          "explanation": "La señal de velocidad de esta rueda no superó una comprobación de rango o funcionamiento. El código no confirma un circuito abierto ni un sensor averiado. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du capteur de vitesse de roue, arrière gauche",
+          "explanation": "Le signal de vitesse de cette roue a échoué à un contrôle de plage ou de fonctionnement. Le code ne confirme ni un circuit ouvert ni un capteur défaillant. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Bereich oder Funktion, hinten links",
+          "explanation": "Das Drehzahlsignal dieses Rades hat eine Bereichs- oder Funktionsprüfung nicht bestanden. Der Code belegt weder eine Leitungsunterbrechung noch einen defekten Sensor. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c050d",
+        "gm-25-na-019#c050d",
+        "fca-08-010-16-b#c050d",
+        "ford-lincoln-corsair-wheel-speed#c050d"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "c8fdfb053de888386a6bae70384e1a3053408022504cee03cc4af0273bf0e40c"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1152d6d55fbb8b46d72a64d155078b940eeb735e43edc63cb885ae6ed8f3e577"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "6c030007273a8e592f439a08c90b3f6bf17b2c81465d6a27e9b30ad69afe3dd2"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c050d"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0037",
+      "obd2-c0036",
+      "obd2-c050c"
+    ]
+  },
+  {
+    "id": "obd2-c0512",
+    "namespace": "obd2",
+    "code": "C0512",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor circuit/open, right rear",
+          "explanation": "The monitor flagged the electrical circuit for this wheel speed sensor under a circuit/open code. Whether the circuit is physically open and where the fault lies require diagnosis. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Circuito o posible circuito abierto del sensor de velocidad de la rueda trasera derecha",
+          "explanation": "El monitor registró un código de circuito o posible circuito abierto del sensor de velocidad de esta rueda. Hay que diagnosticar si existe una apertura física y dónde se encuentra el fallo. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Circuit du capteur de vitesse de roue ou ouverture possible, arrière droite",
+          "explanation": "La surveillance a relevé un défaut de circuit ou une ouverture possible du circuit du capteur de vitesse de cette roue. Il faut établir par diagnostic si le circuit est réellement ouvert et localiser le défaut. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Stromkreis oder mögliche Unterbrechung, hinten rechts",
+          "explanation": "Die Überwachung meldet einen Stromkreisfehler oder eine mögliche Unterbrechung am Raddrehzahlsensor dieses Rades. Ob eine tatsächliche Unterbrechung vorliegt und wo der Fehler liegt, muss geprüft werden. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0512",
+        "gm-25-na-019#c0512",
+        "ford-lincoln-corsair-wheel-speed#c0512"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "4bbbe663e910c29cd0577fab5823bc42490c0d8ddcd02bdbd2b1ceaa4f1e3773"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f9221696c9d9421c57912914f374bc4b843f366c557112b336c84382515f05ef"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "48296eb20ada9043212715de5030edb6a021410ba6c65c8fab406f33616aa194"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0512"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c003a",
+      "obd2-c003b",
+      "obd2-c0513"
+    ]
+  },
+  {
+    "id": "obd2-c0513",
+    "namespace": "obd2",
+    "code": "C0513",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Wheel speed sensor range/performance, right rear",
+          "explanation": "The wheel speed signal at this corner failed an expected range or performance check. The code does not establish an open circuit or a failed sensor. Ford service documentation for the Lincoln Corsair identifies this input as sensor A."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del sensor de velocidad de la rueda trasera derecha",
+          "explanation": "La señal de velocidad de esta rueda no superó una comprobación de rango o funcionamiento. El código no confirma un circuito abierto ni un sensor averiado. El manual de servicio de Ford para el Lincoln Corsair identifica esta entrada como sensor A."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement du capteur de vitesse de roue, arrière droite",
+          "explanation": "Le signal de vitesse de cette roue a échoué à un contrôle de plage ou de fonctionnement. Le code ne confirme ni un circuit ouvert ni un capteur défaillant. La documentation d’atelier Ford du Lincoln Corsair désigne cette entrée comme capteur A."
+        },
+        "de": {
+          "title": "Raddrehzahlsensor, Bereich oder Funktion, hinten rechts",
+          "explanation": "Das Drehzahlsignal dieses Rades hat eine Bereichs- oder Funktionsprüfung nicht bestanden. Der Code belegt weder eine Leitungsunterbrechung noch einen defekten Sensor. Die Ford-Werkstattunterlagen zum Lincoln Corsair bezeichnen diesen Eingang als Sensor A."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0513",
+        "gm-25-na-019#c0513",
+        "fca-08-010-16-b#c0513",
+        "ford-lincoln-corsair-wheel-speed#c0513"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "5ea09ab82726e61d4c409ddfbc4929865d141ae85c0f6e0eec1f46b4e1eac35a"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ac3e704dfb57dfa6a6361e61d7b17f4483766f7b75f07d7a9c5031ddb48a6f3f"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "8341f6d343a55bc574c96518923dff76aebb153d055031a6ec655fb9825450d8"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0513"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c003a",
+      "obd2-c0039",
+      "obd2-c0512"
+    ]
+  },
+  {
+    "id": "obd2-c0529",
+    "namespace": "obd2",
+    "code": "C0529",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "Steering angle sensor module calibration missing",
+          "explanation": "The monitor reports that the steering angle sensor module lacks the required calibration. The procedure and conditions for calibration are specific to the vehicle."
+        },
+        "es": {
+          "title": "Falta la calibración del módulo del sensor de ángulo del volante",
+          "explanation": "El monitor informa de que falta la calibración requerida del módulo del sensor de ángulo del volante. El procedimiento y sus condiciones dependen del vehículo."
+        },
+        "fr": {
+          "title": "Étalonnage du module de capteur d’angle du volant absent",
+          "explanation": "La surveillance signale l’absence de l’étalonnage requis du module de capteur d’angle du volant. La procédure et ses conditions dépendent du véhicule."
+        },
+        "de": {
+          "title": "Kalibrierung des Lenkwinkelsensormoduls fehlt",
+          "explanation": "Die Überwachung meldet, dass die erforderliche Kalibrierung des Lenkwinkelsensormoduls fehlt. Das Verfahren und seine Voraussetzungen sind fahrzeugspezifisch."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c0529",
+        "fca-gpop-9100119#c0529"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "017c7f8b462372194d1505a25664ac54526577b2a242058b0db6a1e6b33b780e"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "1a199405c34d728676f93f1e9f88e08198865d049b338a92e71d7760a5755b75"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "74b893c647156aad9a9664238617a48aa608c7098d603292e56fa1916e3da918"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c0529"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0051",
+      "obd2-u0126"
+    ]
+  },
+  {
+    "id": "obd2-c052b",
+    "namespace": "obd2",
+    "code": "C052B",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS pump motor control range/performance",
+          "explanation": "The ABS pump motor control failed a range or performance check. The code identifies the monitored control function. Further diagnosis establishes the cause."
+        },
+        "es": {
+          "title": "Rango o funcionamiento del mando del motor de la bomba ABS",
+          "explanation": "El mando del motor de la bomba ABS no superó una comprobación de rango o funcionamiento. El código identifica la función supervisada. La causa requiere diagnóstico."
+        },
+        "fr": {
+          "title": "Plage ou fonctionnement de la commande du moteur de pompe ABS",
+          "explanation": "La commande du moteur de pompe ABS a échoué à un contrôle de plage ou de fonctionnement. Le code identifie la fonction surveillée. Un diagnostic établit la cause."
+        },
+        "de": {
+          "title": "ABS-Pumpenmotoransteuerung, Bereich oder Funktion",
+          "explanation": "Die ABS-Pumpenmotoransteuerung hat eine Bereichs- oder Funktionsprüfung nicht bestanden. Der Code benennt die überwachte Funktion. Die Ursache muss diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c052b",
+        "mitsubishi-tsb-23-35-002#c052b",
+        "ford-2017-hev-obd-chassis#c052b"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "ffa7c486ced15a277c77591510f26f542a1308dced979ed190c15f700e992fc3"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "abe782c62608943bb16541682ef4a71f1973e25a05b248c05c2794f502c846b9"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f5f18d4b14bdb92bf3fcd5c8067280295fb2eba4002d9067940efb0678cef7da"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c052b"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0020",
+      "obd2-c052c"
+    ]
+  },
+  {
+    "id": "obd2-c052c",
+    "namespace": "obd2",
+    "code": "C052C",
+    "category": "chassis",
+    "scope": {
+      "kind": "standard"
+    },
+    "contentLevel": "basic",
+    "publication": "eligible",
+    "definition": {
+      "text": {
+        "en": {
+          "title": "ABS pump motor control circuit/open",
+          "explanation": "The ABS monitor flagged the electrical circuit that controls the pump motor. The scan code classifies a circuit or possible open condition. Diagnosis is needed to confirm its location and cause."
+        },
+        "es": {
+          "title": "Circuito o posible circuito abierto del mando del motor de la bomba ABS",
+          "explanation": "El ABS registró una anomalía en el circuito eléctrico que acciona el motor de la bomba. El código indica un fallo de circuito o una posible apertura. El diagnóstico debe confirmar su ubicación y causa."
+        },
+        "fr": {
+          "title": "Circuit de commande du moteur de pompe ABS ou ouverture possible",
+          "explanation": "L’ABS a relevé une anomalie dans le circuit électrique qui commande le moteur de pompe. Le code indique un défaut de circuit ou une ouverture possible. Le diagnostic doit en confirmer l’emplacement et la cause."
+        },
+        "de": {
+          "title": "ABS-Pumpenmotoransteuerung, Stromkreis oder mögliche Unterbrechung",
+          "explanation": "Das ABS hat eine Auffälligkeit im Stromkreis zur Ansteuerung des Pumpenmotors erkannt. Der Code bezeichnet einen Stromkreisfehler oder eine mögliche Unterbrechung. Ort und Ursache müssen diagnostiziert werden."
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checkedOn": "2026-12-31"
+      },
+      "evidence": [
+        "bmw-si-b12-32-14-sae-attachment#c052c",
+        "mitsubishi-tsb-23-35-002#c052c",
+        "ford-2017-hev-obd-chassis#c052c"
+      ],
+      "translationReviews": {
+        "es": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "2542c9a7703b2dc745f24b4a13b72cecb26f400626045e0d170dc1e3834d191d"
+        },
+        "fr": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "0a9e24d0ad51eb46c8557f6a647c22fe3595147e622203798920982c37fe2ce4"
+        },
+        "de": {
+          "reviewedOn": "2026-12-31",
+          "fingerprint": "f5b8be528a6767406a1af57c7f70bc095a82adc948b4bf5b1a51d7ad422c2172"
+        }
+      },
+      "saeReference": "bmw-si-b12-32-14-sae-attachment#c052c"
+    },
+    "checkBeforeYouReplace": [],
+    "relatedRecordIds": [
+      "obd2-c0020",
+      "obd2-c052b"
+    ]
+  }
+]

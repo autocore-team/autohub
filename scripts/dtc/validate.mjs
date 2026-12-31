@@ -84,16 +84,20 @@ function documentKey(source) {
   return JSON.stringify([source.publisher.toLowerCase(), source.documentNumber.toLowerCase()]);
 }
 
+function publicationDate({ publishedOn }) {
+  return publishedOn?.length === 7 ? publishedOn + '-01' : publishedOn;
+}
+
 function checkSources(sources, errors) {
   const sourceIndex = indexIds(sources, 'sources', errors);
   const latest = new Map();
   const locators = new Map();
   for (const source of sources) {
     const key = documentKey(source);
-    if (!latest.has(key) || latest.get(key) < source.publishedOn) latest.set(key, source.publishedOn);
     const fail = message => errors.push(source.id + ': ' + message);
-    const published = source.publishedOn.length === 7 ? source.publishedOn + '-01' : source.publishedOn;
-    if (!isDate(published) || !isDate(source.checkedOn) || source.checkedOn < published) {
+    const published = publicationDate(source);
+    if (published && (!latest.has(key) || latest.get(key) < published)) latest.set(key, published);
+    if (!isDate(source.checkedOn) || (published !== null && (!isDate(published) || source.checkedOn < published))) {
       fail('invalid publication or source check date');
     }
     try {
@@ -113,15 +117,16 @@ function checkSources(sources, errors) {
     }
   }
   for (const source of sources) {
+    const published = publicationDate(source);
     if (!source.supersededBy) {
-      if (source.publishedOn < latest.get(documentKey(source))) {
+      if (published && published < latest.get(documentKey(source))) {
         errors.push(source.id + ': a newer registered edition requires supersededBy');
       }
       continue;
     }
     const replacement = sourceIndex.get(source.supersededBy);
     if (!replacement || documentKey(replacement) !== documentKey(source)
-      || replacement.publishedOn <= source.publishedOn) {
+      || !published || !publicationDate(replacement) || publicationDate(replacement) <= published) {
       errors.push(source.id + ': replacement must be a registered newer edition of the same document');
     }
   }
@@ -150,8 +155,8 @@ function checkEvidence(entry, kind, scope, dtcKey, locators, fail) {
     if (status === 'verified' && source.supersededBy && kind !== 'definition') {
       fail(ref + ' is a superseded edition');
     }
-    const earliest = source.publishedOn.length === 7 ? source.publishedOn + '-01' : source.publishedOn;
-    if (checkedOn && checkedOn < earliest) fail(ref + ' postdates the verification');
+    const earliest = publicationDate(source);
+    if (earliest && checkedOn && checkedOn < earliest) fail(ref + ' postdates the verification');
   }
 }
 
@@ -204,6 +209,19 @@ export function validateCatalog(catalog) {
       }
     }
     checkEvidence(record.definition, 'definition', record.scope, dtcKey, locators, fail);
+    const { saeReference, evidence } = record.definition;
+    if (saeReference) {
+      const citation = locators.get(saeReference);
+      if (record.category !== 'chassis' || record.scope.kind !== 'standard'
+        || !evidence.includes(saeReference) || citation?.locator.confirmation !== 'full'
+        || citation.source.supersededBy) {
+        fail('SAE label needs a current, fully confirming standard Chassis citation');
+      }
+    }
+    if (record.publication === 'eligible' && evidence.length
+      && !evidence.some(ref => locators.has(ref) && locators.get(ref).locator.confirmation !== 'partial')) {
+      fail('partial citations alone cannot establish a public definition');
+    }
     const claims = record.claims ?? [];
     const checks = record.checkBeforeYouReplace ?? [];
     const allClaims = [...claims, ...checks];
