@@ -10572,5 +10572,2098 @@
         }
       }
     ]
+  },
+  {
+    "id": "bmw-si-b12-32-14-sae-attachment",
+    "title": "SAE P-Code List, attachment to BMW SI B12 32 14",
+    "publisher": "BMW of North America, LLC",
+    "documentNumber": "B123214 SAE P-Code List",
+    "publishedOn": "2015-07",
+    "edition": "July 2015 bulletin attachment",
+    "url": "https://bt-moto.s3.us-west-1.amazonaws.com/profile_bren/1721716785513-BMW%20Code%20List.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0001",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0001",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0001"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0002",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0002",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0002"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0003",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0003",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0003"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0004",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0004",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0004"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0010",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0010",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0010"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0011",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0011",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0011"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0014",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0014",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0014"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0015",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0015",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0015"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0018",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0018",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0018"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0019",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0019",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0019"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c001c",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C001C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C001C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c001d",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C001D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C001D"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0020",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0020",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0020"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0021",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0021",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0021"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0022",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0022",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0022"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0030",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0030",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0030"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0031",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0031",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0031"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0032",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0032",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0032"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0033",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0033",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0033"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0034",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0034",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0034"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0036",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0036",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0036"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0037",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0037",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0037"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0038",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0038",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0038"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0039",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0039",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0039"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c003a",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C003A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C003A"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c003b",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C003B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C003B"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0044",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0044",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0044"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0046",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0046",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0046"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0051",
+        "pdfPage": 1,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0051",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0051"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0061",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0061",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0061"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0062",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0062",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0062"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0063",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0063",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0063"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c006a",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C006A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006A"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c006b",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C006B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006B"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c006c",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C006C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0073",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0073",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0073"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0077",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0077",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0077"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0079",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0079",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0079"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0083",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0083",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0083"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0500",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0500",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0501",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0501",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0506",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0506",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0506"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0507",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0507",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c050c",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C050C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c050d",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C050D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050D"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0512",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0512",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0512"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0513",
+        "pdfPage": 2,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0513",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0513"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0529",
+        "pdfPage": 3,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C0529",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0529"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c052b",
+        "pdfPage": 3,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C052B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052B"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c052c",
+        "pdfPage": 3,
+        "section": "SAE-Code table, base code row; application and subtypes are vehicle-specific. C052C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ],
+    "copyHost": "BT Moto",
+    "revisionNotes": "BMW technical service attachment named in SI B12 32 14, July 2015. The public PDF is a third-party copy. The SAE Digital Annex edition used for the attachment is not identified."
+  },
+  {
+    "id": "mitsubishi-tsb-23-35-002",
+    "title": "Correction/addition of service brake and chassis electrical information",
+    "publisher": "Mitsubishi Motors North America, Inc.",
+    "documentNumber": "TSB-23-35-002",
+    "publishedOn": "2023-03",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10234008-0001.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0010",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0010",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0010"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0011",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0011",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0011"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0014",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0014",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0014"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0015",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0015",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0015"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0018",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0018",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0018"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0019",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C0019",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0019"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c001c",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C001C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C001C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c001d",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index, GST column. This application maps the wheel position and inlet/outlet function to its native code. C001D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C001D"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c052b",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index. GST mapping for pump motor DTC C1051-04. This locator corroborates pump motor scope. C052B",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052B"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c052c",
+        "pdfPage": 35,
+        "section": "Brake Control System DTC Index. GST mapping for pump motor DTC C1051-13. This locator corroborates pump motor scope. C052C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      }
+    ]
+  },
+  {
+    "id": "fca-s200500004-c",
+    "title": "ABS pump motor control, electrical failure",
+    "publisher": "FCA US LLC",
+    "documentNumber": "STAR S200500004 Rev C",
+    "publishedOn": "2020-09-10",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181550-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0020",
+        "pdfPage": 1,
+        "section": "Symptom/Vehicle Issue, pump motor control with general electrical failure subtype. C0020",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0020"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "fca-05-003-21",
+    "title": "Wheel speed sensor diagnostics",
+    "publisher": "FCA US LLC",
+    "documentNumber": "05-003-21",
+    "publishedOn": "2021-02-16",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10220615-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0031",
+        "pdfPage": 1,
+        "section": "Symptom/Condition, wheel positions and examples of circuit-current and signal-comparison subtypes. C0031",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0031"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0034",
+        "pdfPage": 1,
+        "section": "Symptom/Condition, wheel positions and examples of circuit-current and signal-comparison subtypes. C0034",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0034"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0037",
+        "pdfPage": 1,
+        "section": "Symptom/Condition, wheel positions and examples of circuit-current and signal-comparison subtypes. C0037",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0037"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c003a",
+        "pdfPage": 1,
+        "section": "Symptom/Condition, wheel positions and examples of circuit-current and signal-comparison subtypes. C003A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C003A"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "gm-21-na-177",
+    "title": "Service power steering message and C0051 symptom 58",
+    "publisher": "General Motors",
+    "documentNumber": "21-NA-177",
+    "publishedOn": "2021-11",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10205555-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0051",
+        "pdfPage": 1,
+        "section": "Condition, steering angle monitor for symptom 58 in the documented application. C0051",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0051"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "mazda-04-c0051-cx5",
+    "title": "TCS/DSC indicator with C0051:62",
+    "publisher": "Mazda Motor of America, Inc.",
+    "documentNumber": "04-003/13",
+    "publishedOn": "2013-09-17",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2013/SB-10059489-0335.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0051",
+        "pdfPage": 1,
+        "section": "Description, steering angle signal comparison for subtype 62 in the documented application. C0051",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0051"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "mazda-08-001-15",
+    "title": "TPMS, ABS and TCS/DSC warning lights and stored DTCs",
+    "publisher": "Mazda Motor of America, Inc.",
+    "documentNumber": "08-001/15",
+    "publishedOn": "2015-03-10",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2015/SB-10099694-2532.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0061",
+        "pdfPage": 2,
+        "section": "Diagnostic information, lateral acceleration, longitudinal acceleration and yaw-rate entries with a recorded subtype. C0061",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0061"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0062",
+        "pdfPage": 2,
+        "section": "Diagnostic information, lateral acceleration, longitudinal acceleration and yaw-rate entries with a recorded subtype. C0062",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0062"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0063",
+        "pdfPage": 2,
+        "section": "Diagnostic information, lateral acceleration, longitudinal acceleration and yaw-rate entries with a recorded subtype. C0063",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0063"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "fca-18-009-19-b",
+    "title": "Powertrain control module updates",
+    "publisher": "FCA US LLC",
+    "documentNumber": "18-009-19 Rev. B",
+    "publishedOn": "2019-05-09",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10162544-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0062",
+        "pdfPage": 1,
+        "section": "Symptom/Condition, longitudinal acceleration sensor entry. C0062",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0062"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "stellantis-s2405000001-a",
+    "title": "ABS module initialization after service replacement",
+    "publisher": "Stellantis US LLC",
+    "documentNumber": "S2405000001 Rev A",
+    "publishedOn": "2025-01",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11012875-0001.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c006a",
+        "pdfPage": 1,
+        "section": "STAR case DTC list, multi-axis acceleration sensor and stability system base meanings. C006A",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006A"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c006c",
+        "pdfPage": 1,
+        "section": "STAR case DTC list, multi-axis acceleration sensor and stability system base meanings. C006C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "daimlerchrysler-pe14017-scan",
+    "title": "DaimlerChrysler diagnostic scan submitted for NHTSA PE14-017",
+    "publisher": "DaimlerChrysler",
+    "documentNumber": "PE14-017 / INRD-PE14017-60920P",
+    "publishedOn": "2014-08-20",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/inv/2014/INRD-PE14017-60920P.PDF",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0077",
+        "pdfPage": 53,
+        "section": "DaimlerChrysler scan-tool display, wireless control module reports low tire pressure. C0077",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0077"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "gm-25-na-019",
+    "title": "ABS, traction and stability warnings with wheel speed DTCs",
+    "publisher": "General Motors",
+    "documentNumber": "25-NA-019",
+    "publishedOn": "2025-01",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11014138-0001.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0500",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0500",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c0501",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0501",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c0506",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0506",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0506"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c0507",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0507",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c050c",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C050C",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050C"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c050d",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C050D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050D"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c0512",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0512",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0512"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      },
+      {
+        "id": "c0513",
+        "pdfPage": 1,
+        "section": "Condition, wheel position for each code pair. The bulletin groups the two variants per wheel. C0513",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0513"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "partial"
+      }
+    ]
+  },
+  {
+    "id": "fca-08-010-16-b",
+    "title": "Diagnostic and system improvements",
+    "publisher": "FCA US LLC",
+    "documentNumber": "08-010-16 Rev. B",
+    "publishedOn": "2016-06-07",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10137049-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0501",
+        "pdfPage": 2,
+        "section": "Powertrain Control Module symptoms, wheel-specific signal rationality rows. C0501",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0507",
+        "pdfPage": 2,
+        "section": "Powertrain Control Module symptoms, wheel-specific signal rationality rows. C0507",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c050d",
+        "pdfPage": 2,
+        "section": "Powertrain Control Module symptoms, wheel-specific signal rationality rows. C050D",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050D"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      },
+      {
+        "id": "c0513",
+        "pdfPage": 2,
+        "section": "Powertrain Control Module symptoms, wheel-specific signal rationality rows. C0513",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0513"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "fca-gpop-9100119",
+    "title": "GPOP issue review: electronic power steering gear",
+    "publisher": "FCA US LLC",
+    "documentNumber": "GPOP 9100119",
+    "publishedOn": "2023-01-06",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10231683-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0529",
+        "pdfPage": 1,
+        "section": "Issue Description, C0529-00 identifies missing steering-angle module calibration. C0529",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0529"
+        ],
+        "scope": {
+          "kind": "standard"
+        },
+        "confirmation": "full"
+      }
+    ]
+  },
+  {
+    "id": "ford-2017-hev-obd-chassis",
+    "title": "2017 Model Year Ford HEV/PHEV OBD System Operation Summary",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "OBDSM1700_HEV",
+    "publishedOn": "2015-11-09",
+    "edition": null,
+    "url": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1700_HEV.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0001",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, TCS channel and valve assignments. Electrical failure is an implementation detail.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0001"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0002",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, TCS channel and valve assignments. Electrical failure is an implementation detail.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0002"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0003",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, TCS channel and valve assignments. Electrical failure is an implementation detail.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0003"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0004",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, TCS channel and valve assignments. Electrical failure is an implementation detail.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0004"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0022",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, C0022 booster solenoid family and distinct detailed checks.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0022"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0044",
+        "pdfPage": 202,
+        "section": "ABS DTC correspondence table, brake pressure sensor A and multiple application-specific checks.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0044"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c052b",
+        "pdfPage": 198,
+        "section": "ABS pump motor control monitors, range/performance versus circuit open. Documented Ford conditions apply only to that implementation.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c052c",
+        "pdfPage": 198,
+        "section": "ABS pump motor control monitors, range/performance versus circuit open. Documented Ford conditions apply only to that implementation.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C052C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-20-na-182",
+    "title": "Brake booster pump motor runs continuously with C0021",
+    "publisher": "General Motors",
+    "documentNumber": "20-NA-182",
+    "publishedOn": "2023-06-22",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10239076-0001.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0021",
+        "pdfPage": 1,
+        "section": "Condition, brake booster performance DTC for the documented application.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0021"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jlr-ssm71883",
+    "title": "Wheel speed sensor and tone wheel DTCs",
+    "publisher": "Jaguar Land Rover",
+    "documentNumber": "SSM71883",
+    "publishedOn": "2016-02-29",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10106167-9340.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0030",
+        "pdfPage": 1,
+        "section": "TOPIx DTC list, wheel position and tone wheel. Frequency error belongs to suffix 38.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0030"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0033",
+        "pdfPage": 1,
+        "section": "TOPIx DTC list, wheel position and tone wheel. Frequency error belongs to suffix 38.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0033"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0036",
+        "pdfPage": 1,
+        "section": "TOPIx DTC list, wheel position and tone wheel. Frequency error belongs to suffix 38.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0036"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0039",
+        "pdfPage": 1,
+        "section": "TOPIx DTC list, wheel position and tone wheel. Frequency error belongs to suffix 38.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0039"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fca-gpop-68253916",
+    "title": "Wheel speed sensor GPOP technical tip for the documented Ram application",
+    "publisher": "FCA US LLC",
+    "documentNumber": "NHTSA archive MC-10219741-9999",
+    "publishedOn": "2016-04-01",
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10219741-9999.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0030",
+        "pdfPage": 1,
+        "section": "Issue Description, left front tone wheel. General signal failure belongs to suffix 02.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0030"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-ranger-px-mkii-abs",
+    "title": "Ford Ranger PX MkII Workshop Manual",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "Workshop Manual 206-09",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://pdfcoffee.com/ford-ranger-px-mkii-workshop-manual-pdf-free.html",
+    "checkedOn": "2026-12-31",
+    "copyHost": "PDFCoffee",
+    "locators": [
+      {
+        "id": "c0032",
+        "section": "Section 206-09, ABS Module DTC Chart, wheel speed sensor supply. Short to ground belongs to subtype 11.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0032"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0038",
+        "section": "Section 206-09, ABS Module DTC Chart, wheel speed sensor supply. Short to ground belongs to subtype 11.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0038"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c003b",
+        "section": "Section 206-09, ABS Module DTC Chart, wheel speed sensor supply. Short to ground belongs to subtype 11.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C003B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jlr-evoque-l538-2014-abs",
+    "title": "Range Rover Evoque L538 Workshop Manual ABS DTC Index",
+    "publisher": "Jaguar Land Rover",
+    "documentNumber": "MY2014 L538 ABS DTC Index",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://lemon-manuals.la/Land%20Rover/2014/Range%20Rover%20Evoque%20Pure%2C%204D%20Utility/Repair%20and%20Diagnosis/Quick%20Lookups/DTC%20Index/Diagnostic%20Trouble%20Code%20Index%20DTC%3A%20Anti-Lock%20Braking%20System%20Control%20Module%20%28Abs%29%20--%20Range%20Rover%20EVOQUE%2FL538/",
+    "checkedOn": "2026-12-31",
+    "copyHost": "LEMON Manuals",
+    "locators": [
+      {
+        "id": "c0046",
+        "section": "ABS DTC Index, C0046-56. The index confirms the A/B designation. Invalid or incomplete configuration belongs to subtype 56.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0046"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chery-x55-dct-brakes",
+    "title": "X55 DCT Repair Manual, Brake Control System",
+    "publisher": "Chery Automobile Co., Ltd.",
+    "documentNumber": "Repair Manual 23-71",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://digitalkhodro.com/manuals/jIjlS_4LEFm_Repair-Manual-BRAKE-X55-DCT/view",
+    "checkedOn": "2026-12-31",
+    "copyHost": "Digital Khodro",
+    "locators": [
+      {
+        "id": "c006b",
+        "pdfPage": 71,
+        "section": "Brake Control System, C006B-00 stability system activity duration. Timings are application-specific.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C006B"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jlr-topix-2014-variable-effort",
+    "title": "Land Rover workshop material, diagnosis and testing",
+    "publisher": "Jaguar Land Rover",
+    "documentNumber": "Workshop DTC Index",
+    "publishedOn": "2014-09-23",
+    "edition": null,
+    "url": "https://www.fullfatrr.com/gallery/albums/userpics/10672/TPMS..pdf",
+    "checkedOn": "2026-12-31",
+    "copyHost": "FullFatRR",
+    "locators": [
+      {
+        "id": "c0079",
+        "pdfPage": 32,
+        "section": "Workshop DTC index, C0079-54 variable steering effort. Missing calibration belongs to subtype 54.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0079"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sae-j2012-dec2007",
+    "title": "Diagnostic Trouble Code Definitions",
+    "publisher": "SAE International",
+    "documentNumber": "SAE J2012 DEC2007",
+    "publishedOn": "2007-12",
+    "edition": "December 2007",
+    "url": "https://saemobilus.sae.org/standards/j2012_200712-diagnostic-trouble-code-definitions",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0073",
+        "section": "Appendix C0, Table C1, printed p. 22 (DEC2007).",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0073"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0083",
+        "section": "Appendix C0, Table C1, printed p. 22 (DEC2007).",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0083"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gm-23-obdg04a",
+    "title": "2023 OBD diagnostic system summary, electronic brake control",
+    "publisher": "General Motors",
+    "documentNumber": "23OBDG04A",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://service-info.gm.com/gsi/mode6/pdf/2023/23OBDG04A.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0500",
+        "pdfPage": 58,
+        "section": "EBCM summary, left front wheel speed sensor circuit/open.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stellantis-pe24018-21483p1",
+    "title": "Stellantis diagnostic readout filed in NHTSA PE24-018",
+    "publisher": "Stellantis US LLC",
+    "documentNumber": "PE24-018 / INRD-PE24018-21483P1",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://static.nhtsa.gov/odi/inv/2024/INRD-PE24018-21483P1.pdf",
+    "checkedOn": "2026-12-31",
+    "locators": [
+      {
+        "id": "c0501",
+        "pdfPage": 33,
+        "section": "Diagnostic scan summary. The documented PCM calls the corresponding wheel speed input sensor A.",
+        "confirmation": "partial",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0507",
+        "pdfPage": 33,
+        "section": "Diagnostic scan summary. The documented PCM calls the corresponding wheel speed input sensor A.",
+        "confirmation": "partial",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ford-lincoln-corsair-wheel-speed",
+    "title": "Lincoln Corsair Workshop Manual, Electric Powertrain Control",
+    "publisher": "Ford Motor Company",
+    "documentNumber": "Lincoln Corsair Workshop Manual",
+    "publishedOn": null,
+    "edition": null,
+    "url": "https://www.licorsair.com/lincoln_corsair_diagnosis_and_testing_electric_powertrain_control-2490.html",
+    "checkedOn": "2026-12-31",
+    "copyHost": "licorsair.com",
+    "locators": [
+      {
+        "id": "c0500",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0500:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0500"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0501",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0501:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0501"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0506",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0506:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0506"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0507",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0507:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0507"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c050c",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C050C:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050C"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c050d",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C050D:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C050D"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0512",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0512:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0512"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      },
+      {
+        "id": "c0513",
+        "section": "Electric Powertrain Control DTC Chart (SOBDMC), C0513:00.",
+        "confirmation": "full",
+        "supports": [
+          "definition"
+        ],
+        "dtcKeys": [
+          "obd2:C0513"
+        ],
+        "scope": {
+          "kind": "standard"
+        }
+      }
+    ]
   }
 ]

@@ -708,9 +708,9 @@
   </style>
   <link rel="stylesheet" href="assets/css/site-shell.css">
   <script src="assets/js/site-shell.js" defer></script>
-  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261229-2">
-  <script src="assets/js/dtc-index.js?v=20261230-6" defer></script>
-  <script src="assets/js/dtc-search.js?v=20261230-1" defer></script>
+  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261231-2">
+  <script src="assets/js/dtc-index.js?v=20261231-2" defer></script>
+  <script src="assets/js/dtc-search.js?v=20261231-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -758,7 +758,11 @@
       <article id="dtc-result" class="dtc-result" aria-labelledby="dtc-code" hidden>
         <h3 id="dtc-code" tabindex="-1"></h3>
         <p class="dtc-name" id="dtc-name"></p>
-        <p class="dtc-meta" id="dtc-category"></p>
+        <p class="dtc-meta"><span id="dtc-category"></span> <span class="dtc-language-badge" id="dtc-sae-definition" data-dtc-text="saeDefinition" hidden>SAE definition</span></p>
+        <aside class="dtc-reminder dtc-vehicle-interpretation" id="dtc-vehicle-interpretation" aria-labelledby="dtc-vehicle-interpretation-title" hidden>
+          <strong id="dtc-vehicle-interpretation-title" data-dtc-text="interpretationTitle">Vehicle-specific interpretation</strong>
+          <p data-dtc-text="interpretation">Some manufacturers use different definitions for this code. Check the vehicle model, model year, reporting control module and complete fault code before diagnosis.</p>
+        </aside>
         <p id="dtc-explanation"></p>
         <p id="dtc-result-reference" hidden><a id="dtc-result-reference-link" data-no-lang><span id="dtc-result-reference-label"></span> <span class="dtc-language-badge" id="dtc-result-reference-badge" hidden>EN</span></a></p>
         <aside class="dtc-reminder" aria-labelledby="dtc-reminder-title">

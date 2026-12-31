@@ -127,14 +127,17 @@ test('published code guides preserve the search language and appear only for mat
   }
 });
 
-test('the public index is reproducible and includes all 350 codes in four reviewed languages', async () => {
+test('the public index is reproducible and includes all 400 codes in four reviewed languages', async () => {
   assert.deepEqual(validateCatalog(catalog), []);
-  assert.equal(index.length, 350);
+  assert.equal(index.length, 400);
   for (const [path, content] of assets) {
     assert.equal(read('assets/' + path).replaceAll('\r\n', '\n'), content);
   }
   for (const entry of index) {
-    assert.deepEqual(Object.keys(entry).sort(), ['category', 'checkedOn', 'code', 'related', 'sources', 'text']);
+    const chassis = entry.category === 'chassis';
+    const keys = ['category', 'checkedOn', 'code', 'related', 'sources', 'text'];
+    if (chassis) keys.push('saeDefinition');
+    assert.deepEqual(Object.keys(entry).sort(), keys.sort());
     assert.deepEqual(Object.keys(entry.text), languages);
     assert.ok(entry.sources.every(source => new URL(source.url).protocol === 'https:'));
     for (const lang of languages) {
@@ -145,6 +148,8 @@ test('the public index is reproducible and includes all 350 codes in four review
       assert.equal(page.get('code').textContent, entry.code);
       assert.equal(page.get('name').textContent, entry.text[lang].title);
       assert.equal(page.get('explanation').textContent, entry.text[lang].explanation);
+      assert.equal(page.get('sae-definition').hidden, !chassis);
+      assert.equal(page.get('vehicle-interpretation').hidden, !chassis);
       assert.equal(page.get('checked').dateTime, entry.checkedOn);
       assert.equal(page.get('sources').children[0].children[0].href, entry.sources[0].url);
     }
@@ -392,14 +397,14 @@ test('localized row actions name their code and only guide links navigate to an 
 test('one input filters, pages and sorts the catalog without fetching cards', async () => {
   const page = open();
   await page.ready();
-  assert.equal(page.get('total').textContent, '350 codes');
-  assert.equal(page.get('count').textContent, '1–20 of 350 results');
+  assert.equal(page.get('total').textContent, '400 codes');
+  assert.equal(page.get('count').textContent, '1–20 of 400 results');
   assert.equal(shownCodes(page).length, 20);
   assert.equal(page.get('filters').hidden, false);
-  assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P', 'U']);
+  assert.deepEqual(page.get('filter-category').children.map(option => option.value), ['', 'P', 'C', 'U']);
   page.get('next').dispatchEvent(new Event('click'));
   await page.ready();
-  assert.equal(page.get('count').textContent, '21–40 of 350 results');
+  assert.equal(page.get('count').textContent, '21–40 of 400 results');
   page.get('sort').dispatchEvent(new Event('click'));
   await page.ready();
   assert.equal(shownCodes(page)[0], 'U0428');
@@ -446,7 +451,7 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   const filter = page.get('filter-category');
   assert.equal(page.get('filters').hidden, false);
-  assert.deepEqual(filter.children.map(option => option.value), ['', 'P', 'U']);
+  assert.deepEqual(filter.children.map(option => option.value), ['', 'P', 'C', 'U']);
   filter.value = 'U';
   filter.dispatchEvent(new Event('change'));
   await page.ready();
@@ -460,34 +465,38 @@ test('category choices follow the catalog and Clear resets the filter and query'
   await page.ready();
   assert.equal(filter.value, '');
   assert.equal(page.get('query').value, '');
-  assert.equal(page.get('count').textContent, '1–20 of 350 results');
+  assert.equal(page.get('count').textContent, '1–20 of 400 results');
 });
 
 test('shared numeric codes respect category filters without automatically opening a card', async () => {
   const names = {
-    en: ['All categories', 'P · Powertrain', 'U · Network'],
-    es: ['Todas las categorías', 'P · Tren motriz', 'U · Red'],
-    fr: ['Toutes les catégories', 'P · Groupe motopropulseur', 'U · Réseau'],
-    de: ['Alle Kategorien', 'P · Antriebsstrang', 'U · Netzwerk']
+    en: ['All categories', 'P · Powertrain', 'C · Chassis', 'U · Network'],
+    es: ['Todas las categorías', 'P · Tren motriz', 'C · Chasis', 'U · Red'],
+    fr: ['Toutes les catégories', 'P · Groupe motopropulseur', 'C · Châssis', 'U · Réseau'],
+    de: ['Alle Kategorien', 'P · Antriebsstrang', 'C · Fahrwerk', 'U · Netzwerk']
   };
-  const codes = new Set(index.map(record => record.code));
-  const sharedNumbers = [...codes]
-    .filter(code => code.startsWith('U') && codes.has('P' + code.slice(1)))
-    .map(code => code.slice(1));
-  assert.ok(sharedNumbers.includes('0100'));
+  const codesByNumber = new Map();
+  for (const code of index.map(record => record.code).sort()) {
+    const number = code.slice(1);
+    if (!codesByNumber.has(number)) codesByNumber.set(number, []);
+    codesByNumber.get(number).push(code);
+  }
+  assert.deepEqual(codesByNumber.get('0073'), ['C0073', 'P0073', 'U0073']);
+  assert.deepEqual(codesByNumber.get('0100'), ['P0100', 'U0100']);
+  const sharedNumbers = [...codesByNumber].filter(([, matches]) => matches.length > 1);
 
   for (const lang of languages) {
     const page = open('', lang);
     await page.ready();
     const category = page.get('filter-category');
     assert.deepEqual(category.children.map(option => option.textContent), names[lang]);
-    for (const number of sharedNumbers) {
-      for (const filter of ['', 'P', 'U']) {
+    for (const [number, matches] of sharedNumbers) {
+      for (const filter of ['', 'P', 'C', 'U']) {
         category.value = filter;
         category.dispatchEvent(new Event('change'));
         page.edit(number);
         await page.ready();
-        const expected = (filter ? [filter] : ['P', 'U']).map(prefix => prefix + number);
+        const expected = filter ? matches.filter(code => code.startsWith(filter)) : matches;
         assert.deepEqual(shownCodes(page), expected, lang + ' ' + number + ' ' + filter);
         page.submit(number);
         await page.ready();

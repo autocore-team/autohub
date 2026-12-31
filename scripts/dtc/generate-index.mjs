@@ -19,7 +19,7 @@ export function buildIndex(catalog) {
   for (const { code } of eligible) counts.set(code, (counts.get(code) ?? 0) + 1);
 
   return eligible.map(record => {
-    const { text, verification, evidence } = record.definition;
+    const { text, verification, evidence, saeReference } = record.definition;
     const translations = { en: text.en };
     for (const lang of languages.slice(1)) {
       if (isTranslationReviewed(record.definition, lang)) translations[lang] = text[lang];
@@ -31,8 +31,11 @@ export function buildIndex(catalog) {
       const url = new URL(source.url);
       if (locator.pdfPage) url.hash = 'page=' + locator.pdfPage;
       references.push({
-        label: source.publisher,
+        label: record.category === 'chassis' ? source.publisher + ' · ' + source.documentNumber
+          + (source.edition ? ' (' + source.edition + ')' : '') : source.publisher,
         url: url.href,
+        ...(source.copyHost ? { copyHost: source.copyHost } : {}),
+        ...(locator.confirmation ? { confirmation: locator.confirmation } : {}),
         ...(locator.pdfPage ? { page: locator.pdfPage } : { section: locator.section })
       });
     }
@@ -43,6 +46,7 @@ export function buildIndex(catalog) {
       text: translations,
       checkedOn: verification.checkedOn,
       sources: references,
+      ...(saeReference ? { saeDefinition: true } : {}),
       related: (record.relatedRecordIds ?? []).map(id => byId.get(id)).filter(code => counts.get(code) === 1)
     };
   });
@@ -53,16 +57,18 @@ function cardShard(rows, lang) {
   const sourceIds = new Map();
   const cards = rows.map(record => [
     record.code, (record.text[lang] ?? record.text.en).explanation, record.checkedOn, record.related,
-    record.sources.map(({ label, url, page, section }) => {
+    record.sources.map(({ label, url, page, section, copyHost, confirmation }) => {
       const sourceUrl = new URL(url);
       if (page) sourceUrl.hash = '';
-      const key = JSON.stringify([label, sourceUrl.href]);
+      const sourceEntry = [label, sourceUrl.href, ...(copyHost ? [copyHost] : [])];
+      const key = JSON.stringify(sourceEntry);
       if (!sourceIds.has(key)) {
         sourceIds.set(key, sources.length);
-        sources.push([label, sourceUrl.href]);
+        sources.push(sourceEntry);
       }
-      return [sourceIds.get(key), page ?? section];
-    })
+      return [sourceIds.get(key), page ?? section, ...(confirmation ? [confirmation] : [])];
+    }),
+    ...(record.saeDefinition ? [true] : [])
   ]);
   return { sources, cards };
 }

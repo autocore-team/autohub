@@ -95,6 +95,10 @@
 .dtc-reminder p {
   margin: .2rem 0 0;
 }
+.dtc-vehicle-interpretation {
+  padding: .55rem .7rem;
+  font-size: .9rem;
+}
 .dtc-result ul {
   margin: .2rem 0 .65rem;
   padding-inline-start: 1.2rem;
