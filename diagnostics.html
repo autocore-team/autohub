@@ -1,10 +1,9 @@
-<!DOCTYPE html>
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Diagnostic software for cars: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and universal tools. Check car year, protocol, cable and driver compatibility before downloading.">
+  <meta name="description" content="Search OBD-II trouble codes by code or description, read practical diagnostic guides, and find compatible diagnostic software and adapters for your car.">
   <link rel="canonical" href="https://d3orient.com/diagnostics.html">
   <!-- seo:start -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -12,8 +11,8 @@
   <meta name="theme-color" content="#0f766e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="D3 Orient">
-  <meta property="og:title" content="Diagnostic Software for Cars - OBD2, ELM327, VAG, Volvo, BMW | D3 Orient">
-  <meta property="og:description" content="Diagnostic software for cars: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and universal tools. Check car year, protocol, cable and driver compatibility before downloading.">
+  <meta property="og:title" content="Car Diagnostics: OBD-II Trouble Codes &amp; Diagnostic Tools | D3 Orient">
+  <meta property="og:description" content="Search OBD-II trouble codes by code or description, read practical diagnostic guides, and find compatible diagnostic software and adapters for your car.">
   <meta property="og:url" content="https://d3orient.com/diagnostics.html">
   <meta property="og:image" content="https://d3orient.com/assets/og/default.png">
   <meta property="og:image:width" content="1200">
@@ -21,12 +20,12 @@
   <meta property="og:image:alt" content="D3 Orient — Compare before you buy">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Diagnostic Software for Cars - OBD2, ELM327, VAG, Volvo, BMW | D3 Orient">
-  <meta name="twitter:description" content="Diagnostic software for cars: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and universal tools. Check car year, protocol, cable and driver compatibility before downloading.">
+  <meta name="twitter:title" content="Car Diagnostics: OBD-II Trouble Codes &amp; Diagnostic Tools | D3 Orient">
+  <meta name="twitter:description" content="Search OBD-II trouble codes by code or description, read practical diagnostic guides, and find compatible diagnostic software and adapters for your car.">
   <meta name="twitter:image" content="https://d3orient.com/assets/og/default.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Diagnostics","url":"https://d3orient.com/diagnostics.html","description":"Diagnostic software for cars: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and universal tools. Check car year, protocol, cable and driver compatibility before downloading.","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://d3orient.com/"},{"@type":"ListItem","position":2,"name":"Diagnostics","item":"https://d3orient.com/diagnostics.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Diagnostics","url":"https://d3orient.com/diagnostics.html","description":"Search OBD-II trouble codes by code or description, read practical diagnostic guides, and find compatible diagnostic software and adapters for your car.","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://d3orient.com/"},{"@type":"ListItem","position":2,"name":"Diagnostics","item":"https://d3orient.com/diagnostics.html"}]}]}</script>
   <!-- seo:end -->
-  <title>Diagnostic Software for Cars - OBD2, ELM327, VAG, Volvo, BMW | D3 Orient</title>
+  <title>Car Diagnostics: OBD-II Trouble Codes & Diagnostic Tools | D3 Orient</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -708,9 +707,10 @@
   </style>
   <link rel="stylesheet" href="assets/css/site-shell.css">
   <script src="assets/js/site-shell.js" defer></script>
-  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20261231-2">
+  <link rel="stylesheet" href="assets/css/dtc-search.css?v=20270101-1">
   <script src="assets/js/dtc-index.js?v=20261231-2" defer></script>
-  <script src="assets/js/dtc-search.js?v=20261231-2" defer></script>
+  <link rel="stylesheet" href="assets/css/diagnostics.css?v=20270101-3">
+  <script src="assets/js/dtc-search.js?v=20270101-3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -742,33 +742,55 @@
   </div>
 </header>
 
-  <main>
-    <section class="panel dtc-panel" id="dtc" aria-labelledby="dtc-title">
-      <h2 id="dtc-title" data-dtc-text="heading">Decode a fault code</h2>
-      <form class="dtc-form" id="dtc-form">
-        <label for="dtc-query" data-dtc-text="input">Search by code or description</label>
-        <div class="dtc-controls">
-          <input id="dtc-query" name="dtc" type="search" placeholder="e.g. P0420, 0335, oxygen sensor" autocapitalize="characters" autocomplete="off" spellcheck="false">
-          <button type="submit" data-dtc-text="search">Search</button>
-          <button type="button" class="dtc-secondary" id="dtc-clear" data-dtc-text="clear">Clear</button>
+  <main class="diagnostics-home">
+    <section class="dtc-panel" id="dtc" aria-labelledby="dtc-title">
+      <div class="diagnostics-intro">
+        <picture class="diagnostics-panorama">
+          <source media="(max-width: 600px)" srcset="assets/images/diagnostics/hero-mobile.webp" width="960" height="960">
+          <img src="assets/images/diagnostics/hero-desktop.webp" width="1862" height="845" fetchpriority="high" alt="">
+        </picture>
+        <div class="diagnostics-intro-inner">
+          <h1 id="dtc-title" data-i18n="diagnosticsHeading">Understand the problem.</h1>
+          <p class="diagnostics-lead" data-i18n="diagnosticsLead">Before replacing parts.</p>
+          <form class="dtc-form" id="dtc-form" role="search">
+            <label for="dtc-query" data-dtc-text="input">Search by code or description</label>
+            <div class="dtc-controls">
+              <input id="dtc-query" name="dtc" type="search" placeholder="Search by code or description…" autocapitalize="characters" autocomplete="off" spellcheck="false">
+              <button type="submit" class="dtc-search-button" data-dtc-label="search" aria-label="Search"></button>
+              <button type="button" class="dtc-secondary" id="dtc-clear" data-dtc-label="clear" aria-label="Clear"></button>
+            </div>
+          </form>
+          <div class="diagnostics-choices">
+            <a class="diagnostics-action" href="#dtc-catalog" data-dtc-search-entry data-i18n="haveCode">I have a code</a>
+            <a class="diagnostics-action" href="#symptoms" data-i18n="haveSymptom">I have a symptom</a>
+          </div>
         </div>
-      </form>
+      </div>
+      <div class="diagnostics-results">
       <p class="dtc-status" id="dtc-status" role="status"></p>
       <button type="button" class="dtc-secondary" id="dtc-retry-card" data-dtc-text="retry" hidden>Retry</button>
       <article id="dtc-result" class="dtc-result" aria-labelledby="dtc-code" hidden>
-        <h3 id="dtc-code" tabindex="-1"></h3>
-        <p class="dtc-name" id="dtc-name"></p>
-        <p class="dtc-meta"><span id="dtc-category"></span> <span class="dtc-language-badge" id="dtc-sae-definition" data-dtc-text="saeDefinition" hidden>SAE definition</span></p>
-        <aside class="dtc-reminder dtc-vehicle-interpretation" id="dtc-vehicle-interpretation" aria-labelledby="dtc-vehicle-interpretation-title" hidden>
-          <strong id="dtc-vehicle-interpretation-title" data-dtc-text="interpretationTitle">Vehicle-specific interpretation</strong>
-          <p data-dtc-text="interpretation">Some manufacturers use different definitions for this code. Check the vehicle model, model year, reporting control module and complete fault code before diagnosis.</p>
-        </aside>
-        <p id="dtc-explanation"></p>
-        <p id="dtc-result-reference" hidden><a id="dtc-result-reference-link" data-no-lang><span id="dtc-result-reference-label"></span> <span class="dtc-language-badge" id="dtc-result-reference-badge" hidden>EN</span></a></p>
-        <aside class="dtc-reminder" aria-labelledby="dtc-reminder-title">
-          <strong id="dtc-reminder-title" data-dtc-text="reminderTitle">Check before you replace</strong>
-          <p data-dtc-text="reminder">A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.</p>
-        </aside>
+        <div class="diagnostics-result-overview">
+          <div>
+            <h2 id="dtc-code" tabindex="-1"></h2>
+            <p class="dtc-name" id="dtc-name"></p>
+            <p class="dtc-meta"><span id="dtc-category"></span> <span class="dtc-language-badge" id="dtc-sae-definition" data-dtc-text="saeDefinition" hidden>SAE definition</span></p>
+            <aside class="dtc-reminder dtc-vehicle-interpretation" id="dtc-vehicle-interpretation" aria-labelledby="dtc-vehicle-interpretation-title" hidden>
+              <strong id="dtc-vehicle-interpretation-title" data-dtc-text="interpretationTitle">Vehicle-specific interpretation</strong>
+              <p data-dtc-text="interpretation">Some manufacturers use different definitions for this code. Check the vehicle model, model year, reporting control module and complete fault code before diagnosis.</p>
+            </aside>
+            <p id="dtc-explanation"></p>
+            <p id="dtc-result-reference" hidden><a id="dtc-result-reference-link" data-no-lang><span id="dtc-result-reference-label"></span> <span class="dtc-language-badge" id="dtc-result-reference-badge" hidden>EN</span></a></p>
+            <aside class="dtc-reminder" aria-labelledby="dtc-reminder-title">
+              <strong id="dtc-reminder-title" data-dtc-text="reminderTitle">Check before you replace</strong>
+              <p data-dtc-text="reminder">A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.</p>
+            </aside>
+          </div>
+          <figure class="diagnostics-result-figure" id="dtc-result-figure" hidden>
+            <img id="dtc-result-image" width="640" height="480" loading="lazy" decoding="async" alt="">
+            <figcaption class="dtc-meta" data-dtc-text="illustration">Illustration only. The pictured part may not be the cause.</figcaption>
+          </figure>
+        </div>
         <div class="dtc-meta"><strong data-dtc-text="sources">Source</strong><ul id="dtc-sources"></ul></div>
         <p class="dtc-meta"><strong data-dtc-text="checked">Checked</strong> <time id="dtc-checked"></time></p>
         <div id="dtc-related-section" hidden>
@@ -779,18 +801,60 @@
         <p class="dtc-status" id="dtc-copy-status" role="status"></p>
         <input id="dtc-copy-field" type="text" readonly hidden>
       </article>
-      <div id="dtc-guide-links">
-        <p><a href="dtc/p0128.html" data-dtc-reference="P0128" data-no-lang><span data-dtc-reference-label>P0128 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-        <p><a href="dtc/p0171.html" data-dtc-reference="P0171" data-no-lang><span data-dtc-reference-label>P0171 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-        <p><a href="dtc/p0300.html" data-dtc-reference="P0300" data-no-lang><span data-dtc-reference-label>P0300 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-        <p><a href="dtc/p0335.html" data-dtc-reference="P0335" data-no-lang><span data-dtc-reference-label>P0335 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
-        <p><a href="dtc/p0420.html" data-dtc-reference="P0420" data-no-lang><span data-dtc-reference-label>P0420 diagnostic guide</span> <span class="dtc-language-badge" hidden>EN</span></a></p>
+      <div id="dtc-catalog-in-search"></div>
       </div>
-      <div class="dtc-catalog-nav">
-        <a href="#software-catalog" data-dtc-text="software">Diagnostic software and adapters</a>
+    </section>
+
+    <div class="diagnostics-content">
+    <section class="diagnostics-section diagnostics-library" aria-labelledby="diagnostics-library-title">
+    <h2 id="diagnostics-library-title" data-i18n="libraryHeading">Library</h2>
+    <nav class="diagnostics-nav" aria-labelledby="diagnostics-library-title">
+      <a class="diagnostics-nav-card" href="#dtc-catalog" data-dtc-browse>
+        <img src="assets/images/diagnostics/nav-fault-codes.webp" width="480" height="360" loading="lazy" decoding="async" alt="">
+        <span><strong data-i18n="navFaults">Fault codes</strong><span data-i18n="navFaultsText">Browse the OBD-II database</span></span>
+        <span class="diagnostics-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="diagnostics-nav-card" href="#symptoms">
+        <img src="assets/images/diagnostics/nav-symptoms.webp" width="480" height="360" loading="lazy" decoding="async" alt="">
+        <span><strong data-i18n="navSymptoms">Symptoms</strong><span data-i18n="navSymptomsText">Find guides by what you notice</span></span>
+        <span class="diagnostics-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="diagnostics-nav-card" href="#diagnostic-tools">
+        <img src="assets/images/diagnostics/nav-tools.webp" width="480" height="360" loading="lazy" decoding="async" alt="">
+        <span><strong data-i18n="navTools">Diagnostic tools</strong><span data-i18n="navToolsText">Software, equipment and adapters</span></span>
+        <span class="diagnostics-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="diagnostics-nav-card" href="#diagnostic-guides">
+        <img src="assets/images/diagnostics/nav-guides.webp" width="480" height="360" loading="lazy" decoding="async" alt="">
+        <span><strong data-i18n="navGuides">Guides</strong><span data-i18n="navGuidesText">Read step-by-step diagnostic articles</span></span>
+        <span class="diagnostics-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    </section>
+
+    <section class="diagnostics-section diagnostics-featured" aria-labelledby="diagnostics-codes-title">
+      <div class="diagnostics-featured-content">
+      <h2 id="diagnostics-codes-title" data-i18n="codesHeading">OBD-II Trouble Codes</h2>
+      <ul class="diagnostics-featured-list" id="dtc-featured">
+      <!-- dtc-featured:start -->
+        <li><a href="?dtc=P0128#dtc" data-dtc-code="P0128"><strong>P0128</strong> <span data-dtc-featured="P0128" lang="en">Coolant temperature below the thermostat’s regulating range</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="?dtc=P0171#dtc" data-dtc-code="P0171"><strong>P0171</strong> <span data-dtc-featured="P0171" lang="en">Mixture too lean on bank 1</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="?dtc=P0300#dtc" data-dtc-code="P0300"><strong>P0300</strong> <span data-dtc-featured="P0300" lang="en">Random or multiple cylinder misfires</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="?dtc=P0335#dtc" data-dtc-code="P0335"><strong>P0335</strong> <span data-dtc-featured="P0335" lang="en">Crankshaft position sensor A circuit fault</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="?dtc=P0420#dtc" data-dtc-code="P0420"><strong>P0420</strong> <span data-dtc-featured="P0420" lang="en">Catalyst efficiency below threshold on bank 1</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+      <!-- dtc-featured:end -->
+      </ul>
+      <a class="diagnostics-action" href="#dtc-catalog" data-dtc-browse><span id="dtc-browse-label" data-dtc-text="browse">Browse all codes</span><span aria-hidden="true"> →</span></a>
       </div>
-      <details class="dtc-catalog" id="dtc-catalog" open hidden>
-        <summary><span id="dtc-catalog-title" data-dtc-text="database">OBD-II Trouble Code Database</span><span id="dtc-total" class="dtc-total"></span></summary>
+      <picture class="diagnostics-featured-art">
+        <source media="(min-width: 901px)" srcset="assets/images/diagnostics/nav-fault-codes.webp">
+        <img width="480" height="360" loading="lazy" decoding="async" alt="">
+      </picture>
+    </section>
+
+    <div id="dtc-catalog-home">
+      <details class="dtc-catalog dtc-panel" id="dtc-catalog">
+        <summary id="dtc-catalog-summary"><span id="dtc-catalog-title" data-dtc-text="database">OBD-II Trouble Code Database</span><span id="dtc-total" class="dtc-total"></span></summary>
         <div class="dtc-catalog-filters" id="dtc-filters" hidden>
           <label><span data-dtc-text="category">Category</span> <select id="dtc-filter-category"></select></label>
         </div>
@@ -810,12 +874,49 @@
           <button type="button" class="dtc-secondary" id="dtc-next" data-dtc-text="next">Next</button>
         </div>
       </details>
+    </div>
+
+    <section class="diagnostics-section" id="symptoms" aria-labelledby="diagnostics-symptoms-title" tabindex="-1">
+      <h2 id="diagnostics-symptoms-title" data-i18n="symptomsHeading">Find by Symptom</h2>
+      <p class="diagnostics-note" data-i18n="symptomsNote">These guides describe possible clues. A symptom alone cannot identify the cause.</p>
+      <ul class="diagnostics-symptom-list">
+        <li><a href="dtc/p0335.html#hot-no-start" data-no-lang data-diagnostics-guide><img src="assets/images/diagnostics/symptom-hard-starting.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span data-i18n="symptomStart">Hard starting</span><span class="dtc-language-badge" data-diagnostics-en hidden>EN</span></a></li>
+        <li><a href="dtc/p0171.html#symptoms" data-no-lang data-diagnostics-guide><img src="assets/images/diagnostics/symptom-rough-idle.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span data-i18n="symptomIdle">Rough idle</span><span class="dtc-language-badge" data-diagnostics-en hidden>EN</span></a></li>
+        <li><a href="dtc/p0300.html#symptoms" data-no-lang data-diagnostics-guide><img src="assets/images/diagnostics/symptom-loss-of-power.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span data-i18n="symptomPower">Loss of power</span><span class="dtc-language-badge" data-diagnostics-en hidden>EN</span></a></li>
+        <li><a href="dtc/p0128.html#faq" data-no-lang data-diagnostics-guide><img src="assets/images/diagnostics/symptom-high-fuel-consumption.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span data-i18n="symptomFuel">High fuel consumption</span><span class="dtc-language-badge" data-diagnostics-en hidden>EN</span></a></li>
+      </ul>
     </section>
 
-    <section class="hero" aria-label="Diagnostics overview">
+    <section class="diagnostics-section diagnostics-tools-intro" id="diagnostic-tools" aria-labelledby="diagnostics-tools-title">
+      <div class="diagnostics-tools-content">
+        <h2 id="diagnostics-tools-title" data-i18n="navTools">Diagnostic tools</h2>
+        <p class="diagnostics-note" data-i18n="toolsIntro">Find diagnostic software and adapters by vehicle, connection and diagnostic task.</p>
+        <a class="diagnostics-action" href="#software-catalog" data-diagnostics-tools><span data-i18n="toolsAction">Choose software &amp; adapters</span><span aria-hidden="true"> →</span></a>
+      </div>
+      <div class="diagnostics-tools-art">
+        <img src="assets/images/diagnostics/tools-software-adapters.webp" width="840" height="540" loading="lazy" decoding="async" alt="">
+      </div>
+    </section>
+
+    <section class="diagnostics-section" id="diagnostic-guides" aria-labelledby="diagnostics-guides-title">
+      <h2 id="diagnostics-guides-title" data-i18n="guidesHeading">Diagnostic Guides</h2>
+      <ul class="diagnostics-guides">
+      <!-- dtc-guides:start -->
+        <li><a class="diagnostics-guide" href="dtc/p0300.html" data-dtc-reference="P0300" data-no-lang><span class="diagnostics-guide-art"><img src="assets/images/diagnostics/guide-p0300.webp" width="640" height="480" loading="lazy" decoding="async" alt=""></span><span class="diagnostics-guide-code">P0300 <span class="dtc-language-badge" hidden>EN</span></span><strong data-i18n="guideP0300">Engine misfires</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="diagnostics-guide" href="dtc/p0171.html" data-dtc-reference="P0171" data-no-lang><span class="diagnostics-guide-art"><img src="assets/images/diagnostics/guide-p0171.webp" width="640" height="480" loading="lazy" decoding="async" alt=""></span><span class="diagnostics-guide-code">P0171 <span class="dtc-language-badge" hidden>EN</span></span><strong data-i18n="guideP0171">System too lean</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="diagnostics-guide" href="dtc/p0128.html" data-dtc-reference="P0128" data-no-lang><span class="diagnostics-guide-art"><img src="assets/images/diagnostics/guide-p0128.webp" width="640" height="480" loading="lazy" decoding="async" alt=""></span><span class="diagnostics-guide-code">P0128 <span class="dtc-language-badge" hidden>EN</span></span><strong data-i18n="guideP0128">Slow warm-up</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="diagnostics-guide" href="dtc/p0335.html" data-dtc-reference="P0335" data-no-lang><span class="diagnostics-guide-art"><img src="assets/images/diagnostics/guide-p0335.webp" width="640" height="480" loading="lazy" decoding="async" alt=""></span><span class="diagnostics-guide-code">P0335 <span class="dtc-language-badge" hidden>EN</span></span><strong data-i18n="guideP0335">Crankshaft position sensor</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="diagnostics-guide" href="dtc/p0420.html" data-dtc-reference="P0420" data-no-lang><span class="diagnostics-guide-art"><img src="assets/images/diagnostics/guide-p0420.webp" width="640" height="480" loading="lazy" decoding="async" alt=""></span><span class="diagnostics-guide-code">P0420 <span class="dtc-language-badge" hidden>EN</span></span><strong data-i18n="guideP0420">Catalyst efficiency</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>
+      <!-- dtc-guides:end -->
+      </ul>
+    </section>
+
+    <details class="diagnostics-tools-library" id="diagnostics-tools-library">
+      <summary data-i18n="toolsLibrary">Diagnostic software and adapters</summary>
+      <section class="hero" aria-labelledby="diagnostics-software-title">
       <div class="hero-main">
         <p class="eyebrow" data-i18n="heroEyebrow">D3 Orient diagnostics guide</p>
-        <h1 data-i18n="title">Diagnostic software for cars</h1>
+        <h2 id="diagnostics-software-title" data-i18n="title">Diagnostic software for cars</h2>
         <p class="lead" data-i18n="lead">OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and other diagnostic tools in one practical reference. Use this page to choose the right software path before you buy a cable, install drivers or connect to a car.</p>
         <ul class="quick-facts">
           <li><strong data-i18n="goalLabel">Goal</strong><span data-i18n="goalText">Find legal diagnostic software, official sources and compatible adapter types.</span></li>
@@ -1636,9 +1737,12 @@
       <p data-i18n="legalText">D3 Orient lists official sources and legitimate project pages. We do not sell free diagnostic software directly, and we do not host pirated builds, cracks or activators. Coding, flashing and service functions can damage vehicle modules if used incorrectly.</p>
     </section>
 
+    </details>
+
     <section class="report-box" aria-labelledby="reportLink">
       <h2><a id="reportLink" href="contact.html?lang=en&amp;topic=diagnostics" rel="nofollow" data-i18n="reportTitle">Report broken link or suggest software</a></h2>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -1668,7 +1772,35 @@
   <script>
     const translations = {
       en: {
-        metaDescription: 'Diagnostic software for cars: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and universal tools.',
+        diagnosticsHeading: "Understand the problem.",
+        diagnosticsLead: "Before replacing parts.",
+        haveCode: "I have a code", haveSymptom: "I have a symptom", libraryHeading: "Library",
+        navFaults: "Fault codes",
+        navFaultsText: "Browse the OBD-II database",
+        navSymptoms: "Symptoms",
+        navSymptomsText: "Find guides by what you notice",
+        navTools: "Diagnostic tools",
+        navToolsText: "Software, equipment and adapters",
+        navGuides: "Guides",
+        navGuidesText: "Read step-by-step diagnostic articles",
+        codesHeading: "OBD-II Trouble Codes",
+        symptomsHeading: "Find by Symptom",
+        symptomsNote: "These guides describe possible clues. A symptom alone cannot identify the cause.",
+        symptomStart: "Hard starting",
+        symptomIdle: "Rough idle",
+        symptomPower: "Loss of power",
+        symptomFuel: "High fuel consumption",
+        toolsIntro: "Find diagnostic software and adapters by vehicle, connection and diagnostic task.",
+        toolsAction: "Choose software & adapters",
+        toolsLibrary: "Diagnostic software and adapters",
+        guidesHeading: "Diagnostic Guides",
+        guideP0300: "Engine misfires",
+        guideP0171: "System too lean",
+        guideP0128: "Slow warm-up",
+        guideP0335: "Crankshaft position sensor",
+        guideP0420: "Catalyst efficiency",
+        pageTitle: "Car Diagnostics: OBD-II Trouble Codes & Diagnostic Tools | D3 Orient",
+        metaDescription: "Search OBD-II trouble codes by code or description, read practical diagnostic guides, and find compatible diagnostic software and adapters for your car.",
         tireCalculator: 'Tire Calculator', pcdDatabase: 'PCD Database', fuelCalculator: 'Fuel Cost Calculator', diagnostics: 'Diagnostics', engines: 'Engines', oilGuide: 'Oil Guide', guides: 'Guides', navAbout: 'About', navPrivacy: 'Privacy', navAffiliate: 'Affiliate Disclosure', navContact: 'Contact',
         heroEyebrow: 'D3 Orient diagnostics guide', title: 'Diagnostic software for cars',
         lead: 'OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota and other diagnostic tools in one practical reference. Use this page to choose the right software path before you buy a cable, install drivers or connect to a car.',
@@ -1702,7 +1834,35 @@
         searchPlaceholder: 'Search: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       es: {
-        metaDescription: 'Software de diagnóstico para coches: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota y herramientas universales.',
+        diagnosticsHeading: "Entiende el problema.",
+        diagnosticsLead: "Antes de cambiar piezas.",
+        haveCode: "Tengo un código", haveSymptom: "Tengo un síntoma", libraryHeading: "Biblioteca",
+        navFaults: "Códigos de avería",
+        navFaultsText: "Consulta la base de datos OBD-II",
+        navSymptoms: "Síntomas",
+        navSymptomsText: "Encuentra guías según lo que observes",
+        navTools: "Herramientas de diagnóstico",
+        navToolsText: "Software, equipos y adaptadores",
+        navGuides: "Guías",
+        navGuidesText: "Consulta las guías de diagnóstico paso a paso",
+        codesHeading: "Códigos de avería OBD-II",
+        symptomsHeading: "Busca por síntoma",
+        symptomsNote: "Estas guías recogen posibles indicios. Un síntoma por sí solo no permite identificar la causa.",
+        symptomStart: "Dificultad para arrancar",
+        symptomIdle: "Ralentí irregular",
+        symptomPower: "Pérdida de potencia",
+        symptomFuel: "Consumo elevado de combustible",
+        toolsIntro: "Encuentra software y adaptadores por vehículo, conexión y tarea de diagnóstico.",
+        toolsAction: "Elige software y adaptadores",
+        toolsLibrary: "Software y adaptadores de diagnóstico",
+        guidesHeading: "Guías de diagnóstico",
+        guideP0300: "Fallos de combustión",
+        guideP0171: "Mezcla demasiado pobre",
+        guideP0128: "Calentamiento lento",
+        guideP0335: "Sensor de posición del cigüeñal",
+        guideP0420: "Eficiencia del catalizador",
+        pageTitle: "Diagnóstico del automóvil: códigos OBD-II y herramientas | D3 Orient",
+        metaDescription: "Busca códigos OBD-II, consulta guías de diagnóstico y encuentra software y adaptadores compatibles con tu coche.",
         tireCalculator: 'Calculadora de neumáticos', pcdDatabase: 'Base PCD', fuelCalculator: 'Calculadora de combustible', diagnostics: 'Diagnóstico', engines: 'Motores', oilGuide: 'Guía de aceite', guides: 'Guías', navAbout: 'Acerca de', navPrivacy: 'Privacidad', navAffiliate: 'Divulgación de afiliados', navContact: 'Contacto',
         heroEyebrow: 'Guía de diagnóstico D3 Orient', title: 'Software de diagnóstico para coches',
         lead: 'OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota y otras herramientas en una referencia práctica.',
@@ -1736,7 +1896,35 @@
         searchPlaceholder: 'Buscar: FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       fr: {
-        metaDescription: 'Logiciels de diagnostic automobile : OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota et outils universels.',
+        diagnosticsHeading: "Comprenez le problème.",
+        diagnosticsLead: "Avant de remplacer des pièces.",
+        haveCode: "J’ai un code", haveSymptom: "J’ai un symptôme", libraryHeading: "Bibliothèque",
+        navFaults: "Codes défaut",
+        navFaultsText: "Consultez la base de données OBD-II",
+        navSymptoms: "Symptômes",
+        navSymptomsText: "Trouvez des guides selon vos observations",
+        navTools: "Outils de diagnostic",
+        navToolsText: "Logiciels, équipements et adaptateurs",
+        navGuides: "Guides",
+        navGuidesText: "Consultez les guides de diagnostic pas à pas",
+        codesHeading: "Codes défaut OBD-II",
+        symptomsHeading: "Rechercher par symptôme",
+        symptomsNote: "Ces guides présentent des indices possibles. Un symptôme seul ne permet pas d’identifier la cause.",
+        symptomStart: "Démarrage difficile",
+        symptomIdle: "Ralenti irrégulier",
+        symptomPower: "Perte de puissance",
+        symptomFuel: "Consommation élevée de carburant",
+        toolsIntro: "Trouvez des logiciels et adaptateurs par véhicule, type de connexion et opération de diagnostic.",
+        toolsAction: "Choisir un logiciel et un adaptateur",
+        toolsLibrary: "Logiciels et adaptateurs de diagnostic",
+        guidesHeading: "Guides de diagnostic",
+        guideP0300: "Ratés de combustion",
+        guideP0171: "Mélange trop pauvre",
+        guideP0128: "Montée en température lente",
+        guideP0335: "Capteur de position du vilebrequin",
+        guideP0420: "Efficacité du catalyseur",
+        pageTitle: "Diagnostic automobile : codes OBD-II et outils | D3 Orient",
+        metaDescription: "Recherchez des codes OBD-II, consultez les guides et trouvez des logiciels et adaptateurs compatibles avec votre voiture.",
         tireCalculator: 'Calculateur de pneus', pcdDatabase: 'Base PCD', fuelCalculator: 'Calculateur de carburant', diagnostics: 'Diagnostic', engines: 'Moteurs', oilGuide: "Guide d'huile", guides: 'Guides', navAbout: 'À propos', navPrivacy: 'Confidentialité', navAffiliate: 'Divulgation d’affiliation', navContact: 'Contact',
         heroEyebrow: 'Guide diagnostic D3 Orient', title: 'Logiciels de diagnostic automobile',
         lead: 'OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota et autres outils dans une référence pratique.',
@@ -1770,7 +1958,35 @@
         searchPlaceholder: 'Recherche : FORScan, VCDS, Volvo VIDA, ELM327, BMW, Opel, Toyota'
       },
       de: {
-        metaDescription: 'Diagnosesoftware für Autos: OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota und universelle Werkzeuge.',
+        diagnosticsHeading: "Das Problem verstehen.",
+        diagnosticsLead: "Bevor Sie Teile austauschen.",
+        haveCode: "Ich habe einen Code", haveSymptom: "Ich habe ein Symptom", libraryHeading: "Bibliothek",
+        navFaults: "Fehlercodes",
+        navFaultsText: "OBD-II-Datenbank durchsuchen",
+        navSymptoms: "Symptome",
+        navSymptomsText: "Ratgeber nach Beobachtung finden",
+        navTools: "Diagnosewerkzeuge",
+        navToolsText: "Software, Geräte und Adapter",
+        navGuides: "Ratgeber",
+        navGuidesText: "Schritt-für-Schritt-Anleitungen zur Diagnose lesen",
+        codesHeading: "OBD-II-Fehlercodes",
+        symptomsHeading: "Nach Symptomen suchen",
+        symptomsNote: "Die Ratgeber beschreiben mögliche Hinweise. Ein einzelnes Symptom reicht zur Ursachenbestimmung nicht aus.",
+        symptomStart: "Startschwierigkeiten",
+        symptomIdle: "Unruhiger Leerlauf",
+        symptomPower: "Leistungsverlust",
+        symptomFuel: "Hoher Kraftstoffverbrauch",
+        toolsIntro: "Finden Sie Diagnosesoftware und Adapter nach Fahrzeug, Verbindung und Diagnoseaufgabe.",
+        toolsAction: "Software und Adapter auswählen",
+        toolsLibrary: "Diagnosesoftware und Adapter",
+        guidesHeading: "Diagnose-Ratgeber",
+        guideP0300: "Verbrennungsaussetzer",
+        guideP0171: "Gemisch zu mager",
+        guideP0128: "Langsames Warmlaufen",
+        guideP0335: "Kurbelwellenpositionssensor",
+        guideP0420: "Katalysatorwirkungsgrad",
+        pageTitle: "Fahrzeugdiagnose: OBD-II-Fehlercodes und Werkzeuge | D3 Orient",
+        metaDescription: "Suchen Sie OBD-II-Fehlercodes, lesen Sie Diagnose-Ratgeber und finden Sie passende Diagnosesoftware und Adapter.",
         tireCalculator: 'Reifenrechner', pcdDatabase: 'PCD-Datenbank', fuelCalculator: 'Kraftstoffkostenrechner', diagnostics: 'Diagnose', engines: 'Motoren', oilGuide: 'Öl-Ratgeber', guides: 'Ratgeber', navAbout: 'Über uns', navPrivacy: 'Datenschutz', navAffiliate: 'Affiliate-Hinweis', navContact: 'Kontakt',
         heroEyebrow: 'D3 Orient Diagnose-Ratgeber', title: 'Diagnosesoftware für Autos',
         lead: 'OBD2, ELM327, KKL, VIDA/DICE, VAG, Volvo, BMW, Opel, Toyota und weitere Werkzeuge in einer praktischen Übersicht.',
@@ -2010,7 +2226,7 @@
 
     function translatePage() {
       document.documentElement.lang = lang;
-      document.title = `D3 Orient - ${t('title')}`;
+      document.title = t('pageTitle');
       document.querySelector('meta[name="description"]').setAttribute('content', t('metaDescription'));
       document.querySelectorAll('[data-i18n]').forEach((node) => {
         node.textContent = t(node.dataset.i18n);
@@ -2020,6 +2236,13 @@
       });
       document.querySelectorAll('.official-link:not([data-i18n])').forEach((node) => {
         node.textContent = t('officialSource');
+      });
+      document.querySelectorAll('[data-diagnostics-en]').forEach((badge) => { badge.hidden = lang === 'en'; });
+      document.querySelectorAll('[data-diagnostics-guide]').forEach((link) => {
+        const url = new URL(link.href);
+        if (lang === 'en') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', lang);
+        link.href = url.href;
       });
       reportLink.href = `contact.html?lang=${encodeURIComponent(lang)}&topic=diagnostics`;
       document.querySelectorAll('.meta-grid dt').forEach((node) => {
@@ -2097,6 +2320,21 @@
     });
     vehicleFindButton.addEventListener('click', renderVehicleResult);
 
+    const toolsLibrary = document.getElementById('diagnostics-tools-library');
+
+    function revealToolsTarget() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target || target === toolsLibrary || !toolsLibrary.contains(target)) return;
+      toolsLibrary.open = true;
+      target.scrollIntoView();
+    }
+
+    window.addEventListener('hashchange', revealToolsTarget);
+    document.querySelector('[data-diagnostics-tools]').addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      toolsLibrary.open = true;
+    });
+    revealToolsTarget();
     populateMakes();
     vehicleModule.disabled = vehicleTask.value !== 'codes';
     vehicleFinderSummary.textContent = t('chooseVehicle');
