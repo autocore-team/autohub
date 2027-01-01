@@ -15,6 +15,51 @@ const schema = JSON.parse(read(new URL('data/dtc/reference-page.schema.json', ro
 
 const diagnosticsUrl = code => '../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc';
 const pathFor = code => 'dtc/' + code.toLowerCase() + '.html';
+const featuredCodes = ['P0128', 'P0171', 'P0300', 'P0335', 'P0420'];
+const guideOrder = ['P0300', 'P0171', 'P0128', 'P0335', 'P0420'];
+const shortGuideTitles = {
+  P0300: 'Engine misfires',
+  P0171: 'System too lean',
+  P0128: 'Slow warm-up',
+  P0335: 'Crankshaft position sensor',
+  P0420: 'Catalyst efficiency'
+};
+
+function updateDiagnostics(catalog, definitions, html) {
+  const records = new Map(catalog.records.map(record => [record.id, record]));
+  const guides = new Map(definitions.map(data => [records.get(data.recordId).code, data]));
+  function replaceBlock(page, marker, rows) {
+    const start = '      <!-- ' + marker + ':start -->';
+    const end = '      <!-- ' + marker + ':end -->';
+    const head = page.indexOf(start);
+    const tail = page.indexOf(end);
+    if (head < 0 || tail < head || page.indexOf(start, head + start.length) !== -1 ||
+      page.indexOf(end, tail + end.length) !== -1) throw new Error('Invalid Diagnostics block ' + marker);
+    return page.slice(0, head + start.length) + '\n' + rows.join('\n') + '\n' + page.slice(tail);
+  }
+  const featured = featuredCodes.map(code => {
+    const definition = guides.get(code);
+    if (!definition) throw new Error('Missing featured DTC guide for ' + code);
+    const title = escapeHtml(records.get(definition.recordId).definition.text.en.title);
+    return '        <li><a href="?dtc=' + code + '#dtc" data-dtc-code="' + code + '">' +
+      '<strong>' + code + '</strong> <span data-dtc-featured="' + code + '" lang="en">' + title +
+      '</span><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>';
+  });
+  const order = [...guideOrder.filter(code => guides.has(code)), ...[...guides.keys()]
+    .filter(code => !guideOrder.includes(code)).sort()];
+  const guideCards = order.map(code => {
+    const title = shortGuideTitles[code] ?? guides.get(code).heading;
+    const key = shortGuideTitles[code] ? ' data-i18n="guide' + code + '"' : ' lang="en"';
+    const art = 'assets/images/diagnostics/guide-' + code.toLowerCase() + '.webp';
+    const image = fs.existsSync(new URL(art, root))
+      ? '<span class="diagnostics-guide-art"><img src="' + art + '" width="640" height="480" loading="lazy" decoding="async" alt=""></span>' : '';
+    return '        <li><a class="diagnostics-guide" href="' + pathFor(code) + '" data-dtc-reference="' + code +
+      '" data-no-lang>' + image + '<span class="diagnostics-guide-code">' + code +
+      ' <span class="dtc-language-badge" hidden>EN</span></span><strong' + key + '>' + escapeHtml(title) +
+      '</strong><span class="diagnostics-arrow" aria-hidden="true">→</span></a></li>';
+  });
+  return replaceBlock(replaceBlock(html, 'dtc-featured', featured), 'dtc-guides', guideCards);
+}
 
 function makePage(data, catalog, shell, referenceIds) {
   const shapeErrors = checkShape(data, schema);
@@ -217,21 +262,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (errors.length) throw new Error(errors.join('\n'));
     const definitions = fs.readdirSync(input).filter(file => file.endsWith('.json')).sort()
       .map(file => JSON.parse(read(new URL(file, input))));
-    const pages = buildReferencePages(catalog, definitions, read(new URL('diagnostics.html', root)));
+    const diagnosticsFile = new URL('diagnostics.html', root);
+    const diagnostics = read(diagnosticsFile);
+    const pages = buildReferencePages(catalog, definitions, diagnostics);
+    const updatedDiagnostics = updateDiagnostics(catalog, definitions, diagnostics);
     const expected = new Set(pages.map(page => page.path.split('/')[1]));
     for (const file of fs.existsSync(out) ? fs.readdirSync(out) : []) {
       if (file.endsWith('.html') && !expected.has(file)) throw new Error('Unmanaged DTC reference page: dtc/' + file);
     }
     const check = process.argv.includes('--check');
+    if (check && diagnostics !== updatedDiagnostics) {
+      throw new Error('Diagnostics code and guide cards are stale. Run npm run dtc:pages:generate.');
+    }
     if (!check) fs.mkdirSync(out, { recursive: true });
     for (const { path, html } of pages) {
       const file = new URL(path, root);
-      if (check) {
-        if (!fs.existsSync(file) || read(file) !== html) throw new Error(path + ' is stale. Run npm run dtc:pages:generate.');
-      } else {
-        fs.writeFileSync(file, html);
-      }
+      if (fs.existsSync(file) && read(file) === html) continue;
+      if (check) throw new Error(path + ' is stale. Run npm run dtc:pages:generate.');
+      fs.writeFileSync(file, html);
     }
+    if (!check && diagnostics !== updatedDiagnostics) fs.writeFileSync(diagnosticsFile, updatedDiagnostics);
     console.log('DTC reference pages ' + (check ? 'are current' : 'generated') + ' (' + pages.length + ').');
   } catch (error) {
     console.error(error.message);

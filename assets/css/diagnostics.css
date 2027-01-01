@@ -1,0 +1,805 @@
+body:has(.diagnostics-home) {
+  background: #fff;
+}
+
+.diagnostics-home {
+  --ink: #172625;
+  --muted: #4c6662;
+  --line: #cddfdb;
+  --bg: #edf7f5;
+  --accent: #095e57;
+  --brand-dark: #07544f;
+  --shadow: none;
+  --hero-bg: #070e11;
+  --hero-gutter: clamp(1.4rem, 4.65vw, 4.5rem);
+  max-width: none;
+  padding: 0;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body:has(.diagnostics-home) .site-header {
+  --site-shell-header: #080e10;
+  --site-shell-header-line: #172326;
+  --site-shell-link: #f5f7f7;
+  --site-shell-accent: #45e0d5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body:has(.diagnostics-home) .site-nav {
+  max-width: 100rem;
+  min-height: clamp(4.4rem, 7.5vw, 6rem);
+  padding-inline: clamp(1.4rem, 4.65vw, 4.5rem);
+}
+
+body:has(.diagnostics-home) .site-brand {
+  position: relative;
+  padding-bottom: .48em;
+  font-size: clamp(1.65rem, 3.3vw, 2.65rem);
+  font-weight: 780;
+  letter-spacing: -.04em;
+}
+
+body:has(.diagnostics-home) .site-brand span {
+  color: inherit;
+}
+
+body:has(.diagnostics-home) .site-brand::after {
+  content: "DIAGNOSTICS";
+  position: absolute;
+  inset: auto auto 0 0;
+  color: #d7ddde;
+  font-size: .41em;
+  font-weight: 600;
+  letter-spacing: .27em;
+}
+
+.diagnostics-home :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.diagnostics-home [id] {
+  scroll-margin-top: 1rem;
+}
+
+.diagnostics-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(26rem, 47.7vw, 48rem);
+  background: var(--hero-bg);
+  color: #fafbfb;
+}
+
+.diagnostics-panorama,
+.diagnostics-intro::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.diagnostics-panorama > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.diagnostics-panorama {
+  overflow: hidden;
+}
+
+.diagnostics-intro::before {
+  z-index: 0;
+  content: "";
+  background: linear-gradient(90deg, rgb(7 14 17 / 62%), rgb(7 14 17 / 30%) 38%, transparent 64%);
+  pointer-events: none;
+}
+
+.diagnostics-intro-inner {
+  position: relative;
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 2rem var(--hero-gutter);
+}
+
+.diagnostics-intro h1 {
+  max-width: 8.7em;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.5rem, 5.32vw, 5.15rem);
+  font-weight: 770;
+  line-height: 1.03;
+  letter-spacing: -.035em;
+}
+
+.diagnostics-lead {
+  margin: .55rem 0 0;
+  font-size: clamp(1.2rem, 2.65vw, 2.4rem);
+  line-height: 1.24;
+}
+
+.diagnostics-intro .dtc-form,
+.diagnostics-choices {
+  width: min(100%, clamp(22rem, 43vw, 42rem));
+}
+
+.diagnostics-intro .dtc-form {
+  margin-top: clamp(1.5rem, 3.65vw, 3.6rem);
+}
+
+.diagnostics-intro .dtc-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.diagnostics-intro .dtc-controls {
+  position: relative;
+  display: block;
+  max-width: none;
+}
+
+.diagnostics-intro #dtc-query {
+  display: block;
+  min-height: clamp(2.75rem, 4.4vw, 3.7rem);
+  padding: .5rem 3rem .5rem clamp(3rem, 5.5vw, 5rem);
+  border: 1px solid #e8eded;
+  border-radius: .65rem;
+  background: #fff;
+  color: #10191c;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.diagnostics-intro #dtc-query::placeholder {
+  color: #535b65;
+}
+
+.diagnostics-intro #dtc-query::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.diagnostics-intro .dtc-controls button {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #10191c;
+}
+
+.dtc-search-button {
+  inset-inline-start: .25rem;
+}
+
+.dtc-search-button::before {
+  content: "";
+  width: .86rem;
+  height: .86rem;
+  margin: 0 .23rem .23rem 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.dtc-search-button::after {
+  position: absolute;
+  content: "";
+  width: .48rem;
+  height: 2px;
+  margin: .93rem 0 0 .88rem;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+#dtc-clear {
+  inset-inline-end: .1rem;
+  font-size: 1.55rem;
+}
+
+#dtc-clear::before {
+  content: "×";
+}
+
+#dtc-query:placeholder-shown ~ #dtc-clear {
+  visibility: hidden;
+}
+
+.diagnostics-intro :focus-visible {
+  outline-color: #45e0d5;
+}
+
+.diagnostics-intro .dtc-controls button:focus-visible {
+  outline-color: #095e57;
+  outline-offset: -5px;
+}
+
+.diagnostics-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.7rem, 1.7vw, 1.5rem);
+  margin-top: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.diagnostics-choices .diagnostics-action {
+  justify-content: center;
+  min-height: clamp(2.9rem, 4.4vw, 3.7rem);
+  padding: .52rem .7rem;
+  border: 2px solid #13aea5;
+  border-radius: .62rem;
+  background: #087a75;
+  color: #fff;
+  font-size: clamp(1rem, 1.58vw, 1.36rem);
+  font-weight: 730;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.diagnostics-choices .diagnostics-action + .diagnostics-action {
+  border-color: #f5f8f8;
+  background: rgb(7 14 17 / 52%);
+  color: #fff;
+}
+
+.diagnostics-content,
+.diagnostics-results {
+  max-width: 83rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.diagnostics-content {
+  padding-bottom: 3rem;
+}
+
+.diagnostics-results .dtc-status:empty {
+  margin: 0;
+  min-height: 0;
+}
+
+.diagnostics-section,
+.diagnostics-tools-library,
+#dtc-catalog-home:has(> .dtc-catalog) {
+  margin-top: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.diagnostics-library {
+  margin-top: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.diagnostics-nav,
+.diagnostics-symptom-list,
+.diagnostics-guides {
+  display: grid;
+  gap: .75rem;
+}
+
+.diagnostics-nav {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 1.5vw, 1.3rem);
+}
+
+.diagnostics-nav-card,
+.diagnostics-guide,
+.diagnostics-symptom-list a,
+.diagnostics-featured-list a {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-guide,
+.diagnostics-symptom-list a {
+  min-height: 44px;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+}
+
+.diagnostics-nav-card,
+.diagnostics-featured-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+.diagnostics-nav-card {
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  min-height: 10rem;
+  aspect-ratio: 2.05;
+  padding: .9rem clamp(1rem, 1.8vw, 1.5rem);
+  overflow: hidden;
+  border-radius: .6rem;
+  background: var(--hero-bg);
+  color: #fff;
+}
+
+.diagnostics-nav-card::before,
+.diagnostics-nav-card > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.diagnostics-nav-card::before {
+  z-index: 0;
+  content: "";
+  background: linear-gradient(0deg, #070e11 2%, rgb(7 14 17 / 86%) 23%, transparent 70%);
+}
+
+.diagnostics-nav-card > span {
+  position: relative;
+}
+
+.diagnostics-nav-card strong,
+.diagnostics-nav-card strong + span {
+  display: block;
+}
+
+.diagnostics-nav-card strong {
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+
+.diagnostics-nav-card strong + span {
+  margin-top: .2rem;
+  font-size: .87rem;
+  color: #edf2f2;
+}
+
+.diagnostics-nav-card:hover {
+  text-decoration: none;
+}
+
+.diagnostics-guide:hover,
+.diagnostics-featured-list a:hover,
+.diagnostics-symptom-list a:hover {
+  background: #e5f3f0;
+  text-decoration: none;
+}
+
+.diagnostics-nav-card:hover strong,
+.diagnostics-guide:hover strong,
+.diagnostics-symptom-list a:hover span:first-of-type,
+.diagnostics-featured-list a:hover span:first-of-type {
+  text-decoration: underline;
+}
+
+.diagnostics-arrow {
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.diagnostics-nav-card .diagnostics-arrow {
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.diagnostics-section h2 {
+  margin-bottom: .75rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: -.02em;
+}
+
+.diagnostics-library h2 {
+  margin: 0 0 clamp(.85rem, 1.65vw, 1.4rem);
+  color: #080d0e;
+  font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+  font-weight: 780;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.diagnostics-note {
+  max-width: 55ch;
+  margin: 0 0 .85rem;
+  color: var(--muted);
+}
+
+.diagnostics-featured {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+
+.diagnostics-featured-content {
+  padding: clamp(.85rem, 3vw, 1.55rem);
+}
+
+.diagnostics-featured-art {
+  display: none;
+}
+
+.diagnostics-result-figure {
+  max-width: 22rem;
+  margin: .85rem 0;
+}
+
+.diagnostics-result-figure img {
+  display: block;
+  width: 100%;
+  border-radius: .5rem;
+}
+
+.diagnostics-result-figure figcaption {
+  margin-top: .35rem;
+}
+
+@media (min-width: 901px) {
+  .diagnostics-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .diagnostics-featured-art {
+    display: block;
+    position: relative;
+    background: var(--hero-bg);
+  }
+
+  .diagnostics-featured-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+  }
+
+  .diagnostics-featured-art::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(90deg, var(--bg), transparent 28%);
+  }
+
+  .diagnostics-result-overview:has(.diagnostics-result-figure:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 29%);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .diagnostics-result-figure {
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+.diagnostics-featured-list,
+.diagnostics-symptom-list,
+.diagnostics-guides {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.diagnostics-featured-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.diagnostics-featured-list a {
+  justify-content: start;
+  min-height: 44px;
+  padding: .35rem .25rem;
+}
+
+.diagnostics-featured-list strong,
+.diagnostics-guide-code {
+  color: var(--brand-dark);
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.diagnostics-featured-list strong {
+  flex: none;
+  white-space: nowrap;
+}
+
+.diagnostics-featured-list .diagnostics-arrow {
+  margin-inline-start: auto;
+}
+
+.diagnostics-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border-radius: .5rem;
+  background: var(--brand-dark);
+  color: white;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.diagnostics-featured .diagnostics-action {
+  margin-top: .8rem;
+}
+
+.diagnostics-symptom-list,
+.diagnostics-guides {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.diagnostics-guides {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.diagnostics-symptom-list {
+  grid-auto-rows: 1fr;
+}
+
+.diagnostics-symptom-list a {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: start;
+  gap: .55rem;
+  height: 100%;
+  font-weight: 630;
+  text-align: center;
+}
+
+.diagnostics-guide {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  height: 100%;
+}
+
+.diagnostics-guide .diagnostics-arrow {
+  margin-top: auto;
+}
+
+.diagnostics-guide:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+
+.diagnostics-home :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagnostics-nav-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.diagnostics-tools-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: .85rem;
+  background: #0c1519;
+  color: #fff;
+}
+
+.diagnostics-tools-content {
+  padding: clamp(1.15rem, 4vw, 3.25rem);
+}
+
+.diagnostics-tools-intro h2 {
+  font-size: clamp(1.65rem, 3.35vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.diagnostics-tools-intro .diagnostics-note {
+  color: #dce7e8;
+}
+
+.diagnostics-tools-intro .diagnostics-action {
+  background: #087a75;
+  border: 1px solid #13aea5;
+}
+
+.diagnostics-tools-intro :focus-visible {
+  outline-color: #45e0d5;
+}
+
+.diagnostics-tools-art {
+  align-self: stretch;
+  position: relative;
+}
+
+.diagnostics-tools-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.diagnostics-tools-art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #0c1519, transparent 26%);
+}
+
+.diagnostics-symptom-list img {
+  width: clamp(5rem, 7.5vw, 6rem);
+  border-radius: .55rem;
+}
+
+.diagnostics-guide-art {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: .4rem;
+}
+
+.diagnostics-guide-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagnostics-guide {
+    transition: border-color .2s ease;
+  }
+
+  .diagnostics-guide-art img {
+    transition: transform .25s ease;
+  }
+
+  .diagnostics-guide:is(:hover, :focus-visible) .diagnostics-guide-art img {
+    transform: scale(1.04);
+  }
+}
+
+.diagnostics-home .dtc-catalog,
+.diagnostics-tools-library {
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: 0 clamp(.55rem, 2vw, 1rem);
+}
+
+#dtc-catalog-in-search > .dtc-catalog {
+  margin-top: .95rem;
+}
+
+.diagnostics-tools-library summary {
+  padding: .75rem 0;
+  color: var(--brand-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diagnostics-tools-library > .hero {
+  margin-top: .75rem;
+}
+
+@media (max-width: 768px) {
+  .diagnostics-guides,
+  .diagnostics-symptom-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  body:has(.diagnostics-home) .site-nav {
+    gap: clamp(.75rem, 1.5vw, 1.25rem);
+  }
+
+  body:has(.diagnostics-home) .site-menu,
+  body:has(.diagnostics-home) .site-primary-nav {
+    gap: clamp(.6rem, 1.15vw, 1.25rem);
+  }
+
+  body:has(.diagnostics-home) .site-primary-nav a {
+    font-size: clamp(.8rem, 1.18vw, 1rem);
+    white-space: normal;
+    text-align: center;
+  }
+
+  body:has(.diagnostics-home) .site-language-switcher button {
+    padding-inline: clamp(.25rem, .45vw, .6rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .diagnostics-intro {
+    --hero-gutter: clamp(1rem, 5.5vw, 1.5rem);
+    min-height: 0;
+  }
+
+  .diagnostics-panorama > img {
+    height: auto;
+    transform: translateX(9%);
+  }
+
+  .diagnostics-intro::before {
+    background:
+      linear-gradient(180deg, transparent 39%, rgb(7 14 17 / 24%) 61%, #070e11 96%),
+      linear-gradient(90deg, #070e11 9%, rgb(7 14 17 / 46%) 31%, transparent 87%);
+  }
+
+  .diagnostics-intro-inner {
+    padding-block: clamp(1.6rem, 7vw, 2.6rem) clamp(1.75rem, 7.4vw, 2.8rem);
+  }
+
+  .diagnostics-intro h1 {
+    font-size: clamp(1.95rem, 9.05vw, 3.1rem);
+  }
+
+  .diagnostics-lead {
+    font-size: clamp(1.08rem, 4.75vw, 1.45rem);
+    margin-top: .55rem;
+  }
+
+  .diagnostics-intro .dtc-form,
+  .diagnostics-choices {
+    width: 100%;
+  }
+
+  .diagnostics-intro .dtc-form {
+    margin-top: clamp(3.2rem, 19.8vw, 6rem);
+  }
+
+  .diagnostics-intro #dtc-query {
+    padding-inline-end: .65rem;
+  }
+
+  .diagnostics-intro #dtc-query:not(:placeholder-shown) {
+    padding-inline-end: 3rem;
+  }
+
+  .diagnostics-choices,
+  .diagnostics-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diagnostics-choices {
+    margin-top: 1.2rem;
+  }
+
+  .diagnostics-nav-card {
+    aspect-ratio: 2.27;
+  }
+
+  .diagnostics-guide,
+  .diagnostics-symptom-list a {
+    padding: .65rem;
+  }
+
+  .diagnostics-symptom-list a {
+    gap: .45rem;
+  }
+
+  .diagnostics-symptom-list img {
+    width: clamp(4rem, 19.5vw, 5rem);
+  }
+
+  .diagnostics-tools-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diagnostics-tools-art img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .diagnostics-tools-art::after {
+    background: linear-gradient(180deg, #0c1519, transparent 24%);
+  }
+}

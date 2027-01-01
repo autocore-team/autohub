@@ -2,7 +2,7 @@
   const ui = {
     en: {
       heading: 'Decode a fault code', input: 'Search by code or description', search: 'Search', clear: 'Clear',
-      placeholder: 'e.g. P0420, 0335, oxygen sensor',
+      placeholder: 'Search by code or description…',
       empty: 'Enter a fault code to start.', invalid: 'Enter a five-character OBD-II code, such as P0301.',
       missing: 'This code is not in the D3 Orient database.', ambiguous: 'This code matches more than one entry. Check the diagnostic system reported by your scan tool.',
       found: 'Result for', unavailable: 'The fault code database could not be loaded.',
@@ -16,7 +16,8 @@
       reminder: 'A fault code identifies a detected condition. It does not necessarily mean that a particular component needs to be replaced.',
       copy: 'Copy link', copied: 'Link copied.', copyManual: 'Select and copy this link.',
       english: 'Available in English.', reference: '{code} diagnostic guide',
-      database: 'OBD-II Trouble Code Database', software: 'Diagnostic software and adapters',
+      illustration: 'Illustration only. The pictured part may not be the cause.',
+      database: 'OBD-II Trouble Code Database', browse: 'Browse all codes', browseTotal: 'Browse all {total} codes',
       code: 'Code', description: 'Description', details: 'Details', view: 'View', guide: 'Full guide',
       all: 'All categories', available: '{total} codes', range: '{first}–{last} of {total} results',
       none: 'No matching codes.', pageCount: '{page} of {pages}', previous: 'Previous', next: 'Next',
@@ -25,7 +26,7 @@
     },
     es: {
       heading: 'Descifra un código de avería', input: 'Buscar por código o descripción', search: 'Buscar', clear: 'Borrar',
-      placeholder: 'Ej.: P0420, 0335, oxígeno',
+      placeholder: 'Buscar por código o descripción…',
       empty: 'Introduce un código de avería para empezar.', invalid: 'Introduce un código OBD-II de cinco caracteres, como P0301.',
       missing: 'Este código no figura en la base de datos de D3 Orient.', ambiguous: 'Hay más de una entrada para este código. Comprueba qué sistema de diagnóstico indica tu escáner.',
       found: 'Resultado para', unavailable: 'No se pudo cargar la base de datos de códigos de avería.',
@@ -39,7 +40,8 @@
       reminder: 'Un código de avería indica una condición detectada. No significa necesariamente que haya que sustituir un componente concreto.',
       copy: 'Copiar enlace', copied: 'Enlace copiado.', copyManual: 'Selecciona y copia este enlace.',
       english: 'Disponible en inglés.', reference: 'Guía de diagnóstico de {code}',
-      database: 'Base de códigos de avería OBD-II', software: 'Software y adaptadores de diagnóstico',
+      illustration: 'Imagen ilustrativa. La pieza mostrada puede no ser la causa.',
+      database: 'Base de códigos de avería OBD-II', browse: 'Ver todos los códigos', browseTotal: 'Ver los {total} códigos',
       code: 'Código', description: 'Descripción', details: 'Detalles', view: 'Ver', guide: 'Guía completa',
       all: 'Todas las categorías', available: '{total} códigos', range: '{first}–{last} de {total} resultados',
       none: 'No hay códigos que coincidan.', pageCount: '{page} de {pages}', previous: 'Anterior', next: 'Siguiente',
@@ -48,7 +50,7 @@
     },
     fr: {
       heading: 'Décodez un code défaut', input: 'Rechercher par code ou description', search: 'Rechercher', clear: 'Effacer',
-      placeholder: 'Ex. P0420, 0335, oxygène',
+      placeholder: 'Chercher par code ou description…',
       empty: 'Saisissez un code défaut pour commencer.', invalid: 'Saisissez un code OBD-II à cinq caractères, par exemple P0301.',
       missing: 'Ce code ne figure pas dans la base de données de D3 Orient.', ambiguous: 'Ce code correspond à plusieurs entrées. Vérifiez le système de diagnostic indiqué par votre appareil.',
       found: 'Résultat pour', unavailable: 'Impossible de charger la base de données des codes défauts.',
@@ -62,7 +64,8 @@
       reminder: 'Un code défaut indique une anomalie détectée. Il ne signifie pas nécessairement qu’un composant précis doit être remplacé.',
       copy: 'Copier le lien', copied: 'Lien copié.', copyManual: 'Sélectionnez et copiez ce lien.',
       english: 'Disponible en anglais.', reference: 'Guide de diagnostic du code {code}',
-      database: 'Base de codes défaut OBD-II', software: 'Logiciels et adaptateurs de diagnostic',
+      illustration: 'Image illustrative. La pièce représentée n’est pas nécessairement en cause.',
+      database: 'Base de codes défaut OBD-II', browse: 'Voir tous les codes', browseTotal: 'Voir les {total} codes',
       code: 'Code', description: 'Description', details: 'Détails', view: 'Voir', guide: 'Guide complet',
       all: 'Toutes les catégories', available: '{total} codes', range: '{first}–{last} sur {total} résultats',
       none: 'Aucun code correspondant.', pageCount: '{page} sur {pages}', previous: 'Précédent', next: 'Suivant',
@@ -71,7 +74,7 @@
     },
     de: {
       heading: 'Fehlercode entschlüsseln', input: 'Nach Code oder Beschreibung suchen', search: 'Suchen', clear: 'Löschen',
-      placeholder: 'z. B. P0420, 0335, Lambdasonde',
+      placeholder: 'Code oder Beschreibung suchen…',
       empty: 'Geben Sie zunächst einen Fehlercode ein.', invalid: 'Geben Sie einen fünfstelligen OBD-II-Code ein, zum Beispiel P0301.',
       missing: 'Dieser Code ist in der Datenbank von D3 Orient nicht enthalten.', ambiguous: 'Zu diesem Code gibt es mehrere Einträge. Prüfen Sie, welches Diagnosesystem Ihr Lesegerät anzeigt.',
       found: 'Ergebnis für', unavailable: 'Die Fehlercode-Datenbank konnte nicht geladen werden.',
@@ -85,7 +88,8 @@
       reminder: 'Ein Fehlercode weist auf einen erkannten Zustand hin. Er bedeutet nicht zwangsläufig, dass ein bestimmtes Bauteil ausgetauscht werden muss.',
       copy: 'Link kopieren', copied: 'Link kopiert.', copyManual: 'Markieren und kopieren Sie diesen Link.',
       english: 'Auf Englisch verfügbar.', reference: 'Diagnoseleitfaden für {code}',
-      database: 'Datenbank für OBD-II-Fehlercodes', software: 'Diagnosesoftware und Adapter',
+      illustration: 'Abbildung zur Veranschaulichung. Das gezeigte Bauteil ist möglicherweise nicht die Ursache.',
+      database: 'Datenbank für OBD-II-Fehlercodes', browse: 'Alle Codes ansehen', browseTotal: 'Alle {total} Codes ansehen',
       code: 'Code', description: 'Beschreibung', details: 'Details', view: 'Ansehen', guide: 'Leitfaden',
       all: 'Alle Kategorien', available: '{total} Codes', range: '{first}–{last} von {total} Ergebnissen',
       none: 'Keine passenden Codes gefunden.', pageCount: '{page} von {pages}', previous: 'Zurück', next: 'Weiter',
@@ -103,7 +107,10 @@
   const catalog = get('catalog');
   const guides = new Map([...document.querySelectorAll('[data-dtc-reference]')]
     .map(link => [link.dataset.dtcReference, link]));
+  const featuredLabels = document.querySelectorAll('[data-dtc-featured]');
   const resultReferenceLink = get('result-reference-link');
+  const resultFigure = get('result-figure');
+  const resultImage = get('result-image');
   const copyStatus = get('copy-status');
   const copyField = get('copy-field');
   const manifest = window.D3_DTC_MANIFEST;
@@ -193,13 +200,18 @@
     for (const element of document.querySelectorAll('[data-dtc-text]')) {
       element.textContent = t[element.dataset.dtcText];
     }
+    for (const element of document.querySelectorAll('[data-dtc-label]')) {
+      element.setAttribute('aria-label', t[element.dataset.dtcLabel]);
+    }
     input.placeholder = t.placeholder;
-    for (const [code, link] of guides) {
+    if (Number.isInteger(manifest?.total)) {
+      get('browse-label').textContent = format(t.browseTotal, { total: new Intl.NumberFormat(lang).format(manifest.total) });
+    }
+    for (const link of guides.values()) {
       const url = new URL(link.href, window.location.href);
       if (lang === 'en') url.searchParams.delete('lang');
       else url.searchParams.set('lang', lang);
       link.href = url.href;
-      link.querySelector('[data-dtc-reference-label]').textContent = format(t.reference, { code });
       link.querySelector('.dtc-language-badge').hidden = lang === 'en';
     }
     copyField.setAttribute('aria-label', t.copyManual);
@@ -284,7 +296,6 @@
     } catch {
       if (started !== listRevision) return;
       hideCatalogRows();
-      get('guide-links').hidden = false;
       get('retry-list').hidden = false;
       get('count').textContent = t.unavailable;
       return;
@@ -295,7 +306,12 @@
       catalogLanguage = lang;
     }
     get('filters').hidden = data.availableCategories.size < 2;
-    get('guide-links').hidden = true;
+    for (const label of featuredLabels) {
+      const row = data.byCode.get(label.dataset.dtcFeatured);
+      if (!row) continue;
+      label.textContent = row.title;
+      label.lang = row.textLang;
+    }
     // Match the DEF acronym as a word. Keep accented French queries such as « déf » partial.
     const terms = input.value.trim().split(/\s+/).filter(Boolean).map(term => ({
       text: normalizeText(term), isDef: /^def$/i.test(term)
@@ -336,6 +352,8 @@
     copyField.hidden = true;
     copyField.value = '';
     get('result-reference').hidden = true;
+    resultFigure.hidden = true;
+    resultImage.removeAttribute('src');
     get('sae-definition').hidden = true;
     get('vehicle-interpretation').hidden = true;
     resultReferenceLink.removeAttribute('href');
@@ -411,10 +429,16 @@
       get('checked').dateTime = checkedOn;
       get('checked').textContent = date;
       get('result-reference-badge').hidden = lang === 'en';
-      if (guides.has(code)) {
-        resultReferenceLink.href = guides.get(code).href;
+      const guide = guides.get(code);
+      if (guide) {
+        resultReferenceLink.href = guide.href;
         get('result-reference-label').textContent = format(t.reference, { code });
         get('result-reference').hidden = false;
+        const imageSource = guide.querySelector('img')?.src;
+        if (imageSource) {
+          resultImage.setAttribute('src', imageSource);
+          resultFigure.hidden = false;
+        }
       }
       for (const [label, url] of links) addLink(get('sources'), label, url);
       for (const relatedCode of relatedCodes) {
@@ -437,8 +461,15 @@
     }
   }
 
+  function showCatalogForSearch(query) {
+    const destination = get(query ? 'catalog-in-search' : 'catalog-home');
+    if (catalog.parentNode !== destination) destination.append(catalog);
+    if (query) catalog.open = true;
+  }
+
   function selectCode(code, focusCard = false) {
     input.value = code;
+    showCatalogForSearch(code);
     activeQuery = code;
     if (category.value && !code.startsWith(category.value)) category.value = '';
     page = 0;
@@ -449,9 +480,12 @@
   }
 
   function restore() {
-    const query = new URL(window.location.href).searchParams.get('dtc');
+    const url = new URL(window.location.href);
+    const query = url.searchParams.get('dtc');
     activeQuery = query === null ? null : normalizeCode(query);
     input.value = activeQuery ?? '';
+    showCatalogForSearch(activeQuery);
+    catalog.open = Boolean(activeQuery || url.hash === '#dtc-catalog');
     if (valid(activeQuery ?? '') && category.value && !activeQuery.startsWith(category.value)) category.value = '';
     page = 0;
     renderCatalog();
@@ -459,7 +493,7 @@
   }
 
   input.addEventListener('input', () => {
-    if (input.value.trim()) catalog.open = true;
+    showCatalogForSearch(input.value.trim());
     if (activeQuery !== null && normalizeCode(input.value) !== activeQuery) {
       activeQuery = null;
       const url = new URL(window.location.href);
@@ -482,6 +516,7 @@
       return;
     }
     activeQuery = null;
+    showCatalogForSearch(query);
     writeUrl(emptyUrl());
     clearCard();
     page = 0;
@@ -490,10 +525,14 @@
 
   get('clear').addEventListener('click', () => {
     input.value = '';
+    showCatalogForSearch('');
+    catalog.open = false;
     category.value = '';
     activeQuery = null;
     page = 0;
-    writeUrl(emptyUrl());
+    const url = emptyUrl();
+    if (url.hash === '#dtc-catalog') url.hash = '';
+    writeUrl(url);
     clearCard();
     renderCatalog();
     input.focus();
@@ -508,6 +547,26 @@
   }
 
   get('rows').addEventListener('click', openLink);
+  get('featured').addEventListener('click', openLink);
+  for (const link of document.querySelectorAll('[data-dtc-search-entry]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      get('catalog-in-search').append(catalog);
+      catalog.open = true;
+      input.focus();
+    });
+  }
+  for (const link of document.querySelectorAll('[data-dtc-browse]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      catalog.open = true;
+      get('catalog-summary').focus();
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (new URL(window.location.href).hash === '#dtc-catalog') catalog.open = true;
+  });
   related.addEventListener('click', openLink);
   category.addEventListener('change', () => {
     page = 0;

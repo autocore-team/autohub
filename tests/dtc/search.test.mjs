@@ -20,7 +20,13 @@ class Element extends EventTarget {
   hidden = false;
   value = '';
   textContent = '';
-  append(...children) { this.children.push(...children); }
+  append(...children) {
+    for (const child of children) {
+      if (child.parentNode) child.parentNode.children = child.parentNode.children.filter(item => item !== child);
+      child.parentNode = this;
+      this.children.push(child);
+    }
+  }
   replaceChildren(...children) { this.children = children; }
   setAttribute(key, value) { this.attributes.set(key, value); }
   removeAttribute(key) { this.attributes.delete(key); }
@@ -41,15 +47,20 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true, i
     link.href = 'dtc/' + code.toLowerCase() + '.html';
     link.dataset.dtcReference = code;
     link.parentElement = new Element();
-    link.querySelector = selector => get(code + selector);
+    link.querySelector = selector => selector === 'img'
+      ? { src: 'https://d3orient.com/assets/images/diagnostics/guide-' + code.toLowerCase() + '.webp' }
+      : get(code + selector);
     return link;
   });
   const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder'];
   const localized = labels.map(key => Object.assign(new Element(), { dataset: { dtcText: key } }));
+  const searchButtons = ['search', 'clear'].map(key => Object.assign(get(key), { dataset: { dtcLabel: key } }));
   const document = Object.assign(new EventTarget(), {
     documentElement: { lang },
     getElementById: id => get(id.slice(4)),
-    querySelectorAll: selector => selector === '[data-dtc-reference]' ? references : localized,
+    querySelectorAll: selector => selector === '[data-dtc-reference]' ? references
+      : selector === '[data-dtc-text]' ? localized
+      : selector === '[data-dtc-label]' ? searchButtons : [],
     createElement: () => new Element()
   });
   const window = Object.assign(new EventTarget(), {
@@ -110,8 +121,10 @@ test('published code guides preserve the search language and appear only for mat
       const target = new URL(page.get('result-reference-link').href);
       assert.equal(target.pathname, '/dtc/' + code.toLowerCase() + '.html');
       assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
-      assert.equal(page.get('guide-links').hidden, true);
       assert.equal(page.get('result-reference').hidden, false);
+      assert.equal(page.get('result-figure').hidden, false);
+      assert.equal(page.get('result-image').attributes.get('src'),
+        'https://d3orient.com/assets/images/diagnostics/guide-' + code.toLowerCase() + '.webp');
       assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
       assert.ok(page.get('result-reference-label').textContent.includes(code));
       page.language('de');
@@ -119,9 +132,12 @@ test('published code guides preserve the search language and appear only for mat
       assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
       page.edit('P0430');
       assert.equal(page.get('result-reference').hidden, true);
+      assert.equal(page.get('result-figure').hidden, true);
+      assert.equal(page.get('result-image').attributes.has('src'), false);
       page.submit('P0430');
       await page.ready();
       assert.equal(page.get('result-reference').hidden, true);
+      assert.equal(page.get('result-figure').hidden, true);
       assert.equal(page.get(code + '.dtc-language-badge').hidden, false);
     }
   }
@@ -356,17 +372,19 @@ const shownCodes = page => Array.from(page.get('rows').children, row => row.chil
 
 test('localized row actions name their code and only guide links navigate to an article', async () => {
   const expected = {
-    en: ['View', 'Full guide', 'e.g. P0420, 0335, oxygen sensor'],
-    es: ['Ver', 'Guía completa', 'Ej.: P0420, 0335, oxígeno'],
-    fr: ['Voir', 'Guide complet', 'Ex. P0420, 0335, oxygène'],
-    de: ['Ansehen', 'Leitfaden', 'z. B. P0420, 0335, Lambdasonde']
+    en: ['View', 'Full guide', 'Search by code or description…', 'Search', 'Clear'],
+    es: ['Ver', 'Guía completa', 'Buscar por código o descripción…', 'Buscar', 'Borrar'],
+    fr: ['Voir', 'Guide complet', 'Chercher par code ou description…', 'Rechercher', 'Effacer'],
+    de: ['Ansehen', 'Leitfaden', 'Code oder Beschreibung suchen…', 'Suchen', 'Löschen']
   };
   const page = open();
   page.edit('P01');
-  for (const [lang, [view, guide, placeholder]] of Object.entries(expected)) {
+  for (const [lang, [view, guide, placeholder, searchLabel, clearLabel]] of Object.entries(expected)) {
     page.language(lang);
     await page.ready();
     assert.equal(page.get('query').placeholder, placeholder);
+    assert.equal(page.get('search').attributes.get('aria-label'), searchLabel);
+    assert.equal(page.get('clear').attributes.get('aria-label'), clearLabel);
     const rows = page.get('rows');
     const airflowRow = rows.children.find(row => row.children[0].children[0].textContent === 'P0101');
     const [codeLink] = airflowRow.children[0].children;
@@ -596,4 +614,20 @@ test('Diagnostics retains finder, catalog and versioned scripts alongside the ac
   assert.match(html, /dtc-search\.css\?v=\d+-\d+"/);
   assert.match(html, /dtc-index\.js\?v=\d+-\d+" defer/);
   assert.match(html, /dtc-search\.js\?v=\d+-\d+" defer/);
+});
+
+test('Diagnostics opens the same catalog beside the search and returns it to the featured section on Clear', async () => {
+  const page = open();
+  await page.ready();
+  const catalog = page.get('catalog');
+  assert.equal(catalog.parentNode, page.get('catalog-home'));
+  page.edit('P03');
+  await page.ready();
+  assert.equal(catalog.parentNode, page.get('catalog-in-search'));
+  assert.equal(catalog.open, true);
+  page.get('clear').dispatchEvent(new Event('click'));
+  await page.ready();
+  assert.equal(catalog.parentNode, page.get('catalog-home'));
+  assert.equal(catalog.open, false);
+  assert.deepEqual(page.requests, ['dtc/list-en.json']);
 });
