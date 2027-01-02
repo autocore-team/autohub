@@ -36,13 +36,15 @@ function sitemapXml(type, entry, urls) {
     ...urls.map((url) => `  <${entry}><loc>${escapeHtml(url)}</loc></${entry}>`), `</${type}>`, ''].join('\n');
 }
 
-export function sitemapOutputs(root, siteFiles, { pcdPages, enginePages, i18nPages }) {
+export function sitemapOutputs(root, siteFiles, { pcdPages, enginePages, i18nPages, plannedDtcPages }) {
   const mappedPaths = new Set([...pcdPages, ...enginePages, ...i18nPages].map(({ path }) => path));
   const core = siteFiles.filter((file) => {
     if (mappedPaths.has(file) || file.startsWith('pcd/') || file.startsWith('engines/')) return false;
+    if (plannedDtcPages && file.startsWith('dtc/')) return false;
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     return !isUtilityPage(html) && !isRedirectPage(html);
   });
+  if (plannedDtcPages) core.push(...plannedDtcPages.map(({ path }) => path));
   const contents = [core, ...[pcdPages, enginePages, i18nPages].map((pages) => pages.map((entry) => entry.path))];
   const urls = (files) => files.map((file) => file === 'index.html' ? publicOrigin + '/' : publicOrigin + '/' + file).sort();
   return new Map([...sitemapChildren.map((child, index) => [child, sitemapXml('urlset', 'url', urls(contents[index]))]),

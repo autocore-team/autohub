@@ -5,7 +5,7 @@
 - Add or update records in `data/dtc/records/*.json`. Keep one JSON array per batch or diagnostic system.
 - Add source editions and page or section locators to `data/dtc/sources.json`. Check the assembled catalog against `data/dtc/schema.json`.
 - Run `npm run dtc:validate` to validate the catalog, `npm run dtc:test` to exercise the rules, or `npm run dtc:check` to run both. The full `npm test` also runs both DTC checks. Validation is offline.
-- Run `npm run dtc:generate` after changing a definition, source or translation review. Commit the generated `assets/js/dtc-index.js` with the inputs. The offline check rejects a stale index. Diagnostics uses this index to display verified, eligible OBD-II definitions. There are no standalone code pages.
+- Run `npm run dtc:generate` after changing a definition, source or translation review. Commit the generated `assets/js/dtc-index.js` and `assets/dtc/*.json` with the inputs. The offline check rejects stale search assets. Diagnostics uses these assets to display verified, eligible OBD-II definitions. Reviewed standalone articles have separate editorial JSON records.
 
 ## Record and review workflow
 
@@ -53,6 +53,9 @@ The checks enforce the data contract, including that definition evidence points 
 
 The English reference at `dtc/p0420.html` combines the published definition from the canonical record with reviewed editorial content in `data/dtc/reference-pages/p0420.json`. The basic catalog record and public search index do not include the editorial claims. Each claim cites a document, PDF page and section. Each document records its applicability. Cite a catalog document via its existing ID and use the exact source passage for each additional claim.
 
-For another reference, add a separate JSON file under `data/dtc/reference-pages/` and reference the exact ID of a verified, eligible, unambiguous record. The template creates the canonical URL, breadcrumbs and Diagnostics links from the code. Review the content and its sources for the exact stated scope. Add a crawlable inbound link and update the public page contract for the new URL.
+1. Add a separate JSON file under `data/dtc/reference-pages/` for the exact ID of a verified, eligible, unambiguous OBD-II record. Files in this directory are publication inputs. Keep editorial drafts elsewhere.
+2. Follow `data/dtc/reference-page.schema.json`. Review the original text, applicability, sources and cited passages, then record the review date. Include a current catalog source for the canonical definition even if the article uses its own definition wording. Cite a page number for PDF evidence.
+3. Run `npm run dtc:pages:generate`. It validates the catalog and editorial inputs before writing, renders the article at `dtc/<lowercase-code>.html`, and updates related article links, Diagnostic Guides, the links used by Diagnostics for **Full guide**, and `sitemap-core.xml`. Only codes with reviewed editorial records receive an article link. The existing search language support remains EN, ES, FR and DE, and the standalone articles are English.
+4. Run `npm run dtc:pages:check` to compare the complete publication without writing files, and `npm test` before publishing. Include the editorial JSON and generated changes in the same release. The site contract derives the expected article URLs from the editorial inputs.
 
-Run `npm run dtc:pages:generate` and then `npm run i18n:generate` to refresh the HTML and shared core sitemap. Run `npm run dtc:check` to check the generated pages, evidence structure and publication gate. Applicability, revision history and the meaning of prose still need editorial review.
+Keep the stable record ID for each published article. The generator refuses to proceed if an existing article, Diagnostic Guide entry or core sitemap URL loses its editorial record. Any intentional retirement requires a separately reviewed URL policy. Offline checks validate evidence references and source metadata. They cannot confirm what an external document says or whether it has since been superseded.

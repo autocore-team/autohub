@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 import { assertPublishedHead, decodeHtml, isPreviewPng, previewImages, readHead, seoBlock } from '../../scripts/site/seo-head.mjs';
 import { corePages } from '../../scripts/site/generate-seo-heads.mjs';
+import { planReferencePublication } from '../../scripts/dtc/generate-reference-pages.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -23,7 +24,11 @@ const content = paths.filter((file) => {
   const html = read(file);
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
-assert.equal(content.length, 305);
+const expectedContent = new Set([
+  ...corePages.keys(),
+  ...[...pcd, ...engines, ...variants, ...planReferencePublication().pages].map(({ path }) => path)
+]);
+assert.deepEqual(new Set(content), expectedContent);
 assert.equal(corePages.size, 14);
 assert.equal(manualPcd.length, 7);
 assert.equal(generated.length, 270);

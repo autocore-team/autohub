@@ -11,7 +11,8 @@ const index = buildIndex(catalog);
 const assets = buildCatalogAssets(index);
 const controller = read('assets/js/dtc-search.js');
 const languages = ['en', 'es', 'fr', 'de'];
-const referenceCodes = ['P0128', 'P0171', 'P0300', 'P0335', 'P0420'];
+const referenceCards = [...read('diagnostics.html').matchAll(/<a class="diagnostics-guide" href="([^"]+)" data-dtc-reference="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+  .map(([, href, code, markup]) => ({ href, code, image: markup.match(/<img\b[^>]*\ssrc="([^"]+)"/)?.[1] }));
 
 class Element extends EventTarget {
   children = [];
@@ -35,21 +36,22 @@ class Element extends EventTarget {
   scrollIntoView(options) { this.scrollOptions = options; }
 }
 
-function open(query = '', lang = 'en', records = index, clipboardWorks = true, intercept) {
+function open(query = '', lang = 'en', records = index, clipboardWorks = true, intercept, cards = referenceCards) {
   const files = records === index ? assets : buildCatalogAssets(records);
   const elements = new Map();
   const get = id => {
     if (!elements.has(id)) elements.set(id, new Element());
     return elements.get(id);
   };
-  const references = referenceCodes.map(code => {
+  const references = cards.map(({ code, href, image }) => {
     const link = get('reference-' + code);
-    link.href = 'dtc/' + code.toLowerCase() + '.html';
+    link.href = href;
     link.dataset.dtcReference = code;
     link.parentElement = new Element();
-    link.querySelector = selector => selector === 'img'
-      ? { src: 'https://d3orient.com/assets/images/diagnostics/guide-' + code.toLowerCase() + '.webp' }
-      : get(code + selector);
+    link.querySelector = selector => {
+      if (selector !== 'img') return get(code + selector);
+      return image ? { src: new URL(image, 'https://d3orient.com/').href } : null;
+    };
     return link;
   });
   const labels = ['heading', 'input', 'search', 'clear', 'copy', 'reminder'];
@@ -114,33 +116,54 @@ function open(query = '', lang = 'en', records = index, clipboardWorks = true, i
 }
 
 test('published code guides preserve the search language and appear only for matching results', async () => {
+  assert.ok(referenceCards.length >= 5);
   for (const lang of languages) {
-    for (const code of referenceCodes) {
-      const page = open('&dtc=' + code + '#dtc', lang);
+    for (const { code, image } of referenceCards) {
+      const codeWithoutGuide = code === 'P0430' ? 'P0101' : 'P0430';
+      const cards = referenceCards.filter(card => card.code !== codeWithoutGuide);
+      const page = open('&dtc=' + code + '#dtc', lang, index, true, undefined, cards);
       await page.ready();
       const target = new URL(page.get('result-reference-link').href);
       assert.equal(target.pathname, '/dtc/' + code.toLowerCase() + '.html');
       assert.equal(target.searchParams.get('lang'), lang === 'en' ? null : lang);
       assert.equal(page.get('result-reference').hidden, false);
-      assert.equal(page.get('result-figure').hidden, false);
+      assert.equal(page.get('result-figure').hidden, !image);
       assert.equal(page.get('result-image').attributes.get('src'),
-        'https://d3orient.com/assets/images/diagnostics/guide-' + code.toLowerCase() + '.webp');
+        image ? new URL(image, 'https://d3orient.com/').href : undefined);
       assert.equal(page.get('result-reference-badge').hidden, lang === 'en');
       assert.ok(page.get('result-reference-label').textContent.includes(code));
       page.language('de');
       await page.ready();
       assert.equal(new URL(page.get('result-reference-link').href).searchParams.get('lang'), 'de');
-      page.edit('P0430');
+      page.edit(codeWithoutGuide);
       assert.equal(page.get('result-reference').hidden, true);
       assert.equal(page.get('result-figure').hidden, true);
       assert.equal(page.get('result-image').attributes.has('src'), false);
-      page.submit('P0430');
+      page.submit(codeWithoutGuide);
       await page.ready();
       assert.equal(page.get('result-reference').hidden, true);
       assert.equal(page.get('result-figure').hidden, true);
       assert.equal(page.get(code + '.dtc-language-badge').hidden, false);
     }
   }
+});
+
+test('a newly generated guide card enables Full guide without an image or a search index change', async () => {
+  const cards = [...referenceCards.filter(card => card.code !== 'P0430'), { code: 'P0430', href: 'dtc/p0430.html' }];
+  const page = open('&dtc=P0430#dtc', 'fr', index, true, undefined, cards);
+  await page.ready();
+  const result = new URL(page.get('result-reference-link').href);
+  assert.equal(result.pathname, '/dtc/p0430.html');
+  assert.equal(result.searchParams.get('lang'), 'fr');
+  assert.equal(page.get('result-reference').hidden, false);
+  assert.equal(page.get('result-figure').hidden, true);
+  page.edit('P0430');
+  await page.ready();
+  const [row] = page.get('rows').children;
+  const [link] = row.children[2].children;
+  assert.equal(new URL(link.href).pathname, '/dtc/p0430.html');
+  assert.equal(link.children[0].textContent, 'Guide complet');
+  assert.equal(link.children[1].textContent, 'EN');
 });
 
 test('the public index is reproducible and includes all 400 codes in four reviewed languages', async () => {
@@ -377,7 +400,7 @@ test('localized row actions name their code and only guide links navigate to an 
     fr: ['Voir', 'Guide complet', 'Chercher par code ou description…', 'Rechercher', 'Effacer'],
     de: ['Ansehen', 'Leitfaden', 'Code oder Beschreibung suchen…', 'Suchen', 'Löschen']
   };
-  const page = open();
+  const page = open('', 'en', index, true, undefined, referenceCards.filter(card => card.code !== 'P0101'));
   page.edit('P01');
   for (const [lang, [view, guide, placeholder, searchLabel, clearLabel]] of Object.entries(expected)) {
     page.language(lang);
