@@ -2,26 +2,41 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { ROOT_DIR, REGIONS, readSourceData, loadBrowserGlobal } from '../../scripts/engines/lib.mjs';
 import { loadEnginePageConfig, selectEnginePages, publicationIssue, resolvePagePaths, buildEngineRoutes, referencedSources, searchCore } from '../../scripts/engines/engine-page-selection.mjs';
 import { readEngineShell, readManualRoutes } from '../../scripts/engines/generate-engine-pages.mjs';
+import { readEngineUrlRegistry, registryPath, validateEngineUrlRegistry } from '../../scripts/engines/engine-url-registry.mjs';
 import { renderEnginePage } from '../../scripts/engines/engine-page-template.mjs';
 import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 
 const read = (file) => fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
 const config = loadEnginePageConfig();
+const registry = readEngineUrlRegistry();
 const { records } = readSourceData();
-const { selected } = selectEnginePages(records, config);
+const plan = (source, settings, urls) => selectEnginePages(source, settings, validateEngineUrlRegistry(urls, settings.manualPages));
+const { redirects } = validateEngineUrlRegistry(registry, config.manualPages);
+const { selected, urlRegistry } = plan(records, config, registry);
 const expectedPaths = selected.map((entry) => entry.path);
-assert.deepEqual(selectEnginePages([...records].reverse(), config).selected.map((entry) => entry.path), expectedPaths);
-assert.equal(selected.length, Math.min(config.maxPages, selectEnginePages(records, { ...config, maxPages: records.length }).selected.length));
+assert.deepEqual(urlRegistry, registry);
+const publishedPaths = (selection) => selection.selected.map(({ path, record }) => [record.id, path]).sort();
+const expectedRoutes = publishedPaths({ selected });
+for (const [source, overridden] of [
+  [[...records].reverse(), config],
+  [records, { ...config, makerPriority: [...config.makerPriority].reverse(), regionOrder: [...config.regionOrder].reverse() }],
+  [records, { ...config, maxPages: 1 }]
+]) {
+  assert.deepEqual(publishedPaths(plan(source, overridden, registry)), expectedRoutes);
+}
+const expanded = plan(records, { ...config, maxPages: selected.length + 1 }, registry);
+assert.equal(expanded.selected.length, selected.length + 1);
+assert.deepEqual(publishedPaths({ selected: expanded.selected.slice(0, selected.length) }), expectedRoutes);
 const manifest = JSON.parse(read('data/engines/pages-manifest.json'));
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.batch, config.batch);
 const planned = new Map(selected.map((entry) => [entry.path, entry]));
 assert.deepEqual(manifest.pages.map((entry) => entry.path), [...expectedPaths, ...config.manualPages.map((entry) => entry.path)].sort());
-assert.deepEqual(htmlFiles(ROOT_DIR, 'engines').sort(), manifest.pages.map((entry) => entry.path));
+assert.deepEqual(htmlFiles(ROOT_DIR, 'engines').sort(), [...manifest.pages.map((entry) => entry.path), ...redirects.keys()].sort());
 const generated = manifest.pages.filter((entry) => entry.origin === 'generated');
 const manual = manifest.pages.filter((entry) => entry.origin === 'manual');
 assert.deepEqual(manual, [{ path: 'engines/volvo-b5202.html', recordId: 'volvo-b5202s', origin: 'manual', localized: true }]);
@@ -37,7 +52,40 @@ for (const entry of generated) {
   assert.match(entry.path, /^engines\/[a-z0-9]+(?:-[a-z0-9]+)+\.html$/);
 }
 assert.equal(new Set(expectedPaths).size, generated.length);
-console.log('PASS Engine publication policy, manifest alignment, manual exclusion and deterministic page paths');
+const pinned = selected.find(({ disambiguated }) => !disambiguated);
+const newRecord = { ...pinned.record, id: 'engine-url-collision-fixture' };
+const smallRegistry = { schemaVersion: 1, pages: [{ recordId: pinned.record.id, path: pinned.path }] };
+const smallConfig = { ...config, maxPages: 2 };
+const selectionWithCollision = plan([newRecord, pinned.record], smallConfig, smallRegistry);
+assert.equal(selectionWithCollision.selected[0].path, pinned.path);
+assert.notEqual(selectionWithCollision.selected[1].path, pinned.path);
+assert.deepEqual(publishedPaths(plan([pinned.record, newRecord], smallConfig, smallRegistry)), publishedPaths(selectionWithCollision));
+assert.throws(() => plan([newRecord], smallConfig, smallRegistry), /Published engine record .* is missing from source data/);
+const unverified = { ...pinned.record, verification: { ...pinned.record.verification, status: 'legacyPending' } };
+assert.throws(() => plan([unverified], smallConfig, smallRegistry), /is no longer eligible.*legacyPending/);
+
+const movedPath = 'engines/engine-url-migration-fixture.html';
+const movedEntry = { ...smallRegistry.pages[0], path: movedPath, previousPaths: [pinned.path] };
+const migratedRegistry = { ...smallRegistry, pages: [movedEntry] };
+const moved = plan([newRecord, pinned.record], smallConfig, migratedRegistry);
+assert.equal(moved.selected[0].path, movedPath);
+assert.notEqual(moved.selected[1].path, pinned.path);
+assert.deepEqual(validateEngineUrlRegistry(migratedRegistry, config.manualPages).redirects.get(pinned.path),
+  { from: pinned.path, to: movedPath, recordId: pinned.record.id });
+const secondPath = 'engines/engine-url-second-move-fixture.html';
+const twice = validateEngineUrlRegistry({ ...smallRegistry, pages: [{ ...movedEntry, path: secondPath, previousPaths: [pinned.path, movedPath] }] }, config.manualPages);
+assert.deepEqual([...twice.redirects.values()].map(({ to }) => to), [secondPath, secondPath]);
+for (const invalidPages of [
+  [movedEntry, movedEntry],
+  [movedEntry, { recordId: newRecord.id, path: pinned.path }],
+  [movedEntry, { recordId: newRecord.id, path: pinned.path, previousPaths: [movedPath] }],
+  [{ ...movedEntry, previousPaths: [pinned.path, pinned.path] }],
+  [{ ...movedEntry, previousPaths: [movedPath] }],
+  [{ ...movedEntry, path: manual[0].path }],
+  [{ ...movedEntry, previousPaths: [manual[0].path] }],
+  [{ ...movedEntry, recordId: manual[0].recordId }]
+]) assert.throws(() => validateEngineUrlRegistry({ ...smallRegistry, pages: invalidPages }, config.manualPages), /conflict|duplicate or manual/);
+console.log('PASS Engine URL registry retains published paths across collisions, priorities, source order and caps; rejects invalid records and migrations');
 
 const fixture = structuredClone(selected[0].record);
 const official = records.find((record) => record.identity?.type === 'officialPublicDesignation');
@@ -54,13 +102,13 @@ for (const record of [
 
 const collision = { record: { ...fixture, id: 'one', displacement: '1,998 cc' }, stem: 'engines/test-test' };
 const collisionTwo = { ...collision, record: { ...collision.record, id: 'two' } };
-const paths = resolvePagePaths([collision, collisionTwo], []);
+const paths = resolvePagePaths([collision, collisionTwo], new Set());
 const { from, to } = fixture.verification.scope.years;
 assert.deepEqual(paths.map((entry) => entry.path), [
   `engines/test-test-1998-${from}-${to}-one.html`, `engines/test-test-1998-${from}-${to}-two.html`
 ]);
-assert.throws(() => resolvePagePaths([collision, collision], []), /collision/);
-assert.throws(() => resolvePagePaths([collision], ['engines/test-test.html']), /collision/);
+assert.throws(() => resolvePagePaths([collision, collision], new Set()), /collision/);
+assert.equal(resolvePagePaths([collision], new Set(['engines/test-test.html']))[0].path, 'engines/test-test-1998.html');
 console.log('PASS Eligibility rejects missing fields and collision rules preserve distinct records after displacement and year suffixes');
 
 const labels = { petrol: 'Petrol', diesel: 'Diesel' };
@@ -122,7 +170,7 @@ for (const [code, count] of [['B48B20', 2], ['B57D30', 3], ['M176 DE40', 2]]) {
   assert.ok(ambiguous.includes(searchCore.pageKey(code)), code);
 }
 const mercedes = records.find(({ id }) => id === 'mercedes-m111-983');
-assert.equal(searchCore.pagePathForRecord(mercedes, manualRoutes, actualRoutes)?.path, 'engines/mercedes-benz-m111983.html');
+assert.equal(searchCore.pagePathForRecord(mercedes, manualRoutes, actualRoutes)?.path, publishedById.get(mercedes.id).path);
 const volvo = records.find(({ id }) => id === 'volvo-b5202s');
 assert.deepEqual({ ...searchCore.pagePathForRecord(volvo, manualRoutes, actualRoutes, {
   ...actualRoutesById, [volvo.id]: 'engines/unused-generated-route.html'
@@ -162,6 +210,7 @@ const temp = fs.mkdtempSync(path.join(tempParent, 'autohub-engine-pages-'));
 const script = 'scripts/engines/generate-engine-pages.mjs';
 const dependencies = [
   script, 'scripts/engines/lib.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/engine-page-template.mjs',
+  'scripts/engines/engine-url-registry.mjs', registryPath,
   'scripts/engines/validate-engine-data.mjs', 'scripts/engines/additional-fitments.mjs', 'scripts/engines/verification-policy.mjs',
   'scripts/oil/validate.mjs', 'scripts/oil/evidence.mjs', 'scripts/oil/document-evidence.mjs',
   'scripts/site/link-graph.mjs', 'scripts/site/seo-head.mjs', 'scripts/site-sitemaps.mjs',
@@ -172,7 +221,9 @@ const dependencies = [
   'data/pcd/pages-manifest.json', 'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',
   ...htmlFiles(ROOT_DIR).filter((file) => !expectedPaths.includes(file))
 ];
-const outputPaths = [...expectedPaths, 'data/engines/pages-manifest.json', 'data/engines/engine-pages.js', 'sitemap.xml', ...sitemapChildren];
+const outputPaths = [...expectedPaths, ...redirects.keys(), registryPath, 'data/engines/pages-manifest.json',
+  'data/engines/engine-pages.js', 'sitemap.xml', ...sitemapChildren];
+const run = (...args) => execFileSync(process.execPath, [script, ...args], { cwd: temp, encoding: 'utf8' });
 try {
   for (const file of dependencies) {
     const target = path.join(temp, file);
@@ -181,15 +232,60 @@ try {
   }
   const manualBytes = () => manual.map(({ path: file }) => fs.readFileSync(path.join(temp, file)));
   const before = manualBytes();
-  execFileSync(process.execPath, [script], { cwd: temp, encoding: 'utf8' });
+  run();
   assert.deepEqual(manualBytes(), before);
   for (const file of outputPaths) {
     assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(ROOT_DIR, file)), file);
   }
+
+  const snapshot = (paths) => paths.map((file) => {
+    const absolute = path.join(temp, file);
+    return [fs.readFileSync(absolute), fs.statSync(absolute).mtimeMs];
+  });
+  const missingSource = path.join(temp, `data/engines/source/regions/${pinned.record.regionKey}.json`);
+  const originalSource = fs.readFileSync(missingSource);
+  const region = JSON.parse(originalSource);
+  region.records = region.records.filter(({ id }) => id !== pinned.record.id);
+  fs.writeFileSync(missingSource, JSON.stringify(region));
+  const beforeFailure = snapshot(outputPaths);
+  const failed = spawnSync(process.execPath, [script], { cwd: temp, encoding: 'utf8' });
+  assert.equal(failed.status, 1, failed.stderr);
+  assert.match(failed.stderr, /Published engine record .* is missing from source data/);
+  assert.deepEqual(snapshot(outputPaths), beforeFailure);
+  fs.writeFileSync(missingSource, originalSource);
+
+  const migration = structuredClone(registry);
+  const move = migration.pages.find(({ recordId }) => recordId === pinned.record.id);
+  move.previousPaths = [...(move.previousPaths ?? []), move.path];
+  move.path = movedPath;
+  fs.writeFileSync(path.join(temp, registryPath), JSON.stringify(migration, null, 2) + '\n');
+  const beforeCheck = snapshot(outputPaths);
+  const check = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
+  assert.equal(check.status, 1, check.stderr);
+  assert.match(check.stderr, /Engine pages are stale/);
+  assert.deepEqual(snapshot(outputPaths), beforeCheck);
+  assert.ok(!fs.existsSync(path.join(temp, movedPath)));
+
+  run();
+  const target = fs.readFileSync(path.join(temp, movedPath), 'utf8');
+  const stub = fs.readFileSync(path.join(temp, pinned.path), 'utf8');
+  assert.ok(!isUtilityPage(target) && !isRedirectPage(target));
+  assert.ok(target.includes(`<main data-engine-record="${pinned.record.id}">`));
+  assert.ok(isRedirectPage(stub));
+  assert.ok(stub.includes(`<link rel="canonical" href="${publicOrigin}/${movedPath}">`));
+  assert.ok(stub.includes(`<meta http-equiv="refresh" content="0; url=${path.posix.basename(movedPath)}">`));
+  const urls = locations(fs.readFileSync(path.join(temp, 'sitemap-engines.xml'), 'utf8'));
+  assert.equal(urls.length, generated.length + manual.length);
+  assert.ok(urls.includes(`${publicOrigin}/${movedPath}`) && !urls.includes(`${publicOrigin}/${pinned.path}`));
+
+  const afterMove = snapshot([...outputPaths, movedPath]);
+  run();
+  assert.deepEqual(snapshot([...outputPaths, movedPath]), afterMove);
+  assert.deepEqual(manualBytes(), before);
 } finally {
   const cleanup = fs.realpathSync(temp);
   assert.equal(path.dirname(cleanup), tempParent);
   assert.match(path.basename(cleanup), /^autohub-engine-pages-/);
   fs.rmSync(cleanup, { recursive: true, force: true });
 }
-console.log('PASS Sitemap parity, clean generation produces the committed bytes, and manual pages remain byte-identical');
+console.log('PASS Clean and repeat generation, read-only stale check, migration stub and sitemap, and byte-identical manual pages');

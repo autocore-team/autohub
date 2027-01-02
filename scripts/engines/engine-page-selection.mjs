@@ -4,7 +4,7 @@ import path from 'node:path';
 const corePath = path.join(ROOT_DIR, 'assets/js/engine-search-core.js');
 export const searchCore = loadBrowserGlobal(readText(corePath), corePath).window.D3_ENGINE_SEARCH_CORE;
 const { makerSlug, pageKey, primaryIdentity, identityValues } = searchCore;
-const pathPattern = /^engines\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
+export const enginePathPattern = /^engines\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const nonBlank = (value) => typeof value === 'string' && value.trim().length > 0;
 const compareText = (a, b) => a < b ? -1 : Number(a > b);
@@ -17,7 +17,7 @@ export function loadEnginePageConfig() {
     || !REGIONS.every((region) => config.regionOrder.includes(region))
     || !Array.isArray(config.makerPriority) || !config.makerPriority.every((slug) => slugPattern.test(slug))
     || new Set(config.makerPriority).size !== config.makerPriority.length
-    || !Array.isArray(config.manualPages) || !config.manualPages.every(({ path, recordId }) => pathPattern.test(path) && slugPattern.test(recordId))
+    || !Array.isArray(config.manualPages) || !config.manualPages.every(({ path, recordId }) => enginePathPattern.test(path) && slugPattern.test(recordId))
     || new Set(config.manualPages.map(({ path }) => path)).size !== config.manualPages.length
     || new Set(config.manualPages.map(({ recordId }) => recordId)).size !== config.manualPages.length) {
     throw new Error('Invalid engine page configuration.');
@@ -78,35 +78,53 @@ function pathCounts(entries) {
   return counts;
 }
 
-export function resolvePagePaths(entries, manualPaths) {
+export function resolvePagePaths(entries, reservedPaths) {
+  if (new Set(entries.map(({ record }) => record.id)).size !== entries.length) {
+    throw new Error('Engine page path collision: duplicate candidate record ID.');
+  }
   const planned = entries.map((entry) => ({ ...entry, base: entry.stem }));
+  const isTaken = (stem, counts) => counts.get(stem) > 1 || reservedPaths.has(`${stem}.html`);
   const bases = pathCounts(planned);
   for (const entry of planned) {
-    if (bases.get(entry.stem) < 2) continue;
+    if (!isTaken(entry.stem, bases)) continue;
     const cc = entry.record.displacement.match(/\b(\d{1,2}(?:,\d{3})+|\d+)\s*(?:cc|cm³|cm3)\b/i)?.[1];
     if (cc) entry.stem += `-${cc.replaceAll(',', '')}`;
   }
   const displacements = pathCounts(planned);
   for (const entry of planned) {
-    if (displacements.get(entry.stem) < 2) continue;
+    if (!isTaken(entry.stem, displacements)) continue;
     const { from, to } = entry.record.verification.scope.years;
     entry.stem += `-${from}-${to}`;
   }
   const years = pathCounts(planned);
   for (const entry of planned) {
-    if (years.get(entry.stem) > 1) entry.stem += `-${entry.record.id}`;
+    if (isTaken(entry.stem, years)) entry.stem += `-${entry.record.id}`;
   }
-  const used = new Set(manualPaths);
+  const used = new Set(reservedPaths);
+  const plannedPaths = new Set(planned.map(({ stem }) => `${stem}.html`));
   return planned.map(({ record, base, stem }) => {
-    const path = `${stem}.html`;
-    if (!pathPattern.test(path) || used.has(path)) throw new Error(`Engine page path collision: ${path} (${record.id}).`);
+    if (!enginePathPattern.test(`${stem}.html`)) throw new Error(`Invalid engine page path for ${record.id}: ${stem}.html.`);
+    let path = `${stem}.html`;
+    if (used.has(path)) {
+      let suffix = 2;
+      do {
+        path = `${stem}-${suffix++}.html`;
+      } while (used.has(path) || plannedPaths.has(path));
+    }
     used.add(path);
-    return { record, path, disambiguated: stem !== base };
+    return { record, path, disambiguated: path !== `${base}.html` };
   });
 }
 
-export function selectEnginePages(records, config) {
-  const manualPaths = new Set(config.manualPages.map((entry) => entry.path));
+export function selectEnginePages(records, config, { pages, owners }) {
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const pinned = [...pages.values()].map(({ recordId, path }) => {
+    const record = byId.get(recordId);
+    if (!record) throw new Error(`Published engine record ${recordId} is missing from source data (${path}).`);
+    const issue = publicationIssue(record);
+    if (issue) throw new Error(`Published engine record ${recordId} is no longer eligible (${path}): ${issue}.`);
+    return { record, path, disambiguated: path !== `${stemFor(record).stem}.html` };
+  });
   const manualIds = new Set(config.manualPages.map((entry) => entry.recordId));
   const regionRank = new Map(config.regionOrder.map((region, index) => [region, index]));
   const makerRank = new Map(config.makerPriority.map((maker, index) => [maker, index]));
@@ -121,18 +139,22 @@ export function selectEnginePages(records, config) {
       continue;
     }
     eligible += 1;
-    const entry = stemFor(record);
-    if (manualIds.has(record.id) || manualPaths.has(`${entry.stem}.html`)) {
+    if (manualIds.has(record.id)) {
       reserved += 1;
       continue;
     }
-    candidates.push({ ...entry, record });
+    if (!pages.has(record.id)) candidates.push({ ...stemFor(record), record });
   }
   candidates.sort((a, b) => regionRank.get(a.record.regionKey) - regionRank.get(b.record.regionKey)
     || (makerRank.get(a.slug) ?? makerRank.size) - (makerRank.get(b.slug) ?? makerRank.size)
     || compareText(a.slug, b.slug) || compareText(a.identity, b.identity) || compareText(a.record.id, b.record.id));
-  const selected = resolvePagePaths(candidates.slice(0, config.maxPages), manualPaths);
-  return { selected, eligible, skipped, reserved, capped: candidates.length - selected.length };
+  const available = Math.max(0, config.maxPages - pinned.length);
+  const added = resolvePagePaths(candidates.slice(0, available), new Set(owners.keys()));
+  const selected = [...pinned, ...added];
+  const urlRegistry = { schemaVersion: 1, pages: [
+    ...pages.values(), ...added.map(({ record, path }) => ({ recordId: record.id, path }))
+  ].sort((a, b) => compareText(a.recordId, b.recordId)) };
+  return { selected, eligible, skipped, reserved, capped: candidates.length - added.length, urlRegistry };
 }
 
 export function buildEngineRoutes(selected, records, manualRoutes) {

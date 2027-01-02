@@ -7,8 +7,9 @@ import { ROOT_DIR, readSourceData, readText, stableJson } from './lib.mjs';
 import { validateEngineData } from './validate-engine-data.mjs';
 import { buildEngineRoutes, loadEnginePageConfig, selectEnginePages } from './engine-page-selection.mjs';
 import { generatedMarker, renderEnginePage } from './engine-page-template.mjs';
+import { readEngineUrlRegistry, redirectMarker, registryPath, renderEngineRedirect, validateEngineUrlRegistry, volvoPage } from './engine-url-registry.mjs';
 import { engineRelatedBlock } from '../site/link-graph.mjs';
-import { htmlFiles, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
+import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapOutputs } from '../site-sitemaps.mjs';
 
 const require = createRequire(import.meta.url);
 const oilRegistry = require('../../data/engine-oil-links.js');
@@ -30,7 +31,7 @@ function readEnglishLabels(html) {
 }
 
 export function readEngineShell() {
-  const template = read('engines/volvo-b5202.html').replaceAll('\r\n', '\n');
+  const template = read(volvoPage.path).replaceAll('\r\n', '\n');
   const header = template.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0]
     ?.replace(/\n *<div class="site-language-switcher"[^>]*>[\s\S]*?<\/div>/, '');
   const footer = template.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
@@ -50,18 +51,29 @@ function oilLinksFor(record) {
   return links;
 }
 
-function buildOutputs(source, config) {
+function buildOutputs(source, config, registry) {
+  if (!config.manualPages.some(({ path, recordId }) => path === volvoPage.path && recordId === volvoPage.recordId)) {
+    throw new Error(`Manual Volvo page must remain reserved for ${volvoPage.recordId} at ${volvoPage.path}.`);
+  }
+  const registered = validateEngineUrlRegistry(registry, config.manualPages);
+  const { redirects } = registered;
+  const selection = selectEnginePages(source.records, config, registered);
+  const { selected, urlRegistry } = selection;
   const { errors } = validateEngineData(source);
   if (errors.length) throw new Error(`Engine source validation failed:\n${errors.join('\n')}`);
   const enginesHtml = read('engines.html');
   const manualRoutes = readManualRoutes(enginesHtml);
   for (const { path: file, recordId } of config.manualPages) {
-    if (manualRoutes[recordId] !== file || !source.records.some((record) => record.id === recordId) || isUtilityPage(read(file))) {
+    const absolute = path.join(ROOT_DIR, file);
+    if (manualRoutes[recordId] !== file || !source.records.some((record) => record.id === recordId)
+      || !fs.lstatSync(absolute, { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`Invalid manual engine page: ${file} (${recordId}).`);
+    }
+    const html = read(file);
+    if (isUtilityPage(html) || isRedirectPage(html) || html.includes(generatedMarker)) {
       throw new Error(`Invalid manual engine page: ${file} (${recordId}).`);
     }
   }
-  const selection = selectEnginePages(source.records, config);
-  const { selected } = selection;
   const { routes, routesByRecordId, ambiguous } = buildEngineRoutes(selected, source.records, manualRoutes);
   const pages = [
     ...config.manualPages.map((entry) => ({ ...entry, origin: 'manual', localized: true })),
@@ -72,27 +84,52 @@ function buildOutputs(source, config) {
   ].sort((a, b) => a.path < b.path ? -1 : Number(a.path > b.path));
   const entries = new Map(pages.map((entry) => [entry.path, entry]));
   const previous = fs.existsSync(path.join(ROOT_DIR, manifestPath)) ? JSON.parse(read(manifestPath)).pages : [];
-  const previousPaths = new Set(previous.filter((entry) => entry.origin === 'generated').map((entry) => entry.path));
+  const registeredPaths = new Map(registry.pages.map(({ recordId, path }) => [path, recordId]));
+  for (const { path: file, recordId, origin } of previous) {
+    const current = entries.get(file);
+    if (origin === 'manual' && current?.origin === origin && current.recordId === recordId) continue;
+    if (origin === 'generated' && registeredPaths.get(file) === recordId) continue;
+    if (origin === 'generated' && redirects.get(file)?.recordId === recordId) continue;
+    throw new Error(`Published engine URL ${file} (${recordId}) is no longer reserved. Restore its registry entry or declare a migration.`);
+  }
   const files = htmlFiles(ROOT_DIR);
-  const obsolete = [];
-  for (const file of files.filter((file) => file.startsWith('engines/'))) {
+  const engineFiles = new Set([...files.filter((file) => file.startsWith('engines/')), ...entries.keys(), ...redirects.keys()]);
+  for (const file of engineFiles) {
     if (entries.get(file)?.origin === 'manual') continue;
-    const marked = read(file).startsWith(`<!doctype html>\n${generatedMarker}\n`);
-    if (!marked) throw new Error(`Refusing to overwrite an unmarked engine page: ${file}.`);
-    if (!entries.has(file)) {
-      if (!previousPaths.has(file)) throw new Error(`Engine page is missing from the manifest: ${file}.`);
-      obsolete.push(file);
+    const stat = fs.lstatSync(path.join(ROOT_DIR, file), { throwIfNoEntry: false });
+    if (!stat) continue;
+    if (!stat.isFile()) throw new Error(`Engine URL is occupied by a non-regular file: ${file}.`);
+    const recordId = entries.get(file)?.recordId ?? redirects.get(file)?.recordId;
+    if (!recordId) throw new Error(`Engine page is outside the URL registry: ${file}. Restore its reservation.`);
+    const html = read(file).replaceAll('\r\n', '\n');
+    const ownedPage = html.startsWith(`<!doctype html>\n${generatedMarker}\n`)
+      && html.includes(`<main data-engine-record="${recordId}">`);
+    const ownedRedirect = redirects.has(file) && html.startsWith(`<!doctype html>\n${redirectMarker}\n`)
+      && html.includes(` data-engine-record="${recordId}">`);
+    if (!ownedPage && !ownedRedirect) {
+      throw new Error(`Refusing to overwrite engine URL ${file} with content for ${recordId}.`);
     }
   }
 
   const shell = readEngineShell();
   const labels = readEnglishLabels(enginesHtml);
   const records = new Map(source.records.map((record) => [record.id, record]));
-  const outputs = new Map(selected.map(({ record, path: pagePath, disambiguated }) => {
+  // Persist reservations before publishing pages, and write migration targets before redirect sources.
+  const outputs = new Map([[registryPath, stableJson(urlRegistry)]]);
+  for (const { record, path: pagePath, disambiguated } of selected) {
     // This generator owns related blocks in generated engine pages.
     const relatedBlock = engineRelatedBlock(record, pages, records, { source: pagePath, localized: false });
-    return [pagePath, renderEnginePage(record, { pagePath, shell, labels, oilLinks: oilLinksFor(record), disambiguated, relatedBlock })];
-  }));
+    outputs.set(pagePath, renderEnginePage(record, { pagePath, shell, labels, oilLinks: oilLinksFor(record), disambiguated, relatedBlock }));
+  }
+  for (const [file, redirect] of redirects) {
+    const target = outputs.get(redirect.to);
+    if (!target || isUtilityPage(target) || isRedirectPage(target)
+      || !target.includes(`<main data-engine-record="${redirect.recordId}">`)
+      || !target.includes(`<link rel="canonical" href="${publicOrigin}/${redirect.to}">`)) {
+      throw new Error(`Invalid engine redirect target ${redirect.to} for ${file} (${redirect.recordId}).`);
+    }
+    outputs.set(file, renderEngineRedirect(redirect));
+  }
   outputs.set(manifestPath, stableJson({ schemaVersion: 1, batch: config.batch, pages }));
   outputs.set(routePath, [
     '// Generated by scripts/engines/generate-engine-pages.mjs. Do not edit manually.',
@@ -107,22 +144,20 @@ function buildOutputs(source, config) {
     // The language-page generator owns sitemap-i18n.xml and refreshes it from its manifest.
     if (file !== 'sitemap-i18n.xml') outputs.set(file, content);
   }
-  return { outputs, obsolete, selection, ambiguous };
+  return { outputs, selection, ambiguous };
 }
 
 function main() {
-  const { outputs, obsolete, selection, ambiguous } = buildOutputs(readSourceData(), loadEnginePageConfig());
+  const { outputs, selection, ambiguous } = buildOutputs(readSourceData(), loadEnginePageConfig(), readEngineUrlRegistry());
   const stale = [...outputs].filter(([file, content]) => {
     const target = path.join(ROOT_DIR, file);
     return !fs.existsSync(target) || !fs.readFileSync(target).equals(Buffer.from(content));
   });
   if (process.argv.includes('--check')) {
-    const changed = [...stale.map(([file]) => file), ...obsolete];
-    if (changed.length) throw new Error(`Engine pages are stale. Run npm run engines:pages:generate.\n${changed.join('\n')}`);
+    if (stale.length) throw new Error(`Engine pages are stale. Run npm run engines:pages:generate.\n${stale.map(([file]) => file).join('\n')}`);
     console.log('Generated engine pages are up to date.');
   } else {
     for (const [file, content] of stale) fs.writeFileSync(path.join(ROOT_DIR, file), content);
-    for (const file of obsolete) fs.unlinkSync(path.join(ROOT_DIR, file));
   }
   const { selected, eligible, skipped, reserved, capped } = selection;
   const skippedCount = Object.values(skipped).reduce((sum, count) => sum + count, 0);

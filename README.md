@@ -136,6 +136,16 @@ The link-block generator uses the page manifests to update the two hub indexes a
 
 The PCD page generator records published path changes in `data/pcd/slug-migrations.json`. The stub generator keeps those old paths working with a zero-second meta refresh and a canonical pointing directly to the new page. GitHub Pages serves these static stubs without an HTTP 301 status. Link to the current manifest paths, which are the URLs included in the sitemap.
 
+### Published engine URLs
+
+`data/engines/url-registry.json` is the permanent record of generated engine URLs keyed by stable `recordId`. The engine page manifest and search routes are generated from these reservations. Keep the registry and generated outputs together in version control. The manual Volvo B5202S guide is reserved separately at `engines/volvo-b5202.html`.
+
+The engine page generator keeps all published records at their registered URLs. `maxPages` limits new reservations to the available slots. Lowering it below the published count leaves all current pages published. Region and maker priorities rank only new candidates. New URLs use deterministic suffixes when a canonical, historical or manual URL is already reserved.
+
+If a published record is missing or fails the publication policy, restore the record or resolve its eligibility before regenerating. Do not remove its registry entry to clear the error. The generator checks the existing manifest and HTML ownership before it writes and does not delete published engine files.
+
+To move a published URL, review the new unused `engines/*.html` path for the same record, set it as that entry's `path` and append the old path to `previousPaths`. Keep every older path in that list. Run `npm run engines:pages:generate`, then `npm run site:links:generate` and `npm run i18n:generate` to refresh hub, related and localized links. The generator emits the new canonical page and zero-second HTML redirects from every historical path directly to it. Only the canonical URL appears in the sitemap. GitHub Pages serves these redirects as static HTML. Run `npm run engines:pages:check` and `npm test` before publishing. The check command reports drift without writing files.
+
 Keep the four `metaDescription` translations for the calculator and PCD between 80 and 160 characters so the full copy fits in search and social metadata. The separate `lead` translation is the visible introduction.
 
 ## PCD Data Pipeline
