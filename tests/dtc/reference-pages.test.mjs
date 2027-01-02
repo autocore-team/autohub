@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildReferencePages } from '../../scripts/dtc/generate-reference-pages.mjs';
+import { buildReferencePages, readReferenceDefinitions } from '../../scripts/dtc/generate-reference-pages.mjs';
 import { loadCatalog } from '../../scripts/dtc/validate.mjs';
 import { crawlableLinks } from '../../scripts/site/link-graph.mjs';
 import { readHead } from '../../scripts/site/seo-head.mjs';
@@ -9,14 +9,19 @@ import { sitemapChildren } from '../../scripts/site-sitemaps.mjs';
 
 const read = file => readFileSync(new URL('../../' + file, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const diagnostics = read('diagnostics.html');
-const pageSource = JSON.parse(read('data/dtc/reference-pages/p0420.json'));
-const misfireSource = JSON.parse(read('data/dtc/reference-pages/p0300.json'));
-const leanSource = JSON.parse(read('data/dtc/reference-pages/p0171.json'));
-const coolantSource = JSON.parse(read('data/dtc/reference-pages/p0128.json'));
-const crankshaftSource = JSON.parse(read('data/dtc/reference-pages/p0335.json'));
-const referenceSources = [pageSource, misfireSource, leanSource, coolantSource, crankshaftSource];
+const referenceSources = readReferenceDefinitions();
+const sourceFor = code => referenceSources.find(({ recordId }) => recordId === 'obd2-' + code.toLowerCase());
+const pageSource = sourceFor('P0420');
+const misfireSource = sourceFor('P0300');
+const crankshaftSource = sourceFor('P0335');
 const catalog = loadCatalog();
-const build = (page = pageSource, records = catalog) => buildReferencePages(records, [page, ...referenceSources.slice(1)], diagnostics)[0];
+const build = (page = pageSource, records = catalog) => buildReferencePages(records,
+  [page, ...referenceSources.filter(source => source !== pageSource)], diagnostics)[0];
+const rendered = new Map(buildReferencePages(catalog, referenceSources, diagnostics).map(page => [page.code, page]));
+function assertRelatedLink(html, code) {
+  const href = rendered.has(code) ? '../' + rendered.get(code).path : '../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc';
+  assert.ok(html.includes('data-preserve-url-lang href="' + href + '"'), code);
+}
 const path = 'dtc/p0420.html';
 
 test('P0420 is generated from the exact published definition and has static links and SEO', () => {
@@ -30,8 +35,10 @@ test('P0420 is generated from the exact published definition and has static link
   assert.match(page.html, /<h2>Check before you replace<\/h2>\s*<ol>/);
   assert.match(page.html, /<html lang="en">[\s\S]*<body data-language-mode="en-only">/);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0420&amp;lang=en#dtc"/);
-  assert.match(page.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0430&amp;lang=en#dtc"/);
-  assert.doesNotMatch(page.html, /p0430\.html/);
+  assertRelatedLink(page.html, 'P0430');
+  const [withoutRelatedGuide] = buildReferencePages(catalog, [pageSource], diagnostics);
+  assert.match(withoutRelatedGuide.html, /data-preserve-url-lang href="\.\.\/diagnostics\.html\?dtc=P0430&amp;lang=en#dtc"/);
+  assert.doesNotMatch(withoutRelatedGuide.html, /p0430\.html/);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0300\.html"/);
   assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === path));
   const head = readHead(page.html);
@@ -48,7 +55,7 @@ test('P0420 is generated from the exact published definition and has static link
 });
 
 test('P0300 is a cited static reference with distinct SEO and the intended related destinations', () => {
-  const [, page] = buildReferencePages(catalog, referenceSources, diagnostics);
+  const page = rendered.get('P0300');
   assert.equal(page.path, 'dtc/p0300.html');
   assert.equal(page.html, read(page.path));
   assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
@@ -62,7 +69,7 @@ test('P0300 is a cited static reference with distinct SEO and the intended relat
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0420\.html"/);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0171\.html"/);
   for (const code of ['P0301', 'P0302', 'P0303', 'P0304', 'P0305', 'P0306', 'P0307', 'P0308', 'P0172']) {
-    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+    assertRelatedLink(page.html, code);
   }
   const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
   assert.ok([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length >= 5);
@@ -77,7 +84,7 @@ test('P0300 is a cited static reference with distinct SEO and the intended relat
 });
 
 test('P0171 publishes the evidence-backed guide and preserves the intended related links', () => {
-  const [, , page] = buildReferencePages(catalog, referenceSources, diagnostics);
+  const page = rendered.get('P0171');
   assert.equal(page.path, 'dtc/p0171.html');
   assert.equal(page.html, read(page.path));
   assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
@@ -94,7 +101,7 @@ test('P0171 publishes the evidence-backed guide and preserves the intended relat
   assert.match(page.html, /MC-10185095-0001\.pdf#page=3/);
   assert.match(page.html, /data-preserve-url-lang href="\.\.\/dtc\/p0300\.html"/);
   for (const code of ['P0172', 'P0174', 'P0101', 'P0131']) {
-    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+    assertRelatedLink(page.html, code);
   }
   const faq = page.html.match(/<section id="faq">([\s\S]*?)<\/section>/)[1];
   assert.equal([...faq.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<sup><a href="#source-\d+"/g)].length, 7);
@@ -112,7 +119,7 @@ test('P0171 publishes the evidence-backed guide and preserves the intended relat
 });
 
 test('P0128 publishes two accessible figures, the coolant warning and cited diagnostics', () => {
-  const [, , , page] = buildReferencePages(catalog, referenceSources, diagnostics);
+  const page = rendered.get('P0128');
   assert.equal(page.path, 'dtc/p0128.html');
   assert.equal(page.html, read(page.path));
   assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1);
@@ -126,7 +133,7 @@ test('P0128 publishes two accessible figures, the coolant warning and cited diag
   assert.match(page.html, /<strong>Safety warning\. Never open a hot cooling system\.[^<]+<\/strong> <sup>/);
   assert.match(page.html, /<h2>Check before you replace<\/h2>\s*<ol>/);
   for (const code of ['P0116', 'P0117', 'P0118']) {
-    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+    assertRelatedLink(page.html, code);
   }
   for (const image of ['p0128-coolant-flow.svg', 'p0128-warmup.svg']) {
     assert.ok(page.html.includes('<img src="../assets/diagrams/' + image + '"'));
@@ -138,7 +145,7 @@ test('P0128 publishes two accessible figures, the coolant warning and cited diag
 });
 
 test('P0335 publishes cited diagnostics, exact wheel geometry and accessible static figures', () => {
-  const page = buildReferencePages(catalog, referenceSources, diagnostics).at(-1);
+  const page = rendered.get('P0335');
   assert.equal(page.path, 'dtc/p0335.html');
   assert.equal(page.html, read(page.path));
   assert.ok(crawlableLinks(diagnostics, 'diagnostics.html').some(link => link.target === page.path));
@@ -149,7 +156,7 @@ test('P0335 publishes cited diagnostics, exact wheel geometry and accessible sta
     [...read(file).matchAll(/<loc>https:\/\/d3orient\.com\/dtc\/p0335\.html<\/loc>/g)]).length, 1);
   assert.match(page.html, /<strong>P0335 does not prove that the crankshaft position sensor itself has failed\.<\/strong> <sup>/);
   for (const code of ['P0336', 'P0340', 'P0341']) {
-    assert.ok(page.html.includes('data-preserve-url-lang href="../diagnostics.html?dtc=' + code + '&amp;lang=en#dtc"'));
+    assertRelatedLink(page.html, code);
   }
   for (const image of ['p0335-crankshaft-detection.svg', 'p0335-sensor-signals.svg', 'p0335-signal-dropout.svg']) {
     assert.ok(page.html.includes('<img src="../assets/diagrams/' + image + '"'));
@@ -243,6 +250,12 @@ test('the generator gates page publication, scope metadata, claim evidence and r
   assert.throws(() => build(pageSource, superseded), /invalid source metadata/);
   const noRelated = { ...pageSource, additionalRelatedRecordIds: ['obd2-p1234'] };
   assert.throws(() => build(noRelated), /expected an unambiguous published record/);
+});
+
+test('editorial definition wording still requires a current canonical definition source', () => {
+  const lean = structuredClone(sourceFor('P0171'));
+  lean.definitionClaim.evidence = lean.definitionClaim.evidence.filter(({ source }) => source !== 'ford-monitor');
+  assert.throws(() => buildReferencePages(catalog, [lean], diagnostics), /definition claim must cite a current canonical definition source/);
 });
 
 test('the generator escapes editorial text and rejects unsafe external evidence URLs', () => {
