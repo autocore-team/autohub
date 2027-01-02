@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { isRedirectPage, isUtilityPage, sitemapChildren as childSitemaps } from './site-sitemaps.mjs';
 import { readSourceData } from './engines/lib.mjs';
+import { readEngineUrlRegistry, validateEngineUrlRegistry } from './engines/engine-url-registry.mjs';
 import { migrationsPath, validateSlugMigrations } from './pcd/slug-migrations.mjs';
 import { decodeHtml, hreflangLinks, localizedNodes, readPageDictionary } from './i18n/render-language-page.mjs';
 import { crawlableLinks, homepageBrowsePages, internalLinks, managedBlock, patternCategory } from './site/link-graph.mjs';
@@ -376,8 +377,6 @@ if (fs.existsSync(path.join(root, 'favicon.svg'))) seoAssets.add('favicon.svg');
 const pcdManifest = JSON.parse(read('data/pcd/pages-manifest.json'));
 check(pcdManifest.schemaVersion === 1 && Number.isInteger(pcdManifest.batch) && Array.isArray(pcdManifest.pages), 'Invalid PCD manifest');
 const migrations = validateSlugMigrations(JSON.parse(read(migrationsPath)), pcdManifest.pages);
-check(JSON.stringify([...redirectPages].sort()) === JSON.stringify(migrations.map(({ from }) => from)),
-  'Redirect pages differ from the PCD slug migration ledger');
 const enOnlyPcdPages = new Set(pcdManifest.pages.map((entry) => entry.path));
 const manualPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.origin === 'manual').map((entry) => entry.path));
 const catalogOnlyPcdPages = new Set(pcdManifest.pages.filter((entry) => entry.catalogOnly).map((entry) => entry.path));
@@ -388,6 +387,14 @@ check(engineManifest.schemaVersion === 1 && Number.isInteger(engineManifest.batc
 const enginePages = new Set(engineManifest.pages.map((entry) => entry.path));
 const generatedEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'generated' && entry.localized === false);
 const manualEnginePages = engineManifest.pages.filter((entry) => entry.origin === 'manual' && entry.localized === true);
+const engineRegistry = validateEngineUrlRegistry(readEngineUrlRegistry(), manualEnginePages);
+const engineRedirects = [...engineRegistry.redirects.values()];
+check(engineRegistry.pages.size === generatedEnginePages.length
+  && generatedEnginePages.every(({ path, recordId }) => engineRegistry.pages.get(recordId)?.path === path),
+  'Generated engine manifest differs from the engine URL registry');
+const expectedRedirects = [...migrations, ...engineRedirects];
+check(JSON.stringify([...redirectPages].sort()) === JSON.stringify(expectedRedirects.map(({ from }) => from).sort()),
+  'Redirect pages differ from the PCD and engine URL registries');
 check(enginePages.size === engineManifest.pages.length && generatedEnginePages.length + manualEnginePages.length === enginePages.size, 'Invalid engine manifest paths or page tiers');
 check(manualEnginePages.some((entry) => entry.path === 'engines/volvo-b5202.html' && entry.recordId === 'volvo-b5202s'), 'B5202S guide missing from the engine manifest');
 const dtcReferencePages = ['dtc/p0128.html', 'dtc/p0171.html', 'dtc/p0300.html', 'dtc/p0335.html', 'dtc/p0420.html'];
@@ -411,7 +418,7 @@ for (const file of relativeHtmlFiles.filter((file) => file.startsWith('pcd/') &&
 for (const file of enginePages) {
   check(file.startsWith('engines/') && contentFiles.includes(file), `Engine manifest path is missing or is a utility page: ${file}`);
 }
-for (const file of relativeHtmlFiles.filter((file) => file.startsWith('engines/'))) {
+for (const file of relativeHtmlFiles.filter((file) => file.startsWith('engines/') && !redirectPages.has(file))) {
   check(enginePages.has(file), `Engine page is missing from the manifest: ${file}`);
 }
 const publicOrigin = 'https://d3orient.com';
@@ -420,7 +427,7 @@ function expectedCanonical(relativeFile) {
   return relativeFile === 'index.html' ? `${publicOrigin}/` : `${publicOrigin}/${relativeFile}`;
 }
 
-for (const { from, to } of migrations) {
+for (const { from, to } of expectedRedirects) {
   const html = read(from);
   const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
   const refresh = [...html.matchAll(/<meta http-equiv="refresh" content="0;\s*url=([^"]+)">/g)];
@@ -435,6 +442,7 @@ for (const { from, to } of migrations) {
   check(!/<script\b|site-header|hreflang=/i.test(html), `${from} must be a static stub`);
 }
 console.log(`PASS ${migrations.length} PCD stubs point directly to their canonical content pages`);
+console.log(`PASS ${engineRegistry.pages.size} engine URLs are registered and ${engineRedirects.length} engine stubs point directly to content`);
 
 for (const relativeFile of enOnlyPages) {
   check(read(relativeFile).includes('<body data-language-mode="en-only">'), `${relativeFile} is missing declarative EN-only mode`);
