@@ -101,3 +101,19 @@ for (const id of ['swapButton', 'resetButton', 'speedInput', 'unitSelect', 'actu
   assert.ok(html.includes(`id="${id}"`), `Missing ${id}`);
 }
 console.log('PASS Tire calculator IDs, language parameter and speed label contracts');
+
+for (const locale of ['en', 'es', 'fr', 'de']) {
+  const file = `${locale === 'en' ? '' : `${locale}/`}tire-calculator.html`;
+  const localizedHtml = fs.readFileSync(path.join(root, file), 'utf8');
+  const updateUrl = localizedHtml.match(/function updateUrl\(\) \{[\s\S]*?\n    \}/)?.[0];
+  assert.ok(updateUrl, `Missing URL update in ${file}`);
+  const location = new URL(`https://d3orient.com/${file}?w1=205#tire-markings`);
+  let destination;
+  vm.runInNewContext(`${updateUrl}\nupdateUrl();`, {
+    document, ids, speed: 100, unit: 'kmh', lang: locale, URLSearchParams,
+    window: { location, history: { replaceState(_state, _title, url) { destination = new URL(url, location); } } }
+  });
+  assert.equal(destination.hash, '#tire-markings', file);
+  assert.equal(destination.searchParams.get('lang'), locale === 'en' ? 'en' : null, file);
+}
+console.log('PASS Tire calculator keeps the reference hash exactly once in all four languages');

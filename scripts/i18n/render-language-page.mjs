@@ -160,9 +160,7 @@ function variantRuntime(html, source, lang) {
   }
   html = replaceOnce(html, /function updateUrl\(\) \{\n      const params = new URLSearchParams\(\);/g,
     'function updateUrl() {\n      const params = new URLSearchParams(window.location.search);', source, 'calculator URL input');
-  html = replaceOnce(html, /params\.set\('lang', lang\);/g, "params.delete('lang');", source, 'calculator URL language assignment');
-  return replaceOnce(html, /window\.history\.replaceState\(null, '', nextUrl\);/g,
-    "window.history.replaceState(null, '', nextUrl + window.location.hash);", source, 'calculator history replace');
+  return replaceOnce(html, /params\.set\('lang', lang\);/g, "params.delete('lang');", source, 'calculator URL language assignment');
 }
 
 function localizedHref(value, lang, ctx) {
@@ -176,7 +174,8 @@ function localizedHref(value, lang, ctx) {
 
 const calculatedIds = [
   'summary1', 'summary2', 'rimFit1', 'rimFit2', 'visualVerdict', 'visualInnerMetric', 'visualOuterMetric',
-  'status', 'actualSpeedLabel', 'resultRows', 'sideViewSvg', 'positionViewSvg'
+  'positionOriginalSpec', 'positionNewSpec',
+  'status', 'diameterMetric', 'actualSpeedLabel', 'resultRows', 'sideViewSvg', 'positionViewSvg'
 ];
 
 export function prepareLanguagePage(html, ctx) {
@@ -235,9 +234,10 @@ export function renderLanguagePage(html, lang, ctx, prepared = prepareLanguagePa
     if (!opening) continue;
     const attrs = readAttrs(opening);
     let updated = opening;
-    for (const attr of ['href', 'src']) {
-      if (!attrs.has(attr)) continue;
-      const link = localizedHref(attrs.get(attr), lang, ctx);
+    for (const attr of ['href', 'src', 'srcset']) {
+      const value = attrs.get(attr);
+      if (!value || (attr === 'srcset' && /[\s,]/.test(value))) continue;
+      const link = localizedHref(value, lang, ctx);
       if (!link) continue;
       updated = setAttr(updated, attr, link.href);
       if (attr === 'href' && /^<a\b/i.test(opening) && link.noLang && !attrs.has('data-no-lang')) {
