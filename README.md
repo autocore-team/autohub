@@ -134,7 +134,13 @@ The language-page generator owns `sitemap-i18n.xml`. It regenerates the localize
 
 The link-block generator uses the page manifests to update the two hub indexes and the related links on manual pages. Each page generator writes the related links on its own generated pages. Rebuild language variants after the hub index changes.
 
-The PCD page generator records published path changes in `data/pcd/slug-migrations.json`. The stub generator keeps those old paths working with a zero-second meta refresh and a canonical pointing directly to the new page. GitHub Pages serves these static stubs without an HTTP 301 status. Link to the current manifest paths, which are the URLs included in the sitemap.
+### Published PCD URLs
+
+`data/pcd/url-registry.json` reserves the canonical URL of each generated page by stable `recordId`. The existing `data/pcd/slug-migrations.json` ledger reserves all historical URLs. The manual pages in `data/pcd/pages.config.json` keep their own reservations. Keep the registry, ledger, generated manifest and HTML together in version control.
+
+Maker priority and `maxPages` determine which new records receive a URL. Reducing the cap below the published count keeps existing pages. New slugs must avoid canonical, historical and manual URLs. If a published record goes missing or fails the publication policy, resolve its source data before regenerating. The generator stops before writing, and it never deletes published pages or redirects.
+
+To move a published URL, review an unused normalized PCD path and update `path` for the same `recordId` in the registry. Run `npm run pcd:pages:generate` so the generator records the old path in the migration ledger and publishes the new canonical page. Run `npm run pcd:stubs:generate` to point every historical URL directly at that page. Keep all existing ledger rows. Complete both steps before publishing, then refresh internal links with `npm run site:links:generate` and localized pages with `npm run i18n:generate`. Canonical pages appear in the sitemap. GitHub Pages serves redirects as static HTML with zero-second meta refresh and a canonical link, without HTTP 301. `npm run pcd:check` checks the pages, ledger and stubs without writing files.
 
 ### Published engine URLs
 

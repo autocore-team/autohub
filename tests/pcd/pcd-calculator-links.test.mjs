@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { internalLinks, managedBlock } from '../../scripts/site/link-graph.mjs';
 
 const read = (file) => fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+const { pages: manifest } = JSON.parse(read('data/pcd/pages-manifest.json'));
 const context = { URLSearchParams };
 context.window = context;
 vm.createContext(context);
@@ -169,7 +170,8 @@ console.log('PASS Static links match their record and existing table, with EN-on
 for (const [file, query, scope] of [
   ['pcd/vw/golf-5.html', { w1: '195', p1: '65', d1: '15', j1: '6', et1: '47' }, /model years 2004–2006, 1\.4 petrol rated at 55 or 66 kW/],
   ['pcd/audi/a3-8p.html', { w1: '225', p1: '40', d1: '18', j1: '7.5', et1: '51' }, /66–147 kW[\s\S]*S3 and RS3 are excluded/],
-  ['pcd/volkswagen/tiguan-iii.html', { w1: '215', p1: '65', d1: '17' }, /MY2026 Australian 110TSI Life/]
+  [manifest.find(({ recordId }) => recordId === 'pcd-b4-volkswagen-tiguan-iii-2026-5x112').path,
+    { w1: '215', p1: '65', d1: '17' }, /MY2026 Australian 110TSI Life/]
 ]) {
   const html = read(file);
   const links = internalLinks(html, file).filter(({ target, url }) => target === 'tire-calculator.html' && url.searchParams.has('w1'));
@@ -180,7 +182,7 @@ for (const [file, query, scope] of [
 assert.doesNotMatch(read('pcd/vw/golf-5.html').match(/<section class="panel" data-pcd-record[^>]*>[\s\S]*?<\/section>/)[0], /tire-calculator\.html\?/);
 console.log('PASS Golf V standard pair, Audi A3 8P accessory pair, and Tiguan Life tire-only links stay within scope');
 
-const generatedPage = JSON.parse(read('data/pcd/pages-manifest.json')).pages.find(({ origin }) => origin === 'generated').path;
+const generatedPage = manifest.find(({ origin }) => origin === 'generated').path;
 const generatedHtml = read(generatedPage);
 const compareChips = internalLinks(generatedHtml, generatedPage).filter(({ target, url }) =>
   target === 'tire-calculator.html' && url.searchParams.has('w1'));
