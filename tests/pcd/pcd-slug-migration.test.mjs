@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPagePaths } from '../../scripts/pcd/page-selection.mjs';
 import { formatPcdIdentity, generationPart, modelPart, slugifyPart } from '../../scripts/pcd/page-names.mjs';
 import { migrationsPath, planSlugMigrations, validateSlugMigrations } from '../../scripts/pcd/slug-migrations.mjs';
+import { registryPath } from '../../scripts/pcd/url-registry.mjs';
 import { crawlableLinks } from '../../scripts/site/link-graph.mjs';
 import { decodeHtml, readHead } from '../../scripts/site/seo-head.mjs';
 import { htmlFiles, isRedirectPage, isUtilityPage, publicOrigin, sitemapChildren } from '../../scripts/site-sitemaps.mjs';
@@ -19,7 +20,7 @@ const ledger = JSON.parse(read(migrationsPath));
 const migrations = validateSlugMigrations(ledger, manifest);
 const paths = new Set(manifest.map(({ path }) => path));
 assert.equal(paths.size, manifest.length);
-assert.equal(paths.size, 127);
+assert.ok(paths.size >= 127);
 for (const file of paths) {
   const [, maker, slug] = file.match(/^pcd\/([a-z0-9-]+)\/([a-z0-9-]+)\.html$/) ?? [];
   assert.ok(maker && slug, file);
@@ -35,7 +36,7 @@ assert.equal(modelPart('land-rover', 'land-rover-discovery'), 'discovery');
 assert.equal(generationPart('1991–1995'), '1991-1995');
 assert.equal(generationPart('1991 .. 1995'), '1991-1995');
 assert.equal(generationPart('2022–present'), '2022-present');
-console.log('PASS All 127 published PCD paths pass charset, maker, year and uniqueness rules');
+console.log(`PASS All ${paths.size} published PCD paths pass charset, maker, year and uniqueness rules`);
 
 const base = { id: 'fixture', maker: 'Audi', makerSlug: 'audi', model: '80', modelSlug: 'audi-80',
   generation: 'B5', years: [{ from: 1991, to: 1995 }], boltPattern: { holes: 4, diameterMm: 108 } };
@@ -64,9 +65,9 @@ const content = all.filter((file) => {
   const html = read(file);
   return !isUtilityPage(html) && !isRedirectPage(html);
 });
-const stubs = all.filter((file) => isRedirectPage(read(file))).sort();
+const stubs = all.filter((file) => file.startsWith('pcd/') && isRedirectPage(read(file))).sort();
 assert.deepEqual(stubs, migrations.map(({ from }) => from));
-assert.equal(stubs.length, 52);
+assert.ok(stubs.length >= 52);
 const stubPaths = new Set(stubs);
 const targets = new Set(content);
 const maps = ['sitemap.xml', ...sitemapChildren].map(read);
@@ -105,11 +106,11 @@ for (const { from, to, recordId } of migrations) {
 for (const file of content) {
   for (const { target } of crawlableLinks(read(file), file)) assert.ok(!stubPaths.has(target), `${file} links to ${target}`);
 }
-const audi = read('pcd/audi/80-1991-1995.html');
+const audi = read(manifest.find(({ recordId }) => recordId === 'pcd-b6-audi-80-1991-1995-1995-4x108').path);
 assert.match(audi, /<h1>Audi 80 1995 \(1991–1995 generation\) wheel fitment<\/h1>/);
 assert.match(audi, /<th scope="row">Application years<\/th><td>1995<\/td>/);
 assert.match(audi, /<th scope="row">Generation<\/th><td>1991–1995<\/td>/);
-console.log(`PASS 52 stubs are excluded from ${indexed.size} sitemap URLs and receive no internal links; all migrated heads agree`);
+console.log(`PASS ${stubs.length} stubs are excluded from ${indexed.size} sitemap URLs and receive no internal links; all migrated heads agree`);
 
 const first = migrations[0];
 const old = { path: first.to, recordId: first.recordId, origin: 'generated' };
@@ -118,6 +119,13 @@ assert.deepEqual(planSlugMigrations([old], [newer], [first]).migrations, [
   { ...first, to: newer.path }, { ...first, from: first.to, to: newer.path }
 ]);
 assert.throws(() => planSlugMigrations([old], [], [first]), /Invalid permanent PCD migration/);
+for (const invalid of [
+  [{ ...first, to: first.from }],
+  [first, { ...first, from: first.to, to: first.from }],
+  [first, { ...first, from: first.to, to: newer.path }],
+  [first, first],
+  [{ ...first, to: newer.path }]
+]) assert.throws(() => validateSlugMigrations({ schemaVersion: 1, migrations: invalid }, manifest), /Invalid permanent PCD migration/);
 
 const parent = fs.realpathSync(os.tmpdir());
 const temp = fs.mkdtempSync(path.join(parent, 'autohub-pcd-stubs-'));
@@ -125,7 +133,7 @@ const script = 'scripts/pcd/generate-redirect-stubs.mjs';
 const dependencies = [
   script, 'scripts/pcd/slug-migrations.mjs', 'scripts/pcd/page-names.mjs', 'scripts/pcd/page-selection.mjs',
   'scripts/pcd/pcd-page-template.mjs', 'scripts/site-sitemaps.mjs', 'scripts/site/seo-head.mjs',
-  'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', migrationsPath, manifestPath,
+  'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/pcd/url-registry.mjs', registryPath, migrationsPath, manifestPath,
   ...new Set(migrations.map(({ to }) => to))
 ];
 const run = (...args) => execFileSync(process.execPath, [script, ...args], { cwd: temp, encoding: 'utf8' });
@@ -141,11 +149,18 @@ try {
     run();
     for (const file of stubs) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
   }
-  assert.match(run('--check'), /52 permanent redirects/);
+  assert.ok(run('--check').includes(`${migrations.length} permanent redirects`));
   fs.appendFileSync(legacy, '\n');
   const drift = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
   assert.equal(drift.status, 1, drift.stderr);
   assert.match(drift.stderr, /stubs are stale/);
+  const currentTarget = path.join(temp, first.to);
+  const targetBytes = fs.readFileSync(currentTarget);
+  fs.unlinkSync(currentTarget);
+  const missing = spawnSync(process.execPath, [script], { cwd: temp, encoding: 'utf8' });
+  assert.equal(missing.status, 1, missing.stderr);
+  assert.match(missing.stderr, /Missing or invalid PCD redirect destination/);
+  fs.writeFileSync(currentTarget, targetBytes);
   fs.writeFileSync(legacy, '<!doctype html><title>Handwritten page</title>');
   const conflict = spawnSync(process.execPath, [script], { cwd: temp, encoding: 'utf8' });
   assert.equal(conflict.status, 1, conflict.stderr);

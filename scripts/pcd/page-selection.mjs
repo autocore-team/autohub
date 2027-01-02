@@ -4,7 +4,7 @@ import { containsMaker, generationLabel, generationPart, modelPart } from './pag
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const pagePattern = /^pcd\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/;
 
-function isNormalizedPath(file) {
+export function isNormalizedPath(file) {
   const match = pagePattern.exec(file);
   return Boolean(match && !/\d{8}/.test(file) && !containsMaker(match[2], match[1]));
 }
@@ -75,30 +75,64 @@ function pathCounts(entries) {
   return counts;
 }
 
-export function buildPagePaths(records, config) {
+export function buildPagePaths(records, config, reservedPaths = new Set()) {
   const entries = records.map((record) => {
     const base = basePath(record);
     return { record, base, stem: base };
   });
   const baseCounts = pathCounts(entries);
   for (const entry of entries) {
-    if (baseCounts.get(entry.stem) === 1) continue;
+    if (baseCounts.get(entry.stem) === 1 && !reservedPaths.has(`${entry.stem}.html`)) continue;
     const from = Math.min(...entry.record.years.map((interval) => interval.from));
     const to = Math.max(...entry.record.years.map((interval) => interval.to));
     entry.stem += `-${from}-${to}`;
   }
   const yearCounts = pathCounts(entries);
-  const usedPaths = new Set(config.manualPages);
+  for (const entry of entries) {
+    if (yearCounts.get(entry.stem) > 1 || reservedPaths.has(`${entry.stem}.html`)) {
+      const { holes, diameterMm } = entry.record.boltPattern;
+      entry.stem += `-${holes}x${String(diameterMm).replace('.', '-')}`;
+    }
+  }
+  const finalCounts = pathCounts(entries);
+  const occupied = new Set([...config.manualPages, ...reservedPaths]);
   return entries.map(({ record, base, stem }) => {
-    if (yearCounts.get(stem) > 1) {
-      const { holes, diameterMm } = record.boltPattern;
-      stem += `-${holes}x${String(diameterMm).replace('.', '-')}`;
+    let path = `${stem}.html`;
+    if (finalCounts.get(stem) > 1 || config.manualPages.includes(`${base}.html`)) {
+      throw new Error(`PCD page path collision: ${path} (${record.id}).`);
     }
-    const path = `${stem}.html`;
-    if (!isNormalizedPath(path) || usedPaths.has(path) || config.manualPages.includes(`${base}.html`)) {
-      throw new Error(`PCD page path collision or invalid path: ${path} (${record.id}).`);
+    if (occupied.has(path)) {
+      let suffix = 2;
+      do {
+        path = `${stem}-${suffix}.html`;
+        suffix += 1;
+      } while (occupied.has(path) || finalCounts.has(path.slice(0, -5)));
     }
-    usedPaths.add(path);
-    return { path, record, collisionResolved: stem !== base };
+    if (!isNormalizedPath(path)) throw new Error(`Invalid PCD page path: ${path} (${record.id}).`);
+    occupied.add(path);
+    return { path, record, collisionResolved: path !== `${base}.html` };
   });
+}
+
+export function selectRegisteredPages(records, config, { pages, reservedPaths }, manualIds = new Set()) {
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const pinned = [...pages.values()].map(({ recordId, path }) => {
+    const record = byId.get(recordId);
+    if (!record) throw new Error(`Published PCD record ${recordId} is missing from source data (${path}).`);
+    if (!isPublishable(record)) throw new Error(`Published PCD record ${recordId} is no longer eligible (${path}).`);
+    if (manualIds.has(recordId)) throw new Error(`Published PCD record ${recordId} conflicts with a manual page (${path}).`);
+    return { record, path, collisionResolved: path !== `${basePath(record)}.html` };
+  });
+  const eligible = records.filter(isPublishable).length;
+  const candidates = selectPublishableRecords(records, config, { limit: records.length })
+    .filter((record) => !manualIds.has(record.id));
+  const unpublished = candidates.filter(({ id }) => !pages.has(id));
+  const available = Math.max(0, config.maxPages - pinned.length);
+  const added = buildPagePaths(unpublished.slice(0, available), config, reservedPaths);
+  const selected = [...pinned, ...added];
+  const registry = { schemaVersion: 1, pages: [
+    ...pages.values(), ...added.map(({ record, path }) => ({ recordId: record.id, path }))
+  ].sort((a, b) => compareText(a.recordId, b.recordId)) };
+  return { selected, registry, eligible, manualSkipped: eligible - candidates.length,
+    capped: unpublished.length - added.length };
 }

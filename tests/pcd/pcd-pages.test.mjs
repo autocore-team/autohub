@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from '../../scripts/pcd/page-selection.mjs';
+import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords, selectRegisteredPages } from '../../scripts/pcd/page-selection.mjs';
 import { isRedirectPage, isUtilityPage } from '../../scripts/pcd/generate-pcd-pages.mjs';
-import { migrationsPath } from '../../scripts/pcd/slug-migrations.mjs';
+import { migrationsPath, validateSlugMigrations } from '../../scripts/pcd/slug-migrations.mjs';
+import { readPcdUrlRegistry, registryPath, validatePcdUrlRegistry } from '../../scripts/pcd/url-registry.mjs';
 import { renderPcdPage } from '../../scripts/pcd/pcd-page-template.mjs';
 import { loadPcdSource, root } from '../../scripts/pcd/validate-pcd-data.mjs';
 
@@ -14,11 +15,16 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const origin = 'https://d3orient.com';
 const { records } = loadPcdSource();
 const config = loadPageConfig();
+const tiguanId = 'pcd-b4-volkswagen-tiguan-iii-2026-5x112';
+const ledger = JSON.parse(read(migrationsPath));
+const history = validateSlugMigrations(ledger);
+const registry = readPcdUrlRegistry();
+const registered = validatePcdUrlRegistry(registry, config.manualPages, history);
 const selected = selectPublishableRecords(records, config);
 const eligible = selectPublishableRecords(records, config, { limit: records.length });
 assert.equal(selected.length, Math.min(config.maxPages, eligible.length));
 assert.deepEqual(selectPublishableRecords([...records].reverse(), config), selected);
-assert.deepEqual(selectPublishableRecords(records, config, { limit: 3 }), selected.slice(0, 3));
+assert.deepEqual(selectPublishableRecords(records, config, { limit: 3 }), eligible.slice(0, 3));
 for (const record of selected) {
   assert.ok(['verified', 'corroborated'].includes(record.verificationStatus));
   assert.ok(record.sources.length > 0 && record.tireSizes.length > 0);
@@ -33,11 +39,20 @@ for (const patch of [
 assert.ok(isPublishable({ ...sample, offset: { minEt: 0, maxEt: 0 }, torque: null }));
 console.log('PASS PCD publication requirements, deterministic ordering, batch limit and manual exclusions');
 
-const planned = buildPagePaths(selected, config);
-assert.deepEqual(buildPagePaths(selectPublishableRecords([...records].reverse(), config), config).map((entry) => entry.path), planned.map((entry) => entry.path));
+const publication = selectRegisteredPages(records, config, registered);
+const planned = publication.selected;
+assert.deepEqual(publication.registry, registry);
+const publishedPaths = (entries) => entries.map(({ path, record }) => [record.id, path]).sort();
+for (const [source, options] of [
+  [[...records].reverse(), config],
+  [records, { ...config, makerPriority: [...config.makerPriority].reverse() }],
+  [records, { ...config, maxPages: 1 }]
+]) {
+  assert.deepEqual(publishedPaths(selectRegisteredPages(source, options, registered).selected), publishedPaths(planned));
+}
 const manualPaths = new Set(config.manualPages);
 const generatedPaths = new Set(planned.map((entry) => entry.path));
-assert.equal(generatedPaths.size, selected.length);
+assert.equal(generatedPaths.size, registry.pages.length);
 for (const file of generatedPaths) {
   assert.match(file, /^pcd\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/);
   assert.ok(!manualPaths.has(file));
@@ -58,12 +73,38 @@ const configuredFixture = [
   { ...g1, makerSlug: 'volkswagen', generation: 'a', id: 'lowercase' },
   { ...g1, makerSlug: 'volkswagen', generation: 'Z', id: 'uppercase' }
 ];
-assert.deepEqual(selectPublishableRecords(configuredFixture, config).map(({ id }) => id), ['uppercase', 'lowercase', 'bmw', 'unlisted']);
+const fixtureConfig = { ...config, makerPriority: ['volkswagen', 'bmw'], maxPages: configuredFixture.length };
+assert.deepEqual(selectPublishableRecords(configuredFixture, fixtureConfig).map(({ id }) => id), ['uppercase', 'lowercase', 'bmw', 'unlisted']);
 assert.deepEqual(buildPagePaths([g1, { ...g2, years: g1.years, boltPattern: { holes: 5, diameterMm: 112 } }], config).map((entry) => entry.path), [
   'pcd/example/vehicle-generation-i-2000-2001-' + g1.boltPattern.holes + 'x' + String(g1.boltPattern.diameterMm).replace('.', '-') + '.html',
   'pcd/example/vehicle-generation-i-2000-2001-5x112.html'
 ]);
 console.log('PASS Lowercase ASCII paths, year suffixes and unresolved collision rejection');
+
+const collisionPath = 'pcd/example/vehicle-generation-i.html';
+const historyPath = 'pcd/example/vehicle-generation-i-2000-2001.html';
+const small = { schemaVersion: 1, pages: [{ recordId: g1.id, path: collisionPath }] };
+const historyFixture = [{ from: historyPath, to: collisionPath, recordId: g1.id }];
+const reserved = validatePcdUrlRegistry(small, config.manualPages, historyFixture);
+const collision = { ...g1, id: 'three' };
+const enlarged = { ...config, maxPages: 2 };
+const withCollision = selectRegisteredPages([collision, g1], enlarged, reserved).selected;
+assert.equal(withCollision[0].path, collisionPath);
+assert.match(withCollision[1].path, /^pcd\/example\/vehicle-generation-i-2000-2001-\d+x[0-9-]+\.html$/);
+const taken = new Set([collisionPath, historyPath, withCollision[1].path]);
+assert.equal(buildPagePaths([collision], config, taken)[0].path, withCollision[1].path.replace(/\.html$/, '-2.html'));
+assert.deepEqual(publishedPaths(selectRegisteredPages([g1, collision], enlarged, reserved).selected), publishedPaths(withCollision));
+assert.throws(() => selectRegisteredPages([collision], enlarged, reserved), /Published PCD record one is missing/);
+assert.throws(() => selectRegisteredPages([{ ...g1, verificationStatus: 'legacyPending' }], enlarged, reserved), /Published PCD record one is no longer eligible/);
+assert.throws(() => selectRegisteredPages([g1], enlarged, reserved, new Set([g1.id])), /conflicts with a manual page/);
+for (const pages of [
+  [...small.pages, { recordId: g1.id, path: 'pcd/example/different.html' }],
+  [...small.pages, { recordId: g2.id, path: collisionPath }],
+  [{ recordId: g1.id, path: historyPath }],
+  [{ recordId: g1.id, path: config.manualPages[0] }]
+]) assert.throws(() => validatePcdUrlRegistry({ ...small, pages }, config.manualPages, historyFixture), /PCD URL registry conflict/);
+assert.throws(() => validatePcdUrlRegistry(small, config.manualPages, [{ ...historyFixture[0], from: config.manualPages[0] }]), /historical URL conflicts with a manual page/);
+console.log('PASS Published PCD paths survive input order, priority and cap changes; new slugs avoid active and historical reservations');
 
 const template = read('pcd/bmw/e46.html');
 const header = template.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
@@ -104,7 +145,7 @@ for (const { path: file, record } of planned) {
     assert.match(html, /calculator (?:shows its default rim width and offset|defaults for rim width and offset)/);
     assert.match(html, /tire-calculator\.html\?[^"]+" rel="nofollow" data-preserve-url-lang/);
   }
-  if (file === 'pcd/volkswagen/tiguan-iii.html') {
+  if (record.id === tiguanId) {
     assert.deepEqual(hrefs, ['../../tire-calculator.html?w1=215&p1=65&d1=17']);
     assert.match(html, /Compare these sizes<\/h2>\s*<p[^>]*>The link passes only the tire size\./);
     assert.match(html, /MY2026 Australian 110TSI Life has 17 × 7 in Venezia wheels/);
@@ -158,8 +199,7 @@ for (const entry of manifest.filter((entry) => entry.origin === 'generated')) {
   assert.equal(entry.recordId, record.id);
   assert.equal(entry.verificationStatus, record.verificationStatus);
 }
-const ledger = JSON.parse(read(migrationsPath));
-const redirects = ledger.migrations.map(({ from }) => from);
+const redirects = history.map(({ from }) => from);
 assert.deepEqual(listHtml('pcd').sort(), [...manifest.map((entry) => entry.path), ...redirects].sort());
 const locations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const children = ['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap-engines.xml', 'sitemap-i18n.xml'];
@@ -179,19 +219,34 @@ console.log('PASS Manifest and indexed sitemap contents match the site canonical
 const tempParent = fs.realpathSync(os.tmpdir());
 const temp = fs.mkdtempSync(path.join(tempParent, 'autohub-pcd-pages-'));
 const script = 'scripts/pcd/generate-pcd-pages.mjs';
+const stubScript = 'scripts/pcd/generate-redirect-stubs.mjs';
 const dependencies = [
   script, 'scripts/pcd/validate-pcd-data.mjs', 'scripts/pcd/page-selection.mjs', 'scripts/pcd/pcd-page-template.mjs', 'data/pcd/pages.config.json', 'favicon.svg',
   'data/pcd/source/vehicles.json', 'data/pcd/source/schema.json',
   'assets/js/pcd-security.js', 'assets/js/tire-size-links.js', 'scripts/site-sitemaps.mjs',
   'scripts/site/link-graph.mjs', 'scripts/site/seo-head.mjs', 'scripts/engines/engine-page-selection.mjs', 'scripts/engines/lib.mjs',
-  'scripts/pcd/page-names.mjs', 'scripts/pcd/slug-migrations.mjs', migrationsPath, manifestFile,
+  'scripts/pcd/page-names.mjs', 'scripts/pcd/slug-migrations.mjs', 'scripts/pcd/url-registry.mjs', stubScript,
+  registryPath, migrationsPath, manifestFile,
   'assets/js/engine-search-core.js',
   'data/engines/pages-manifest.json', 'sitemap-engines.xml',
   'data/i18n/pages-manifest.json', 'sitemap-i18n.xml',
   ...manualPaths, ...redirects, ...contentPages.filter((file) => !file.startsWith('pcd/') && !file.startsWith('engines/'))
 ];
-const outputPaths = [...generatedPaths, manifestFile, migrationsPath, 'sitemap.xml', ...children];
+const outputPaths = [...generatedPaths, registryPath, manifestFile, migrationsPath, 'sitemap.xml', ...children];
+const watchedPaths = [...outputPaths, ...manualPaths, ...redirects];
 const run = (...args) => execFileSync(process.execPath, [script, ...args], { cwd: temp, encoding: 'utf8' });
+const snapshot = (files = watchedPaths) => files.map((file) => {
+  const absolute = path.join(temp, file);
+  return [fs.readFileSync(absolute), fs.statSync(absolute).mtimeMs];
+});
+const writeJson = (file, value) => fs.writeFileSync(path.join(temp, file), JSON.stringify(value, null, 2) + '\n');
+function assertRejected(pattern, command = script, ...args) {
+  const before = snapshot();
+  const result = spawnSync(process.execPath, [command, ...args], { cwd: temp, encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, pattern);
+  assert.deepEqual(snapshot(), before);
+}
 try {
   for (const file of dependencies) {
     const target = path.join(temp, file);
@@ -204,40 +259,46 @@ try {
   run();
   assert.deepEqual(protectedBytes(), before);
   for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
+  const unchanged = snapshot();
   run();
-  assert.deepEqual(protectedBytes(), before);
   assert.match(run('--check'), /up to date/);
-  for (const file of outputPaths) assert.deepEqual(fs.readFileSync(path.join(temp, file)), fs.readFileSync(path.join(root, file)), file);
+  assert.deepEqual(snapshot(), unchanged);
+  fs.appendFileSync(path.join(temp, children[1]), '\n');
+  assertRejected(/sitemap-pcd\.xml/, script, '--check');
+  fs.copyFileSync(path.join(root, children[1]), path.join(temp, children[1]));
 
-  const [move, ...retained] = ledger.migrations;
-  const previous = manifest.map((entry) => entry.path === move.to ? { ...entry, path: move.from } : entry);
-  const legacy = path.join(temp, move.from);
-  const original = fs.readFileSync(path.join(temp, move.to));
-  fs.writeFileSync(legacy, original);
-  fs.writeFileSync(path.join(temp, manifestFile), JSON.stringify({ ...manifestData, pages: previous }));
-  fs.writeFileSync(path.join(temp, migrationsPath), JSON.stringify({ ...ledger, migrations: retained }));
-  run();
-  assert.deepEqual(fs.readFileSync(legacy), original, 'Page generator must leave the published legacy page for the stub writer.');
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp, migrationsPath), 'utf8')), ledger);
-  const drift = path.join(temp, children[1]);
-  fs.appendFileSync(drift, '\n');
-  const check = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
-  assert.equal(check.status, 1, check.error?.message);
-  assert.match(check.stderr, /sitemap-pcd\.xml/);
+  const removedManual = config.manualPages.find((file) => !config.catalogOnlyPages.includes(file));
+  writeJson('data/pcd/pages.config.json', { ...config, manualPages: config.manualPages.filter((file) => file !== removedManual) });
+  assertRejected(/Published manual PCD URL .* must remain reserved/);
+  fs.copyFileSync(path.join(root, 'data/pcd/pages.config.json'), path.join(temp, 'data/pcd/pages.config.json'));
+
+  const [move, ...retained] = history;
+  writeJson(migrationsPath, { ...ledger, migrations: [{ ...move, to: planned.find(({ record }) => record.id !== move.recordId).path }, ...retained] });
+  assertRejected(/Invalid permanent PCD migration ownership/);
+  writeJson(migrationsPath, { ...ledger, migrations: retained });
+  assertRejected(/PCD URL is outside the registry and migration ledger/);
+  fs.copyFileSync(path.join(root, migrationsPath), path.join(temp, migrationsPath));
 
   const obsoletePath = 'pcd/volkswagen/obsolete.html';
   fs.copyFileSync(path.join(temp, planned[0].path), path.join(temp, obsoletePath));
-  fs.writeFileSync(path.join(temp, manifestFile), JSON.stringify({ ...manifestData, pages: [...manifest, { path: obsoletePath, origin: 'generated' }] }));
-  const orphanCheck = spawnSync(process.execPath, [script, '--check'], { cwd: temp, encoding: 'utf8' });
-  assert.equal(orphanCheck.status, 1, orphanCheck.error?.message);
-  assert.match(orphanCheck.stderr, /pcd\/volkswagen\/obsolete\.html/);
-  run();
-  assert.ok(!fs.existsSync(path.join(temp, obsoletePath)));
-  assert.match(run('--check'), /up to date/);
+  assertRejected(/pcd\/volkswagen\/obsolete\.html/);
+  assert.deepEqual(fs.readFileSync(path.join(temp, obsoletePath)), fs.readFileSync(path.join(root, planned[0].path)));
+  fs.unlinkSync(path.join(temp, obsoletePath));
 
-  const [unpaired, paired, unsupported] = planned.filter(({ path }) => path !== 'pcd/volkswagen/tiguan-iii.html');
-  const sourcePath = path.join(temp, 'data/pcd/source/vehicles.json');
+  const sourceFile = 'data/pcd/source/vehicles.json';
+  const sourcePath = path.join(temp, sourceFile);
   const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+  const published = source.records.find(({ id }) => id === move.recordId);
+  writeJson(sourceFile, { ...source, records: source.records.filter(({ id }) => id !== published.id) });
+  assertRejected(/Published PCD record .* is missing from source data/);
+  const status = published.verificationStatus;
+  published.verificationStatus = 'legacyPending';
+  writeJson(sourceFile, source);
+  assertRejected(/Published PCD record .* is no longer eligible/);
+  published.verificationStatus = status;
+
+  const [unpaired, paired, unsupported] = planned.filter(({ record }) => record.id !== tiguanId
+    && record.sources.some(({ fields }) => fields.includes('tireSizes')));
   const tire = { size: '205/55R16', position: 'all' };
   const wheel = { diameterIn: 16, widthIn: 7, offsetEt: 42, position: 'all' };
   for (const { record } of [unpaired, paired, unsupported]) {
@@ -269,10 +330,48 @@ try {
     else assert.doesNotMatch(comparison, /default rim width and offset/, page.path);
   }
   console.log('PASS Generated HTML distinguishes matched diameter, sourced tire-wheel pair and unsupported tire size');
+
+  const movedPath = 'pcd/audi/url-migration-fixture.html';
+  const movedRegistry = { ...registry, pages: registry.pages.map((entry) =>
+    entry.recordId === move.recordId ? { ...entry, path: movedPath } : entry) };
+  writeJson(registryPath, movedRegistry);
+  assertRejected(/PCD URL registry and page manifest differ/, stubScript);
+  assertRejected(/PCD pages are stale/, script, '--check');
+  assert.ok(!fs.existsSync(path.join(temp, movedPath)));
+  const former = fs.readFileSync(path.join(temp, move.to));
+  run();
+  assert.deepEqual(fs.readFileSync(path.join(temp, move.to)), former, 'Page generator leaves the old page for the stub writer.');
+  assertRejected(/PCD redirect stubs are stale/, stubScript, '--check');
+  execFileSync(process.execPath, [stubScript], { cwd: temp, encoding: 'utf8' });
+  const readTemp = (file) => fs.readFileSync(path.join(temp, file), 'utf8');
+  const migratedManifest = JSON.parse(readTemp(manifestFile)).pages;
+  const migrated = validateSlugMigrations(JSON.parse(readTemp(migrationsPath)), migratedManifest);
+  assert.equal(migratedManifest.length, manifest.length);
+  assert.equal(migrated.length, history.length + 1);
+  assert.ok(readTemp(movedPath).includes(`<main data-pcd-record="${move.recordId}">`));
+  for (const { from, to, recordId } of migrated) {
+    if (recordId === move.recordId) {
+      assert.equal(to, movedPath);
+      assert.match(readTemp(from), /<meta http-equiv="refresh" content="0; url=/);
+      assert.ok(readTemp(from).includes(`<link rel="canonical" href="${origin}/${movedPath}">`));
+    } else {
+      assert.equal(readTemp(from), read(from), from);
+    }
+  }
+  assert.ok(migrated.some(({ from, to }) => from === move.to && to === movedPath));
+  const migratedUrls = locations(readTemp(children[1]));
+  assert.equal(migratedUrls.length, manifest.length);
+  assert.ok(migratedUrls.includes(`${origin}/${movedPath}`) && !migratedUrls.includes(`${origin}/${move.to}`));
+  for (const file of manualPaths) assert.equal(readTemp(file), read(file));
+  const migratedSnapshot = snapshot([...watchedPaths, movedPath]);
+  run();
+  execFileSync(process.execPath, [stubScript, '--check'], { cwd: temp, encoding: 'utf8' });
+  assert.deepEqual(snapshot([...watchedPaths, movedPath]), migratedSnapshot);
+  console.log('PASS Explicit URL migration keeps historical redirects direct, rejects invalid migrations, and preserves the 7 manual pages');
 } finally {
   const cleanup = fs.realpathSync(temp);
   assert.equal(path.dirname(cleanup), tempParent);
   assert.match(path.basename(cleanup), /^autohub-pcd-pages-/);
   fs.rmSync(cleanup, { recursive: true, force: true });
 }
-console.log('PASS Clean generation and regeneration are byte-stable, utility pages stay out, and --check detects drift');
+console.log('PASS Clean generation matches published bytes; repeat generation and --check leave files unchanged');

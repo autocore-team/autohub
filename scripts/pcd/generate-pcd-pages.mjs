@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPagePaths, isPublishable, loadPageConfig, selectPublishableRecords } from './page-selection.mjs';
+import { loadPageConfig, selectRegisteredPages } from './page-selection.mjs';
 import { loadPcdSource, root, validatePcdData } from './validate-pcd-data.mjs';
 import { generatedMarker, renderPcdPage } from './pcd-page-template.mjs';
 import { pcdRelatedBlock } from '../site/link-graph.mjs';
-import { migrationsPath, planSlugMigrations, validateSlugMigrations } from './slug-migrations.mjs';
+import { isOwnedPcdStub, migrationsPath, planSlugMigrations, validateSlugMigrations } from './slug-migrations.mjs';
+import { readPcdUrlRegistry, registryPath, validatePcdUrlRegistry } from './url-registry.mjs';
 
 import { htmlFiles, isRedirectPage, isUtilityPage, sitemapOutputs } from '../site-sitemaps.mjs';
 export { isRedirectPage, isUtilityPage } from '../site-sitemaps.mjs';
@@ -24,22 +25,28 @@ function templateShell() {
 }
 
 function buildOutputs(source, config) {
-  validatePcdData(source);
   const records = new Map(source.records.map((record) => [record.id, record]));
-  const manual = config.manualPages.map((path) => {
-    const html = read(path);
+  const manualIds = new Set();
+  const manual = config.manualPages.map((file) => {
+    if (!fs.lstatSync(path.join(root, file), { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`Missing or invalid manual PCD page: ${file}.`);
+    }
+    const html = read(file);
     const recordIds = [...html.matchAll(/data-pcd-record="([^"]+)"/g)].map((match) => match[1]);
     for (const id of recordIds) {
-      if (!records.has(id)) throw new Error(`Manual PCD page ${path} references missing record ${id}.`);
+      if (!records.has(id)) throw new Error(`Manual PCD page ${file} references missing record ${id}.`);
+      manualIds.add(id);
     }
-    if (isUtilityPage(html) || isRedirectPage(html)) throw new Error(`Manual PCD page ${path} is not indexable content.`);
-    const catalogOnly = config.catalogOnlyPages?.includes(path);
-    return { path, origin: 'manual', recordId: recordIds[0] ?? null, ...(catalogOnly ? { catalogOnly } : {}) };
+    if (isUtilityPage(html) || isRedirectPage(html) || html.includes(generatedMarker)) {
+      throw new Error(`Invalid manual PCD page: ${file}.`);
+    }
+    const catalogOnly = config.catalogOnlyPages?.includes(file);
+    return { path: file, origin: 'manual', recordId: recordIds[0] ?? null, ...(catalogOnly ? { catalogOnly } : {}) };
   });
-  const eligible = source.records.filter(isPublishable).length;
-  const candidates = selectPublishableRecords(source.records, config, { limit: source.records.length });
-  const selected = buildPagePaths(candidates.slice(0, config.maxPages), config);
-  const shell = templateShell();
+  const history = validateSlugMigrations(JSON.parse(read(migrationsPath)));
+  const registered = validatePcdUrlRegistry(readPcdUrlRegistry(), config.manualPages, history);
+  const { selected, registry, eligible, manualSkipped, capped } = selectRegisteredPages(source.records, config, registered, manualIds);
+  validatePcdData(source);
   const generated = selected.map(({ path, record }) => ({
     path, origin: 'generated', recordId: record.id, verificationStatus: record.verificationStatus
   }));
@@ -49,34 +56,35 @@ function buildOutputs(source, config) {
   const siteFiles = htmlFiles(root);
   const previous = fs.existsSync(path.join(root, manifestPath)) ? JSON.parse(read(manifestPath)) : { pages: [] };
   const previousEntries = Array.isArray(previous) ? previous : previous.pages;
-  const history = fs.existsSync(path.join(root, migrationsPath))
-    ? validateSlugMigrations(JSON.parse(read(migrationsPath))) : [];
+  for (const { path: file, recordId, origin, mode } of previousEntries) {
+    if ((origin ?? mode) === 'generated') {
+      if (!registered.pages.has(recordId)) throw new Error(`Published PCD URL ${file} (${recordId}) is missing from the URL registry.`);
+    } else if (manifestByPath.get(file)?.origin !== 'manual' || manifestByPath.get(file).recordId !== recordId) {
+      throw new Error(`Published manual PCD URL ${file} (${recordId}) must remain reserved.`);
+    }
+  }
   const ledger = planSlugMigrations(previousEntries, entries, history);
   const redirects = new Map(ledger.migrations.map((move) => [move.from, move.recordId]));
-  const previouslyGenerated = new Set(previousEntries.filter((entry) => (entry.origin ?? entry.mode) === 'generated').map((entry) => entry.path));
-  const obsolete = [];
-  for (const file of siteFiles.filter((file) => file.startsWith('pcd/'))) {
-    const entry = manifestByPath.get(file);
-    if (entry?.origin === 'manual') continue;
-    const html = read(file);
-    const marked = html.startsWith(`<!doctype html>\n${generatedMarker}\n`);
-    if (redirects.has(file)) {
-      // The stub generator owns this path. Keep the old page in place until the stub is ready.
-      if (!isRedirectPage(html) && !(marked && html.includes(`data-pcd-record="${redirects.get(file)}"`))) {
-        throw new Error(`Refusing to reserve unrelated content for a PCD redirect: ${file}.`);
-      }
-      continue;
-    }
-    if (!entry) {
-      if (!previouslyGenerated.has(file) || !marked) throw new Error(`Orphan PCD page: ${file}.`);
-      obsolete.push(file);
-    } else if (!marked) {
-      throw new Error(`Refusing to overwrite an unmarked PCD page: ${file}.`);
+  const owners = new Map([...generated.map(({ path, recordId }) => [path, recordId]), ...redirects]);
+  const pcdFiles = new Set([...siteFiles.filter((file) => file.startsWith('pcd/')), ...manifestByPath.keys(), ...redirects.keys()]);
+  for (const file of pcdFiles) {
+    if (manifestByPath.get(file)?.origin === 'manual') continue;
+    const stat = fs.lstatSync(path.join(root, file), { throwIfNoEntry: false });
+    if (!stat) continue;
+    if (!stat.isFile()) throw new Error(`PCD URL is occupied by a non-regular file: ${file}.`);
+    const recordId = owners.get(file);
+    if (!recordId) throw new Error(`PCD URL is outside the registry and migration ledger: ${file}.`);
+    const html = read(file).replaceAll('\r\n', '\n');
+    const ownedPage = html.startsWith(`<!doctype html>\n${generatedMarker}\n`)
+      && html.includes(`<main data-pcd-record="${recordId}">`);
+    if (!ownedPage && !(redirects.has(file) && isOwnedPcdStub(html, recordId, owners))) {
+      throw new Error(`Refusing to overwrite unrelated content at PCD URL ${file} (${recordId}).`);
     }
   }
 
-  // Persist the migration ledger before the page manifest so an interrupted run can still recover old paths.
-  const outputs = new Map([[migrationsPath, JSON.stringify(ledger, null, 2) + '\n']]);
+  // Persist reservations and migration history before publishing pages or replacing the manifest.
+  const outputs = new Map([[registryPath, JSON.stringify(registry, null, 2) + '\n'], [migrationsPath, JSON.stringify(ledger, null, 2) + '\n']]);
+  const shell = templateShell();
   for (const { path: pagePath, record } of selected) {
     const { holes, diameterMm } = record.boltPattern;
     const hasBoltPage = fs.existsSync(path.join(root, `pcd/bolt-pattern/${holes}x${diameterMm}.html`));
@@ -91,30 +99,27 @@ function buildOutputs(source, config) {
     if (['sitemap-core.xml', 'sitemap-pcd.xml', 'sitemap.xml'].includes(file)) outputs.set(file, content);
   }
   const policySkipped = source.records.length - eligible;
-  const manualSkipped = eligible - candidates.length;
-  const capped = candidates.length - selected.length;
   const collisions = selected.filter((entry) => entry.collisionResolved).length;
   const summary = `${selected.length} selected from ${eligible} eligible; ${policySkipped} skipped by policy, ${manualSkipped} reserved for manual paths, ${capped} beyond the cap, ${collisions} paths disambiguated.`;
-  return { outputs, obsolete, summary };
+  return { outputs, summary };
 }
 
 function main() {
-  const { outputs, obsolete, summary } = buildOutputs(loadPcdSource(), loadPageConfig());
+  const { outputs, summary } = buildOutputs(loadPcdSource(), loadPageConfig());
+  const stale = [...outputs].filter(([file, content]) => {
+    const target = path.join(root, file);
+    return !fs.existsSync(target) || !fs.readFileSync(target).equals(Buffer.from(content));
+  });
   if (process.argv.includes('--check')) {
-    const stale = [...outputs].filter(([file, content]) => {
-      const target = path.join(root, file);
-      return !fs.existsSync(target) || !fs.readFileSync(target).equals(Buffer.from(content));
-    }).map(([file]) => file).concat(obsolete);
-    if (stale.length) throw new Error(`PCD pages are stale. Run npm run pcd:pages:generate.\n${stale.join('\n')}`);
+    if (stale.length) throw new Error(`PCD pages are stale. Run npm run pcd:pages:generate.\n${stale.map(([file]) => file).join('\n')}`);
     console.log(`Generated PCD pages are up to date: ${summary}`);
     return;
   }
-  for (const [file, content] of outputs) {
+  for (const [file, content] of stale) {
     const target = path.join(root, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, content);
   }
-  for (const file of obsolete) fs.unlinkSync(path.join(root, file));
   console.log(`Generated PCD pages, manifest and sitemaps: ${summary}`);
 }
 
