@@ -674,13 +674,17 @@
   </style>
   <link rel="stylesheet" href="../assets/css/site-shell.css">
   <script src="../assets/js/site-shell.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/tire-calculator.css?v=20270102-2">
 </head>
-<body>
+<body class="tire-page">
   <header class="site-header">
   <div class="site-nav">
-    <a class="site-brand" href="index.html" aria-label="D3 Orient home" data-no-lang>
-      <span>D</span><span class="site-brand-three">3</span><span class="site-brand-word">Orient</span>
-    </a>
+    <div class="tire-brand-lockup">
+      <a class="site-brand" href="index.html" aria-label="D3 Orient home" data-no-lang>
+        <span>D</span><span class="site-brand-three">3</span><span class="site-brand-word">Orient</span>
+      </a>
+      <span class="tire-brand-label" data-i18n="tireBrandLabel">Reifenrechner</span>
+    </div>
     <button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">
       <span data-shell-i18n="menu">Menü</span>
     </button>
@@ -705,44 +709,37 @@
   </div>
 </header>
 
-  <main>
-    <section class="portal-intro" aria-label="D3 Orient overview">
-      <h1 data-i18n="homeTitle">D3 Orient — Autorechner und Fitment-Tools</h1>
-      <p data-i18n="homeLead">Vergleiche Reifengrößen, Einpresstiefe, Lochkreis, Mittenloch und Kraftstoffkosten. Nützlich für Felgen, Reifen und Kompatibilitätschecks vor dem Kauf.</p>
-      <div class="tool-links">
-        <a href="pcd.html" data-i18n="homePcd" data-no-lang>PCD-Datenbank</a>
-        <a href="../fuel.html" data-i18n="homeFuel">Kraftstoffkosten-Rechner</a>
-        <a href="../guides.html" data-i18n="homeGuides">Ratgeber</a>
-      </div>
-      <div class="popular-searches">
-        <h2 data-i18n="popularWheelSearches">Beliebte Felgenpassungs-Suchen</h2>
-        <div class="popular-links">
-          <a href="../pcd/volvo/s70.html" data-i18n="popularVolvoS70" data-no-lang>Volvo S70 Reifengröße</a>
-          <a href="../pcd/opel/astra.html" data-i18n="popularOpelAstra" data-no-lang>Opel Astra PCD</a>
-          <a href="../pcd/bmw/e46.html" data-i18n="popularBmwE46" data-no-lang>BMW E46 Felgen-ET</a>
-          <a href="../pcd/vw/golf-5.html" data-i18n="popularVwGolf" data-no-lang>VW Golf Mittenloch</a>
-          <a href="../pcd/bolt-pattern/5x108.html" data-i18n="popular5x108" data-no-lang>Autos mit Lochkreis 5x108</a>
-          <a href="../pcd/bolt-pattern/5x110.html" data-i18n="popular5x110" data-no-lang>Autos mit Lochkreis 5x110</a>
+  <main class="tire-home">
+    <section class="tire-hero" aria-labelledby="tire-hero-title">
+      <picture class="tire-hero-art">
+        <source media="(max-width: 600px)" srcset="../assets/images/tire-calculator/hero-mobile.webp" width="820" height="920">
+        <img src="../assets/images/tire-calculator/hero-desktop.webp" width="1962" height="802" fetchpriority="high" alt="">
+      </picture>
+      <div class="tire-hero-content">
+        <h1 id="tire-hero-title" data-i18n="tireHeroTitle">Finde die passende Größe.</h1>
+        <p data-i18n="tireHeroLead">Bevor du deine Räder wechselst.</p>
+        <div class="tire-hero-actions">
+          <a class="action" href="#compare-sizes" data-i18n="compareTireSizes">Reifengrößen vergleichen</a>
+          <a class="action" href="#tire-markings" data-i18n="readTireMarkings">Reifenmarkierungen lesen</a>
         </div>
       </div>
     </section>
 
-    <section class="tool-heading" aria-label="Tire and rim calculator">
-      <h2 data-i18n="title">Reifen- und Felgenrechner</h2>
-      <p class="lead" data-i18n="lead">Nutze die Werkzeuge für Radpassung und Reifengrößen, um Original- und neue Reifengröße, Felgenbreite und ET zu vergleichen. Prüfe Durchmesser, Bodenfreiheit, Tachoabweichung und Radposition.</p>
-    </section>
-
-    <div class="calc-toolbar">
-      <button type="button" class="action secondary" id="swapButton" data-i18n="swapSizes">Größen tauschen</button>
-      <button type="button" class="action secondary" id="resetButton" data-i18n="reset">Zurücksetzen</button>
+    <div class="tire-content">
+    <div class="tire-form-header">
+      <section class="tool-heading" aria-labelledby="compare-sizes">
+        <h2 id="compare-sizes" tabindex="-1" data-i18n="title">Reifen- und Felgenrechner</h2>
+      </section>
+      <div class="calc-toolbar">
+        <button type="button" class="action secondary" id="swapButton" data-i18n="swapSizes">Größen tauschen</button>
+        <button type="button" class="action secondary" id="resetButton" data-i18n="reset">Zurücksetzen</button>
+      </div>
     </div>
-    <section class="layout" aria-label="Tire calculator inputs">
+    <section class="layout" aria-labelledby="compare-sizes">
       <div class="panel">
         <div class="panel-heading">
-          <h2 data-i18n="originalSize">Originalgröße</h2>
-          <p class="size-summary" id="summary1">195 / 65 R15<br>6J ET45</p>
-          <p class="rim-fit ok" id="rimFit1" aria-live="polite">Die Felgenbreite 6J liegt im Referenzbereich 5.5–7J für 195/65 R15.</p>
-          <a class="oem-hint" href="pcd.html" data-i18n="findOemSize" data-no-lang>Originalgröße unbekannt? Finden Sie OEM-Größen und Lochkreis in der Datenbank.</a>
+          <h3 data-i18n="originalSize">Originalgröße</h3>
+          <p class="size-summary" id="summary1"><span>195/65 R15</span><small>6J ET45</small></p>
         </div>
         <div class="panel-body">
           <div class="form-grid">
@@ -767,14 +764,15 @@
               <select id="et1"></select>
             </label>
           </div>
+          <p class="rim-fit ok" id="rimFit1" aria-live="polite">Die Felgenbreite 6J liegt im Referenzbereich 5.5–7J für 195/65 R15.</p>
+          <a class="oem-hint" href="pcd.html" data-i18n="findOemSize" data-no-lang>Originalgröße unbekannt? Finden Sie OEM-Größen und Lochkreis in der Datenbank.</a>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-heading">
-          <h2 data-i18n="newSize">Neue Größe</h2>
-          <p class="size-summary" id="summary2">205 / 55 R16<br>7J ET45</p>
-          <p class="rim-fit ok" id="rimFit2" aria-live="polite">Die Felgenbreite 7J liegt im Referenzbereich 5.5–7.5J für 205/55 R16.</p>
+          <h3 data-i18n="newSize">Neue Größe</h3>
+          <p class="size-summary" id="summary2"><span>205/55 R16</span><small>7J ET45</small></p>
         </div>
         <div class="panel-body">
           <div class="form-grid">
@@ -799,11 +797,15 @@
               <select id="et2"></select>
             </label>
           </div>
+          <p class="rim-fit ok" id="rimFit2" aria-live="polite">Die Felgenbreite 7J liegt im Referenzbereich 5.5–7.5J für 205/55 R16.</p>
         </div>
       </div>
     </section>
 
-    <p class="rim-fit-disclaimer" data-i18n="rimFitDisclaimer">Felgenbreitenbereiche sind orientierende Referenzdaten für gängige Größen. Der Reifenhersteller legt die freigegebenen Felgenbreiten für jeden Reifen fest.</p>
+    <div class="tire-form-notes">
+      <p class="lead" data-i18n="lead">Nutze die Werkzeuge für Radpassung und Reifengrößen, um Original- und neue Reifengröße, Felgenbreite und ET zu vergleichen. Prüfe Durchmesser, Bodenfreiheit, Tachoabweichung und Radposition.</p>
+      <p class="rim-fit-disclaimer" data-i18n="rimFitDisclaimer">Felgenbreitenbereiche sind orientierende Referenzdaten für gängige Größen. Der Reifenhersteller legt die freigegebenen Felgenbreiten für jeden Reifen fest.</p>
+    </div>
 
     <section class="panel visual-comparison" aria-labelledby="visualTitle">
       <div class="visual-heading">
@@ -813,75 +815,188 @@
         </div>
         <span class="visual-verdict manual" id="visualVerdict">Manuell prüfen</span>
       </div>
-      <div class="visual-grid">
-        <figure class="visual-figure">
+      <div class="tire-visual-card">
+        <figure class="visual-figure tire-diameter-figure">
           <figcaption id="sideViewTitle" data-i18n="sideViewTitle">Seitenansicht: Reifen- und Felgendurchmesser</figcaption>
-          <svg class="visual-svg" id="sideViewSvg" viewBox="0 0 720 300" role="img" aria-labelledby="sideViewTitle">
-        <line x1="360" y1="44" x2="360" y2="238" stroke="#d9e0e8" stroke-width="1" />
+          <svg class="visual-svg" id="sideViewSvg" viewBox="0 0 560 280" role="img" aria-labelledby="sideViewTitle">
+        <defs>
+          <radialGradient id="tire-rubber" cx="42%" cy="28%" r="74%">
+            <stop offset="0" stop-color="#4c5c61" />
+            <stop offset=".62" stop-color="#26353b" />
+            <stop offset=".88" stop-color="#17252a" />
+            <stop offset="1" stop-color="#0b181c" />
+          </radialGradient>
+          <linearGradient id="tire-alloy" x2="65%" y2="100%">
+            <stop offset="0" stop-color="#d0dee3" />
+            <stop offset=".3" stop-color="#758b96" />
+            <stop offset=".55" stop-color="#a9bbc4" />
+            <stop offset="1" stop-color="#495e69" />
+          </linearGradient>
+          <radialGradient id="tire-rim-well">
+            <stop offset="0" stop-color="#344951" />
+            <stop offset=".77" stop-color="#16272d" />
+            <stop offset="1" stop-color="#0a1519" />
+          </radialGradient>
+        </defs>
 
-        <text x="185" y="28" text-anchor="middle" fill="#64748b" font-size="14" font-weight="700">Original</text>
-        <circle cx="185" cy="145" r="98" fill="#64748b" fill-opacity="0.12" stroke="#64748b" stroke-width="6" />
-        <circle cx="185" cy="145" r="58.846335697399525" fill="#ffffff" stroke="#64748b" stroke-width="5" />
-        <line x1="198.59234042553192" y1="145" x2="235.84633569739952" y2="145" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="194.61123608708965" y1="154.61123608708965" x2="220.95378877011882" y2="180.95378877011882" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="185" y1="158.59234042553192" x2="185" y2="195.84633569739952" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="175.38876391291035" y1="154.61123608708965" x2="149.04621122988118" y2="180.95378877011882" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="171.40765957446808" y1="145" x2="134.15366430260048" y2="145" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="175.38876391291035" y1="135.38876391291035" x2="149.04621122988118" y2="109.04621122988118" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="185" y1="131.40765957446808" x2="185" y2="94.15366430260048" stroke="#64748b" stroke-width="3" opacity="0.8" /><line x1="194.61123608708965" y1="135.38876391291035" x2="220.95378877011882" y2="109.04621122988117" stroke="#64748b" stroke-width="3" opacity="0.8" />
-        <circle cx="185" cy="145" r="10.592340425531914" fill="#ffffff" stroke="#64748b" stroke-width="4" />
-        <text x="185" y="262" text-anchor="middle" fill="#17202a" font-size="15" font-weight="700">195/65 R15</text>
-        <text x="185" y="282" text-anchor="middle" fill="#657181" font-size="13">Ø 634.5 mm</text>
+        <text x="140" y="25" text-anchor="middle" fill="#d8e6ec" font-size="24" font-weight="750">195/65 R15</text>
+        <circle class="tire-svg-outer" cx="140" cy="135" r="98" fill="url(#tire-rubber)" stroke="#d8e6ec" stroke-width="1.5" />
+        <circle cx="140" cy="135" r="91.34387706855792" fill="none" stroke="#68818b" stroke-opacity=".55" />
+        <circle class="tire-svg-rim" cx="140" cy="135" r="58.846335697399525" fill="url(#tire-alloy)" stroke="#d8e6ec" stroke-width="1.5" />
+        <g transform="translate(140 135) scale(0.5884633569739952)">
+          <circle r="94" fill="url(#tire-rim-well)" stroke="#0f1b22" stroke-width="2.5" />
+          <circle r="72" fill="#19282e" stroke="#566a73" stroke-width="2" />
+          <circle r="64" fill="none" stroke="#384c55" stroke-width="2" />
+
+          <g transform="rotate(0)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(72)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(144)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(216)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(288)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <circle r="29" fill="url(#tire-alloy)" stroke="#17262d" stroke-width="2" />
+          <circle r="26" fill="#3c5059" stroke="#b3c5cd" stroke-width="1" />
+          <g fill="#071216" stroke="#a9bcc5" stroke-width="1">
+            <circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(0)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(72)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(144)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(216)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(288)" />
+          </g>
+          <circle r="10" fill="url(#tire-alloy)" stroke="#141f26" stroke-width="1.8" />
+          <circle r="6" fill="#394e58" />
+        </g>
+        <path d="M 42 240 v 10 m 0 -5 H 238 m 0 -5 v 10" fill="none" stroke="#d8e6ec" stroke-width="1.25" />
+        <text x="140" y="270" text-anchor="middle" fill="#d8e6ec" font-size="22" font-weight="700">Ø 634.5 mm</text>
 
 
-        <text x="535" y="28" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">Neu</text>
-        <circle cx="535" cy="145" r="97.59842395587076" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="6" />
-        <circle cx="535" cy="145" r="62.76942474389283" fill="#ffffff" stroke="#0f766e" stroke-width="5" />
-        <line x1="549.2984964539007" y1="145" x2="589.7694247438928" y2="145" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="545.110563803325" y1="155.110563803325" x2="573.7278316380929" y2="183.7278316380929" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="535" y1="159.2984964539007" x2="535" y2="199.76942474389284" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="524.889436196675" y1="155.110563803325" x2="496.2721683619071" y2="183.7278316380929" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="520.7015035460993" y1="145" x2="480.23057525610716" y2="145" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="524.889436196675" y1="134.889436196675" x2="496.27216836190706" y2="106.27216836190709" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="535" y1="130.7015035460993" x2="535" y2="90.23057525610717" stroke="#0f766e" stroke-width="3" opacity="0.8" /><line x1="545.110563803325" y1="134.889436196675" x2="573.7278316380929" y2="106.27216836190709" stroke="#0f766e" stroke-width="3" opacity="0.8" />
-        <circle cx="535" cy="145" r="11.29849645390071" fill="#ffffff" stroke="#0f766e" stroke-width="4" />
-        <text x="535" y="262" text-anchor="middle" fill="#17202a" font-size="15" font-weight="700">205/55 R16</text>
-        <text x="535" y="282" text-anchor="middle" fill="#657181" font-size="13">Ø 631.9 mm</text>
+        <text x="420" y="25" text-anchor="middle" fill="#43ded5" font-size="24" font-weight="750">205/55 R16</text>
+        <circle class="tire-svg-outer" cx="420" cy="135" r="97.59842395587076" fill="url(#tire-rubber)" stroke="#43ded5" stroke-width="1.5" />
+        <circle cx="420" cy="135" r="91.67749408983451" fill="none" stroke="#68818b" stroke-opacity=".55" />
+        <circle class="tire-svg-rim" cx="420" cy="135" r="62.76942474389283" fill="url(#tire-alloy)" stroke="#43ded5" stroke-width="1.5" />
+        <g transform="translate(420 135) scale(0.6276942474389283)">
+          <circle r="94" fill="url(#tire-rim-well)" stroke="#0f1b22" stroke-width="2.5" />
+          <circle r="72" fill="#19282e" stroke="#566a73" stroke-width="2" />
+          <circle r="64" fill="none" stroke="#384c55" stroke-width="2" />
 
-        <rect x="292" y="8" width="136" height="26" rx="6" fill="#ffffff" stroke="#d9e0e8" />
-        <text x="360" y="26" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">-2.6 mm · -0.4 %</text>
+          <g transform="rotate(0)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(72)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(144)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(216)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <g transform="rotate(288)" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+
+          <circle r="29" fill="url(#tire-alloy)" stroke="#17262d" stroke-width="2" />
+          <circle r="26" fill="#3c5059" stroke="#b3c5cd" stroke-width="1" />
+          <g fill="#071216" stroke="#a9bcc5" stroke-width="1">
+            <circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(0)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(72)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(144)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(216)" /><circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(288)" />
+          </g>
+          <circle r="10" fill="url(#tire-alloy)" stroke="#141f26" stroke-width="1.8" />
+          <circle r="6" fill="#394e58" />
+        </g>
+        <path d="M 322.40157604412923 240 v 10 m 0 -5 H 517.5984239558708 m 0 -5 v 10" fill="none" stroke="#43ded5" stroke-width="1.25" />
+        <text x="420" y="270" text-anchor="middle" fill="#43ded5" font-size="22" font-weight="700">Ø 631.9 mm</text>
+
 </svg>
         </figure>
-        <figure class="visual-figure">
-          <figcaption id="positionViewTitle" data-i18n="positionViewTitle">Radposition: Felgenbreite und ET</figcaption>
-          <svg class="visual-svg" id="positionViewSvg" viewBox="0 0 720 300" role="img" aria-labelledby="positionViewTitle">
-        <text x="58" y="25" text-anchor="middle" fill="#657181" font-size="12">Aufhängung</text>
-        <text x="360" y="25" text-anchor="middle" fill="#657181" font-size="12">Anlagefläche</text>
-        <text x="662" y="25" text-anchor="middle" fill="#657181" font-size="12">Kotflügel</text>
-        <line x1="58" y1="38" x2="58" y2="252" stroke="#94a3b8" stroke-width="5" />
-        <line x1="662" y1="38" x2="662" y2="252" stroke="#94a3b8" stroke-width="5" />
-        <line x1="360" y1="38" x2="360" y2="252" stroke="#17202a" stroke-width="4" />
-        <rect x="138.2374906646751" y="72" width="278.8498879761016" height="54" rx="4" fill="#64748b" fill-opacity="0.18" stroke="#64748b" stroke-width="4" />
-        <line x1="277.6624346527259" y1="66" x2="277.6624346527259" y2="132" stroke="#64748b" stroke-dasharray="5 4" stroke-width="2" />
-        <text x="277.6624346527259" y="96" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">Original</text>
-        <text x="277.6624346527259" y="115" text-anchor="middle" fill="#657181" font-size="12">6.0J · ET45</text>
-        <rect x="115" y="170" width="325.32486930545184" height="54" rx="4" fill="#0f766e" fill-opacity="0.18" stroke="#0f766e" stroke-width="4" />
-        <line x1="277.6624346527259" y1="164" x2="277.6624346527259" y2="230" stroke="#0f766e" stroke-dasharray="5 4" stroke-width="2" />
-        <text x="277.6624346527259" y="194" text-anchor="middle" fill="#17202a" font-size="13" font-weight="700">Neu</text>
-        <text x="277.6624346527259" y="213" text-anchor="middle" fill="#657181" font-size="12">7.0J · ET45</text>
-        <text x="360" y="276" text-anchor="middle" fill="#657181" font-size="12">0 mm</text>
-</svg>
-          <div class="visual-position-metrics">
-            <div>
-              <span data-i18n="innerEdgeChange">Änderung der Innenkante</span>
-              <strong id="visualInnerMetric">12.7 mm näher an der Aufhängung</strong>
-            </div>
-            <div>
-              <span data-i18n="outerEdgeChange">Änderung der Außenkante</span>
-              <strong id="visualOuterMetric">12.7 mm steht weiter nach außen</strong>
-            </div>
+        <div class="visual-position-metrics">
+          <div>
+            <span data-i18n="innerEdgeChange">Änderung der Innenkante</span>
+            <strong id="visualInnerMetric">12.7 mm näher an der Aufhängung</strong>
           </div>
+          <div>
+            <span data-i18n="outerEdgeChange">Änderung der Außenkante</span>
+            <strong id="visualOuterMetric">12.7 mm steht weiter nach außen</strong>
+          </div>
+        </div>
+        <p class="tire-edge-note" id="tire-rim-edge-note" data-i18n="tireEdgeNote">Beide Änderungen beziehen sich auf die Kanten der neuen Felge im Vergleich zur Originalfelge. Prüfe den tatsächlichen Abstand zu Fahrwerk und Kotflügel am Fahrzeug.</p>
+        <figure class="visual-figure tire-position-figure">
+          <figcaption id="positionViewTitle" data-i18n="positionViewTitle">Radposition: Felgenbreite und ET</figcaption>
+          <div class="tire-position-axis">
+            <span data-i18n="suspensionSide">Aufhängung</span>
+            <span data-i18n="mountingFace">Anlagefläche</span>
+            <span data-i18n="fenderSide">Kotflügel</span>
+          </div>
+          <svg class="visual-svg" id="positionViewSvg" viewBox="0 32 720 224" role="img" aria-labelledby="positionViewTitle" aria-describedby="position-specs">
+        <line x1="58" y1="38" x2="58" y2="252" stroke="#607983" stroke-width="3" />
+        <line x1="662" y1="38" x2="662" y2="252" stroke="#607983" stroke-width="3" />
+        <line x1="360" y1="38" x2="360" y2="252" stroke="#90a6af" stroke-width="3" />
+        <rect x="138.2374906646751" y="72" width="278.8498879761016" height="54" rx="4" fill="#d8e6ec" fill-opacity="0.18" stroke="#d8e6ec" stroke-width="2" />
+        <line x1="277.6624346527259" y1="66" x2="277.6624346527259" y2="132" stroke="#d8e6ec" stroke-dasharray="5 4" stroke-width="2" />
+        <rect x="115" y="170" width="325.32486930545184" height="54" rx="4" fill="#43ded5" fill-opacity="0.18" stroke="#43ded5" stroke-width="2" />
+        <line x1="277.6624346527259" y1="164" x2="277.6624346527259" y2="230" stroke="#43ded5" stroke-dasharray="5 4" stroke-width="2" />
+</svg>
+          <div class="tire-position-zero">0 mm</div>
+          <dl class="tire-position-specs" id="position-specs">
+            <div>
+              <dt><i class="visual-swatch" aria-hidden="true"></i><span data-i18n="original">Original</span></dt>
+              <dd id="positionOriginalSpec">6.0J · ET45</dd>
+            </div>
+            <div>
+              <dt><i class="visual-swatch new" aria-hidden="true"></i><span data-i18n="new">Neu</span></dt>
+              <dd id="positionNewSpec">7.0J · ET45</dd>
+            </div>
+          </dl>
         </figure>
-      </div>
-      <div class="visual-legend" aria-label="Comparison legend">
-        <span><i class="visual-swatch"></i><span data-i18n="original">Original</span></span>
-        <span><i class="visual-swatch new"></i><span data-i18n="new">Neu</span></span>
       </div>
       <p class="visual-note" id="visualVerdictText" data-i18n="verdictNormalText">Durchmesser- und Positionsänderung sind kleine Referenzwerte.</p>
       <p class="visual-note" data-i18n="visualDisclaimer">Die Zeichnung ist ein Vergleich, keine Passgarantie. Bremsen-, Fahrwerks- und Kotflügelfreigängigkeit muss am Fahrzeug geprüft werden.</p>
     </section>
 
     <section class="panel results" aria-label="Tire calculator results">
-      <h2 data-i18n="results">Ergebnisse</h2>
+      <div class="tire-results-header">
+        <h2 data-i18n="results">Ergebnisse</h2>
+        <button type="button" class="action" id="shareButton" data-i18n="share">Berechnung teilen</button>
+      </div>
       <div class="panel-body">
+        <div class="metrics">
+          <div class="metric">
+            <span data-i18n="diameterChange">Durchmesseränderung</span>
+            <strong id="diameterMetric">-0.4 %</strong>
+          </div>
+          <div class="metric">
+            <span data-i18n="clearanceChange">Änderung Bodenfreiheit</span>
+            <strong id="clearanceMetric">-1.3 mm</strong>
+          </div>
+          <div class="metric">
+            <span id="actualSpeedLabel">Real bei 100 km/h</span>
+            <strong id="actualSpeedMetric">99.6 km/h</strong>
+          </div>
+        </div>
+
         <div id="status" class="status good" aria-live="polite">Die Durchmesseränderung liegt innerhalb der 3%-Referenzgrenze.</div>
 
         <div class="speed-control">
@@ -896,31 +1011,20 @@
               <option value="mph">mph</option>
             </select>
           </label>
-        </div>
-
-        <div class="metrics">
-          <div class="metric">
-            <span data-i18n="clearanceChange">Änderung Bodenfreiheit</span>
-            <strong id="clearanceMetric">-1.3 mm</strong>
-          </div>
-          <div class="metric">
+          <div class="tire-speed-error">
             <span data-i18n="speedometerError">Tachoabweichung</span>
             <strong id="speedMetric">-0.4 %</strong>
-          </div>
-          <div class="metric">
-            <span id="actualSpeedLabel">Real bei 100 km/h</span>
-            <strong id="actualSpeedMetric">99.6 km/h</strong>
           </div>
         </div>
 
         <div class="table-wrap">
-        <table>
+        <table aria-describedby="tire-rim-edge-note">
           <thead>
             <tr>
-              <th data-i18n="parameter">Parameter</th>
-              <th data-i18n="original">Original</th>
-              <th data-i18n="new">Neu</th>
-              <th data-i18n="difference">Differenz</th>
+              <th scope="col" data-i18n="parameter">Parameter</th>
+              <th scope="col" data-i18n="original">Original</th>
+              <th scope="col" data-i18n="new">Neu</th>
+              <th scope="col" data-i18n="difference">Differenz</th>
             </tr>
           </thead>
           <tbody id="resultRows">
@@ -967,163 +1071,180 @@
         </tr>
 
         <tr>
-          <td>Abstand zur Aufhängung</td>
-          <td>-</td>
-          <td>12.7 mm näher an der Aufhängung</td>
-          <td></td>
+          <td>Innere Felgenkante</td>
+          <td class="tire-edge-result" colspan="3">12.7 mm näher an der Aufhängung</td>
         </tr>
 
         <tr>
-          <td>Außenstand</td>
-          <td>-</td>
-          <td>12.7 mm steht weiter nach außen</td>
-          <td></td>
+          <td>Äußere Felgenkante</td>
+          <td class="tire-edge-result" colspan="3">12.7 mm steht weiter nach außen</td>
         </tr>
 </tbody>
         </table>
         </div>
 
         <div class="actions">
-          <button type="button" class="action" id="shareButton" data-i18n="share">Berechnung teilen</button>
           <a class="action secondary" href="pcd.html" data-i18n="openPcd" data-no-lang>PCD-Datenbank öffnen</a>
         </div>
       </div>
     </section>
 
-    <section class="panel marking" aria-label="Tire sidewall marking explanation">
-      <h2 data-i18n="markingTitle">Reifenmarkierungen verstehen</h2>
-      <div class="panel-body">
-        <div class="marking-intro">
-          <div class="marking-example">
-            <span data-i18n="markingExampleLabel">Beispiel auf der Reifenflanke</span>
-            <strong>205/55 R16 91V XL DOT 2423</strong>
-          </div>
-          <p class="marking-lead" data-i18n="markingLead">Die Hauptgröße ist nur ein Teil der Reifenkennzeichnung. Lastindex, Geschwindigkeitsindex, verstärkte Ausführung und Produktionsdatum sind bei der Reifenwahl ebenfalls wichtig.</p>
+    <section class="tire-resources" aria-labelledby="tire-popular-searches">
+      <div class="popular-searches">
+        <h2 id="tire-popular-searches" data-i18n="popularWheelSearches">Beliebte Felgenpassungs-Suchen</h2>
+        <div class="popular-links">
+          <a href="../pcd/volvo/s70.html" data-i18n="popularVolvoS70" data-no-lang>Volvo S70 Reifengröße</a>
+          <a href="../pcd/opel/astra.html" data-i18n="popularOpelAstra" data-no-lang>Opel Astra PCD</a>
+          <a href="../pcd/bmw/e46.html" data-i18n="popularBmwE46" data-no-lang>BMW E46 Felgen-ET</a>
+          <a href="../pcd/vw/golf-5.html" data-i18n="popularVwGolf" data-no-lang>VW Golf Mittenloch</a>
+          <a href="../pcd/bolt-pattern/5x108.html" data-i18n="popular5x108" data-no-lang>Autos mit Lochkreis 5x108</a>
+          <a href="../pcd/bolt-pattern/5x110.html" data-i18n="popular5x110" data-no-lang>Autos mit Lochkreis 5x110</a>
         </div>
+      </div>
+      <div class="tool-links">
+        <a href="pcd.html" data-i18n="homePcd" data-no-lang>PCD-Datenbank</a>
+        <a href="../fuel.html" data-i18n="homeFuel">Kraftstoffkosten-Rechner</a>
+        <a href="../guides.html" data-i18n="homeGuides">Ratgeber</a>
+      </div>
+    </section>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="markingColumn">Markierung</th>
-                <th data-i18n="meaningColumn">Bedeutung</th>
-                <th data-i18n="exampleColumn">Beispiel</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>205</td>
-                <td data-i18n="markingWidth">Reifenbreite in Millimetern.</td>
-                <td>205 mm</td>
-              </tr>
-              <tr>
-                <td>55</td>
-                <td data-i18n="markingProfile">Flankenhöhe als Prozentwert der Breite.</td>
-                <td data-i18n="markingProfileExample">55% von 205 mm</td>
-              </tr>
-              <tr>
-                <td>R</td>
-                <td data-i18n="markingConstruction">Radialbauweise des Reifens.</td>
-                <td data-i18n="markingConstructionExample">R = radial</td>
-              </tr>
-              <tr>
-                <td>16</td>
-                <td data-i18n="markingRim">Felgendurchmesser in Zoll.</td>
-                <td data-i18n="markingRimExample">16-Zoll-Felge</td>
-              </tr>
-              <tr>
-                <td>91</td>
-                <td data-i18n="markingLoad">Lastindex. Er muss die Fahrzeuganforderung erfüllen oder übertreffen.</td>
-                <td data-i18n="markingLoadExample">91 = bis 615 kg pro Reifen</td>
-              </tr>
-              <tr>
-                <td>V</td>
-                <td data-i18n="markingSpeed">Geschwindigkeitsindex. Er muss zum Fahrzeug und zu den lokalen Regeln passen.</td>
-                <td data-i18n="markingSpeedExample">V = bis 240 km/h</td>
-              </tr>
-              <tr>
-                <td>XL</td>
-                <td data-i18n="markingXl">Verstärkter Reifen mit höherer Tragfähigkeit bei korrektem Druck.</td>
-                <td data-i18n="markingXlExample">XL / Extra Load</td>
-              </tr>
-              <tr>
-                <td>DOT 2423</td>
-                <td data-i18n="markingDot">Produktionsdatum: Woche und Jahr. Hier bedeutet es Woche 24 des Jahres 2023.</td>
-                <td data-i18n="markingDotExample">24 / 2023</td>
-              </tr>
-              <tr>
-                <td>M+S / 3PMSF</td>
-                <td data-i18n="markingWinter">Saison- und Winterleistungsmarkierungen. 3PMSF ist das Berg-Schneeflocken-Symbol.</td>
-                <td data-i18n="markingWinterExample">Ganzjahres- oder Winterreifen</td>
-              </tr>
-              <tr>
-                <td>Outside / Rotation</td>
-                <td data-i18n="markingDirection">Montagerichtung oder Außenseitenmarkierung für asymmetrische oder laufrichtungsgebundene Reifen.</td>
-                <td data-i18n="markingDirectionExample">Nach Markierung montieren</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="index-reference">
-          <h3 data-i18n="loadSpeedReferenceTitle">Kurzübersicht für Last- und Geschwindigkeitsindex</h3>
-          <p data-i18n="loadSpeedReferenceLead">Häufige Beispiele für Pkw. Verwende Reifen mit Last- und Geschwindigkeitsindex gleich oder höher als vom Fahrzeughersteller gefordert.</p>
-          <div class="index-reference-grid">
-            <div>
-              <div class="reference-table-title" data-i18n="loadIndexTitle">Lastindex</div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="indexColumn">Index</th>
-                      <th data-i18n="loadPerTireColumn">Last pro Reifen</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>82</td><td>475 kg</td></tr>
-                    <tr><td>84</td><td>500 kg</td></tr>
-                    <tr><td>86</td><td>530 kg</td></tr>
-                    <tr><td>88</td><td>560 kg</td></tr>
-                    <tr><td>91</td><td>615 kg</td></tr>
-                    <tr><td>94</td><td>670 kg</td></tr>
-                    <tr><td>95</td><td>690 kg</td></tr>
-                    <tr><td>98</td><td>750 kg</td></tr>
-                    <tr><td>100</td><td>800 kg</td></tr>
-                    <tr><td>102</td><td>850 kg</td></tr>
-                    <tr><td>104</td><td>900 kg</td></tr>
-                    <tr><td>106</td><td>950 kg</td></tr>
-                    <tr><td>109</td><td>1030 kg</td></tr>
-                  </tbody>
-                </table>
-              </div>
+    <section class="marking" aria-labelledby="tire-markings">
+      <details class="panel tire-reference">
+        <summary id="tire-markings" data-i18n="markingTitle">Reifenmarkierungen verstehen</summary>
+        <div class="panel-body">
+          <div class="marking-intro">
+            <div class="marking-example">
+              <span data-i18n="markingExampleLabel">Beispiel auf der Reifenflanke</span>
+              <strong>205/55 R16 91V XL DOT 2423</strong>
             </div>
-            <div>
-              <div class="reference-table-title" data-i18n="speedIndexTitle">Geschwindigkeitsindex</div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-i18n="speedCodeColumn">Code</th>
-                      <th data-i18n="maxSpeedColumn">Höchstgeschwindigkeit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Q</td><td>160 km/h</td></tr>
-                    <tr><td>R</td><td>170 km/h</td></tr>
-                    <tr><td>S</td><td>180 km/h</td></tr>
-                    <tr><td>T</td><td>190 km/h</td></tr>
-                    <tr><td>H</td><td>210 km/h</td></tr>
-                    <tr><td>V</td><td>240 km/h</td></tr>
-                    <tr><td>W</td><td>270 km/h</td></tr>
-                    <tr><td>Y</td><td>300 km/h</td></tr>
-                    <tr><td>(Y)</td><td>&gt; 300 km/h</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <p class="marking-lead" data-i18n="markingLead">Die Hauptgröße ist nur ein Teil der Reifenkennzeichnung. Lastindex, Geschwindigkeitsindex, verstärkte Ausführung und Produktionsdatum sind bei der Reifenwahl ebenfalls wichtig.</p>
           </div>
-          <p class="visual-note" data-i18n="loadSpeedNote">Dies ist nur eine Kurzübersicht. Maßgeblich sind immer Fahrzeughandbuch, Tür-Aufkleber oder offizielle Reifenfreigabe.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="markingColumn">Markierung</th>
+                  <th data-i18n="meaningColumn">Bedeutung</th>
+                  <th data-i18n="exampleColumn">Beispiel</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>205</td>
+                  <td data-i18n="markingWidth">Reifenbreite in Millimetern.</td>
+                  <td>205 mm</td>
+                </tr>
+                <tr>
+                  <td>55</td>
+                  <td data-i18n="markingProfile">Flankenhöhe als Prozentwert der Breite.</td>
+                  <td data-i18n="markingProfileExample">55% von 205 mm</td>
+                </tr>
+                <tr>
+                  <td>R</td>
+                  <td data-i18n="markingConstruction">Radialbauweise des Reifens.</td>
+                  <td data-i18n="markingConstructionExample">R = radial</td>
+                </tr>
+                <tr>
+                  <td>16</td>
+                  <td data-i18n="markingRim">Felgendurchmesser in Zoll.</td>
+                  <td data-i18n="markingRimExample">16-Zoll-Felge</td>
+                </tr>
+                <tr>
+                  <td>91</td>
+                  <td data-i18n="markingLoad">Lastindex. Er muss die Fahrzeuganforderung erfüllen oder übertreffen.</td>
+                  <td data-i18n="markingLoadExample">91 = bis 615 kg pro Reifen</td>
+                </tr>
+                <tr>
+                  <td>V</td>
+                  <td data-i18n="markingSpeed">Geschwindigkeitsindex. Er muss zum Fahrzeug und zu den lokalen Regeln passen.</td>
+                  <td data-i18n="markingSpeedExample">V = bis 240 km/h</td>
+                </tr>
+                <tr>
+                  <td>XL</td>
+                  <td data-i18n="markingXl">Verstärkter Reifen mit höherer Tragfähigkeit bei korrektem Druck.</td>
+                  <td data-i18n="markingXlExample">XL / Extra Load</td>
+                </tr>
+                <tr>
+                  <td>DOT 2423</td>
+                  <td data-i18n="markingDot">Produktionsdatum: Woche und Jahr. Hier bedeutet es Woche 24 des Jahres 2023.</td>
+                  <td data-i18n="markingDotExample">24 / 2023</td>
+                </tr>
+                <tr>
+                  <td>M+S / 3PMSF</td>
+                  <td data-i18n="markingWinter">Saison- und Winterleistungsmarkierungen. 3PMSF ist das Berg-Schneeflocken-Symbol.</td>
+                  <td data-i18n="markingWinterExample">Ganzjahres- oder Winterreifen</td>
+                </tr>
+                <tr>
+                  <td>Outside / Rotation</td>
+                  <td data-i18n="markingDirection">Montagerichtung oder Außenseitenmarkierung für asymmetrische oder laufrichtungsgebundene Reifen.</td>
+                  <td data-i18n="markingDirectionExample">Nach Markierung montieren</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
         </div>
+      </details>
+
+      <div class="index-reference">
+        <h3 data-i18n="loadSpeedReferenceTitle">Kurzübersicht für Last- und Geschwindigkeitsindex</h3>
+        <p data-i18n="loadSpeedReferenceLead">Häufige Beispiele für Pkw. Verwende Reifen mit Last- und Geschwindigkeitsindex gleich oder höher als vom Fahrzeughersteller gefordert.</p>
+        <div class="index-reference-grid">
+          <details class="panel tire-reference">
+            <summary data-i18n="loadIndexTitle">Lastindex-Tabelle</summary>
+            <div class="panel-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="indexColumn">Index</th>
+                    <th data-i18n="loadPerTireColumn">Last pro Reifen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>82</td><td>475 kg</td></tr>
+                  <tr><td>84</td><td>500 kg</td></tr>
+                  <tr><td>86</td><td>530 kg</td></tr>
+                  <tr><td>88</td><td>560 kg</td></tr>
+                  <tr><td>91</td><td>615 kg</td></tr>
+                  <tr><td>94</td><td>670 kg</td></tr>
+                  <tr><td>95</td><td>690 kg</td></tr>
+                  <tr><td>98</td><td>750 kg</td></tr>
+                  <tr><td>100</td><td>800 kg</td></tr>
+                  <tr><td>102</td><td>850 kg</td></tr>
+                  <tr><td>104</td><td>900 kg</td></tr>
+                  <tr><td>106</td><td>950 kg</td></tr>
+                  <tr><td>109</td><td>1030 kg</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="panel tire-reference">
+            <summary data-i18n="speedIndexTitle">Geschwindigkeitsindex-Tabelle</summary>
+            <div class="panel-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="speedCodeColumn">Code</th>
+                    <th data-i18n="maxSpeedColumn">Höchstgeschwindigkeit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Q</td><td>160 km/h</td></tr>
+                  <tr><td>R</td><td>170 km/h</td></tr>
+                  <tr><td>S</td><td>180 km/h</td></tr>
+                  <tr><td>T</td><td>190 km/h</td></tr>
+                  <tr><td>H</td><td>210 km/h</td></tr>
+                  <tr><td>V</td><td>240 km/h</td></tr>
+                  <tr><td>W</td><td>270 km/h</td></tr>
+                  <tr><td>Y</td><td>300 km/h</td></tr>
+                  <tr><td>(Y)</td><td>&gt; 300 km/h</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <p class="visual-note" data-i18n="loadSpeedNote">Dies ist nur eine Kurzübersicht. Maßgeblich sind immer Fahrzeughandbuch, Tür-Aufkleber oder offizielle Reifenfreigabe.</p>
       </div>
     </section>
 
@@ -1143,12 +1264,20 @@
     </section>
 
     <div class="disclaimer" data-i18n="fitmentDisclaimer">Prüfe die Felgenpassung vor dem Kauf immer mit dem Fahrzeughandbuch oder einem Fachbetrieb. Bremsenfreigängigkeit, Fahrwerksänderungen und lokale Vorschriften können die Kompatibilität beeinflussen.</div>
+    </div>
   </main>
 
   <script src="../data/tires/rim-width-ranges.js"></script>
   <script>
     const translations = {
       en: {
+        tireBrandLabel: "Tire calculator",
+        tireHeroTitle: "Find the right fit.",
+        tireHeroLead: "Before changing your wheels.",
+        compareTireSizes: "Compare tire sizes",
+        readTireMarkings: "Read tire markings",
+        diameterChange: "Diameter change",
+        tireEdgeNote: "Both edge changes compare the new rim with the original. Check actual suspension and fender clearance on the vehicle.",
         tireCalculator: 'Tire Calculator',
         pcdDatabase: 'PCD Database',
         fuel: 'Fuel Cost Calculator',
@@ -1175,12 +1304,12 @@
         title: 'Tire & Rim Calculator',
         metaDescription: 'Compare tire and wheel sizes, rim width and offset. Check diameter, clearance, wheel position and speedometer error before changing sizes.',
         lead: 'Use the wheel fitment and tire size tools to compare original and new tire sizes, rim width and offset. Check diameter, clearance, speedometer error and wheel position changes.',
-        visualTitle: 'Visual tire and wheel comparison',
+        visualTitle: 'Visual comparison',
         visualLead: 'Compare overall diameter and wheel position. The drawing is scaled to the selected values.',
         sideViewTitle: 'Side view: tire and rim diameter',
         positionViewTitle: 'Wheel position: rim width and offset',
-        innerEdgeChange: 'Inner edge change',
-        outerEdgeChange: 'Outer edge change',
+        innerEdgeChange: 'Inner rim edge',
+        outerEdgeChange: 'Outer rim edge',
         suspensionSide: 'Suspension',
         mountingFace: 'Mounting face',
         fenderSide: 'Fender',
@@ -1192,8 +1321,8 @@
         verdictManualText: 'Diameter is within the reference limit, but rim width or offset requires a physical clearance check.',
         verdictCautionText: 'Diameter or wheel position change is large. Verify all clearances before buying.',
         visualDisclaimer: 'The diagram is a comparison, not a fitment guarantee. Brake, suspension and fender clearance must be checked on the vehicle.',
-        originalSize: 'Original Size',
-        newSize: 'New Size',
+        originalSize: 'Original size',
+        newSize: 'New size',
         width: 'Width (mm)',
         profile: 'Profile (%)',
         rim: 'Rim (inch)',
@@ -1230,8 +1359,8 @@
         circumference: 'Circumference',
         rimWidthTable: 'Rim Width',
         rimOffset: 'Rim Offset',
-        strutClearance: 'Strut Clearance',
-        fenderPoke: 'Fender Poke',
+        strutClearance: 'Inner rim edge',
+        fenderPoke: 'Outer rim edge',
         copied: 'Link copied',
         markingTitle: 'How to read tire markings',
         markingExampleLabel: 'Example on tire sidewall',
@@ -1260,8 +1389,8 @@
         markingDirectionExample: 'Install as marked',
         loadSpeedReferenceTitle: 'Load and speed index quick reference',
         loadSpeedReferenceLead: 'Common passenger-car examples. Use tires with load and speed ratings equal to or higher than the vehicle manufacturer requires.',
-        loadIndexTitle: 'Load index',
-        speedIndexTitle: 'Speed rating',
+        loadIndexTitle: 'Load index reference',
+        speedIndexTitle: 'Speed rating reference',
         indexColumn: 'Index',
         loadPerTireColumn: 'Load per tire',
         speedCodeColumn: 'Code',
@@ -1276,6 +1405,13 @@
         fitmentDisclaimer: 'Always verify wheel fitment with your vehicle manual or a professional before buying. Brake clearance, suspension modifications and local regulations may affect compatibility.'
       },
       es: {
+        tireBrandLabel: "Calculadora de neumáticos",
+        tireHeroTitle: "Encuentra la medida adecuada.",
+        tireHeroLead: "Antes de cambiar tus ruedas.",
+        compareTireSizes: "Comparar medidas",
+        readTireMarkings: "Leer las marcas del neumático",
+        diameterChange: "Cambio de diámetro",
+        tireEdgeNote: "Ambos cambios se refieren a los bordes de la llanta nueva respecto a la original. Comprueba en el vehículo la holgura real con la suspensión y la aleta.",
         tireCalculator: 'Calculadora de neumáticos',
         pcdDatabase: 'Base PCD',
         fuel: 'Calculadora de coste de combustible',
@@ -1357,8 +1493,8 @@
         circumference: 'Circunferencia',
         rimWidthTable: 'Ancho de llanta',
         rimOffset: 'ET de llanta',
-        strutClearance: 'Distancia a suspensión',
-        fenderPoke: 'Salida hacia aleta',
+        strutClearance: 'Borde interior de la llanta',
+        fenderPoke: 'Borde exterior de la llanta',
         copied: 'Enlace copiado',
         markingTitle: 'Cómo leer las marcas del neumático',
         markingExampleLabel: 'Ejemplo en el flanco',
@@ -1387,8 +1523,8 @@
         markingDirectionExample: 'Montar según la marca',
         loadSpeedReferenceTitle: 'Referencia rápida de índices de carga y velocidad',
         loadSpeedReferenceLead: 'Ejemplos comunes para turismos. Usa neumáticos con índice de carga y velocidad igual o superior al requerido por el fabricante.',
-        loadIndexTitle: 'Índice de carga',
-        speedIndexTitle: 'Código de velocidad',
+        loadIndexTitle: 'Tabla de índices de carga',
+        speedIndexTitle: 'Tabla de códigos de velocidad',
         indexColumn: 'Índice',
         loadPerTireColumn: 'Carga por neumático',
         speedCodeColumn: 'Código',
@@ -1403,6 +1539,13 @@
         fitmentDisclaimer: 'Verifica siempre la compatibilidad de ruedas con el manual del vehículo o un profesional antes de comprar. Los frenos, modificaciones de suspensión y normas locales pueden afectar la compatibilidad.'
       },
       fr: {
+        tireBrandLabel: "Calculateur de pneus",
+        tireHeroTitle: "Trouvez la bonne dimension.",
+        tireHeroLead: "Avant de changer vos roues.",
+        compareTireSizes: "Comparer les dimensions",
+        readTireMarkings: "Lire les marquages du pneu",
+        diameterChange: "Variation du diamètre",
+        tireEdgeNote: "Les deux variations comparent les bords de la nouvelle jante à ceux de la jante d’origine. Vérifiez sur le véhicule le dégagement réel côté suspension et aile.",
         tireCalculator: 'Calculateur de pneus',
         pcdDatabase: 'Base PCD',
         fuel: 'Calculateur de coût carburant',
@@ -1484,8 +1627,8 @@
         circumference: 'Circonférence',
         rimWidthTable: 'Largeur de jante',
         rimOffset: 'Déport de jante',
-        strutClearance: 'Distance suspension',
-        fenderPoke: 'Sortie vers aile',
+        strutClearance: 'Bord intérieur de la jante',
+        fenderPoke: 'Bord extérieur de la jante',
         copied: 'Lien copié',
         markingTitle: 'Comment lire les marquages du pneu',
         markingExampleLabel: 'Exemple sur le flanc',
@@ -1514,8 +1657,8 @@
         markingDirectionExample: 'Monter selon le marquage',
         loadSpeedReferenceTitle: 'Référence rapide des indices de charge et de vitesse',
         loadSpeedReferenceLead: 'Exemples courants pour voitures particulières. Utilisez des pneus avec des indices de charge et de vitesse égaux ou supérieurs aux exigences du constructeur.',
-        loadIndexTitle: 'Indice de charge',
-        speedIndexTitle: 'Indice de vitesse',
+        loadIndexTitle: 'Tableau des indices de charge',
+        speedIndexTitle: 'Tableau des indices de vitesse',
         indexColumn: 'Indice',
         loadPerTireColumn: 'Charge par pneu',
         speedCodeColumn: 'Code',
@@ -1530,6 +1673,13 @@
         fitmentDisclaimer: 'Vérifiez toujours la compatibilité des roues avec le manuel du véhicule ou un professionnel avant achat. Le dégagement des freins, les modifications de suspension et les règles locales peuvent influencer la compatibilité.'
       },
       de: {
+        tireBrandLabel: "Reifenrechner",
+        tireHeroTitle: "Finde die passende Größe.",
+        tireHeroLead: "Bevor du deine Räder wechselst.",
+        compareTireSizes: "Reifengrößen vergleichen",
+        readTireMarkings: "Reifenmarkierungen lesen",
+        diameterChange: "Durchmesseränderung",
+        tireEdgeNote: "Beide Änderungen beziehen sich auf die Kanten der neuen Felge im Vergleich zur Originalfelge. Prüfe den tatsächlichen Abstand zu Fahrwerk und Kotflügel am Fahrzeug.",
         tireCalculator: 'Reifenrechner',
         pcdDatabase: 'PCD-Datenbank',
         fuel: 'Kraftstoffkosten-Rechner',
@@ -1611,8 +1761,8 @@
         circumference: 'Abrollumfang',
         rimWidthTable: 'Felgenbreite',
         rimOffset: 'Felgen-ET',
-        strutClearance: 'Abstand zur Aufhängung',
-        fenderPoke: 'Außenstand',
+        strutClearance: 'Innere Felgenkante',
+        fenderPoke: 'Äußere Felgenkante',
         copied: 'Link kopiert',
         markingTitle: 'Reifenmarkierungen verstehen',
         markingExampleLabel: 'Beispiel auf der Reifenflanke',
@@ -1641,8 +1791,8 @@
         markingDirectionExample: 'Nach Markierung montieren',
         loadSpeedReferenceTitle: 'Kurzübersicht für Last- und Geschwindigkeitsindex',
         loadSpeedReferenceLead: 'Häufige Beispiele für Pkw. Verwende Reifen mit Last- und Geschwindigkeitsindex gleich oder höher als vom Fahrzeughersteller gefordert.',
-        loadIndexTitle: 'Lastindex',
-        speedIndexTitle: 'Geschwindigkeitsindex',
+        loadIndexTitle: 'Lastindex-Tabelle',
+        speedIndexTitle: 'Geschwindigkeitsindex-Tabelle',
         indexColumn: 'Index',
         loadPerTireColumn: 'Last pro Reifen',
         speedCodeColumn: 'Code',
@@ -1786,7 +1936,7 @@
     }
 
     function summaryText(spec) {
-      return `${spec.width} / ${spec.profile} R${spec.rim}<br>${formatSizeValue(spec.rimWidth)}J ET${spec.offset}`;
+      return `<span>${spec.width}/${spec.profile} R${spec.rim}</span><small>${formatSizeValue(spec.rimWidth)}J ET${spec.offset}</small>`;
     }
 
     function fillSelect(id, values, selectedValue) {
@@ -1818,8 +1968,8 @@
       params.set('sp', String(speed));
       params.set('unit', unit);
       params.delete('lang');
-      const nextUrl = `${window.location.pathname}?${params.toString()}`;
-      window.history.replaceState(null, '', nextUrl + window.location.hash);
+      const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash || ''}`;
+      window.history.replaceState(null, '', nextUrl);
     }
 
     function translatePage() {
@@ -1844,56 +1994,91 @@
       `;
     }
 
+    function edgeRow(label, result) {
+      return `
+        <tr>
+          <td>${label}</td>
+          <td class="tire-edge-result" colspan="3">${result}</td>
+        </tr>
+      `;
+    }
+
     function positionText(value, positiveText, negativeText) {
       if (Math.abs(value) < 0.05) return '0.0 mm';
       return `${formatNumber(Math.abs(value))} mm ${value > 0 ? positiveText : negativeText}`;
     }
 
-    function svgEscape(value) {
-      return String(value || '')
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-    }
-
-    function wheelDrawing(cx, cy, spec, scale, color, label) {
+    function wheelDrawing(cx, cy, spec, scale, color, dimensionY) {
       const outerRadius = spec.diameter * scale / 2;
       const rimRadius = spec.rim * 25.4 * scale / 2;
-      const hubRadius = Math.max(9, rimRadius * 0.18);
+      const shoulder = rimRadius + (outerRadius - rimRadius) * .83;
+      const left = cx - outerRadius;
+      const right = cx + outerRadius;
       let spokes = '';
-      for (let index = 0; index < 8; index += 1) {
-        const angle = Math.PI * 2 * index / 8;
-        const x1 = cx + Math.cos(angle) * (hubRadius + 3);
-        const y1 = cy + Math.sin(angle) * (hubRadius + 3);
-        const x2 = cx + Math.cos(angle) * Math.max(hubRadius + 5, rimRadius - 8);
-        const y2 = cy + Math.sin(angle) * Math.max(hubRadius + 5, rimRadius - 8);
-        spokes += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="3" opacity="0.8" />`;
+      let bolts = '';
+      for (let index = 0; index < 5; index += 1) {
+        const angle = index * 72;
+        spokes += `
+          <g transform="rotate(${angle})" fill="url(#tire-alloy)" stroke="#d7e4ea" stroke-opacity=".42" stroke-width="1">
+            <path d="M -12 -18 C -13 -40 -23 -67 -28 -90 L -19 -94 C -13 -73 -7 -50 -3 -22 Z" />
+            <path d="M 12 -18 C 13 -40 23 -67 28 -90 L 19 -94 C 13 -73 7 -50 3 -22 Z" />
+          </g>
+        `;
+        bolts += `<circle class="tire-lug-hole" cy="-19" r="3.6" transform="rotate(${angle})" />`;
       }
       return `
-        <text x="${cx}" y="28" text-anchor="middle" fill="${color}" font-size="14" font-weight="700">${svgEscape(label)}</text>
-        <circle cx="${cx}" cy="${cy}" r="${outerRadius}" fill="${color}" fill-opacity="0.12" stroke="${color}" stroke-width="6" />
-        <circle cx="${cx}" cy="${cy}" r="${rimRadius}" fill="#ffffff" stroke="${color}" stroke-width="5" />
-        ${spokes}
-        <circle cx="${cx}" cy="${cy}" r="${hubRadius}" fill="#ffffff" stroke="${color}" stroke-width="4" />
-        <text x="${cx}" y="262" text-anchor="middle" fill="#17202a" font-size="15" font-weight="700">${spec.width}/${spec.profile} R${spec.rim}</text>
-        <text x="${cx}" y="282" text-anchor="middle" fill="#657181" font-size="13">Ø ${formatNumber(spec.diameter)} mm</text>
+        <text x="${cx}" y="25" text-anchor="middle" fill="${color}" font-size="24" font-weight="750">${spec.width}/${spec.profile} R${spec.rim}</text>
+        <circle class="tire-svg-outer" cx="${cx}" cy="${cy}" r="${outerRadius}" fill="url(#tire-rubber)" stroke="${color}" stroke-width="1.5" />
+        <circle cx="${cx}" cy="${cy}" r="${shoulder}" fill="none" stroke="#68818b" stroke-opacity=".55" />
+        <circle class="tire-svg-rim" cx="${cx}" cy="${cy}" r="${rimRadius}" fill="url(#tire-alloy)" stroke="${color}" stroke-width="1.5" />
+        <g transform="translate(${cx} ${cy}) scale(${rimRadius / 100})">
+          <circle r="94" fill="url(#tire-rim-well)" stroke="#0f1b22" stroke-width="2.5" />
+          <circle r="72" fill="#19282e" stroke="#566a73" stroke-width="2" />
+          <circle r="64" fill="none" stroke="#384c55" stroke-width="2" />
+          ${spokes}
+          <circle r="29" fill="url(#tire-alloy)" stroke="#17262d" stroke-width="2" />
+          <circle r="26" fill="#3c5059" stroke="#b3c5cd" stroke-width="1" />
+          <g fill="#071216" stroke="#a9bcc5" stroke-width="1">
+            ${bolts}
+          </g>
+          <circle r="10" fill="url(#tire-alloy)" stroke="#141f26" stroke-width="1.8" />
+          <circle r="6" fill="#394e58" />
+        </g>
+        <path d="M ${left} ${dimensionY - 5} v 10 m 0 -5 H ${right} m 0 -5 v 10" fill="none" stroke="${color}" stroke-width="1.25" />
+        <text x="${cx}" y="${dimensionY + 25}" text-anchor="middle" fill="${color}" font-size="22" font-weight="700">Ø ${formatNumber(spec.diameter)} mm</text>
       `;
     }
 
     function updateVisualization(original, next, values) {
-      const originalColor = '#64748b';
-      const nextColor = '#0f766e';
+      const originalColor = '#d8e6ec';
+      const nextColor = '#43ded5';
       const maxDiameter = Math.max(original.diameter, next.diameter);
       const sideScale = 196 / maxDiameter;
+      const cy = 135;
+      const dimensionY = cy + maxDiameter * sideScale / 2 + 12;
       const sideViewSvg = document.getElementById('sideViewSvg');
       sideViewSvg.innerHTML = `
-        <line x1="360" y1="44" x2="360" y2="238" stroke="#d9e0e8" stroke-width="1" />
-        ${wheelDrawing(185, 145, original, sideScale, originalColor, t('original'))}
-        ${wheelDrawing(535, 145, next, sideScale, nextColor, t('new'))}
-        <rect x="292" y="8" width="136" height="26" rx="6" fill="#ffffff" stroke="#d9e0e8" />
-        <text x="360" y="26" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">${svgEscape(signed(values.diameterDiff, 'mm'))} · ${svgEscape(signed(values.diameterPercent, '%'))}</text>
+        <defs>
+          <radialGradient id="tire-rubber" cx="42%" cy="28%" r="74%">
+            <stop offset="0" stop-color="#4c5c61" />
+            <stop offset=".62" stop-color="#26353b" />
+            <stop offset=".88" stop-color="#17252a" />
+            <stop offset="1" stop-color="#0b181c" />
+          </radialGradient>
+          <linearGradient id="tire-alloy" x2="65%" y2="100%">
+            <stop offset="0" stop-color="#d0dee3" />
+            <stop offset=".3" stop-color="#758b96" />
+            <stop offset=".55" stop-color="#a9bbc4" />
+            <stop offset="1" stop-color="#495e69" />
+          </linearGradient>
+          <radialGradient id="tire-rim-well">
+            <stop offset="0" stop-color="#344951" />
+            <stop offset=".77" stop-color="#16272d" />
+            <stop offset="1" stop-color="#0a1519" />
+          </radialGradient>
+        </defs>
+        ${wheelDrawing(140, cy, original, sideScale, originalColor, dimensionY)}
+        ${wheelDrawing(420, cy, next, sideScale, nextColor, dimensionY)}
       `;
 
       const originalInner = -original.rimWidthMm / 2 - original.offset;
@@ -1912,22 +2097,17 @@
       const nextWidth = mapPosition(nextOuter) - nextX;
       const positionViewSvg = document.getElementById('positionViewSvg');
       positionViewSvg.innerHTML = `
-        <text x="58" y="25" text-anchor="middle" fill="#657181" font-size="12">${svgEscape(t('suspensionSide'))}</text>
-        <text x="360" y="25" text-anchor="middle" fill="#657181" font-size="12">${svgEscape(t('mountingFace'))}</text>
-        <text x="662" y="25" text-anchor="middle" fill="#657181" font-size="12">${svgEscape(t('fenderSide'))}</text>
-        <line x1="58" y1="38" x2="58" y2="252" stroke="#94a3b8" stroke-width="5" />
-        <line x1="662" y1="38" x2="662" y2="252" stroke="#94a3b8" stroke-width="5" />
-        <line x1="360" y1="38" x2="360" y2="252" stroke="#17202a" stroke-width="4" />
-        <rect x="${originalX}" y="72" width="${originalWidth}" height="54" rx="4" fill="${originalColor}" fill-opacity="0.18" stroke="${originalColor}" stroke-width="4" />
+        <line x1="58" y1="38" x2="58" y2="252" stroke="#607983" stroke-width="3" />
+        <line x1="662" y1="38" x2="662" y2="252" stroke="#607983" stroke-width="3" />
+        <line x1="360" y1="38" x2="360" y2="252" stroke="#90a6af" stroke-width="3" />
+        <rect x="${originalX}" y="72" width="${originalWidth}" height="54" rx="4" fill="${originalColor}" fill-opacity="0.18" stroke="${originalColor}" stroke-width="2" />
         <line x1="${mapPosition(-original.offset)}" y1="66" x2="${mapPosition(-original.offset)}" y2="132" stroke="${originalColor}" stroke-dasharray="5 4" stroke-width="2" />
-        <text x="${originalX + originalWidth / 2}" y="96" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">${svgEscape(t('original'))}</text>
-        <text x="${originalX + originalWidth / 2}" y="115" text-anchor="middle" fill="#657181" font-size="12">${formatNumber(original.rimWidth, 1)}J · ET${original.offset}</text>
-        <rect x="${nextX}" y="170" width="${nextWidth}" height="54" rx="4" fill="${nextColor}" fill-opacity="0.18" stroke="${nextColor}" stroke-width="4" />
+        <rect x="${nextX}" y="170" width="${nextWidth}" height="54" rx="4" fill="${nextColor}" fill-opacity="0.18" stroke="${nextColor}" stroke-width="2" />
         <line x1="${mapPosition(-next.offset)}" y1="164" x2="${mapPosition(-next.offset)}" y2="230" stroke="${nextColor}" stroke-dasharray="5 4" stroke-width="2" />
-        <text x="${nextX + nextWidth / 2}" y="194" text-anchor="middle" fill="#17202a" font-size="13" font-weight="700">${svgEscape(t('new'))}</text>
-        <text x="${nextX + nextWidth / 2}" y="213" text-anchor="middle" fill="#657181" font-size="12">${formatNumber(next.rimWidth, 1)}J · ET${next.offset}</text>
-        <text x="360" y="276" text-anchor="middle" fill="#657181" font-size="12">0 mm</text>
       `;
+
+      document.getElementById('positionOriginalSpec').textContent = `${formatNumber(original.rimWidth, 1)}J · ET${original.offset}`;
+      document.getElementById('positionNewSpec').textContent = `${formatNumber(next.rimWidth, 1)}J · ET${next.offset}`;
 
       document.getElementById('visualInnerMetric').textContent = positionText(values.strutChange, t('closeSuspension'), t('awaySuspension'));
       document.getElementById('visualOuterMetric').textContent = positionText(values.pokeChange, t('pokeOut'), t('tuckedIn'));
@@ -1977,6 +2157,7 @@
       status.className = `status ${Math.abs(diameterPercent) > 3 ? 'danger' : 'good'}`;
       status.textContent = Math.abs(diameterPercent) > 3 ? t('warning') : t('safe');
 
+      document.getElementById('diameterMetric').textContent = signed(diameterPercent, '%');
       document.getElementById('clearanceMetric').textContent = signed(clearanceDiff, 'mm');
       document.getElementById('speedMetric').textContent = signed(speedError, '%');
       document.getElementById('actualSpeedMetric').textContent = `${formatNumber(actualAtSpeed)} ${unitLabel}`;
@@ -1992,12 +2173,11 @@
         row(t('circumference'), `${Math.round(original.circumference)} mm`, `${Math.round(next.circumference)} mm`, signed(next.circumference - original.circumference, 'mm', 0)),
         row(t('rimWidthTable'), `${formatNumber(original.rimWidth, 1)}"`, `${formatNumber(next.rimWidth, 1)}"`, signed(rimWidthDiff, 'mm')),
         row(t('rimOffset'), `ET ${original.offset}`, `ET ${next.offset}`, signed(offsetDiff, 'mm')),
-        row(t('strutClearance'), '-', positionText(strutChange, t('closeSuspension'), t('awaySuspension')), ''),
-        row(t('fenderPoke'), '-', positionText(pokeChange, t('pokeOut'), t('tuckedIn')), '')
+        edgeRow(t('strutClearance'), positionText(strutChange, t('closeSuspension'), t('awaySuspension'))),
+        edgeRow(t('fenderPoke'), positionText(pokeChange, t('pokeOut'), t('tuckedIn')))
       ].join('');
 
       updateVisualization(original, next, {
-        diameterDiff,
         diameterPercent,
         rimWidthDiff,
         offsetDiff,
@@ -2008,6 +2188,13 @@
       renderRimFit('rimFit1', 'w1', 'p1', 'd1', 'j1');
       renderRimFit('rimFit2', 'w2', 'p2', 'd2', 'j2');
       updateUrl();
+    }
+
+    function openTireMarkings() {
+      const summary = document.getElementById('tire-markings');
+      summary.parentElement.open = true;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
     }
 
     function init() {
@@ -2073,6 +2260,17 @@
     }
 
     init();
+
+    document.querySelectorAll('a[href="#tire-markings"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openTireMarkings();
+      });
+    });
+    function revealLinkedReference() {
+      if (window.location.hash === '#tire-markings') openTireMarkings();
+    }
+    window.addEventListener('hashchange', revealLinkedReference);
+    revealLinkedReference();
   </script>
 <footer class="site-footer">
   <div class="site-footer-inner">
